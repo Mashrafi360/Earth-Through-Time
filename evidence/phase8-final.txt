@@ -1,0 +1,20 @@
+
+> earth-through-time@0.0.0 test
+> playwright test tests/discover.spec.ts
+
+[WebServer] (node:1066) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:1087) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/discover.spec.ts:4:1 › draw exhausts every filtered choice before repeating (9ms)
+  ✓  2 tests/discover.spec.ts:11:1 › filtered surprises, session memory and empty choices (3.1s)
+  ✓  3 tests/discover.spec.ts:31:1 › journey geography, skip, history, links and exact national context (2.1s)
+  ✓  4 tests/discover.spec.ts:54:1 › connections and projects, layer transfer, context and gaps (2.2s)
+  ✓  5 tests/discover.spec.ts:78:3 › discover layout and accessibility 360 (3.1s)
+  ✓  6 tests/discover.spec.ts:78:3 › discover layout and accessibility 820 (6.0s)
+  ✓  7 tests/discover.spec.ts:78:3 › discover layout and accessibility 1440 (3.4s)
+
+  7 passed (22.9s)

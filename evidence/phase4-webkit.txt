@@ -1,0 +1,8 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit 27.2
+1440 {"bytes":862033,"paint":236,"initialLibraryRequests":0,"modernMs":1465,"panMs":343,"historicalMs":769,"searchMs":515,"profileMs":516}
+390 {"bytes":750859,"paint":57,"initialLibraryRequests":0,"modernMs":440,"panMs":120,"historicalMs":261,"searchMs":327,"profileMs":320}
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit 27.2
+{ width: 1440, world: 1009, metric: 632 }
+{ width: 390, world: 492, metric: 275 }

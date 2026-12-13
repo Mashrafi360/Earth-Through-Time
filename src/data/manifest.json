@@ -1,0 +1,74 @@
+[
+  {
+    "year": 1886,
+    "file": "gw-1886-9beb3e0b5d.bin",
+    "hash": "9beb3e0b5d79b21b8fba8deb1a6591fff73bbbc73cc5fc5d4e48e538e0dd65cc",
+    "count": 128
+  },
+  {
+    "year": 1900,
+    "file": "gw-1900-b2635436a5.bin",
+    "hash": "b2635436a55e6e0384561495c2643cb6ca0ca922f61b0299ead67a9fe30b7059",
+    "count": 149
+  },
+  {
+    "year": 1914,
+    "file": "gw-1914-3e94cb8580.bin",
+    "hash": "3e94cb858032bb575a4c05cfdd07ec31e4a2dfe31d999bf685a62b69bfa89841",
+    "count": 150
+  },
+  {
+    "year": 1925,
+    "file": "gw-1925-70930c09ca.bin",
+    "hash": "70930c09cac9cd02bc845ded47f25a6d6e3372f3d71670fe0e43fac03c2c3c0a",
+    "count": 169
+  },
+  {
+    "year": 1939,
+    "file": "gw-1939-9a675e0df2.bin",
+    "hash": "9a675e0df21198bf568834c7eaf0b1a44ee6b2fd791b0c5ad41fe20bd505410a",
+    "count": 172
+  },
+  {
+    "year": 1945,
+    "file": "gw-1945-c9693baf05.bin",
+    "hash": "c9693baf05ed5b9ed65dd49be95e2e9c8066e5a2cf347d70c0246c26d514b116",
+    "count": 169
+  },
+  {
+    "year": 1960,
+    "file": "gw-1960-2f65a1d976.bin",
+    "hash": "2f65a1d976d90cfb31369688c0bf495870a2c047f527dc2152b79c3407e3c42e",
+    "count": 164
+  },
+  {
+    "year": 1975,
+    "file": "gw-1975-9b3625122d.bin",
+    "hash": "9b3625122d5b80a77cba339b9e3414efd669384f3d23f7ab175fdb96dd7e2676",
+    "count": 162
+  },
+  {
+    "year": 1990,
+    "file": "gw-1990-9757781dc2.bin",
+    "hash": "9757781dc241e392fd5422b1dc2e6e59259087846da0684fa881ebbb57480719",
+    "count": 159
+  },
+  {
+    "year": 2000,
+    "file": "gw-2000-aee48906db.bin",
+    "hash": "aee48906dba01f5cfe3779277950a6c6790f733ab21d33ca91ba5460922c4924",
+    "count": 177
+  },
+  {
+    "year": 2010,
+    "file": "gw-2010-bd638374cb.bin",
+    "hash": "bd638374cb23f467de240e56a495649bf58bf6962a84d124b699bce2c3dfe961",
+    "count": 180
+  },
+  {
+    "year": 2019,
+    "file": "gw-2019-83f987b93d.bin",
+    "hash": "83f987b93dfce5a19e4cc3daca173423f97af365b54daa894631e3d9f0156e09",
+    "count": 181
+  }
+]

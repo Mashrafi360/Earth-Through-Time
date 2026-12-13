@@ -1,0 +1,65 @@
+
+> earth-through-time@0.0.0 test
+> playwright test -g search|directory|keyboard|index|survey|saved|swipe state|catalogue|lookup|city selection|indicator filtering|geographic|entity selection
+
+[WebServer] (node:63527) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 22 tests using 2 workers
+
+(node:63549) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:63548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 tests/atlas.spec.ts:5:1 › projection, zoom limits and search (35ms)
+  ✓   1 tests/expansion.spec.ts:58:1 › long series preserve economic basis and geographical estimates (10.2s)
+  ✓   3 tests/atlas.spec.ts:40:1 › map drag, keyboard, wheel, layers, focus mode and selection (16.9s)
+  ✓   4 tests/history.spec.ts:222:1 › mobile zoom to fill, two-pointer zoom, reset and keyboard timeline shortcut (8.6s)
+  ✓   5 tests/atlas.spec.ts:75:1 › keyboard search, saved places, navigation and dialogs (16.2s)
+  ✓   6 tests/layers.spec.ts:162:5 › touch layer index › inspect, collapse and close at 360 (17.9s)
+  ✓   8 tests/layers.spec.ts:162:5 › touch layer index › inspect, collapse and close at 820 (19.0s)
+  ✓   7 tests/library.spec.ts:102:1 › search, profile-only directory, direct URLs, sources and accessibility (22.4s)
+  ✓  10 tests/library.spec.ts:222:1 › lazy city error and recovery with keyboard date steps (9.7s)
+  ✓   9 tests/polish.spec.ts:35:3 › readable surveys and expandable evidence 390 (16.4s)
+  ✓  11 tests/library.spec.ts:305:1 › early date search shows only supported points on relief (9.8s)
+  ✓  13 tests/studies.spec.ts:30:1 › indicator filtering, missing series, year controls, ranking and chart table (12.8s)
+  ✓  12 tests/polish.spec.ts:35:3 › readable surveys and expandable evidence 820 (17.3s)
+  ✓  14 tests/studies.spec.ts:84:1 › expanded search, lazy requests and retry (9.0s)
+  ✓  16 tests/studies.spec.ts:107:1 › connected person search and joint events (8.6s)
+  ✓  15 tests/polish.spec.ts:35:3 › readable surveys and expandable evidence 1440 (22.3s)
+  ✓  18 tests/polish.spec.ts:75:1 › valid swipe state and modern selection survive Compare navigation (9.1s)
+  ✓  17 tests/visual.spec.ts:41:3 › responsive image viewing, focus, keyboard and credit 390 (18.4s)
+  ✓  19 tests/polish.spec.ts:94:1 › search follows an indicator with Enter and clears between visits (5.8s)
+  ✘  21 tests/polish.spec.ts:109:1 › slow catalogue keeps keyboard focus and the first search text (8.2s)
+  ✓  20 tests/visual.spec.ts:41:3 › responsive image viewing, focus, keyboard and credit 820 (13.8s)
+  ✓  22 tests/visual.spec.ts:41:3 › responsive image viewing, focus, keyboard and credit 1440 (5.4s)
+
+
+  1) tests/polish.spec.ts:109:1 › slow catalogue keeps keyboard focus and the first search text ────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Loading historical index…')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Loading historical index…') with timeout 5000ms
+      - waiting for getByText('Loading historical index…')
+
+
+      121 |   await page.keyboard.press('/')
+      122 |   try {
+    > 123 |     await expect(page.getByText('Loading historical index…')).toBeVisible()
+          |                                                               ^
+      124 |     await expect(page.locator('dialog input').first()).toBeFocused()
+      125 |     await page.keyboard.type('Ottoman Empire')
+      126 |   } finally {
+        at /workspace/earth-through-time/tests/polish.spec.ts:123:63
+
+    Error Context: test-results/polish-slow-catalogue-keep-4a0b4-s-and-the-first-search-text/error-context.md
+
+  1 failed
+    tests/polish.spec.ts:109:1 › slow catalogue keeps keyboard focus and the first search text ─────
+  21 passed (2.6m)

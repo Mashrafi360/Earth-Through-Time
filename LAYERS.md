@@ -1,0 +1,57 @@
+# Atlas layers · fifth edition
+
+## Phase 10 · current scope
+
+All eleven layer families remain. The dated political layer adds selected Cliopatria estimates and separate group and cultural evidence. See public/maps/NOTICE.txt for attribution and [coverage](COVERAGE10.md) for every new date. Missing regions have no implied status. Reporting-area statistics continue to use their own crosswalks. No political reconstruction is used to derive density, roads or trade. Eight new historically evidenced sites are distinct from the transport network.
+
+## Earlier implementation record
+
+The layer picker in Map layers keeps the current camera and requested year. Political returns to the normal atlas. A separate checkbox adds city evidence. The date in the legend identifies the observation. Present uses the release endpoint for a metric, even if individual countries have gaps. A blank area never means zero. No earlier value fills a gap.
+
+| Family | Evidence on the map | Extent and time |
+|---|---|---|
+| Political | Existing borders, uncertainty flags, selection, index and sources | Six European samples in 1816–1885, 12 CShapes dates in 1886–2019 and 242 Natural Earth units in the 2022 release |
+| Population | Population, urban totals and shares, age, sex, migration, fertility, health, school and density measures | 18 prior indicators plus density. Density has 263 dates from 10000 BCE to 2023 CE, with substantial gaps |
+| Economy | Ten series including nominal, real and PPP measures, jobs, prices, poverty and inequality | Reporting areas. Never compare income units across definitions |
+| Trade | Three trade ratios and 1,081 named ports | National shares and a separate modern port inventory. No inferred routes |
+| Cities | Urban growth, share and count, dated settlements and capitals | 79 city IDs, 355 observations including modern anchors, 100, 500 and 1200 CE settlement samples. National growth does not measure an individual city |
+| Infrastructure | Air passengers, container traffic, 10,029 road and 2,840 railway line parts | Generalized modern segments and separate national statistics |
+| Technology | Internet use, cellular and fixed broadband subscriptions | Adoption indicators. No inferred invention sites |
+| Environment | Forest share and CO₂ per capita | Carbon series limited to 11 mapped reporting areas |
+| Energy | Electricity access, renewables, consumption, energy use and plant generation | Five national metrics and 9,126 US plants with positive 2019 reports. No reserve locations |
+| Agriculture | Agricultural and arable land, cereal yield, crop index and value added | National values. No field-level location or irrigation claim |
+| Events | Dedication, captures of Constantinople, Musa in Cairo, fall of Tenochtitlan and Qing entry into Beijing | Individual city-scale anchors in 330, 1204, 1324, 1453, 1521 and 1644 CE |
+
+## Geography and provenance
+
+See [pinned editions and matches](research/layers.json), [credits](public/layers/NOTICE.txt), [provider terms](SOURCES.md), [series](STATISTICS.md) and [metric counts and date bounds](evidence/layer-validation.txt). Files were reviewed on 12 December 2026. Credits apply to derived samples too.
+
+- [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) publishes public-domain generalized world geography. Use the scale 1 to 10 million archives for [roads](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/roads/), [railroads](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/railroads/) and [ports](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/ports/). Archive versions 5.0.0, 4.1.0 and 5.0.0 respectively. The rail page and archive version differ. Archive version files govern here. Distribution and detail vary regionally. Filter road and railroad classes by scale rank at most 3 and 4 respectively, split parts, simplify at 0.025 degrees, round coordinates to five decimals, skip degenerate, closed or unsplit dateline parts. Labels can be route numbers or generated part identifiers. Modern edition only. No claims about commencement, service, connectivity or traffic.
+- [WRI and contributors](https://wri-dataportal-prod.s3.amazonaws.com/manual/global_power_plant_database_v_1_3.zip) Global Power Plant Database v1.3.0, CC BY 4.0. See notice for the original citation and changes. Use positive generation_gwh_2019, no capacity substitution or modeled column. All matching reports are for the United States. The camera shortcut uses the mean of these locations only to position the view. Fuel indicates primary fuel. Group numbers count records. Radius follows the square root of GWh with legibility limits. Coordinates are approximate.
+- [Population density](https://ourworldindata.org/grapher/population-density) via Our World in Data, 15 July 2024. HYDE, Gapminder, UN WPP and FAO. Retained source strings for mapped codes through 2023, excluding year zero. The early series reconstructs averages for modern areas. Signed dates follow publisher labels. No interpolation, heatmap, local density or ancient border inference. Preserve upstream attribution, including CC BY 4.0 and CC BY 3.0 IGO. Distribute this extract noncommercially with share-alike under CC BY-NC-SA 3.0 IGO due to the FAO input. Keep separate from CShapes.
+- Events reuse original profile text, citations and city coordinates from modern Natural Earth observations. A point anchors a city, never an exact building, battle footprint or route. Original sources are linked through the event and profile. Dates do not imply uniform coverage of an era.
+- Link 212 reporting codes to modern 5.1.1 reference units by exact key. No proxies for CHI, GIB, PSE, SSD or XKX. Other unlinked units remain hatched as do linked units lacking an observation. Source accounting areas and mapped extents may differ, especially where control is contested. Check [matches](research/layers.json) before analysis. No aggregate or geographic allocation. Profile links require a crosswalk and establishment date. Class breaks pool available observations across all mapped codes and dates per metric. Take ordered fifths, round to three significant digits and collapse repeated cuts. Each cut belongs to the higher band. Small reporting areas count equally with large ones. These fixed bands describe position in this release, not current-year rankings or equal numerical intervals.
+
+## Additional GIS review
+
+The [research list](research/layer-urls.txt) records candidates, including sources not used. [Historical basemaps](https://github.com/aourednik/historical-basemaps) combine adapted maps and different concepts of control with unresolved lineage. [Harvard](https://darmc.harvard.edu/data-availability) offers regional and ecclesiastical evidence, which cannot establish consistent sovereign control. [OpenHistoricalMap](https://wiki.openstreetmap.org/wiki/OpenHistoricalMap/Copyright) has exceptions to default CC0 and requires feature-level attribution and validity review. [geoBoundaries](https://www.geoboundaries.org/) contemporary administrative units cannot replace longitudinal state data. None cleared both provenance and dated political coverage as a commercially reusable CShapes replacement. The 1816 limit stands.
+
+[ORBIS](https://orbis.stanford.edu/) models travel. Model connections alone do not document trade flows. Map credits include restricted AWMC material and redistribution of a suitable dated trade line collection was not established. OpenStreetMap requires ODbL compliance and describes largely current features. No extracts were mixed into these editions. WorldPop, GHSL and FAO irrigation remain candidates. A versioned, redistribution-reviewed raster, time alignment and efficient tiled delivery remain outstanding. No validated climate fields, documented deposits, historic engineering alignments, bridge or canal inventories, invention sites or city-level population series were added.
+
+## Reproduction and validation
+
+From the full project use Python with pyshp 3.1.14, Shapely 2.2.0 and curl. Run `python scripts/layers.py /tmp/atlas-inputs` after preparing the Phase 3 profiles, city records and Phase 4 statistical packs. The script fetches missing archives and verifies pinned input digests. A changed live URL, Python compression version or supplier release may require the matching archived bytes. Review changes before repinning. The cached original inputs are external to the package. Do not use Python optimization that disables assertions.
+
+Run `npm run coverage` to check the combined audits including `scripts/validate-layers.mjs`. Check edition pins, file digest, coordinates, finite values, distinct IDs, category metadata, date bounds, lines, crosswalk, event text, citations, year stops and totals. Structural checks cannot certify historical interpretations. Recheck rights and redraw sample maps before promoting any edition.
+
+The existing Canvas projection remains shared. Polygon paths are reused for drawing and picking. Lines and points use a weakly held ten-degree spatial grid, viewport rejection and local hit tests. Screen buckets group nearby points at low zoom and split more finely on zoom. A group position is a visual centroid. Open its list for the records. The index offers text filtering and shows up to 80 matches at once. Layer requests use an abort signal and a component keyed by metric and requested year. Caches retain up to three extra packs, three political maps and four statistical series. Only active data is fetched. The ruler offers sampled available milestones. Jump to year requests an exact other date. Urban stops include settlement-only dates when markers are on. Static transport layers use Present only. Missing coverage offers explicit date jumps. Political snapshots retain their independent nearest-year policy.
+
+## Phase 6 refinements
+The date and map projection are unchanged. Bins shrink from 48 to 30 CSS pixels as zoom increases. The extra distance check merges nearby centers across bin edges within 28 pixels. Hit testing prefers the nearest center within 22 pixels for clusters and 14 for individuals. The group list provides the full selection. A centroid can still move after a merge. Four Natural Earth ports have context images of the surrounding city via reviewed record IDs for Tokyo, Shanghai, Sydney in Australia and Karachi. The Canadian Sydney stays separate. Six event observations have linked illustrations, each with its own date. Statistical panels retain the numerical treatment.
+
+## Phase 7 · paired maps
+The same fixed scale applies on both sides. Individual point markers and dense infrastructure networks are excluded from the paired views. Compare supports political, physical, population, urban share, life expectancy, GDP per person, Internet use and density. Continue to use the full map for the complete layer collection. See [comparison methods](COMPARISON.md).
+
+## Phase 9 selections
+
+Trade → markets covers Dunhuang and Palembang at 1000, Bukhara, Venice and Quanzhou at 1200, and Timbuktu, Djenné and Gao at 1500. These are period examples. Infrastructure → ancientRoads and waterways offer 1,134 and 49 lines on the two Empire dates. Source labels and licensing travel in research/layers.json and public/layers/NOTICE.txt. The new statistical layers use the existing modern-area crosswalk, never ancient political geometry. See PHASE9.md for filters and tolerances.

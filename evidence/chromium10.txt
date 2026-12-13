@@ -1,0 +1,120 @@
+1440 atlas
+1440 search
+1440 frontier
+1440 ancient
+1440 survey-1250
+1440 survey-1500
+1440 discover
+1440 journey
+1440 connections
+1440 project
+1440 empires
+1440 places
+1440 societies
+1440 dashboard
+1440 profile-new
+1440 profile
+1440 archive
+1440 compare
+1440 glacier
+1440 income
+chromium {
+  width: 1440,
+  search: 2200,
+  discover: 858,
+  journey: 445,
+  connections: 541,
+  project: 376,
+  empires: 1121,
+  places: 699,
+  societies: 368,
+  dashboard: 1267,
+  'profile-new': 513,
+  profile: 496,
+  archive: 327,
+  compare: 850,
+  glacier: 391,
+  income: 781
+}
+820 atlas
+820 frontier
+820 ancient
+820 survey-1250
+820 survey-1500
+820 discover
+820 journey
+820 connections
+820 project
+820 empires
+820 places
+820 societies
+820 dashboard
+820 profile-new
+820 profile
+820 archive
+820 compare
+820 glacier
+820 income
+chromium {
+  width: 820,
+  search: 300,
+  discover: 622,
+  journey: 1021,
+  connections: 370,
+  project: 406,
+  empires: 730,
+  places: 273,
+  societies: 781,
+  dashboard: 628,
+  'profile-new': 597,
+  profile: 1031,
+  archive: 921,
+  compare: 362,
+  glacier: 354,
+  income: 762
+}
+390 atlas
+390 frontier
+390 ancient
+390 survey-1250
+390 survey-1500
+390 discover
+390 journey
+390 connections
+390 project
+390 empires
+390 places
+390 societies
+390 dashboard
+390 profile-new
+390 profile
+390 archive
+390 compare
+390 glacier
+390 income
+chromium {
+  width: 390,
+  search: 438,
+  discover: 828,
+  journey: 411,
+  connections: 255,
+  project: 201,
+  empires: 1201,
+  places: 494,
+  societies: 306,
+  dashboard: 547,
+  'profile-new': 953,
+  profile: 629,
+  archive: 426,
+  compare: 678,
+  glacier: 300,
+  income: 322
+}
+360 frontier
+360 discover
+360 journey
+chromium { width: 360, search: 417, discover: 729, journey: 270 }
+1280 frontier
+1280 discover
+1280 journey
+chromium { width: 1280, search: 640, discover: 1218, journey: 629 }

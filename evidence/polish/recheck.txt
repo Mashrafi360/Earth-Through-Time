@@ -1,0 +1,32 @@
+
+> earth-through-time@0.0.0 test
+> playwright test -g search|directory|slow catalogue|modern edition|historical alias|city evidence|survey|swipe state|indicator filtering
+
+[WebServer] (node:66149) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 17 tests using 2 workers
+
+(node:66170) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:66171) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/atlas.spec.ts:5:1 › projection, zoom limits and search (87ms)
+  ✓   2 tests/history.spec.ts:82:1 › historical alias, location, missing coverage and sources (9.4s)
+  ✓   3 tests/atlas.spec.ts:75:1 › keyboard search, saved places, navigation and dialogs (12.3s)
+  ✓   4 tests/layers.spec.ts:181:1 › point cluster and city evidence remain independent from area coverage (6.2s)
+  ✓   5 tests/library.spec.ts:42:1 › modern edition, country selection, layers and disputed sources (7.4s)
+  ✓   6 tests/polish.spec.ts:35:3 › readable surveys and expandable evidence 390 (11.3s)
+  ✓   7 tests/library.spec.ts:102:1 › search, profile-only directory, direct URLs, sources and accessibility (11.7s)
+  ✓   8 tests/polish.spec.ts:35:3 › readable surveys and expandable evidence 820 (9.8s)
+  ✓   9 tests/library.spec.ts:130:1 › city evidence without boundaries, dated names and marker placement (10.4s)
+  ✓  11 tests/library.spec.ts:305:1 › early date search shows only supported points on relief (7.4s)
+  ✓  10 tests/polish.spec.ts:35:3 › readable surveys and expandable evidence 1440 (19.9s)
+  ✓  12 tests/studies.spec.ts:30:1 › indicator filtering, missing series, year controls, ranking and chart table (13.2s)
+  ✓  13 tests/polish.spec.ts:75:1 › valid swipe state and modern selection survive Compare navigation (9.4s)
+  ✓  14 tests/studies.spec.ts:84:1 › expanded search, lazy requests and retry (6.8s)
+  ✓  15 tests/polish.spec.ts:94:1 › search follows an indicator with Enter and clears between visits (5.6s)
+  ✓  16 tests/studies.spec.ts:107:1 › connected person search and joint events (8.2s)
+  ✓  17 tests/polish.spec.ts:110:1 › slow catalogue keeps keyboard focus and the first search text (6.0s)
+
+  17 passed (1.5m)

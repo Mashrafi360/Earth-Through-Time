@@ -1,0 +1,3 @@
+chromium 156.0.8078.79 phase 5
+{"width":1440,"FCP":228,"initialBytes":867068,"heap":3498886,"visuals":0,"politicalMs":342,"panMs":117,"zoomMs":96,"profileTextMs":224}
+{"width":390,"FCP":180,"initialBytes":755894,"heap":3559366,"visuals":0,"politicalMs":196,"panMs":50,"zoomMs":66,"profileTextMs":100}

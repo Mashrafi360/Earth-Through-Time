@@ -1,0 +1,6 @@
+chromium 156.0.8078.79
+1440 {"bytes":861924,"paint":200,"initialLibraryRequests":0,"heap":3789977,"modernMs":722,"panMs":157,"historicalMs":355,"searchMs":108,"profileMs":253,"heapAfter":24532921}
+390 {"bytes":751196,"paint":208,"initialLibraryRequests":0,"heap":3820381,"modernMs":472,"panMs":66,"historicalMs":160,"searchMs":139,"profileMs":124,"heapAfter":25730884}
+chromium 156.0.8078.79
+{ width: 1440, world: 805, metric: 251 }
+{ width: 390, world: 513, metric: 168 }

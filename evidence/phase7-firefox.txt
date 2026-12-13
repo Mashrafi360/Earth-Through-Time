@@ -1,0 +1,13 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+firefox 162.0 phase 7
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browser.newPage: Target crashed 
+    at /workspace/earth-through-time/scripts/performance6.mjs:14:29 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.22.3

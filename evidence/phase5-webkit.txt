@@ -1,0 +1,4 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit 27.2 phase 5
+1440 {"bytes":866676,"FCP":57,"initialPacks":0,"modernMs":920,"zoomMs":206,"panMs":191,"historicalMs":527,"political4xMs":1276,"searchMs":357,"Population":924,"layerZoom":357,"layerPan":187,"layer4xMs":1045,"Economy":423,"Infrastructure":610,"roadsPan":243,"Energy":557,"plants":364,"plantsPan":171,"Events":291}
+390 {"bytes":755502,"FCP":48,"initialPacks":0,"modernMs":407,"zoomMs":399,"panMs":176,"historicalMs":295,"political4xMs":1018,"searchMs":261,"Population":879,"layerZoom":210,"layerPan":143,"layer4xMs":1155,"Economy":390,"Infrastructure":284,"roadsPan":114,"Energy":353,"plants":151,"plantsPan":36,"Events":214}

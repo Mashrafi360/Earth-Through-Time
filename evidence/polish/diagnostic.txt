@@ -1,0 +1,10 @@
+{"port":"4291","paint":852,"initial":774328,"mapHeight":626,"heap":5080895,"comparison":1457,"packs":2,"openSearch":56,"Ottoman Empire":149,"Mali Empire":148}
+{"port":"4292","paint":392,"initial":760404,"mapHeight":660,"heap":3164449,"comparison":794,"packs":2,"openSearch":392,"Ottoman Empire":87,"Mali Empire":67}
+{"port":"4292","paint":312,"initial":760404,"mapHeight":660,"heap":3154294,"comparison":790,"packs":2,"openSearch":425,"Ottoman Empire":110,"Mali Empire":82}
+{"port":"4291","paint":272,"initial":774328,"mapHeight":626,"heap":5062620,"comparison":1069,"packs":2,"openSearch":140,"Ottoman Empire":177,"Mali Empire":99}
+{"port":"4292","paint":580,"initial":759958,"mapHeight":660,"heap":3545893,"comparison":981,"packs":2,"openSearch":462,"Ottoman Empire":152,"Mali Empire":82}
+{"port":"4291","paint":380,"initial":184728,"mapHeight":626,"heap":4743035,"comparison":1490,"packs":2,"openSearch":109,"Ottoman Empire":218,"Mali Empire":167}
+{"port":"4291","paint":268,"initial":774328,"mapHeight":626,"heap":5081401,"comparison":1245,"packs":2,"openSearch":76,"Ottoman Empire":121,"Mali Empire":50}
+{"port":"4292","paint":208,"initial":760404,"mapHeight":660,"heap":3162549,"comparison":563,"packs":2,"openSearch":399,"Ottoman Empire":64,"Mali Empire":51}
+{"port":"4291","paint":292,"initial":774328,"mapHeight":626,"heap":5061701,"comparison":1331,"packs":2,"openSearch":121,"Ottoman Empire":223,"Mali Empire":114}
+{"port":"4292","paint":484,"initial":760404,"mapHeight":660,"heap":3178569,"comparison":1104,"packs":2,"openSearch":432,"Ottoman Empire":116,"Mali Empire":121}

@@ -1,0 +1,3 @@
+chromium 156.0.8078.79 phase 9
+{"width":1440,"FCP":136,"initialBytes":874575,"heap":3643678,"visuals":0,"politicalMs":533,"panMs":126,"zoomMs":100,"profileTextMs":181,"profileArtExtraMs":363,"galleryMs":917,"gallery":{"requests":19,"bytes":591913},"viewerMs":259}
+{"width":390,"FCP":196,"initialBytes":763401,"heap":3964269,"visuals":0,"politicalMs":193,"panMs":50,"zoomMs":61,"profileTextMs":156,"profileArtExtraMs":333,"galleryMs":915,"gallery":{"requests":19,"bytes":591913},"viewerMs":96}

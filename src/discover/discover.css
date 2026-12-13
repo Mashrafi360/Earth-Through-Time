@@ -1,0 +1,510 @@
+.ds .folio {
+  z-index: 5;
+}
+.ds a,
+.ds summary {
+  color: #783719;
+  font-weight: 600;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.dsPage {
+  margin: auto;
+  width: min(92%, 1320px);
+  padding: 14px 0 75px;
+  line-height: 1.46;
+  font-size: 18px;
+}
+.dsPage h1,
+.dsPage h2,
+.dsPlate strong,
+.dsTop > a {
+  font: 400 clamp(27px, 3vw, 43px)/1.2 var(--serif);
+  margin: 6px 0 16px;
+  color: var(--forest);
+}
+.dsPage h2 {
+  font-size: clamp(24px, 2.15vw, 32px);
+  margin: 34px 0 16px;
+}
+.dsTop,
+.dsTop > div,
+.dsFilters,
+.dsMoves,
+.dsLinks,
+.dsRail {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.dsTop {
+  justify-content: space-between;
+  border-bottom: 1px solid #aa9d7e;
+  margin-bottom: 19px;
+}
+.dsTop > a {
+  font-size: 34px;
+  text-decoration: none;
+}
+.dsTop > div {
+  gap: clamp(16px, 2.4vw, 38px);
+}
+.dsTop > div a {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  padding: 17px 0;
+  color: #29382e;
+  font-size: 17px;
+  text-decoration: none;
+}
+.dsTop > div a:is([aria-current], :hover) {
+  color: var(--rust);
+  border-color: currentColor;
+}
+.dsFilters {
+  margin-bottom: 18px;
+  gap: 10px;
+}
+.dsFilters select {
+  background: #fcf9f0;
+  color: var(--forest);
+  font: 600 16px 'Source Sans 3';
+  padding: 8px 12px;
+  border: 1px solid #938665;
+  min-height: 44px;
+  border-radius: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.ds .dsAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #fffbee;
+  background: #2c4438;
+  text-decoration: none;
+  padding: 9px 20px;
+  border-radius: 3px;
+  min-height: 45px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.ds .dsAction:hover {
+  background: #773e27;
+  color: white;
+}
+.ds small {
+  display: block;
+  font: 600 13px/1.45 'Source Sans 3';
+  color: #765033;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.dsHero {
+  min-height: clamp(300px, 39vh, 435px);
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  background: #26362d;
+  box-shadow: var(--shadow);
+}
+.dsHero > img,
+.dsHero:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.dsHero:before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(90deg, #14271ff5, #14271fd1 33%, transparent 78%);
+}
+.dsHero > div {
+  padding: 32px 4%;
+  width: min(565px, 61%);
+}
+.dsHero h1 {
+  color: #fff9e9;
+  font-size: clamp(33px, 3.4vw, 54px);
+  margin: 14px 0;
+}
+.dsHero p {
+  margin: 0 0 23px;
+  max-width: 40ch;
+  font-size: 19px;
+}
+.dsHero small {
+  color: #ffdfa9;
+}
+.dsHero .dsAction {
+  background: var(--paper);
+  color: var(--forest);
+}
+.dsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+.dsPaths {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dsPlate {
+  text-decoration: none;
+}
+.dsPlate > div {
+  aspect-ratio: 1.66;
+  overflow: hidden;
+  background: #e9dfcb;
+}
+.dsPlate img,
+.dsRelation img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dsPlate small {
+  margin: 12px 0 4px;
+}
+.dsPlate strong {
+  font-size: clamp(18px, 1.5vw, 23px);
+}
+.dsPlate:hover strong {
+  text-decoration: underline;
+  color: var(--rust);
+}
+.dsSpread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 4%;
+  margin: 22px 0 12px;
+}
+.dsSpread figure {
+  margin: 0;
+}
+.dsFrame {
+  height: clamp(315px, 51vh, 590px);
+  background: #e7dfcc;
+  display: grid;
+  place-items: center;
+}
+.dsFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+}
+.ds figcaption,
+.ds details {
+  font-size: 16px;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+.dsSpread h2 {
+  margin-top: 6px;
+}
+.dsScale,
+.dsNumber strong {
+  font: italic 23px var(--serif);
+  color: #82391c;
+}
+.dsMoves {
+  margin-bottom: 18px;
+}
+.dsLinks,
+.dsNumber {
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+.dsLead {
+  margin: -4px 0 14px;
+  max-width: 80ch;
+}
+.dsRail {
+  gap: 0;
+  align-items: stretch;
+}
+.dsRail a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 10px;
+  border: 1px solid #ae9e82;
+  padding: 10px 14px;
+  min-height: 48px;
+  font-size: 16px;
+  text-decoration: none;
+}
+.dsRail a[aria-current] {
+  background: #32483b;
+  color: white;
+  text-decoration: underline;
+}
+.dsRelation {
+  gap: 45px;
+}
+.dsRelation img {
+  width: 80px;
+  height: 54px;
+}
+.dsRelation a + a:before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  width: 46px;
+  border-bottom: 2px dashed #7a623c;
+}
+.tripMap .cpWindow {
+  height: 182px;
+}
+.tripMap .cpZoom {
+  display: flex;
+  gap: 2px;
+}
+.tripMap .cpStamp {
+  font-size: 14px;
+}
+.tripMap small {
+  margin: 6px 0;
+}
+.ds :focus-visible {
+  outline: 3px solid #a4491b;
+  box-shadow: 0 0 0 3px #ffedb1;
+  outline-offset: 2px;
+}
+@media (max-width: 980px) {
+  .dsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dsTop {
+    gap: 0;
+  }
+  .dsTop > a {
+    margin: 4px 0;
+  }
+  .dsTop > div a {
+    padding: 10px 0;
+  }
+  .dsSpread {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dsFrame {
+    height: 38vh;
+  }
+  .dsFilters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dsRail a {
+    padding: 7px;
+  }
+}
+@media (max-width: 710px) {
+  .dsPage {
+    font-size: 17px;
+  }
+  .dsSpread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .dsTop > div {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10px;
+  }
+  .dsTop > div a {
+    font-size: 16px;
+  }
+  .dsHero {
+    align-items: end;
+    min-height: 390px;
+  }
+  .dsHero > div {
+    padding: 22px;
+    width: 100%;
+  }
+  .dsHero:before {
+    background: linear-gradient(
+      0deg,
+      #152b23 0%,
+      #152b23ed 43%,
+      transparent 95%
+    );
+  }
+  .dsHero p {
+    font-size: 17px;
+  }
+  .dsFilters select {
+    width: 100%;
+    padding: 6px;
+  }
+  .ds .dsAction {
+    padding: 9px 12px;
+  }
+  .dsGrid {
+    gap: 22px 12px;
+  }
+  .dsPlate small {
+    font-size: 11px;
+  }
+  .dsFrame {
+    height: 31vh;
+  }
+  .dsRail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dsRail a {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .dsRelation {
+    gap: 22px;
+  }
+  .dsRelation a {
+    flex-direction: column;
+    text-align: center;
+  }
+  .dsRelation a + a:before {
+    top: 40%;
+    width: 23px;
+  }
+  .dsLead {
+    font-size: 16px;
+  }
+  .dsHero h1 {
+    font-size: 31px;
+  }
+  .dsHero small {
+    background: #243e33;
+    display: inline-block;
+    padding: 3px 5px;
+  }
+  .ds .folio {
+    font-size: 15px;
+  }
+}
+.dsHero p {
+  color: white;
+}
+.tripMap .cpZoom button {
+  height: 41px;
+}
+.ds .dsLinks button {
+  color: #783719;
+  text-decoration: underline;
+  font-size: 17px;
+}
+.dsFrame {
+  grid-template-rows: minmax(0, 1fr);
+}
+.dsFrame img {
+  min-width: 0;
+}
+.dsPage figure {
+  min-width: 0;
+}
+.dsPlate div img[alt*='museum object' i] {
+  object-fit: contain;
+}
+/* A flexible picture well preserves the full object without empty letterboxing. */
+.dsFrame {
+  height: auto;
+  background: transparent;
+  display: block;
+}
+.dsFrame img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 58vh;
+  margin: auto;
+}
+.dsRail:not(.dsRelation) img {
+  width: 54px;
+  height: 50px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.dsRail a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dsRail a[aria-current] {
+  box-shadow: inset 0 -4px #cca572;
+}
+.dsRail:not(.dsRelation) a:has(~ a[aria-current]) {
+  background-color: #e5dcc7;
+}
+.dsRail:not(.dsRelation) a {
+  padding: 7px 9px;
+}
+@media (max-width: 1040px) {
+  .dsRail:not(.dsRelation) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(152px, 100%), 1fr));
+  }
+  .dsRail:not(.dsRelation) img {
+    width: 38px;
+    height: 44px;
+  }
+  .dsSpread {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 710px) {
+  .dsSpread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dsFrame img {
+    max-height: 34vh;
+  }
+  .dsRail:not(.dsRelation) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dsRail:not(.dsRelation) a {
+    gap: 6px;
+    padding: 5px;
+  }
+}
+.dsSpread .excerpt {
+  margin: 12px 0;
+  max-width: 46ch;
+  line-height: 1.48;
+}
+.dsSpread .dsMoves {
+  gap: 10px 18px;
+  margin: 12px 0 16px;
+}
+.dsSpread figcaption,
+.dsSpread details {
+  margin-top: 6px;
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .dsPage .dsSpread {
+    margin-top: 14px;
+    row-gap: 16px;
+  }
+  .dsSpread .dsScale {
+    font-size: 20px;
+  }
+  .dsSpread .excerpt {
+    margin: 8px 0;
+  }
+  .dsSpread .dsMoves {
+    margin-top: 8px;
+  }
+}

@@ -1,0 +1,59 @@
+giza OK
+wall OK
+walls OK
+dome OK
+angkor OK
+bayon OK
+templo OK
+ridge OK
+tower OK
+terminal OK
+sydney OK
+tarbela OK
+assembly OK
+gorges OK
+dish OK
+padma OK
+garden OK
+flint OK
+banquet OK
+gold OK
+knots OK
+rain OK
+letters OK
+weight OK
+canoe OK
+boats OK
+arrival OK
+orbit OK
+surf OK
+rice OK
+hills OK
+skyline OK
+workers OK
+train OK
+storm OK
+survey OK
+city OK
+mosaic OK
+ice OK
+palace OK
+water 4 stops OK
+stone 5 stops OK
+bengal 4 stops OK
+harvest 4 stops OK
+travel 4 stops OK
+court 4 stops OK
+everyday 3 stops OK
+records 4 stops OK
+science 3 stops OK
+land 4 stops OK
+capital 2 stops OK
+temples 2 stops OK
+goldwork 2 stops OK
+canals 2 stops OK
+fields 2 stops OK
+speed 2 stops OK
+assembly-hall 2 stops OK
+power 2 stops OK
+40 images, 18 sequences, mobile touch and credit checks passed

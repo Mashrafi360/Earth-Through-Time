@@ -1,0 +1,12 @@
+1440 regions
+1440 energy
+1440 daily-life
+1440 ranking
+390 regions
+390 energy
+390 daily-life
+390 ranking
+820 regions
+820 energy
+820 daily-life
+820 ranking

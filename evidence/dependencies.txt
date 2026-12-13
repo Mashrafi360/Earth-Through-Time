@@ -1,0 +1,18 @@
+earth-through-time@0.0.0 /workspace/earth-through-time
+├── @axe-core/playwright@4.14.1
+├── @fontsource/libre-baskerville@5.3.1
+├── @fontsource/source-sans-3@5.3.2
+├── @playwright/test@1.66.0
+├── @types/node@26.6.12
+├── @types/react-dom@19.3.0
+├── @types/react@19.3.3
+├── @vitejs/plugin-react@6.3.1
+├── lucide-react@1.90.0
+├── oxlint@1.97.0
+├── prettier@3.10.2
+├── react-dom@19.3.1
+├── react@19.3.1
+├── sharp@0.35.6
+├── typescript@7.0.2
+└── vite@8.4.2
+

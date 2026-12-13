@@ -1,0 +1,8 @@
+Each observation retains its provider. Source gw is adapted from CShapes 2.0, CC BY-NC-SA 4.0. Capital samples, edited names and related indexes. Retain the full credit and terms in ../history/NOTICE.txt. Source ne is Natural Earth populated places v5.1.2 (public domain).
+Ancient sites from Pleiades use contributor names and original record links in cities.json. Representative points, editorial dates, adapted names. © contributors. CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Museum images courtesy of The Metropolitan Museum of Art. CC0. Each linked profile contains its credit line, source, object title and date. Collection photos have no capture date supplied here.
+Editorial summaries are original. Linked reference sites retain their own rights. The narrative sources are citations only.
+
+Additional Roman examples from Pleiades https://pleiades.stoa.org/ under https://creativecommons.org/licenses/by/3.0/. Representative coordinates, shortened labels and Roman period filter. Preserve each record's source URL, creator and contributor credits in cities.json. Original editions indexed in research/pleiades9.json. Viewing year 100 CE illustrates period evidence. Modern anchors from public-domain Natural Earth 5.1.2.
+
+Phase 10 site observations (source "site") use approximate landmark locations. The "locator" link identifies the position reference and contributor history. The "credit" link identifies the independent World Heritage record. Site pins and year selections are editorial examples. They do not establish the footprint or exact occupation of a city. No article text is incorporated.

@@ -1,0 +1,7539 @@
+{
+  "summary": {
+    "profiles": 81,
+    "historicalCities": 115,
+    "basicIndexEntries": 1083,
+    "basicHistoricalObservations": 2370,
+    "basicModernRecords": 231,
+    "snapshots": 50,
+    "cityYears": [
+      -500,
+      1,
+      100,
+      500,
+      900,
+      1000,
+      1200,
+      1250,
+      1350,
+      1400,
+      1450,
+      1500,
+      1550,
+      1650,
+      1700,
+      1800,
+      1886,
+      1900,
+      1914,
+      1925,
+      1939,
+      1945,
+      1960,
+      1975,
+      1990,
+      2000,
+      2010,
+      2019
+    ],
+    "earliestPoint": -500,
+    "earliestBoundary": -3000,
+    "latestHistoricalBoundary": 2019,
+    "modernEdition": "Natural Earth 5.1.1",
+    "unresolved": [
+      "Label normalization and continuity outside curated crosswalks",
+      "Approximate founding and dissolution conventions",
+      "Unadjudicated sovereignty and colonial labels",
+      "Sparse point observations and incomplete capital sequences"
+    ],
+    "historicalProfiles": 70,
+    "modernProfiles": 11,
+    "profilesWithMaps": 65,
+    "profileRegions": {
+      "Africa": 11,
+      "Middle East": 15,
+      "Europe": 7,
+      "Central Asia": 2,
+      "South Asia": 10,
+      "East Asia": 15,
+      "Southeast Asia": 4,
+      "South America": 7,
+      "North America": 7,
+      "Oceania": 3
+    },
+    "profileEras": {
+      "Ancient": 27,
+      "Medieval": 32,
+      "Early modern": 7,
+      "Industrial": 5,
+      "Modern": 10
+    },
+    "events": 173,
+    "relationships": 11,
+    "cities": 289,
+    "observations": 572,
+    "capitalObservations": 477,
+    "art": 81,
+    "modernTypes": {
+      "Sovereign country": 185,
+      "Dependency": 28,
+      "Country": 19,
+      "Disputed": 4,
+      "Indeterminate": 4,
+      "Sovereignty": 2
+    },
+    "mapIndexEntries": 1306,
+    "gwGroups": 358,
+    "regionalRecords": 706,
+    "historicalFeatures": 2666,
+    "politicalDates": [
+      -3000,
+      -2500,
+      -1500,
+      -1000,
+      -500,
+      -300,
+      -200,
+      -60,
+      1,
+      117,
+      200,
+      300,
+      500,
+      650,
+      750,
+      900,
+      1000,
+      1100,
+      1200,
+      1220,
+      1250,
+      1280,
+      1350,
+      1400,
+      1450,
+      1500,
+      1550,
+      1600,
+      1650,
+      1700,
+      1750,
+      1800,
+      1816,
+      1835,
+      1850,
+      1863,
+      1875,
+      1885,
+      1886,
+      1900,
+      1914,
+      1925,
+      1939,
+      1945,
+      1960,
+      1975,
+      1990,
+      2000,
+      2010,
+      2019
+    ],
+    "pre1886": 38,
+    "missingReferences": [],
+    "missingVisuals": []
+  },
+  "categories": [
+    "Political geography and governance",
+    "Population and demographics",
+    "Economy and wealth",
+    "Trade and global connectivity",
+    "Cities and urban development",
+    "Infrastructure and megaprojects",
+    "Science and technology",
+    "Wars, diplomacy and geopolitics",
+    "Culture, religion and society",
+    "Everyday human life",
+    "Health, education and human development",
+    "Environment and climate",
+    "Energy and natural resources",
+    "Agriculture and food",
+    "Important people and historical events"
+  ],
+  "inventory": [
+    {
+      "id": "egypt",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "persia",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "rome",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 3,
+      "relationships": 1,
+      "media": "partial",
+      "sources": 3,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "byzantine",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 3,
+      "relationships": 2,
+      "media": "partial",
+      "sources": 3,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "ottoman",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 3,
+      "relationships": 2,
+      "media": "partial",
+      "sources": 5,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "mongol",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "maurya",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "gupta",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "mughal",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 3,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 3,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "qing",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 3,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "mali",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "khmer",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "inca",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "aztec",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "dual",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 3,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "german",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 3,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "russian",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 1,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "soviet",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 2,
+      "media": "partial",
+      "sources": 3,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "turkey",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 2,
+      "media": "partial",
+      "sources": 3,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "russia",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 1,
+      "media": "partial",
+      "sources": 3,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "india",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 1,
+      "media": "partial",
+      "sources": 3,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "pakistan",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 2,
+      "media": "partial",
+      "sources": 5,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "bangladesh",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 3,
+      "relationships": 1,
+      "media": "partial",
+      "sources": 5,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "ghana",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 3,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 3,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "chinese",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 1,
+      "media": "partial",
+      "sources": 3,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "japan",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "australia",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 1,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "usa",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 3,
+      "relationships": 4,
+      "media": "partial",
+      "sources": 5,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "mexico",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "partial",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "partial",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 3,
+      "relationships": 1,
+      "media": "partial",
+      "sources": 5,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "maya",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 2,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "sumer",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "aksum",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "zim",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "songhai",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 3,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "sri",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "majapahit",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "timur",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 3,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "chimu",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "indus",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "shang",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "han",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "tang",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "song",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "yuan",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "ming",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "goryeo",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "joseon",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "nara",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "heian",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "kama",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "tokugawa",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "chola",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "pagan",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "parthian",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "sasanian",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "umayyad",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "abbasid",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "safavid",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "fati",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "babylon",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "assyria",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "hittite",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "minoan",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "carthage",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "kongo",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "kush",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "olmec",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "zapotec",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "teo",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "partial",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "partial",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "wari",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "moche",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "nazca",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "acha",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "muisca",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "ethiopia",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "rapa",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "petra",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "persepolis",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "nan",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "hampi",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    },
+    {
+      "id": "bagerhat",
+      "kind": "substantive",
+      "identity": "partial",
+      "profile": "partial",
+      "boundaries": "unavailable",
+      "extent": "partial",
+      "cityContext": "partial",
+      "capitalObservations": "unresearched",
+      "government": "partial",
+      "eventCoverage": "partial",
+      "relationshipCoverage": "unresearched",
+      "geography": "unavailable",
+      "sourceCoverage": "partial",
+      "events": 2,
+      "relationships": 0,
+      "media": "partial",
+      "sources": 1,
+      "statuses": [
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "unresearched",
+        "partial"
+      ]
+    }
+  ],
+  "cityInventory": [
+    {
+      "id": "washington-d-c",
+      "names": [
+        "Washington, D.C."
+      ],
+      "observations": 13,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "usa"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "ottawa",
+      "names": [
+        "Ottawa"
+      ],
+      "observations": 13,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "mexico-city",
+      "names": [
+        "Mexico City"
+      ],
+      "observations": 13,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "mexico"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "lima",
+      "names": [
+        "Lima"
+      ],
+      "observations": 13,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "santiago",
+      "names": [
+        "Santiago"
+      ],
+      "observations": 12,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "buenos-aires",
+      "names": [
+        "Buenos Aires"
+      ],
+      "observations": 13,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "montevideo",
+      "names": [
+        "Montevideo"
+      ],
+      "observations": 12,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "london",
+      "names": [
+        "London"
+      ],
+      "observations": 13,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "brussels",
+      "names": [
+        "Brussels"
+      ],
+      "observations": 12,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "paris",
+      "names": [
+        "Paris"
+      ],
+      "observations": 12,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "madrid",
+      "names": [
+        "Madrid"
+      ],
+      "observations": 13,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "lisbon",
+      "names": [
+        "Lisbon"
+      ],
+      "observations": 12,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "berlin",
+      "names": [
+        "Berlin"
+      ],
+      "observations": 5,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "german"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "vienna",
+      "names": [
+        "Vienna"
+      ],
+      "observations": 4,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "dual"
+      ],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "rome",
+      "names": [
+        "Rome"
+      ],
+      "observations": 14,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "rome"
+      ],
+      "providers": [
+        "gw",
+        "ne",
+        "https://pleiades.stoa.org/places/423025"
+      ]
+    },
+    {
+      "id": "athens",
+      "names": [
+        "Athens"
+      ],
+      "observations": 14,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne",
+        "https://pleiades.stoa.org/places/579885"
+      ]
+    },
+    {
+      "id": "saint-petersburg",
+      "names": [
+        "Saint Petersburg"
+      ],
+      "observations": 3,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "russian"
+      ],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "stockholm",
+      "names": [
+        "Stockholm"
+      ],
+      "observations": 12,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "copenhagen",
+      "names": [
+        "Copenhagen"
+      ],
+      "observations": 12,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "istanbul",
+      "names": [
+        "Constantinople",
+        "Istanbul",
+        "Byzantium"
+      ],
+      "observations": 7,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "ottoman",
+        "turkey",
+        "byzantine"
+      ],
+      "providers": [
+        "gw",
+        "ne",
+        "https://pleiades.stoa.org/places/520985"
+      ]
+    },
+    {
+      "id": "beijing",
+      "names": [
+        "Beijing"
+      ],
+      "observations": 9,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "qing",
+        "chinese"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "melbourne",
+      "names": [
+        "Melbourne"
+      ],
+      "observations": 3,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "australia"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "moscow",
+      "names": [
+        "Moscow"
+      ],
+      "observations": 10,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "soviet",
+        "russia"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "ankara",
+      "names": [
+        "Ankara"
+      ],
+      "observations": 10,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "turkey"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "canberra",
+      "names": [
+        "Canberra"
+      ],
+      "observations": 9,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "australia"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "accra",
+      "names": [
+        "Accra"
+      ],
+      "observations": 7,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "ghana"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "tokyo",
+      "names": [
+        "Tokyo"
+      ],
+      "observations": 7,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "japan"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "new-delhi",
+      "names": [
+        "New Delhi"
+      ],
+      "observations": 7,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "india"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "islamabad",
+      "names": [
+        "Islamabad"
+      ],
+      "observations": 6,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "pakistan"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "dhaka",
+      "names": [
+        "Dhaka"
+      ],
+      "observations": 6,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [
+        "bangladesh"
+      ],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "havana",
+      "names": [
+        "Havana"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "guatemala-city",
+      "names": [
+        "Guatemala City"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "tegucigalpa",
+      "names": [
+        "Tegucigalpa"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "san-salvador",
+      "names": [
+        "San Salvador"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "managua",
+      "names": [
+        "Managua"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "panama-city",
+      "names": [
+        "Panama City"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "bogota",
+      "names": [
+        "Bogota"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "caracas",
+      "names": [
+        "Caracas"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "quito",
+      "names": [
+        "Quito"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "brasilia",
+      "names": [
+        "Brasilia",
+        "Brasília"
+      ],
+      "observations": 2,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "warsaw",
+      "names": [
+        "Warsaw"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "budapest",
+      "names": [
+        "Budapest"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "bissau",
+      "names": [
+        "Bissau"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "bamako",
+      "names": [
+        "Bamako"
+      ],
+      "observations": 2,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "yamoussoukro",
+      "names": [
+        "Yamoussoukro"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "kampala",
+      "names": [
+        "Kampala"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "nairobi",
+      "names": [
+        "Nairobi"
+      ],
+      "observations": 2,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "addis-ababa",
+      "names": [
+        "Addis Ababa"
+      ],
+      "observations": 2,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "rabat",
+      "names": [
+        "Rabat"
+      ],
+      "observations": 2,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "khartoum",
+      "names": [
+        "Khartoum"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "tehran",
+      "names": [
+        "Tehran"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "baghdad",
+      "names": [
+        "Baghdad"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "cairo",
+      "names": [
+        "Cairo"
+      ],
+      "observations": 2,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "damascus",
+      "names": [
+        "Damascus"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "kuwait",
+      "names": [
+        "Kuwait"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "seoul",
+      "names": [
+        "Seoul"
+      ],
+      "observations": 2,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "kathmandu",
+      "names": [
+        "Kathmandu"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "bangkok",
+      "names": [
+        "Bangkok"
+      ],
+      "observations": 2,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "vientiane",
+      "names": [
+        "Vientiane"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "kuala-lumpur",
+      "names": [
+        "Kuala Lumpur"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "jakarta",
+      "names": [
+        "Jakarta"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "dili",
+      "names": [
+        "Dili"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw"
+      ]
+    },
+    {
+      "id": "wellington",
+      "names": [
+        "Wellington"
+      ],
+      "observations": 2,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "gw",
+        "ne"
+      ]
+    },
+    {
+      "id": "kyoto",
+      "names": [
+        "Kyoto"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "japan"
+      ],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "phnom-penh",
+      "names": [
+        "Phnom Penh"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "barcelona",
+      "names": [
+        "Barcelona"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "karachi",
+      "names": [
+        "Karachi"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "pakistan"
+      ],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "alexandria",
+      "names": [
+        "Alexandria"
+      ],
+      "observations": 2,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne",
+        "https://pleiades.stoa.org/places/727070"
+      ]
+    },
+    {
+      "id": "osaka",
+      "names": [
+        "Ōsaka"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "japan"
+      ],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "toronto",
+      "names": [
+        "Toronto"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "los-angeles",
+      "names": [
+        "Los Angeles"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "usa"
+      ],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "new-york",
+      "names": [
+        "New York"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "usa"
+      ],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "lagos",
+      "names": [
+        "Lagos"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "shanghai",
+      "names": [
+        "Shanghai"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "chinese"
+      ],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "mumbai",
+      "names": [
+        "Mumbai"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "india"
+      ],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "kolkata",
+      "names": [
+        "Kolkata"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "india"
+      ],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "rio-de-janeiro",
+      "names": [
+        "Rio de Janeiro"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "sydney",
+      "names": [
+        "Sydney"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "australia"
+      ],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "halicarnassus",
+      "names": [
+        "Halicarnassus"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/599636"
+      ]
+    },
+    {
+      "id": "ne-1159151573",
+      "names": [
+        "Washington,  D.C."
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151581",
+      "names": [
+        "Riyadh"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151583",
+      "names": [
+        "Cape Town"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151621",
+      "names": [
+        "São Paulo"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151627",
+      "names": [
+        "Singapore"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151629",
+      "names": [
+        "Hong Kong"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151479",
+      "names": [
+        "San Francisco"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151483",
+      "names": [
+        "Denver"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151485",
+      "names": [
+        "Houston"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151487",
+      "names": [
+        "Miami"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151489",
+      "names": [
+        "Atlanta"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151491",
+      "names": [
+        "Chicago"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151495",
+      "names": [
+        "Kyiv"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151497",
+      "names": [
+        "Dubai"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151501",
+      "names": [
+        "Tashkent"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151505",
+      "names": [
+        "Geneva"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151513",
+      "names": [
+        "Dakar"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151515",
+      "names": [
+        "Johannesburg"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151519",
+      "names": [
+        "Amsterdam"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151521",
+      "names": [
+        "Casablanca"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151525",
+      "names": [
+        "Manila"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151527",
+      "names": [
+        "Monterrey"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151531",
+      "names": [
+        "Ürümqi"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151533",
+      "names": [
+        "Chengdu"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151539",
+      "names": [
+        "Kinshasa"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151543",
+      "names": [
+        "Bengaluru"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151555",
+      "names": [
+        "Vancouver"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151561",
+      "names": [
+        "Kabul"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151567",
+      "names": [
+        "Taipei"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151703",
+      "names": [
+        "Auckland"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151251",
+      "names": [
+        "Hanoi"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151259",
+      "names": [
+        "Sanaa"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151263",
+      "names": [
+        "Bucharest"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151281",
+      "names": [
+        "Oslo"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151303",
+      "names": [
+        "Pyongyang"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151305",
+      "names": [
+        "Dar es Salaam"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151309",
+      "names": [
+        "Dublin"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151311",
+      "names": [
+        "Monrovia"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151359",
+      "names": [
+        "Prague"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151361",
+      "names": [
+        "Kuwait City"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151401",
+      "names": [
+        "Santo Domingo"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151415",
+      "names": [
+        "Tripoli"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151419",
+      "names": [
+        "Helsinki"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151437",
+      "names": [
+        "København"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151439",
+      "names": [
+        "Abidjan"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151469",
+      "names": [
+        "Luanda"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151471",
+      "names": [
+        "Algiers"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150535",
+      "names": [
+        "Lomé"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150537",
+      "names": [
+        "Tunis"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150565",
+      "names": [
+        "Abu Dhabi"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150567",
+      "names": [
+        "Ashgabat"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150571",
+      "names": [
+        "Lusaka"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150573",
+      "names": [
+        "Harare"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150579",
+      "names": [
+        "Port Vila"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150585",
+      "names": [
+        "Georgetown"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150587",
+      "names": [
+        "Reykjavík"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150589",
+      "names": [
+        "Port-au-Prince"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150597",
+      "names": [
+        "Paramaribo"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150605",
+      "names": [
+        "Niamey"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150609",
+      "names": [
+        "Dushanbe"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150621",
+      "names": [
+        "Asunción"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150625",
+      "names": [
+        "Freetown"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150659",
+      "names": [
+        "Bloemfontein"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150661",
+      "names": [
+        "Pretoria"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150663",
+      "names": [
+        "Port Moresby"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150665",
+      "names": [
+        "Honiara"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150677",
+      "names": [
+        "Chișinău"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150683",
+      "names": [
+        "Maputo"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150715",
+      "names": [
+        "Mogadishu"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150717",
+      "names": [
+        "Muscat"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150719",
+      "names": [
+        "Colombo"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150781",
+      "names": [
+        "Ulaanbaatar"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150785",
+      "names": [
+        "Windhoek"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150799",
+      "names": [
+        "Abuja"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150807",
+      "names": [
+        "Amman"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150809",
+      "names": [
+        "Vilnius"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150811",
+      "names": [
+        "Riga"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150813",
+      "names": [
+        "Bishkek"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150831",
+      "names": [
+        "Maseru"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150835",
+      "names": [
+        "Antananarivo"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150849",
+      "names": [
+        "San José"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150855",
+      "names": [
+        "Kingston"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150863",
+      "names": [
+        "N'Djamena"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150867",
+      "names": [
+        "Malabo"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150873",
+      "names": [
+        "Asmara"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150875",
+      "names": [
+        "Zagreb"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150877",
+      "names": [
+        "Tallinn"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150907",
+      "names": [
+        "Lilongwe"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150913",
+      "names": [
+        "Libreville"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150917",
+      "names": [
+        "Suva"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150943",
+      "names": [
+        "Nouakchott"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150957",
+      "names": [
+        "Beirut"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150961",
+      "names": [
+        "Tbilisi"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150965",
+      "names": [
+        "Nur-Sultan"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150993",
+      "names": [
+        "Brazzaville"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150997",
+      "names": [
+        "Conakry"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151079",
+      "names": [
+        "Belgrade"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151083",
+      "names": [
+        "Bandar Seri Begawan"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151095",
+      "names": [
+        "Sucre"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151109",
+      "names": [
+        "Belmopan"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151111",
+      "names": [
+        "Bangui"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151115",
+      "names": [
+        "Yaoundé"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151117",
+      "names": [
+        "Tirana"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151119",
+      "names": [
+        "Yerevan"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151123",
+      "names": [
+        "Baku"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151133",
+      "names": [
+        "La Paz"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151141",
+      "names": [
+        "Cotonou"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151147",
+      "names": [
+        "Sofia"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151149",
+      "names": [
+        "Minsk"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151151",
+      "names": [
+        "Thimphu"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151153",
+      "names": [
+        "Gaborone"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151173",
+      "names": [
+        "Ouagadougou"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151177",
+      "names": [
+        "Sarajevo"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151179",
+      "names": [
+        "Naypyidaw"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151185",
+      "names": [
+        "Hamilton"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151187",
+      "names": [
+        "Nuku'alofa"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151189",
+      "names": [
+        "Hargeisa"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151191",
+      "names": [
+        "Victoria"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151195",
+      "names": [
+        "São Tomé"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151197",
+      "names": [
+        "Apia"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151199",
+      "names": [
+        "Valletta"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151201",
+      "names": [
+        "Malé"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151203",
+      "names": [
+        "Jerusalem"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151205",
+      "names": [
+        "Praia"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151207",
+      "names": [
+        "Nassau"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159151209",
+      "names": [
+        "Nicosia"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149307",
+      "names": [
+        "Port-of-Spain"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149385",
+      "names": [
+        "Kigali"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149413",
+      "names": [
+        "Mbabane"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149461",
+      "names": [
+        "Ljubljana"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149463",
+      "names": [
+        "Bratislava"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149469",
+      "names": [
+        "Doha"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149511",
+      "names": [
+        "Podgorica"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149737",
+      "names": [
+        "Bern"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149757",
+      "names": [
+        "Pristina"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149847",
+      "names": [
+        "Roseau"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149869",
+      "names": [
+        "Djibouti"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149997",
+      "names": [
+        "Banjul"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150073",
+      "names": [
+        "Skopje"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150339",
+      "names": [
+        "Bridgetown"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150427",
+      "names": [
+        "Bujumbura"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150431",
+      "names": [
+        "Kingstown"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150433",
+      "names": [
+        "Castries"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150435",
+      "names": [
+        "Basseterre"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150443",
+      "names": [
+        "Port Louis"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150447",
+      "names": [
+        "Saint George's"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150451",
+      "names": [
+        "Manama"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159150457",
+      "names": [
+        "Saint John's"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159146437",
+      "names": [
+        "Luxembourg"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149061",
+      "names": [
+        "Palikir"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149063",
+      "names": [
+        "Majuro"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149071",
+      "names": [
+        "Funafuti"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149073",
+      "names": [
+        "Melekeok"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149077",
+      "names": [
+        "Monaco"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149079",
+      "names": [
+        "Tarawa"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149083",
+      "names": [
+        "Moroni"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159149089",
+      "names": [
+        "Andorra"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159146051",
+      "names": [
+        "San Marino"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159146061",
+      "names": [
+        "Vaduz"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "ne-1159127243",
+      "names": [
+        "Vatican City"
+      ],
+      "observations": 1,
+      "historical": false,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "partial",
+      "links": [],
+      "providers": [
+        "ne"
+      ]
+    },
+    {
+      "id": "pl-148127",
+      "names": [
+        "Massilia"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/148127"
+      ]
+    },
+    {
+      "id": "pl-167717",
+      "names": [
+        "Lugdunum"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/167717"
+      ]
+    },
+    {
+      "id": "pl-275736",
+      "names": [
+        "Tingi"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/275736"
+      ]
+    },
+    {
+      "id": "pl-314921",
+      "names": [
+        "Carthago"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/314921"
+      ]
+    },
+    {
+      "id": "pl-403253",
+      "names": [
+        "Pisae"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/403253"
+      ]
+    },
+    {
+      "id": "pl-413032",
+      "names": [
+        "Arretium"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/413032"
+      ]
+    },
+    {
+      "id": "pl-413036",
+      "names": [
+        "Asculum"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/413036"
+      ]
+    },
+    {
+      "id": "pl-422833",
+      "names": [
+        "Anagnia"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/422833"
+      ]
+    },
+    {
+      "id": "pl-422837",
+      "names": [
+        "Antium"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/422837"
+      ]
+    },
+    {
+      "id": "pl-422843",
+      "names": [
+        "Ardea"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/422843"
+      ]
+    },
+    {
+      "id": "pl-422844",
+      "names": [
+        "Aricia"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/422844"
+      ]
+    },
+    {
+      "id": "pl-422909",
+      "names": [
+        "Cora"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/422909"
+      ]
+    },
+    {
+      "id": "pl-422932",
+      "names": [
+        "Gabii"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/422932"
+      ]
+    },
+    {
+      "id": "pl-422956",
+      "names": [
+        "Lanuvium"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/422956"
+      ]
+    },
+    {
+      "id": "pl-422986",
+      "names": [
+        "Nomentum"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/422986"
+      ]
+    },
+    {
+      "id": "pl-422995",
+      "names": [
+        "Ostia"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/422995"
+      ]
+    },
+    {
+      "id": "pl-423013",
+      "names": [
+        "Praeneste"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/423013"
+      ]
+    },
+    {
+      "id": "pl-423081",
+      "names": [
+        "Tibur"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/423081"
+      ]
+    },
+    {
+      "id": "pl-423108",
+      "names": [
+        "Tusculum"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/423108"
+      ]
+    },
+    {
+      "id": "pl-423117",
+      "names": [
+        "Velitrae"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/423117"
+      ]
+    },
+    {
+      "id": "pl-462281",
+      "names": [
+        "Lilybaeum"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/462281"
+      ]
+    },
+    {
+      "id": "pl-462538",
+      "names": [
+        "Messana"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/462538"
+      ]
+    },
+    {
+      "id": "pl-491741",
+      "names": [
+        "Thessalonica"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/491741"
+      ]
+    },
+    {
+      "id": "pl-550763",
+      "names": [
+        "Mytilene"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/550763"
+      ]
+    },
+    {
+      "id": "pl-550893",
+      "names": [
+        "Smyrna"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/550893"
+      ]
+    },
+    {
+      "id": "pl-570182",
+      "names": [
+        "Corinthus"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/570182"
+      ]
+    },
+    {
+      "id": "pl-580062",
+      "names": [
+        "Peiraieus"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/580062"
+      ]
+    },
+    {
+      "id": "pl-599799",
+      "names": [
+        "Miletus"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/599799"
+      ]
+    },
+    {
+      "id": "pl-658381",
+      "names": [
+        "Antiochia"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/658381"
+      ]
+    },
+    {
+      "id": "pl-658587",
+      "names": [
+        "Samosata"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/658587"
+      ]
+    },
+    {
+      "id": "pl-668331",
+      "names": [
+        "Palmyra"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/668331"
+      ]
+    },
+    {
+      "id": "pl-678073",
+      "names": [
+        "Bostra"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/678073"
+      ]
+    },
+    {
+      "id": "pl-678393",
+      "names": [
+        "Sidon"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/678393"
+      ]
+    },
+    {
+      "id": "pl-727192",
+      "names": [
+        "Pelusium"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "https://pleiades.stoa.org/places/727192"
+      ]
+    },
+    {
+      "id": "market-440",
+      "names": [
+        "Dunhuang"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "market"
+      ]
+    },
+    {
+      "id": "market-0",
+      "names": [
+        "Palembang"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "sri"
+      ],
+      "providers": [
+        "market"
+      ]
+    },
+    {
+      "id": "market-602",
+      "names": [
+        "Bukhara"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "market"
+      ]
+    },
+    {
+      "id": "market-1561",
+      "names": [
+        "Quanzhou"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "market"
+      ]
+    },
+    {
+      "id": "market-394",
+      "names": [
+        "Venice"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [],
+      "providers": [
+        "market"
+      ]
+    },
+    {
+      "id": "market-119",
+      "names": [
+        "Timbuktu"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "songhai"
+      ],
+      "providers": [
+        "market"
+      ]
+    },
+    {
+      "id": "market-116",
+      "names": [
+        "Djenné"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "songhai"
+      ],
+      "providers": [
+        "market"
+      ]
+    },
+    {
+      "id": "market-1139",
+      "names": [
+        "Gao"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "songhai"
+      ],
+      "providers": [
+        "market"
+      ]
+    },
+    {
+      "id": "site-persepolis",
+      "names": [
+        "Persepolis"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "persepolis"
+      ],
+      "providers": [
+        "site"
+      ]
+    },
+    {
+      "id": "site-petra",
+      "names": [
+        "Petra"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "petra"
+      ],
+      "providers": [
+        "site"
+      ]
+    },
+    {
+      "id": "site-abbasid",
+      "names": [
+        "Samarra"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "abbasid"
+      ],
+      "providers": [
+        "site"
+      ]
+    },
+    {
+      "id": "site-ethiopia",
+      "names": [
+        "Lalibela"
+      ],
+      "observations": 2,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "ethiopia"
+      ],
+      "providers": [
+        "site"
+      ]
+    },
+    {
+      "id": "site-nan",
+      "names": [
+        "Nan Madol"
+      ],
+      "observations": 3,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "nan"
+      ],
+      "providers": [
+        "site"
+      ]
+    },
+    {
+      "id": "site-hampi",
+      "names": [
+        "Hampi"
+      ],
+      "observations": 3,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "hampi"
+      ],
+      "providers": [
+        "site"
+      ]
+    },
+    {
+      "id": "site-bagerhat",
+      "names": [
+        "Khalifatabad"
+      ],
+      "observations": 1,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "bagerhat"
+      ],
+      "providers": [
+        "site"
+      ]
+    },
+    {
+      "id": "site-mughal",
+      "names": [
+        "Agra"
+      ],
+      "observations": 3,
+      "historical": true,
+      "location": "estimated",
+      "dates": "partial",
+      "capital": "unresearched",
+      "links": [
+        "mughal"
+      ],
+      "providers": [
+        "site"
+      ]
+    }
+  ],
+  "limitations": [
+    "Map index entries include recurring names and linked entities. Unique political identity count outside profiles is unresolved.",
+    "Only reviewed dates are selectable. Country identity and regional gaps require continuing editorial review. See SOURCES.md and LIBRARY.md."
+  ]
+}

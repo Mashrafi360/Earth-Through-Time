@@ -1,0 +1,3 @@
+Phase 7 chromium 156.0.8078.79
+{"width":1440,"initial":0,"pairMs":1558,"packs":2,"zoomMs":261,"panMs":150,"photosMs":134,"sliderMs":79,"playMs":4764}
+{"width":390,"initial":0,"pairMs":1180,"packs":2,"zoomMs":83,"panMs":130,"photosMs":115,"sliderMs":67,"playMs":4782}

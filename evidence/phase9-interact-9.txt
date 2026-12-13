@@ -1,0 +1,3 @@
+Comparison chromium 156.0.8078.79
+{"width":1440,"initial":0,"pairMs":925,"packs":2,"zoomMs":82,"panMs":82,"photosMs":126,"sliderMs":50,"playMs":4709}
+{"width":390,"initial":0,"pairMs":897,"packs":2,"zoomMs":65,"panMs":67,"photosMs":80,"sliderMs":149,"playMs":4749}

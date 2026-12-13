@@ -1,0 +1,130 @@
+{
+  "shared": {
+    "330": {
+      "id": "dedication",
+      "name": "Dedication of Constantinople",
+      "entities": [
+        "rome",
+        "byzantine"
+      ]
+    },
+    "1453": {
+      "id": "constantinople",
+      "name": "Ottoman conquest of Constantinople",
+      "entities": [
+        "byzantine",
+        "ottoman"
+      ]
+    },
+    "1848": {
+      "id": "guadalupe",
+      "name": "Treaty of Guadalupe Hidalgo",
+      "entities": [
+        "usa",
+        "mexico"
+      ]
+    },
+    "1971": {
+      "id": "bangladesh",
+      "name": "Independence of Bangladesh",
+      "entities": [
+        "pakistan",
+        "bangladesh"
+      ]
+    },
+    "1991": {
+      "id": "dissolution",
+      "name": "Dissolution of the Soviet Union",
+      "entities": [
+        "soviet",
+        "russia"
+      ]
+    }
+  },
+  "people": [
+    [
+      "musa",
+      "Mansa Musa",
+      "mali",
+      1324,
+      "Pilgrimage through Cairo"
+    ],
+    [
+      "sundiata",
+      "Sundiata Keita",
+      "mali",
+      1240,
+      "Founding ruler"
+    ],
+    [
+      "jayavarman",
+      "Jayavarman II",
+      "khmer",
+      802,
+      "Royal foundation"
+    ],
+    [
+      "genghis",
+      "Genghis Khan",
+      "mongol",
+      1206,
+      "Leadership of the Mongol assembly"
+    ],
+    [
+      "pachacuti",
+      "Pachacuti",
+      "inca",
+      1438,
+      "Expansion from Cusco"
+    ],
+    [
+      "constantine",
+      "Constantine",
+      "rome",
+      330,
+      "Dedication of Constantinople"
+    ],
+    [
+      "cleopatra",
+      "Cleopatra VII",
+      "egypt",
+      -30,
+      "End of the Ptolemaic reign"
+    ],
+    [
+      "peter",
+      "Peter I",
+      "russian",
+      1721,
+      "Adoption of the imperial title"
+    ],
+    [
+      "sinan",
+      "Mimar Sinan",
+      "ottoman",
+      null,
+      "Architecture"
+    ],
+    [
+      "aryabhata",
+      "Aryabhata",
+      "gupta",
+      null,
+      "Astronomy and mathematics"
+    ],
+    [
+      "ashoka",
+      "Ashoka",
+      "maurya",
+      null,
+      "Kalinga and inscriptions"
+    ],
+    [
+      "mao",
+      "Mao Zedong",
+      "chinese",
+      1949,
+      "Proclamation of the People’s Republic"
+    ]
+  ]
+}

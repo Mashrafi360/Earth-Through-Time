@@ -1,0 +1,220 @@
+{
+  "images": 50,
+  "bytes": 6367762,
+  "aligned": 20,
+  "pairs": [
+    "shanghai",
+    "aral-sea",
+    "padma-river",
+    "amazon-deforestation",
+    "orlando",
+    "lake-powell",
+    "london",
+    "sydney",
+    "new-york",
+    "athabasca-oil-sands",
+    "burn-recovery-in-yellowstone",
+    "columbia-glacier",
+    "hobet",
+    "mesopotamia-marshes",
+    "mt-st-helens",
+    "yellow-river-delta",
+    "dubai",
+    "indus-river",
+    "wax-lake",
+    "larsen-b",
+    "etosha",
+    "glacier-national-park",
+    "green-seasons-of-maine",
+    "sierra-nevada",
+    "paris-tower"
+  ],
+  "profiles": 81,
+  "places": 289,
+  "areas": 217,
+  "indicators": 51,
+  "empires": {
+    "persia": [
+      -500
+    ],
+    "rome": [
+      1,
+      117,
+      200,
+      300
+    ],
+    "byzantine": [
+      500,
+      650,
+      750,
+      900,
+      1000,
+      1100,
+      1200,
+      1220,
+      1280,
+      1350,
+      1400,
+      1450
+    ],
+    "ottoman": [
+      1350,
+      1400,
+      1450,
+      1500,
+      1550,
+      1600,
+      1650,
+      1700,
+      1750,
+      1800,
+      1886,
+      1900,
+      1914
+    ],
+    "mongol": [
+      1220,
+      1250
+    ],
+    "maurya": [
+      -300,
+      -200
+    ],
+    "gupta": [
+      500
+    ],
+    "mughal": [
+      1550,
+      1600,
+      1650,
+      1700,
+      1750,
+      1800
+    ],
+    "qing": [
+      1650,
+      1700,
+      1750,
+      1800,
+      1886,
+      1900
+    ],
+    "mali": [
+      1250,
+      1280,
+      1350,
+      1400,
+      1450,
+      1500,
+      1550,
+      1600
+    ],
+    "khmer": [
+      900,
+      1000,
+      1100,
+      1200,
+      1220,
+      1250,
+      1280,
+      1350,
+      1400
+    ],
+    "inca": [
+      1450,
+      1500
+    ],
+    "dual": [
+      1886,
+      1900,
+      1914
+    ],
+    "german": [
+      1886,
+      1900,
+      1914
+    ],
+    "russian": [
+      1886,
+      1900,
+      1914
+    ],
+    "songhai": [
+      1500,
+      1550
+    ],
+    "sri": [
+      750,
+      900,
+      1000,
+      1100,
+      1200
+    ],
+    "han": [
+      -200,
+      1
+    ],
+    "tang": [
+      650,
+      750,
+      900
+    ],
+    "song": [
+      1000,
+      1100,
+      1200,
+      1220,
+      1250
+    ],
+    "yuan": [
+      1350
+    ],
+    "ming": [
+      1400,
+      1450,
+      1500,
+      1550,
+      1600
+    ],
+    "parthian": [
+      -200,
+      1
+    ],
+    "sasanian": [
+      300,
+      500
+    ],
+    "umayyad": [
+      750
+    ],
+    "abbasid": [
+      750,
+      900,
+      1220,
+      1250
+    ],
+    "safavid": [
+      1550,
+      1600,
+      1650,
+      1700
+    ],
+    "fati": [
+      1000,
+      1100
+    ],
+    "assyria": []
+  },
+  "stories": [
+    "Europe after the First World War",
+    "A city crosses the river",
+    "One city, many names",
+    "Getting connected",
+    "Two medieval powers",
+    "An empire transformed",
+    "A vanishing shoreline",
+    "Growing populations",
+    "Rivers and settlement",
+    "The urban share"
+  ]
+}

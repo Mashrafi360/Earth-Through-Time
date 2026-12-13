@@ -1,0 +1,121 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+1440 atlas
+1440 search
+1440 frontier
+1440 ancient
+1440 survey-1250
+1440 survey-1500
+1440 discover
+1440 journey
+1440 connections
+1440 project
+1440 empires
+1440 places
+1440 societies
+1440 dashboard
+1440 profile-new
+1440 profile
+1440 archive
+1440 compare
+1440 glacier
+1440 income
+webkit {
+  width: 1440,
+  search: 1447,
+  discover: 2314,
+  journey: 715,
+  connections: 517,
+  project: 628,
+  empires: 2198,
+  places: 1119,
+  societies: 427,
+  dashboard: 1481,
+  'profile-new': 655,
+  profile: 684,
+  archive: 690,
+  compare: 1223,
+  glacier: 922,
+  income: 905
+}
+820 atlas
+820 frontier
+820 ancient
+820 survey-1250
+820 survey-1500
+820 discover
+820 journey
+820 connections
+820 project
+820 empires
+820 places
+820 societies
+820 dashboard
+820 profile-new
+820 profile
+820 archive
+820 compare
+820 glacier
+820 income
+webkit {
+  width: 820,
+  search: 738,
+  discover: 2032,
+  journey: 800,
+  connections: 711,
+  project: 577,
+  empires: 1347,
+  places: 667,
+  societies: 551,
+  dashboard: 1733,
+  'profile-new': 1279,
+  profile: 698,
+  archive: 1306,
+  compare: 1024,
+  glacier: 684,
+  income: 1122
+}
+390 atlas
+390 frontier
+390 ancient
+390 survey-1250
+390 survey-1500
+390 discover
+390 journey
+390 connections
+390 project
+390 empires
+390 places
+390 societies
+390 dashboard
+390 profile-new
+390 profile
+390 archive
+390 compare
+390 glacier
+390 income
+webkit {
+  width: 390,
+  search: 716,
+  discover: 1338,
+  journey: 1407,
+  connections: 623,
+  project: 618,
+  empires: 1339,
+  places: 629,
+  societies: 680,
+  dashboard: 893,
+  'profile-new': 608,
+  profile: 467,
+  archive: 1117,
+  compare: 877,
+  glacier: 628,
+  income: 624
+}
+360 frontier
+360 discover
+360 journey
+webkit { width: 360, search: 592, discover: 1186, journey: 424 }
+1280 frontier
+1280 discover
+1280 journey
+webkit { width: 1280, search: 863, discover: 2392, journey: 1067 }

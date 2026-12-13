@@ -1,0 +1,35 @@
+{
+  "name": "earth-through-time",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "playwright test",
+    "coverage": "node scripts/catalog.mjs --check && node scripts/coverage.mjs && node scripts/library-audit.mjs && node scripts/studies.mjs && node scripts/validate-layers.mjs && node scripts/audit-visuals.mjs && node scripts/compare-audit.mjs && node scripts/audit8.mjs"
+  },
+  "dependencies": {
+    "@fontsource/libre-baskerville": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "prettier": "^3.10.2",
+    "sharp": "0.35.6",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}

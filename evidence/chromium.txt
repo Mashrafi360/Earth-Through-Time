@@ -1,0 +1,3 @@
+chromium 156.0.8078.79
+1440 {"bytes":860594,"paint":132,"initialLibraryRequests":0,"heap":3414307,"modernMs":567,"panMs":149,"historicalMs":334,"searchMs":100,"profileMs":253,"heapAfter":27458314}
+390 {"bytes":749420,"paint":316,"initialLibraryRequests":0,"heap":3370006,"modernMs":196,"panMs":50,"historicalMs":134,"searchMs":91,"profileMs":151,"heapAfter":27912712}

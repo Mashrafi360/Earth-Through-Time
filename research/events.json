@@ -1,0 +1,13 @@
+{
+ "egypt":["egypt egypt3","egypt3"],"persia":["persia","persia2 persia"],
+ "rome":["rome rome2","byzantine","rome byzantine"],"byzantine":["byzantine","byzantine","byzantine ottoman"],
+ "ottoman":["ottoman","ottoman ottoman2","ottoman turkey2"],"mongol":["mongol","mongol mongol3"],
+ "maurya":["maurya maurya2","maurya"],"gupta":["gupta gupta2","gupta gupta2"],
+ "mughal":["mughal mughals","mughal mughals","mughal pak2"],"qing":["qing","qing","qing china"],
+ "mali":["mali","mali"],"khmer":["khmer","khmer"],"inca":["inca","inca"],"aztec":["aztec","aztec"],
+ "dual":["dual","dual austria"],"german":["german germany","german2"],"russian":["russian","russian"],"soviet":["soviet","ussr russia"],
+ "turkey":["turkey2","turkey"],"russia":["russia ussr","russia2"],"india":["india raj","india9"],"pakistan":["pakistan raj","bangla"],
+ "bangladesh":["bangla bangladesh","bangla2","bangla bangla2"],"ghana":["ghana ghana2","ghana2","ghana3"],"chinese":["chinese","china3"],
+ "japan":["nippon","japan nippon"],"australia":["federation","australia"],"usa":["usa2 independence","constitution","treaty"],
+ "mexico":["mexico5","treaty","mexico4"],"maya":["maya","maya"]
+}

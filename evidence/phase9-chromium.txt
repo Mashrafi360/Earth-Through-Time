@@ -1,0 +1,35 @@
+chromium {
+  width: 1440,
+  search: 111,
+  discover: 460,
+  journey: 123,
+  profile: 860,
+  archive: 190,
+  compare: 435,
+  glacier: 180,
+  income: 448
+}
+chromium {
+  width: 820,
+  search: 68,
+  discover: 428,
+  journey: 142,
+  profile: 834,
+  archive: 167,
+  compare: 421,
+  glacier: 90,
+  income: 823
+}
+chromium {
+  width: 390,
+  search: 66,
+  discover: 399,
+  journey: 97,
+  profile: 841,
+  archive: 108,
+  compare: 383,
+  glacier: 83,
+  income: 840
+}
+chromium { width: 360, search: 69, discover: 421 }
+chromium { width: 1280, search: 87, discover: 542 }

@@ -1,0 +1,11 @@
+rome|byzantine|Imperial continuity|330|330|Constantine dedicated a new capital. The later name Byzantine distinguishes an eastern Roman history that overlaps with rule in the west.|rome byzantine
+byzantine|ottoman|Conquest|1453|1453|Mehmed II took Constantinople and ended Byzantine rule in the capital.|byzantine ottoman
+ottoman|turkey|Political transformation|1922|1923|The abolition of the sultanate preceded the proclamation of the republic.|turkey2 ottoman
+russian|soviet|Revolution and reorganization|1917|1922|The monarchy fell years before the formation of the Soviet Union. Revolution and civil war intervened.|russia soviet
+soviet|russia|Dissolution|1991|1991|Russia was one of several republics to emerge from the breakup of the USSR.|ussr russia
+india|pakistan|Partition|1947|1947|Partition of British India created two independent dominions amid mass displacement.|raj
+pakistan|bangladesh|Independence|1971|1971|War ended Pakistani rule in the east, where Bangladesh became independent.|bangla pak3
+usa|mexico|Territorial treaty|1848|1848|The Treaty of Guadalupe Hidalgo ended the war and transferred extensive territory to the United States.|treaty
+usa|australia|Diplomatic relations|1940|1940|The two governments established diplomatic relations during the Second World War.|australia
+usa|chinese|Diplomatic contact|1972|1972|President Nixon visited China, an important step toward normalization.|chinese china3
+usa|turkey|Diplomatic relations|1927|1927|The two governments restored diplomatic relations.|turkey

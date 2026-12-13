@@ -1,0 +1,18 @@
+chromium 156.0.8078.79 phase 6
+{"width":1440,"FCP":236,"initialBytes":867012,"heap":3569704,"visuals":0,"politicalMs":1145,"panMs":183,"zoomMs":128,"profileTextMs":502,"profileArtExtraMs":199,"galleryMs":974,"gallery":{"requests":19,"bytes":538361},"viewerMs":277}
+{"width":390,"FCP":180,"initialBytes":756284,"heap":3493460,"visuals":0,"politicalMs":254,"panMs":68,"zoomMs":116,"profileTextMs":167,"profileArtExtraMs":434,"galleryMs":1343,"gallery":{"requests":19,"bytes":538361},"viewerMs":383}
+chromium 156.0.8078.79 phase 7
+{"width":1440,"FCP":316,"initialBytes":868132,"heap":3653148,"visuals":0,"politicalMs":689,"panMs":359,"zoomMs":197,"profileTextMs":468,"profileArtExtraMs":268,"galleryMs":955,"gallery":{"requests":19,"bytes":538361},"viewerMs":486}
+{"width":390,"FCP":220,"initialBytes":756958,"heap":3522975,"visuals":0,"politicalMs":282,"panMs":82,"zoomMs":118,"profileTextMs":347,"profileArtExtraMs":184,"galleryMs":942,"gallery":{"requests":19,"bytes":538361},"viewerMs":295}
+chromium 156.0.8078.79 phase 7
+{"width":1440,"FCP":156,"initialBytes":868132,"heap":3478347,"visuals":0,"politicalMs":1019,"panMs":146,"zoomMs":128,"profileTextMs":236,"profileArtExtraMs":296,"galleryMs":566,"gallery":{"requests":13,"bytes":433055},"viewerMs":285}
+{"width":390,"FCP":320,"initialBytes":756958,"heap":3442840,"visuals":0,"politicalMs":232,"panMs":51,"zoomMs":121,"profileTextMs":230,"profileArtExtraMs":303,"galleryMs":727,"gallery":{"requests":19,"bytes":538361},"viewerMs":146}
+chromium 156.0.8078.79 phase 6
+{"width":1440,"FCP":584,"initialBytes":867458,"heap":3489360,"visuals":0,"politicalMs":467,"panMs":282,"zoomMs":85,"profileTextMs":270,"profileArtExtraMs":346,"galleryMs":1062,"gallery":{"requests":19,"bytes":538361},"viewerMs":497}
+{"width":390,"FCP":316,"initialBytes":756284,"heap":3642313,"visuals":0,"politicalMs":236,"panMs":53,"zoomMs":102,"profileTextMs":263,"profileArtExtraMs":284,"galleryMs":678,"gallery":{"requests":19,"bytes":538361},"viewerMs":140}
+chromium 156.0.8078.79 phase 6
+{"width":1440,"FCP":264,"initialBytes":867458,"heap":3834801,"visuals":0,"politicalMs":603,"panMs":197,"zoomMs":170,"profileTextMs":427,"profileArtExtraMs":513,"galleryMs":1057,"gallery":{"requests":19,"bytes":538361},"viewerMs":305}
+{"width":390,"FCP":280,"initialBytes":756284,"heap":3460565,"visuals":0,"politicalMs":345,"panMs":145,"zoomMs":199,"profileTextMs":328,"profileArtExtraMs":433,"galleryMs":1854,"gallery":{"requests":19,"bytes":538361},"viewerMs":193}
+chromium 156.0.8078.79 phase 7
+{"width":1440,"FCP":348,"initialBytes":867686,"heap":3646154,"visuals":0,"politicalMs":982,"panMs":165,"zoomMs":90,"profileTextMs":655,"profileArtExtraMs":222,"galleryMs":694,"gallery":{"requests":18,"bytes":524069},"viewerMs":302}
+{"width":390,"FCP":292,"initialBytes":756958,"heap":3679587,"visuals":0,"politicalMs":432,"panMs":98,"zoomMs":119,"profileTextMs":267,"profileArtExtraMs":313,"galleryMs":963,"gallery":{"requests":19,"bytes":538361},"viewerMs":145}

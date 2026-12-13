@@ -1,0 +1,12 @@
+Natural Earth Admin 0 countries, 1:50m, v5.1.1 and populated places v5.1.2. Public domain. Attributes selected, boundaries repaired and rounded for Earth Through Time. https://www.naturalearthdata.com/about/terms-of-use/
+
+CShapes-Europe, ETH Zurich, https://icr.ethz.ch/data/cshapes/CShapes-Europe.geojson
+Cederman, Lars-Erik, Luc Girardin, Carl Müller-Crepon and Yannick Pengl (2025). Nationalism and the Transformation of the State: Border Change and Political Violence in the Modern World. Cambridge University Press. See also the CShapes credits in ../history/NOTICE.txt.
+Selected and converted annual European features, with repaired geometry, precision changes, anchors and custom indexes. The provider lists these files under CShapes at https://icr.ethz.ch/data/cshapes/ with a shared license. These adapted data are CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ . Attribute, identify changes, keep notices, redistribute adaptations alike. Noncommercial use only. No endorsement implied.
+
+Roman reconstructions (awmc-*), adapted from Ancient World Mapping Center, https://github.com/AWMC/geodata (Ryan Horne, Gabe Moss and contributors), based on the Barrington Atlas of the Greek and Roman World and © OpenStreetMap contributors https://www.openstreetmap.org/copyright. Source GeoJSON and adapted databases are licensed under ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/. Machine-readable copies available alongside the atlas in /maps/awmc--60-aea74c89e8.bin, /maps/awmc-117-75e386deb4.bin and /maps/awmc-200-b9642f5ed3.bin (gzip JSON). Keep these accessible and retain attribution, public-use notice and ODbL share-alike obligations for derived databases. See research/phase9.json and scripts/expand9.py for original files and changes.
+
+Cliopatria · Bennett et al. (2025), Scientific Data https://doi.org/10.1038/s41597-025-04516-9
+Seshat Global History Databank https://github.com/Seshat-Global-History-Databank/cliopatria
+Revision 04b4e06bb4cce4f4834a057efbd23d4453619256 retrieved 13 December 2026. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Selected dates and units, geometry repair, simplification, regrouping and editorial classifications by Earth Through Time. Coverage partial. Source intervals and labels retained in research/clio.json.

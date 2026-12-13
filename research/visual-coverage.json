@@ -1,0 +1,212 @@
+{
+  "works": 595,
+  "variants": 1404,
+  "bytes": 109955812,
+  "bySize": [
+    {
+      "maxWidth": 360,
+      "files": 595,
+      "bytes": 9566678
+    },
+    {
+      "maxWidth": 900,
+      "files": 595,
+      "bytes": 57982352
+    },
+    {
+      "maxWidth": 1800,
+      "files": 214,
+      "bytes": 42406782
+    }
+  ],
+  "profiles": {
+    "Abbasid Caliphate": 2,
+    "Chavín": 1,
+    "Kingdom of Aksum": 1,
+    "Neo-Assyrian Empire": 1,
+    "Commonwealth of Australia": 5,
+    "Aztec Triple Alliance": 8,
+    "Babylon": 1,
+    "Khalifatabad": 1,
+    "Bangladesh": 5,
+    "Byzantine Empire": 18,
+    "Carthage": 1,
+    "Chimú civilization": 1,
+    "People’s Republic of China": 3,
+    "Imperial Cholas": 1,
+    "Austria-Hungary": 7,
+    "Ancient Egypt": 17,
+    "Lalibela": 1,
+    "Fatimid Caliphate": 1,
+    "German Empire": 5,
+    "Ghana": 2,
+    "Goryeo": 1,
+    "Gupta Empire": 7,
+    "Vijayanagara at Hampi": 1,
+    "Han dynasty": 1,
+    "Heian Japan": 1,
+    "Hittite kingdom": 1,
+    "Inca Empire": 6,
+    "India": 4,
+    "Indus Valley civilization": 2,
+    "Postwar Japan": 4,
+    "Joseon dynasty": 1,
+    "Kamakura Japan": 1,
+    "Khmer Empire": 10,
+    "Kingdom of Kongo": 1,
+    "Kingdom of Kush": 1,
+    "Majapahit": 2,
+    "Mali Empire": 1,
+    "Mauryan Empire": 2,
+    "Classic Maya civilization": 11,
+    "Mexico": 3,
+    "Ming dynasty": 1,
+    "Minoan Crete": 2,
+    "Moche": 1,
+    "Mongol Empire": 11,
+    "Mughal Empire": 15,
+    "Muisca chiefdoms": 1,
+    "Nan Madol": 1,
+    "Nara Japan": 1,
+    "Nazca": 1,
+    "Olmec centres": 2,
+    "Ottoman Empire": 16,
+    "Bagan": 1,
+    "Pakistan": 4,
+    "Parthian Empire": 1,
+    "Persepolis": 1,
+    "Achaemenid Empire": 5,
+    "Nabataean Petra": 1,
+    "Qing dynasty": 20,
+    "Rapa Nui monument builders": 1,
+    "Roman Empire": 16,
+    "Russian Federation": 2,
+    "Russian Empire": 12,
+    "Safavid Iran": 2,
+    "Sasanian Empire": 2,
+    "Shang dynasty": 1,
+    "Song dynasty": 1,
+    "Songhai Empire": 1,
+    "Soviet Union": 2,
+    "Srivijaya": 1,
+    "Sumer": 3,
+    "Tang dynasty": 1,
+    "Teotihuacan": 1,
+    "Timurid dynasty": 3,
+    "Tokugawa Japan": 1,
+    "Republic of Turkey": 2,
+    "Umayyad Caliphate": 1,
+    "United States": 10,
+    "Wari": 1,
+    "Yuan dynasty": 1,
+    "Zapotec Monte Albán": 1,
+    "Great Zimbabwe": 2
+  },
+  "events": [
+    [
+      "mali",
+      1324,
+      "wm-21d221b1accb"
+    ],
+    [
+      "aztec",
+      1521,
+      "wm-f90d9ac0f1fd"
+    ],
+    [
+      "byzantine",
+      330,
+      "wm-e601c902aafc"
+    ],
+    [
+      "byzantine",
+      1204,
+      "wm-72a9f6008774"
+    ],
+    [
+      "ottoman",
+      1453,
+      "wm-e180dbf5ca7e"
+    ],
+    [
+      "qing",
+      1644,
+      "wm-2a857c3c4208"
+    ],
+    [
+      "ottoman",
+      1453,
+      "wm-3ebc0c2a41d4"
+    ]
+  ],
+  "sourcesVerified": "2026-12-12 – 2026-12-13",
+  "kind": {
+    "Modern photograph": 65,
+    "Map": 1,
+    "Painting": 65,
+    "Historical photograph": 21,
+    "Later interpretation": 2,
+    "Manuscript": 11,
+    "Museum object": 187,
+    "Sculpture": 41,
+    "Mosaic": 2,
+    "Textile": 15,
+    "Print": 158,
+    "Photograph": 2,
+    "Drawing": 22,
+    "Photograph of a reconstruction": 1,
+    "Retrospective engraving": 1,
+    "Modern reconstruction": 1
+  },
+  "region": {
+    "Africa": 58,
+    "East Asia": 108,
+    "Southeast Asia": 16,
+    "South Asia": 55,
+    "Middle East": 64,
+    "Europe": 137,
+    "South America": 12,
+    "Oceania": 16,
+    "North America": 114,
+    "Central Asia": 15
+  },
+  "era": {
+    "Ancient": 77,
+    "Medieval": 88,
+    "Modern": 60,
+    "Industrial": 226,
+    "Early modern": 111,
+    "Other periods": 33
+  },
+  "category": {
+    "1": 14,
+    "2": 1,
+    "3": 3,
+    "4": 32,
+    "5": 111,
+    "6": 69,
+    "7": 24,
+    "8": 5,
+    "9": 124,
+    "10": 158,
+    "11": 2,
+    "12": 13,
+    "13": 3,
+    "14": 29,
+    "15": 7
+  },
+  "provider": {
+    "Wikimedia Commons": 86,
+    "Cleveland Museum of Art": 509
+  },
+  "license": {
+    "CC BY-SA 2.0": 10,
+    "Public domain": 21,
+    "CC BY-SA 4.0": 25,
+    "CC0": 512,
+    "CC BY-SA 3.0": 17,
+    "CC BY 2.0": 6,
+    "CC BY 3.0": 3,
+    "CC BY 4.0": 1
+  }
+}

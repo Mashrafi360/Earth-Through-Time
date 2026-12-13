@@ -1,0 +1,2 @@
+259 records optimized
+Cached source JPEGs regenerated identical inventory, WebP fingerprints and gzip payload.

@@ -1,0 +1,16 @@
+Statistical extracts prepared by Earth Through Time, 12 December 2026.
+World Bank, World Development Indicators. 48 series, source update 11 November 2026.
+https://datacatalog.worldbank.org/public-licenses#cc-by
+Keep the original supplying institution credits, indicator URLs and definitions in research/indicators.json and the corresponding packs.
+Global Carbon Budget (2026), Population based on various sources (2024), with major processing by Our World in Data. CO₂ emissions per capita. Global Carbon Project, Global Carbon Budget v11 and various population sources.
+https://ourworldindata.org/grapher/co-emissions-per-capita
+https://api.ourworldindata.org/v1/indicators/1356786.metadata.json
+Both sets are licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Changes include geography and date selection, world code normalization, indexing, compression, chart rounding and the indicated urban complement. No endorsement by the providers.
+Earlier population summary facts in millions from the U.S. Census Bureau, Historical Estimates of World Population.
+https://www.census.gov/data/tables/time-series/demo/international-programs/historical-est-worldpop.html
+These do not grant new rights to the separate historical maps. Preserve all notices.
+
+MPD.PC via https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database. Bolt, Jutta and Jan Luiten van Zanden (2024), Maddison style estimates of the evolution of the world economy: A new 2023 update. DOI 10.1111/joes.12618. Maddison Project Database 2023. Cite country studies for country-specific reuse https://dataverse.nl/api/access/datafile/421302.
+HIST.POP via https://ourworldindata.org/grapher/population. HYDE 3.3 (2023) Utrecht University/PBL https://doi.org/10.24416/UU01-AEZZIT and Gapminder population v7 (2022), processed by Our World in Data. Selected positive-year records before 1950.
+Both extracts under https://creativecommons.org/licenses/by/4.0/. OWID rows filtered to supported areas and dates, world code normalized, no added interpolation. Detailed primary citations and changes in research/indicators.json and scripts/expand9.py.

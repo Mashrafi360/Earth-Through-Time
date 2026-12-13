@@ -1,0 +1,3 @@
+Phase 7 webkit 27.2
+{"width":1440,"initial":0,"pairMs":1754,"packs":2,"zoomMs":225,"panMs":307,"photosMs":276,"sliderMs":87,"playMs":4888}
+{"width":390,"initial":0,"pairMs":1232,"packs":2,"zoomMs":177,"panMs":157,"photosMs":170,"sliderMs":52,"playMs":4858}

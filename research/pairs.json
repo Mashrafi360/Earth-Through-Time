@@ -1,0 +1,870 @@
+[
+  {
+    "id": "shanghai",
+    "title": "Shanghai, China",
+    "story": "Follow the Huangpu past the old urban core. Development spread into farmland as metropolitan Shanghai grew.",
+    "aligned": true,
+    "place": "shanghai",
+    "entity": "chinese",
+    "images": [
+      {
+        "id": "shanghai0",
+        "year": 1984,
+        "description": "Built-up land clusters along the river.",
+        "creator": "NASA Earth Observatory · Landsat",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/shanghai/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/shanghai/shanghai_tm5_1984114.jpg?w=720&h=480&fit=clip",
+        "sha256": "ccd3cce3de91719e1125d2c1a2d200f46e872f8aeef3c0a3b9bc7226e8c519f0",
+        "outputHash": "1a3d4b2e6867e7327d3964f032261a4de015e66ad5f8c21678e4d57a7d6c4924"
+      },
+      {
+        "id": "shanghai1",
+        "year": 2019,
+        "description": "The urban footprint reaches much farther east.",
+        "creator": "NASA Earth Observatory · Landsat",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/shanghai/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/landsat/2023/10/shanghai_oli_2019210.jpg?w=720&h=480&fit=clip",
+        "sha256": "29174ef6f05dc04355b0d7620b5246035d6246fae92f01f35dcefd73f5e171fe",
+        "outputHash": "a8e5491fa0065a38aec158480d617ee34995b7cefb43c71686f7b710e41a0080"
+      }
+    ]
+  },
+  {
+    "id": "aral-sea",
+    "title": "Aral Sea, Central Asia",
+    "story": "Diversions for irrigation reduced inflow. Compare the northern remnant with the eastern basin. The yellow line marks the 1960 extent.",
+    "aligned": true,
+    "place": "",
+    "entity": "",
+    "images": [
+      {
+        "id": "aral-sea0",
+        "year": 2000,
+        "description": "Two lobes of water occupy the southern basin.",
+        "creator": "NASA Earth Observatory · Terra MODIS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/aral/aralsea_tmo_2000238.jpg?w=720&h=720&fit=clip",
+        "sha256": "4489d21034a675235794a5279a13641a04cebdee111aa0c2f0295b17d9fdb42b",
+        "outputHash": "d0083d2924d0d09fc00baefeca4d471467bc39cfa8128ba4a33ed0604979301e"
+      },
+      {
+        "id": "aral-sea1",
+        "year": 2018,
+        "description": "Much of the former eastern lobe is exposed.",
+        "creator": "NASA Earth Observatory · Terra MODIS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/aral/aralsea_tmo_2018233.jpg?w=720&h=720&fit=clip",
+        "sha256": "f1d975ce71f92ea2cfaad6eaea9807ba6213f6c7e7f386c1f279f9be55455ff7",
+        "outputHash": "c8226bd49d8a5812c96fc6e614457a412de00b2db31ff57cb95cf225d081def4"
+      }
+    ]
+  },
+  {
+    "id": "padma-river",
+    "title": "Padma River, Bangladesh",
+    "story": "Look at the bends. Erosion and deposition continually move the banks, changing the land available for settlement.",
+    "aligned": true,
+    "place": "",
+    "entity": "bangladesh",
+    "images": [
+      {
+        "id": "padma-river0",
+        "year": 1988,
+        "description": "Several channels split around islands.",
+        "creator": "NASA Earth Observatory · Landsat",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/padma-river/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/padma/padma_tm5_1988002.jpg?w=720&h=480&fit=clip",
+        "sha256": "720b27fa183bb4392a18645844e6b2f9de1f0ddd2ade998b52f4713271933f53",
+        "outputHash": "a214944b2ddcf3da61cba2f68582a610f744a0944c85e6db654bb17bbcc14476"
+      },
+      {
+        "id": "padma-river1",
+        "year": 2018,
+        "description": "The main channel shifts around exposed sediment.",
+        "creator": "NASA Earth Observatory · Landsat",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/padma-river/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/padma/padma_oli_2018020.jpg?w=720&h=480&fit=clip",
+        "sha256": "e73fe688a8540466649703daeb3fa9fdcfa4e1232bc1214bce543e9d6653c7c0",
+        "outputHash": "b1315d0d5865e32458cd8cac30322f0a489cbaed1b0b6ae3857aa1184aa01b45"
+      }
+    ]
+  },
+  {
+    "id": "amazon-deforestation",
+    "title": "Rondônia, Brazil",
+    "story": "The pattern follows access roads. Small cuts can join as more forest is cleared for farming and pasture.",
+    "aligned": true,
+    "place": "",
+    "entity": "",
+    "images": [
+      {
+        "id": "amazon-deforestation0",
+        "year": 2000,
+        "description": "Thin clearings branch into dense forest.",
+        "creator": "NASA Earth Observatory · Terra MODIS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/amazon-deforestation/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/amazon/amazon_deforestation_20000730.jpg?w=720&h=480&fit=clip",
+        "sha256": "064eaa8547eb908fad0a3b322beb2ebe6852f2ae9beefea4e340ddea02c73f2e",
+        "outputHash": "d183db09b9204e7a1433435d12b3819cd5f96cc483eaa094d43b1c5ab472d6bf"
+      },
+      {
+        "id": "amazon-deforestation1",
+        "year": 2012,
+        "description": "Pale branching clearings have widened.",
+        "creator": "NASA Earth Observatory · Terra MODIS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/amazon-deforestation/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/amazon/amazon_deforestation_20120718.jpg?w=720&h=480&fit=clip",
+        "sha256": "c19f18ffdf2bd68deb4d6083a5c0569b2bcad3fab0efa455a388703218f0d81c",
+        "outputHash": "5e583b140e7735a803df333fac6563bba6ee105e97185d8093cc6021058d3268"
+      }
+    ]
+  },
+  {
+    "id": "orlando",
+    "title": "Orlando, Florida",
+    "story": "Track the roads between the lakes. In this false-color series vegetation appears red.",
+    "aligned": true,
+    "place": "",
+    "entity": "usa",
+    "images": [
+      {
+        "id": "orlando0",
+        "year": 1972,
+        "description": "Lakes punctuate red vegetation.",
+        "creator": "NASA Earth Observatory · Landsat",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/orlando/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/orlando/orlando_ms1_1972250.jpg?w=720&h=480&fit=clip",
+        "sha256": "94677a10d9d00ec96d9349aaa2080076edbbf3c36dff9664de8a2b94ff6bcbba",
+        "outputHash": "e9b21b5ad1b4430ac54a2c4188187c4b48896f7a90e1464e9f6c2be5a2937626"
+      },
+      {
+        "id": "orlando1",
+        "year": 2014,
+        "description": "Built-up areas fill more of the spaces between lakes.",
+        "creator": "NASA Earth Observatory · Landsat",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/orlando/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/orlando/orlando_oli_2014137.jpg?w=720&h=480&fit=clip",
+        "sha256": "3dd12f21a9075850d2342965260c40c8e7557ae682a4af4fd66a0873d904f999",
+        "outputHash": "ebae80792ffef116746865d2f578da6d3290facc09699433e6c279a9020cf21c"
+      }
+    ]
+  },
+  {
+    "id": "lake-powell",
+    "title": "Lake Powell, United States",
+    "story": "These views show the upper reservoir. Water storage varies with runoff, releases and drought.",
+    "aligned": true,
+    "place": "",
+    "entity": "usa",
+    "images": [
+      {
+        "id": "lake-powell0",
+        "year": 1999,
+        "description": "Water extends into side canyons.",
+        "creator": "NASA Earth Observatory · Landsat",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/lake-powell/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/lakepowell/lakepowell_19990325.jpg?w=720&h=480&fit=clip",
+        "sha256": "2398375ee49d716f39fdd1372d0e80e77b917339052741d50db684c763a8b857",
+        "outputHash": "fdf578bec8fb7e95f3e1beb255ba7699958c3250156c48f545f5ffe47249a949"
+      },
+      {
+        "id": "lake-powell1",
+        "year": 2021,
+        "description": "The retreating shoreline reveals canyon walls.",
+        "creator": "NASA Earth Observatory · Landsat",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/lake-powell/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/lakepowell/lakepowell_oli_2021120.jpg?w=720&h=480&fit=clip",
+        "sha256": "474d74e6714b5d981925748c6447919742452a32dd55810b43ccabd653faac68",
+        "outputHash": "2538b2ce7cb496d4b6c07451273ec1c6a86160ab234a8dd203b1d6bbe6931b38"
+      }
+    ]
+  },
+  {
+    "id": "london",
+    "title": "Tower Bridge, London",
+    "story": "Trace the towers from the construction site to the completed crossing. The photographs look across the Thames from different positions.",
+    "aligned": false,
+    "place": "london",
+    "entity": "",
+    "images": [
+      {
+        "id": "london0",
+        "year": 1892,
+        "description": "Scaffolding surrounds the unfinished crossing.",
+        "creator": "Unknown photographer",
+        "source": "https://commons.wikimedia.org/wiki/File:Tower_bridge_works_1892.jpg",
+        "license": "Public domain",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Tower_bridge_works_1892.jpg",
+        "sha256": "dd245ccac1ae2bf08fab548cb0f5a29fb70fd934cee95d57c042ec4360c99df7",
+        "outputHash": "ee6bff2a0655b2c2e998cbd6fb41359ca19c3393bea35757e610d8edea4e3d72"
+      },
+      {
+        "id": "london1",
+        "year": 2014,
+        "description": "The complete span lit before dawn.",
+        "creator": "Fuzzypiggy",
+        "source": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/5/59/Tower_Bridge_at_Dawn.jpg",
+        "sha256": "4da0f0f953fd519f132b03c9e1ff73fe1c8e855ea3343194df128249b45b2cc3",
+        "outputHash": "a33e30688067f23a6e378784c6ba02bec0bd400f55ad682f066bc29209fb159b"
+      }
+    ]
+  },
+  {
+    "id": "sydney",
+    "title": "Sydney Harbour Bridge",
+    "story": "A driver’s view of the toll gates and a harbor view of the same crossing show different aspects of everyday travel.",
+    "aligned": false,
+    "place": "sydney",
+    "entity": "australia",
+    "images": [
+      {
+        "id": "sydney0",
+        "year": 1933,
+        "description": "Toll gates frame the road onto the bridge.",
+        "creator": "Hall and Co. · State Library of New South Wales, hall_35256",
+        "source": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge_toll_gates,_1933.jpg",
+        "license": "Public domain",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Sydney_Harbour_Bridge_toll_gates%2C_1933.jpg",
+        "sha256": "aaedac8d453832bf7118dcd14459b5b9ab98dfe577e69fad587c08c68a6e8dd2",
+        "outputHash": "9535766fdf9ca9959f33abdd55af492bfdb2276cf2080e751a7baf1041da38bb"
+      },
+      {
+        "id": "sydney1",
+        "year": 2025,
+        "description": "The steel arch seen from McMahons Point.",
+        "creator": "Servite et contribuere",
+        "source": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge-16_October_2025.jpg",
+        "license": "CC0",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/5/55/Sydney_Harbour_Bridge-16_October_2025.jpg",
+        "sha256": "10453ad9ebb4a05806d231ad57f50fd961260aca20492fe58f5fb59e775b0377",
+        "outputHash": "93ff78634ef27a189f16d13f240f73c98f2325aaf475df9bf1fa1b4f1e16eb04"
+      }
+    ]
+  },
+  {
+    "id": "new-york",
+    "title": "Grand Central Terminal, New York",
+    "story": "Find the clock in both views. Forty years apart, crowds still flow around the information booth in the main concourse.",
+    "aligned": false,
+    "place": "new-york",
+    "entity": "usa",
+    "images": [
+      {
+        "id": "new-york0",
+        "year": 1985,
+        "description": "Sunlight falls across travelers near the central clock.",
+        "creator": "Metropolitan Transportation Authority · MTA Archive",
+        "source": "https://commons.wikimedia.org/wiki/File:Historical_Photos_of_Grand_Central_Terminal_(52664179665).jpg",
+        "license": "CC BY 2.0",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/1/18/Historical_Photos_of_Grand_Central_Terminal_%2852664179665%29.jpg",
+        "sha256": "f60cd66d7d433a52162b4529a1d5591612a99546bfe4f3936f4c14887f5694d8",
+        "outputHash": "b44b90a5f4e7c99eb199df4fd7465aca3f8be724d7d838983e8b9cc767d2b982"
+      },
+      {
+        "id": "new-york1",
+        "year": 2025,
+        "description": "A panoramic view of people crossing the main concourse on 14 June.",
+        "creator": "Mholanzi",
+        "source": "https://commons.wikimedia.org/wiki/File:Grand_Central_Terminal_Panorama.jpg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Grand_Central_Terminal_Panorama.jpg/960px-Grand_Central_Terminal_Panorama.jpg",
+        "sha256": "a711de0555a3796e6f3a8b5f12cc5972f161374618a2d8e9f7d0b28ccedf0855",
+        "outputHash": "2cf78069d5563db8e0d0e83b17821704c731e6cef9ba7cfd7d8c3a2c18b1c90e"
+      }
+    ]
+  },
+  {
+    "id": "athabasca-oil-sands",
+    "title": "Alberta, Canada",
+    "story": "Surface mines expand along the Athabasca. Look for the straight edges of industrial sites against the forest.",
+    "aligned": true,
+    "place": "",
+    "entity": "",
+    "images": [
+      {
+        "id": "athabasca-oil-sands0",
+        "year": 1984,
+        "description": "Early surface mining",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/athabasca-oil-sands/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/athabasca/athabasca_tm5_19840723.jpg?w=720&h=480&fit=clip",
+        "sha256": "b99fb69cde0cca11349c6a33a9d15b5e69530b9c14c14907c3c5aa5203272d80",
+        "outputHash": "405f2ee81875b8b0f1c6c5a5b056d8967efd5a171c4d4529e10c9b753ab6ffb2"
+      },
+      {
+        "id": "athabasca-oil-sands1",
+        "year": 2016,
+        "description": "A wider industrial footprint",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/athabasca-oil-sands/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/athabasca/athabasca_oli_20160715.jpg?w=720&h=480&fit=clip",
+        "sha256": "4f1fdcf1de68165668946943e12e5775d05ee0beb79eebf1986e76bf680dab89",
+        "outputHash": "eedf3d5e5510366693b1c52b37985e35fd272f462da9c5cc57dc0280a015a1bd"
+      }
+    ]
+  },
+  {
+    "id": "burn-recovery-in-yellowstone",
+    "title": "Yellowstone, United States",
+    "story": "The 1988 fires fall between these views. Vegetation returned at different rates. Compare the patchwork around the lake.",
+    "aligned": true,
+    "place": "",
+    "entity": "usa",
+    "images": [
+      {
+        "id": "burn-recovery-in-yellowstone0",
+        "year": 1987,
+        "description": "Forest before the fires",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/burn-recovery-in-yellowstone/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/yellowstone/Yellowstone_19870805.jpg?w=720&h=480&fit=clip",
+        "sha256": "08fc5c192e041a75e7e7906345e7556dc96ecb9cf84493e8ed9222ea0955073a",
+        "outputHash": "4190589f018933c86ae58a7ba6764a3788dc763799d3e2ca2043ab58588675cb"
+      },
+      {
+        "id": "burn-recovery-in-yellowstone1",
+        "year": 2019,
+        "description": "Regrowth after three decades",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/burn-recovery-in-yellowstone/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/yellowstone/yellowstone_oli_2019193.jpg?w=720&h=480&fit=clip",
+        "sha256": "f11ee731430bcbbfdc2cc792b78a1f3ed677db637b88f5d7e4c6d27e216a75f7",
+        "outputHash": "14b15072ec4988497a05b8265ed343309c51abc393296f017e7a58f82e4f8ee2"
+      }
+    ]
+  },
+  {
+    "id": "columbia-glacier",
+    "title": "Columbia Glacier, Alaska",
+    "story": "As the glacier thinned and retreated, more of the fjord opened to the sea. Trace the edge of the ice against the islands.",
+    "aligned": true,
+    "place": "",
+    "entity": "usa",
+    "images": [
+      {
+        "id": "columbia-glacier0",
+        "year": 1986,
+        "description": "Ice extends down the fjord",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS · Jesse Allen and Robert Simmon",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/columbia_glacier/columbia_tm5_1986209.jpg?w=720&h=480&fit=clip",
+        "sha256": "2d0dbc1b6a8cb4c102d7a42749c85df8327e5957d3c3d334067a7328f3d9ceff",
+        "outputHash": "6b45fb973f8eb33dfed596a1df3c92ce84c4a5e288e111fe32a433ba7727e387"
+      },
+      {
+        "id": "columbia-glacier1",
+        "year": 2024,
+        "description": "Retreat reveals more open water",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS · Jesse Allen and Robert Simmon",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/columbia_glacier/columbia_oli_20240805.jpg?w=720&h=480&fit=clip",
+        "sha256": "53854b108c5e14b509452ffcd9185b2bc1b7b871286afa760bb1894acc36bce7",
+        "outputHash": "642c958e4c35f470ffe937c1c9b489359f3e2f9a2c14d9d1d23f4e808cc5c6a8"
+      }
+    ]
+  },
+  {
+    "id": "hobet",
+    "title": "Hobet mine, West Virginia",
+    "story": "Surface mining changed the shape of forested ridges. Compare the expanding mine with the narrow branching valleys.",
+    "aligned": true,
+    "place": "",
+    "entity": "usa",
+    "images": [
+      {
+        "id": "hobet0",
+        "year": 1984,
+        "description": "Earlier mine workings",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/hobet/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/hobet/hobet_19840917.jpg?w=720&h=480&fit=clip",
+        "sha256": "c09d19329aadcf3ffe3ba846272b4cbe179663b5e33f43d1944bcdf561b51e7a",
+        "outputHash": "e551f850faf819fb66ad7c87b9655507a17f84e78a9833e9b2873e3848f9833b"
+      },
+      {
+        "id": "hobet1",
+        "year": 2015,
+        "description": "Larger areas of disturbed ground",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/hobet/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/hobet/hobetmine_oli_20150822.jpg?w=720&h=480&fit=clip",
+        "sha256": "d0e69abff18aede72c5fdb4e94bfbc4133a13bc67a9b4d37c6536bafbd649bee",
+        "outputHash": "41a83eb6fbfd09b0627d5ec40af92d746f639530684a05857dbc54e84eafb22b"
+      }
+    ]
+  },
+  {
+    "id": "mesopotamia-marshes",
+    "title": "Mesopotamian marshes, Iraq",
+    "story": "Draining and reflooding altered these wetlands. Water also varies with season, so two views cannot measure permanent recovery.",
+    "aligned": true,
+    "place": "",
+    "entity": "",
+    "images": [
+      {
+        "id": "mesopotamia-marshes0",
+        "year": 2000,
+        "description": "Marshes after extensive drainage",
+        "creator": "NASA Earth Observatory · Terra MODIS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/mesopotamia-marshes/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/iraq_marsh/iraq_tmo_20000228.jpg?w=720&h=480&fit=clip",
+        "sha256": "9ba82ab847587545a6aae35103be271f787fe8a1ce97ad342cc06b152f782ebe",
+        "outputHash": "18a000b1cda68c839668864740d23d98f56257cf1555438903d60e73743f64ca"
+      },
+      {
+        "id": "mesopotamia-marshes1",
+        "year": 2010,
+        "description": "Water and vegetation return in places",
+        "creator": "NASA Earth Observatory · Terra MODIS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/mesopotamia-marshes/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/iraq_marsh/iraq_amo_20100208.jpg?w=720&h=480&fit=clip",
+        "sha256": "940769b2987553d9d91a9dd8d4e1405f2c0275f771e9e2b2f95508c1160a7e1d",
+        "outputHash": "ca870a8d1a735f2658ebb46c37d61bed019e2199a4947c9c0e89dba71650a20a"
+      }
+    ]
+  },
+  {
+    "id": "mt-st-helens",
+    "title": "Mount St. Helens, Washington",
+    "story": "The 1980 eruption reshaped the summit. Start with the crater, then look north towards Spirit Lake. Sensor colours also differ.",
+    "aligned": true,
+    "place": "",
+    "entity": "usa",
+    "images": [
+      {
+        "id": "mt-st-helens0",
+        "year": 1979,
+        "description": "Summit before the eruption",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/mt-st-helens/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/sthelens/sthelens_ms3_19790829.jpg?w=720&h=480&fit=clip",
+        "sha256": "0985c1445055c84a59d30d7e02e3fae23306696144ba73e9c684bd23a2d43fc3",
+        "outputHash": "0e67fd20572b67f8ecd5dfd9fee3ec1b66110982d2592ef8c866415bd1695eb8"
+      },
+      {
+        "id": "mt-st-helens1",
+        "year": 2016,
+        "description": "Crater and recovering vegetation",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/mt-st-helens/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/sthelens/sthelens_oli_20160828.jpg?w=720&h=480&fit=clip",
+        "sha256": "d7edad230ec312d3b7e5bc810306e22ce8e17a407274b878a53b69cc0c0e20ff",
+        "outputHash": "62cf72b0fdef37a3d8efde8c921e0300970158687126672e6b054bcb3b345035"
+      }
+    ]
+  },
+  {
+    "id": "yellow-river-delta",
+    "title": "Yellow River delta, China",
+    "story": "Sediment builds new land at the mouth of the river. Where a channel shifts away, the sea can erode an older lobe.",
+    "aligned": true,
+    "place": "",
+    "entity": "chinese",
+    "images": [
+      {
+        "id": "yellow-river-delta0",
+        "year": 1989,
+        "description": "Earlier river mouth",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/yellow-river-delta/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/yellow_river/yellowriverwoc_tm4_198944.jpg?w=720&h=600&fit=clip",
+        "sha256": "47e0e8fe0368e5ac9c1b1663f1a178a1d9deab0f074320b645ec572a5380f163",
+        "outputHash": "0f1026f2edd32e04e40f2828aa9212b537ba5480a6e2717aa528728eaebed569"
+      },
+      {
+        "id": "yellow-river-delta1",
+        "year": 2020,
+        "description": "A shifting coastline",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/yellow-river-delta/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/yellow_river/yellowriverwoc_oli_2020298.jpg?w=720&h=600&fit=clip",
+        "sha256": "4f53e497d052253d1083f07d3ed86197aacb1605dad24d751d63932331718060",
+        "outputHash": "d561c17f5a68b844e3fc7156463db6fef9ca442763a89da678c5f8c9e538ce94"
+      }
+    ]
+  },
+  {
+    "id": "dubai",
+    "title": "Dubai, UAE",
+    "story": "Follow the straight coast out to the palm-shaped breakwaters. Sand reclaimed from the sea created new waterfront land.",
+    "aligned": true,
+    "images": [
+      {
+        "id": "dubai0",
+        "year": 2000,
+        "observed": "2000",
+        "description": "November • beach and harbour",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/dubai/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/dubai/dubai_20001111.jpg?w=720&h=480&fit=clip",
+        "sha256": "3323099a41d27a410119a77a026759e446b7c8259f881261096089908049e171",
+        "outputHash": "53560916bcc9cedc3d3e35f2c54d579a548a418ad5ab1ce8baea458445e15cd8"
+      },
+      {
+        "id": "dubai1",
+        "year": 2011,
+        "observed": "2011",
+        "description": "April • artificial islands",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/dubai/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/dubai/dubai_20110425.jpg?w=720&h=480&fit=clip",
+        "sha256": "922b7a83c22249f8f9bc5285c10ad47d19eecd4806d3e4f28acf9449a702366c",
+        "outputHash": "6a15cc5ad8858fa00054730c61f631f2a133cfa9e7d0e66fa2637d4a9988cad4"
+      }
+    ],
+    "entity": "",
+    "place": ""
+  },
+  {
+    "id": "indus-river",
+    "title": "Indus floodplain, Pakistan",
+    "story": "Follow the braided channel across the dry plain in two June scenes. Changes in colour can reflect water and crop cycles. These frames predate the great flood of July 2010.",
+    "aligned": true,
+    "images": [
+      {
+        "id": "indus-river0",
+        "year": 2009,
+        "observed": "2009",
+        "description": "June • river channels",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/indus-river/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/indus/indus_tm5_20090606.jpg?w=720&h=480&fit=clip",
+        "sha256": "9cfba678010a41900d94281dd43c495e0973b12b9a53f827077014a08176f075",
+        "outputHash": "3c4d4f4bd6b3e762fc5a00faf8100befac9d68151b5b5397ff9f703d0d652f3d"
+      },
+      {
+        "id": "indus-river1",
+        "year": 2010,
+        "observed": "2010",
+        "description": "June • one year later",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/indus-river/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/indus/indus_tm5_20100609.jpg?w=720&h=480&fit=clip",
+        "sha256": "5b5856e66cddae83c4344f494f518dab54edc4805eeeac3adb79f8aea88f46b8",
+        "outputHash": "12127ea3670dc9a1614cc883fd4db6cd904784dec35709022e7abcee42139c38"
+      }
+    ],
+    "entity": "",
+    "place": ""
+  },
+  {
+    "id": "wax-lake",
+    "title": "Atchafalaya delta, Louisiana",
+    "story": "Look for the branching fingers of sediment where river water meets the Gulf. The second view is oblique, so distances cannot be compared directly.",
+    "aligned": false,
+    "images": [
+      {
+        "id": "wax-lake0",
+        "year": 1984,
+        "observed": "1984",
+        "description": "From Landsat · delta outlets",
+        "creator": "NASA Earth Observatory · NASA / USGS Landsat",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/wax-lake/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/wax_lake/waxlake_1984312.jpg?w=720&h=480&fit=clip",
+        "sha256": "bd66353c71873cda16b2524cb6924f0746195571eac1de65e77c83a06a9f724b",
+        "outputHash": "4d58ea4cefea227255a9c2a49604896d5d6c7ff7f9f06432f31c89e362ccca0b"
+      },
+      {
+        "id": "wax-lake1",
+        "year": 2010,
+        "observed": "2010",
+        "description": "From orbit · branching channels",
+        "creator": "NASA Earth Observatory · ISS crew / NASA",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/wax-lake/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/wax_lake/atchafalayadelta_pho_2010113.jpg?w=720&h=480&fit=clip",
+        "sha256": "077496b7d46424e88dabf1e83763ca3cf8f1b70f6705fee64e53760771b2261c",
+        "outputHash": "af60333cbb33aedf3df4dbe87913a652d16b61eda0261355425fa6cc17b469ba"
+      }
+    ],
+    "entity": "usa",
+    "place": ""
+  },
+  {
+    "id": "larsen-b",
+    "title": "Larsen B ice shelf, Antarctica",
+    "story": "Watch a continuous edge break into fragments in a single season. This is floating ice attached to shore.",
+    "aligned": true,
+    "images": [
+      {
+        "id": "larsen-b0",
+        "year": 2002,
+        "observed": "2002-01-31",
+        "description": "31 January • continuous shelf",
+        "creator": "NASA Earth Observatory · Terra MODIS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/larsen-b/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/larsenb/larsenb_tmo_20020131.jpg?w=720&h=480&fit=clip",
+        "sha256": "1fd9a4b213775636a692406eb75c8ab82a12fded35a5e16b36ce83d31005422d",
+        "outputHash": "7a113ce3c02fb427ff8dedce109f829b245abb3d0f5d43a7f7c0d58b6b29c059"
+      },
+      {
+        "id": "larsen-b1",
+        "year": 2002,
+        "observed": "2002-04-13",
+        "description": "13 April • open embayment",
+        "creator": "NASA Earth Observatory · Terra MODIS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/larsen-b/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/larsenb/larsenb_tmo_20020413.jpg?w=720&h=480&fit=clip",
+        "sha256": "7393daf852433c71003341bad5bcd17c64e6bc65f1ba9253d50ea8bcbc4dc9eb",
+        "outputHash": "f88c3031659807ad7bfd587cad5fbb1bb7c5570ab23f90a4730a442ea9912e39"
+      }
+    ],
+    "entity": "",
+    "place": ""
+  },
+  {
+    "id": "etosha",
+    "title": "Etosha, Namibia",
+    "story": "A managed burn leaves a dark mark south of the bright salt pan. Trace how far it spread in eleven days.",
+    "aligned": true,
+    "images": [
+      {
+        "id": "etosha0",
+        "year": 2012,
+        "observed": "2012-06-05",
+        "description": "5 June • first view",
+        "creator": "NASA Earth Observatory · Terra MODIS · Jesse Allen and Robert Simmon",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/etosha/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/etosha/etosha_20120605.jpg?w=720&h=480&fit=clip",
+        "sha256": "9c8422da90a2b5a4867a6406c2b0f7cd58618b3efece716594aba09757123523",
+        "outputHash": "8483413f17ec5694eff94d429989ad1ca04473880b20349b862654ccfc1b3caa"
+      },
+      {
+        "id": "etosha1",
+        "year": 2012,
+        "observed": "2012-06-16",
+        "description": "16 June • burn scar",
+        "creator": "NASA Earth Observatory · Terra MODIS · Jesse Allen and Robert Simmon",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/etosha/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/etosha/etosha_20120616.jpg?w=720&h=480&fit=clip",
+        "sha256": "d45f6ce2493e01f2f9dae40f8727b8fe90789896291c5d7da6773d6067c51ea1",
+        "outputHash": "478f2d76254c8dee8f9a257aea957bd4d8fc32d380306191699ffe7085c5b1ff"
+      }
+    ],
+    "entity": "",
+    "place": ""
+  },
+  {
+    "id": "glacier-national-park",
+    "title": "Glacier National Park, Montana",
+    "story": "Use the lakes to orient yourself, then look at the patches of ice high in the mountains. Late-summer snow also varies between years.",
+    "aligned": true,
+    "images": [
+      {
+        "id": "glacier-national-park0",
+        "year": 1984,
+        "observed": "1984",
+        "description": "August • mountain ice",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/glacier-national-park/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/glacier/glaciernp_tm5_1984230.jpg?w=720&h=480&fit=clip",
+        "sha256": "b7b5980c7f0d5c77e5cc6cbb9f0641aa787f55225e8c1be589ce53f9294da0a3",
+        "outputHash": "d77a363c92a822eb314e0e83e08f10e40c8f5be23b91398fefca735d809a0cc8"
+      },
+      {
+        "id": "glacier-national-park1",
+        "year": 2015,
+        "observed": "2015",
+        "description": "August • later summer cover",
+        "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/glacier-national-park/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/glacier/glaciernp_oli_2015235.jpg?w=720&h=480&fit=clip",
+        "sha256": "7067b1ad459c3b873462936745c90d9d80f1d839bc8559abeda91c0f54072351",
+        "outputHash": "ca488355aac20348bce58a319485338a2b5eb906ae6a1f068cbfc83bc9407d6a"
+      }
+    ],
+    "entity": "usa",
+    "place": ""
+  },
+  {
+    "id": "green-seasons-of-maine",
+    "title": "Howland, Maine",
+    "story": "Trace the river through a checkerboard of woodland. Seasonal snow picks out openings in the forest.",
+    "aligned": true,
+    "images": [
+      {
+        "id": "green-seasons-of-maine0",
+        "year": 2008,
+        "observed": "2008-04-14",
+        "description": "April • spring thaw",
+        "creator": "NASA Earth Observatory · EO-1 Advanced Land Imager",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/green-seasons-of-maine/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/westenfield/wenfield_ali_2008105.jpg?w=720&h=480&fit=clip",
+        "sha256": "f8586dd3c5fc6eef1a6d313c4eba4aa37a6b9c50f70a00bc97c1c2c3bd3f1c0f",
+        "outputHash": "924d440c66850cdec37556606fa2766524c6c69cdec32185cd11e1b7c38881be"
+      },
+      {
+        "id": "green-seasons-of-maine1",
+        "year": 2008,
+        "observed": "2008-12-18",
+        "description": "December • winter snow",
+        "creator": "NASA Earth Observatory · EO-1 Advanced Land Imager",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/green-seasons-of-maine/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/westenfield/wenfield_ali_2008353.jpg?w=720&h=480&fit=clip",
+        "sha256": "9ce9d5bda16ee9db4d31434ec168b9e32a95d9d3a43fdf45b4e8489b9ebb4651",
+        "outputHash": "f65c07bbe49ada7701d98b91164525e02bf94eea4e94d4cd00984c8d966d78fb"
+      }
+    ],
+    "entity": "usa",
+    "place": ""
+  },
+  {
+    "id": "sierra-nevada",
+    "title": "Sierra Nevada, California",
+    "story": "The white band follows the high country. Compare two spring snowpacks, keeping in mind that individual storms can reshape the pattern within days.",
+    "aligned": true,
+    "images": [
+      {
+        "id": "sierra-nevada0",
+        "year": 2006,
+        "observed": "2006",
+        "description": "March • mountain snow",
+        "creator": "NASA Earth Observatory · Terra MODIS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/sierra-nevada/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/sierra_nevada/sierranevada_tmo_200685.jpg?w=720&h=720&fit=clip",
+        "sha256": "d33b23c71d35780a060fa9bb994a57d6e6f5021161e6072a18f2a1f286094d2a",
+        "outputHash": "8a04b110359728bc188780193b9bb00beef6a1c070c65c99dd54436b8816f944"
+      },
+      {
+        "id": "sierra-nevada1",
+        "year": 2024,
+        "observed": "2024",
+        "description": "April • mountain snow",
+        "creator": "NASA Earth Observatory · Terra MODIS",
+        "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/sierra-nevada/",
+        "license": "NASA editorial use",
+        "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/sierra_nevada/sierranevada_tmo_20240402.jpg?w=720&h=720&fit=clip",
+        "sha256": "2e1ff976ffa9a1727929d1a673e1abedf7732803ebc2aa42f16147ae96d8c10c",
+        "outputHash": "39504a7c4e05a5eafd16ce6b7d7ed8bc712ef160765761b3749bb645d8ab5ebb"
+      }
+    ],
+    "entity": "usa",
+    "place": ""
+  },
+  {
+    "id": "paris-tower",
+    "title": "Eiffel Tower, Paris",
+    "story": "Start below street level, where masons prepared the foundations. The lattice tower was built for the 1889 exhibition.",
+    "aligned": false,
+    "images": [
+      {
+        "id": "paris-tower0",
+        "year": 1887,
+        "observed": "1887",
+        "description": "Masonry for the foundations",
+        "creator": "Pierre Petit",
+        "source": "https://commons.wikimedia.org/wiki/File:Les_fondations_de_la_Tour_Eiffel,_ma%C3%A7onneries.jpg",
+        "license": "Public domain",
+        "terms": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/3/36/Les_fondations_de_la_Tour_Eiffel%2C_ma%C3%A7onneries.jpg",
+        "sha256": "edcdd7b8175302b136649374542587885cfc4cd21f6a9089ca0c972242029f4e",
+        "outputHash": "f074c12e97ed20294c257e9866e196317f612601fd02c867e50baa4cde6f57fe"
+      },
+      {
+        "id": "paris-tower1",
+        "year": 2009,
+        "observed": "2009",
+        "description": "the lattice tower",
+        "creator": "Benh LIEU SONG",
+        "source": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg",
+        "sha256": "d69867dc90fb1993a3a3ef57d807d2089937196320e092186134c622e6ecb1f8",
+        "outputHash": "78938236fe1650172fd375ea4ce4718938f16710dfe4b99e190f646b4565ce9b"
+      }
+    ],
+    "entity": "",
+    "place": ""
+  }
+]

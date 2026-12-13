@@ -1,0 +1,3 @@
+chromium 156.0.8078.79 phase 5
+1440 {"bytes":867012,"FCP":280,"initialPacks":0,"heap":3830599,"modernMs":688,"zoomMs":100,"panMs":114,"historicalMs":253,"political4xMs":1261,"searchMs":97,"Population":502,"layerZoom":134,"layerPan":118,"layer4xMs":1101,"Economy":152,"Infrastructure":345,"roadsPan":215,"Energy":224,"plants":156,"plantsPan":97,"Events":110,"heapAfter":39090133}
+390 {"bytes":755838,"FCP":180,"initialPacks":0,"heap":3475069,"modernMs":289,"zoomMs":99,"panMs":86,"historicalMs":131,"political4xMs":972,"searchMs":108,"Population":860,"layerZoom":101,"layerPan":119,"layer4xMs":942,"Economy":155,"Infrastructure":247,"roadsPan":77,"Energy":155,"plants":98,"plantsPan":50,"Events":54,"heapAfter":32340767}

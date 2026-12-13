@@ -1,0 +1,6 @@
+ports 1081 21122
+railroads 2840 96375
+roads 10029 326020
+plants 9126 253477
+density 212 339984
+events 6 713

@@ -1,0 +1,137 @@
+giza OK
+wall OK
+walls OK
+dome OK
+angkor OK
+bayon OK
+templo OK
+ridge OK
+tower OK
+terminal OK
+sydney OK
+tarbela OK
+assembly OK
+gorges OK
+dish OK
+padma OK
+garden OK
+flint OK
+banquet OK
+gold OK
+knots OK
+rain OK
+letters OK
+weight OK
+canoe OK
+boats OK
+arrival OK
+orbit OK
+surf OK
+rice OK
+hills OK
+skyline OK
+workers OK
+train OK
+storm OK
+survey OK
+city OK
+mosaic OK
+ice OK
+palace OK
+bull OK
+gudea OK
+calf OK
+pig OK
+verses OK
+prose OK
+cloth OK
+harbour OK
+bordeaux OK
+market OK
+fish OK
+flowers OK
+sheds OK
+late OK
+sunday OK
+tracks OK
+shower OK
+drum OK
+photographer OK
+lens OK
+laundry OK
+tea OK
+tearoom OK
+shop OK
+wheat OK
+grape OK
+buffalo OK
+axum OK
+talang OK
+towerzim OK
+inside OK
+athabasca-oil-sands OK
+burn-recovery-in-yellowstone OK
+columbia-glacier OK
+hobet OK
+mesopotamia-marshes OK
+mt-st-helens OK
+yellow-river-delta OK
+enclosure OK
+opera OK
+earth OK
+steps OK
+ramparts OK
+circle OK
+terrace OK
+cisterns OK
+gard OK
+spiral OK
+bedrock OK
+reef OK
+bazaar OK
+brick OK
+marble OK
+iron OK
+gate OK
+stonecities 4 stops OK
+passages 4 stops OK
+spans 3 stops OK
+water 4 stops OK
+stone 5 stops OK
+bengal 4 stops OK
+harvest 4 stops OK
+travel 4 stops OK
+court 4 stops OK
+everyday 3 stops OK
+records 4 stops OK
+science 3 stops OK
+land 4 stops OK
+clay 3 stops OK
+stonework 3 stops OK
+coasts 3 stops OK
+west 3 stops OK
+fields-of-work 3 stops OK
+markets 3 stops OK
+steam 3 stops OK
+crossings 3 stops OK
+riverfront 3 stops OK
+recovery 3 stops OK
+hand 3 stops OK
+delta 3 stops OK
+waterworks 2 stops OK
+capital 2 stops OK
+temples 2 stops OK
+goldwork 2 stops OK
+canals 2 stops OK
+fields 2 stops OK
+speed 2 stops OK
+assembly-hall 2 stops OK
+power 2 stops OK
+paired 2 stops OK
+stonepair 2 stops OK
+print 2 stops OK
+rainy 2 stops OK
+shutter 2 stops OK
+river 2 stops OK
+manuscript 2 stops OK
+95 images, 41 sequences, mobile touch and credit checks passed

@@ -1,0 +1,66 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+1440 atlas
+1440 search
+1440 frontier
+1440 ancient
+1440 survey-1250
+1440 survey-1500
+1440 discover
+1440 journey
+1440 connections
+1440 project
+1440 empires
+1440 places
+1440 societies
+1440 dashboard
+1440 profile-new
+1440 profile
+1440 archive
+1440 compare
+1440 glacier
+1440 income
+webkit {
+  width: 1440,
+  search: 412,
+  discover: 609,
+  journey: 293,
+  connections: 147,
+  project: 176,
+  empires: 920,
+  places: 424,
+  societies: 396,
+  dashboard: 1151,
+  'profile-new': 660,
+  profile: 408,
+  archive: 531,
+  compare: 413,
+  glacier: 263,
+  income: 317
+}
+820 atlas
+820 frontier
+820 ancient
+820 survey-1250
+820 survey-1500
+820 discover
+820 journey
+820 connections
+820 project
+820 empires
+820 places
+820 societies
+820 dashboard
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 45000ms exceeded.
+Call log:
+[2m  - waiting for locator('.topics') to be visible[22m
+
+    at /workspace/earth-through-time/scripts/capture10.mjs:121:66 {
+  log: [ "  - waiting for locator('.topics') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

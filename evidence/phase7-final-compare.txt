@@ -1,0 +1,24 @@
+
+> earth-through-time@0.0.0 test
+> playwright test tests/compare.spec.ts
+
+[WebServer] (node:86497) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 11 tests using 1 worker
+
+(node:86518) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/compare.spec.ts:4:1 › civil dates, safe cameras, differences and absent observations (12ms)
+  ✓   2 tests/compare.spec.ts:13:1 › map cameras, independent dates, swap, missing data, layers and state (8.2s)
+  ✓   3 tests/compare.spec.ts:54:1 › one fetch for identical maps and rapid changes (4.1s)
+  ✓   4 tests/compare.spec.ts:70:1 › metric alignment, missing and incompatible data (3.9s)
+  ✓   5 tests/compare.spec.ts:79:1 › illustrated comparisons and fallback (3.8s)
+  ✓   6 tests/compare.spec.ts:91:1 › societies, transformations, place history and imperial playback (10.7s)
+  ✓   7 tests/compare.spec.ts:112:3 › comparison overflow and accessibility 360 (6.4s)
+  ✓   8 tests/compare.spec.ts:112:3 › comparison overflow and accessibility 820 (13.4s)
+  ✓   9 tests/compare.spec.ts:112:3 › comparison overflow and accessibility 1440 (7.0s)
+  ✓  10 tests/compare.spec.ts:146:1 › territory selection survives sharing, then clears on date change (3.0s)
+  ✓  11 tests/compare.spec.ts:159:1 › all nine pairs decode on narrow screens with dated credits and a city link (3.8s)
+
+  11 passed (1.1m)

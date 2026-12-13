@@ -1,0 +1,9 @@
+CMA matched CC0 and blank copyright fields 509
+Original archive digests 595
+Original comparison digests 50
+Archive terms Counter({'CC0': 512, 'CC BY-SA 4.0': 25, 'Public domain': 21, 'CC BY-SA 3.0': 17, 'CC BY-SA 2.0': 10, 'CC BY 2.0': 6, 'CC BY 3.0': 3, 'CC BY 4.0': 1})
+Pair terms Counter({'NASA editorial use': 42, 'Public domain': 3, 'CC BY-SA 3.0': 2, 'CC0': 1, 'CC BY 2.0': 1, 'CC BY-SA 4.0': 1})
+Static build files match public 1672
+Local CSS URLs verified
+No listed unsafe DOM sinks, dynamic execution or beacon calls in 52 source modules
+Common secret signatures absent in 480 text files

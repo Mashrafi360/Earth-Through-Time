@@ -1,0 +1,4 @@
+{ port: 4193, width: 1440, search: [ 73, 22 ], discover: 417 }
+{ port: 4193, width: 390, search: [ 44, 17 ], discover: 851 }
+{ port: 4190, width: 1440, search: [ 58, 23 ], discover: 431 }
+{ port: 4190, width: 390, search: [ 70, 32 ], discover: 400 }

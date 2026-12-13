@@ -1,0 +1,4 @@
+Matching rights text @fontsource/libre-baskerville
+Matching rights text @fontsource/source-sans-3
+Matching rights text lucide-react
+Bundled credits for React, React DOM, Scheduler, Vite core and Rolldown

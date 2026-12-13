@@ -1,0 +1,5 @@
+1440 places [ 0, 0, 'Compare\n' ]
+390 places [ 0, 0, 'Compare\n' ]
+820 places [ 0, 0, 'Compare\n' ]
+360 places [ 0, 0, 'Compare\n' ]
+1280 places [ 0, 0, 'Compare\n' ]

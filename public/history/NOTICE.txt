@@ -1,0 +1,12 @@
+Adapted political maps and search catalog
+CShapes 2.0, Gleditsch–Ward series, ETH Zurich
+https://icr.ethz.ch/data/cshapes/
+Original archive https://icr.ethz.ch/data/cshapes/cshapes_2.0.tar.gz
+
+Schvitz, Guy, Seraina Rüegger, Luc Girardin, Lars-Erik Cederman, Nils Weidmann, and Kristian Skrede Gleditsch. 2022. “Mapping The International System, 1886-2017: The CShapes 2.0 Dataset.” Journal of Conflict Resolution 66(1), 144–61.
+
+CShapes and this adapted data are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Credit the authors, retain the license, link to the source and identify changes. Noncommercial use only. Share adaptations under the same license. No endorsement implied.
+
+Changes by Earth Through Time: selected January observations, converted TopoJSON to polygon arrays, simplified and quantized geometry, added label points, display names, an index, validation metadata and compressed distribution files. Generalized boundaries cannot establish sovereignty. Modern relief by Natural Earth (public domain).

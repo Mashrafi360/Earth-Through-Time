@@ -1,0 +1,17 @@
+# Phase 4 • scope and recovery
+Sections 1–6. Preserve the living atlas, map and signed civil date. Extend shared identities with sourced, time-bound narrative and quantitative evidence in all fifteen categories. Explain causes and consequences, everyday variation and geographic limitations. Distinguish observations, estimates, reconstructions, disputes and gaps. No invented figures, borders, automatic historical transfers or interpolation.
+Sections 7–14 revised. Enrich 30 profiles across eras and regions. Seek 40–60 licensed indicators across 150+ economies and earlier estimates. Build reproducible imports, crosswalks, methods, audits, responsive accessible charts, global overview, profile topics, explorer and search with on-demand data. Keep incompatible measurements apart.
+Sections 15–21. Revisit earlier GIS and CShapes alternatives, regional depth, mobile cost and browsers. Test source integrity, navigation, charts, coverage, accessibility and regressions. Record evidence, documentation, separate screenshots and sub-5 MB review archive. Stop before Phase 5.
+Baseline verified • existing untracked tree, 30 profiles, 18 maps, three Playwright suites. Phase 3 report preserved. Milestones are source checks, import, editorial integration, navigation and charts, QA and delivery.
+
+## Evidence checkpoint
+48 WDI series from licensed individual archives plus OWID processed Global Carbon Budget through 2023, 448,203 values in aggregate and economy series. Census summary provides 39 separate observations. Local source cache in /tmp under wb, rights, more4-5, more4-6, owmeta and check4-1. Editorial notes reviewed against Phase 3 extracts in /tmp/research. Next integrate the reader, world and search, then validate and package.
+
+## Integration and QA checkpoint
+Shared event IDs built for five reviewed pairs of accounts. Added 12 linked people, search, topic selector, aggregate page, scatter, composition, line, area, ranking, data tables and keyboard controls. Reused mounted atlas and added a canvas redraw guard. First run passed 40 of 41. The open table needed keyboard focus. Fixed it and added a connected search test. Clean rerun passed 42 of 42. Captures now wait for actual content, across five sizes. Final tasks are import reproduction, cross-engine evidence, performance comparison and archive verification.
+
+## Verification checkpoint
+The cached-source import reproduced 49 compressed files, four JSON indexes and the full registry in an isolated folder. Chromium and WebKit production flow logs are saved. Firefox failed at newPage. Follow-up captures of Ghana showed the old map caption CSS leaking into study text. Renamed the class in both places and added an assertion for normal document flow, no overlap and an actionable source. Re-run scripts/check.sh and both capture scripts after styling edits. Check evidence/phase4-details.txt and inspect the final Ghana views before packaging.
+
+## Handoff
+All 43 final Chromium checks passed. Re-inspected corrected captions on Ghana and Mali profiles. Primary and detail screenshot runs produced 22 and 12 PNGs. Independent CSV comparison matched every retained value. Working project and packaging script are in this tree. See REVIEW_REPORT.md for delivered scope, actual measurements and unresolved work. Rebuild distributions with python scripts/review.py after all tests and captures. Stop pending Phase 5 approval.

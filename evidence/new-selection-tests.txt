@@ -1,0 +1,15 @@
+[WebServer] (node:38394) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 2 workers
+
+(node:38415) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 tests/discover.spec.ts:54:1 › connections and projects, layer transfer, context and gaps (5.6s)
+  ✓  1 tests/final.spec.ts:5:1 › all new dated selections load with their own feature inventory and visible relief (8.2s)
+  ✓  3 tests/final.spec.ts:28:1 › grouped areas retain their status and lead to the right profile (2.8s)
+  ✓  4 tests/final.spec.ts:46:1 › site observations and intra-year captions survive deep links (2.4s)
+
+  4 passed (17.2s)

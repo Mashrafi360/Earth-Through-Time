@@ -1,0 +1,35 @@
+
+added 42 packages in 7s
+259 distinct works, 30 linked profiles, 15 categories, 595 verified WebPs, 41478458 bytes
+
+> earth-through-time@0.0.0 build
+> tsc -b && vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2266 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                  0.57 kB │ gzip:   0.37 kB
+dist/assets/source-sans-3-latin-600-normal-DeckBYAU.woff2       15.66 kB
+dist/assets/source-sans-3-latin-400-normal-DQi5PRDE.woff2       15.69 kB
+dist/assets/source-sans-3-latin-400-normal-RR2C27NP.woff        19.99 kB
+dist/assets/source-sans-3-latin-600-normal-Ck0n4g8U.woff        19.99 kB
+dist/assets/libre-baskerville-latin-400-normal-C42RasBZ.woff2   20.10 kB
+dist/assets/libre-baskerville-latin-400-italic-Dx5Rrf3o.woff2   21.56 kB
+dist/assets/libre-baskerville-latin-400-normal-BTm3cn9P.woff    24.30 kB
+dist/assets/libre-baskerville-latin-400-italic-DvfstiAl.woff    26.38 kB
+dist/assets/Chart-SOM40TRn.css                                   4.02 kB │ gzip:   1.42 kB
+dist/assets/Room-BfHQHX6z.css                                    6.68 kB │ gzip:   2.21 kB
+dist/assets/index-4gH0Wn5f.css                                  28.59 kB │ gzip:   7.62 kB
+dist/assets/evidence-BMF82cvt.js                                 0.13 kB │ gzip:   0.14 kB
+dist/assets/history-B6s2n47A.js                                  0.48 kB │ gzip:   0.30 kB
+dist/assets/Room-XoT09hjr.js                                     9.34 kB │ gzip:   3.53 kB
+dist/assets/Layer-CecBibeg.js                                   18.74 kB │ gzip:   8.54 kB
+dist/assets/Topics-CSG8cCvM.js                                  38.09 kB │ gzip:  11.23 kB
+dist/assets/Chart--qL-aBYF.js                                   88.10 kB │ gzip:  10.05 kB
+dist/assets/index-DdN-4fjG.js                                  370.96 kB │ gzip: 110.36 kB
+dist/assets/Study-BjPRPk_j.js                                  437.02 kB │ gzip: 180.76 kB
+
+✓ built in 1.94s
+Fresh full project installation, asset validation and build exited 0

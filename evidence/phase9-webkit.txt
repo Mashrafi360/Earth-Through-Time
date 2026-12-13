@@ -1,0 +1,36 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit {
+  width: 1440,
+  search: 265,
+  discover: 1908,
+  journey: 1061,
+  profile: 1610,
+  archive: 2100,
+  compare: 1010,
+  glacier: 877,
+  income: 1946
+}
+webkit {
+  width: 820,
+  search: 949,
+  discover: 1829,
+  journey: 601,
+  profile: 1101,
+  archive: 886,
+  compare: 2231,
+  glacier: 1117,
+  income: 1863
+}
+webkit {
+  width: 390,
+  search: 415,
+  discover: 712,
+  journey: 310,
+  profile: 902,
+  archive: 426,
+  compare: 1351,
+  glacier: 1262,
+  income: 1399
+}
+webkit { width: 360, search: 412, discover: 973 }
+webkit { width: 1280, search: 680, discover: 1351 }

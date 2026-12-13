@@ -1,0 +1,499 @@
+
+> earth-through-time@0.0.0 coverage
+> node scripts/catalog.mjs --check && node scripts/coverage.mjs && node scripts/library-audit.mjs && node scripts/studies.mjs && node scripts/validate-layers.mjs && node scripts/audit-visuals.mjs && node scripts/compare-audit.mjs && node scripts/audit8.mjs
+
+{
+  "historicalRecords": 1972,
+  "snapshots": [
+    {
+      "start": 1886,
+      "end": 1886,
+      "precision": "exact",
+      "note": "1886-01-01"
+    },
+    {
+      "start": 1900,
+      "end": 1900,
+      "precision": "exact",
+      "note": "1900-01-01"
+    },
+    {
+      "start": 1914,
+      "end": 1914,
+      "precision": "exact",
+      "note": "1914-01-01"
+    },
+    {
+      "start": 1925,
+      "end": 1925,
+      "precision": "exact",
+      "note": "1925-01-01"
+    },
+    {
+      "start": 1939,
+      "end": 1939,
+      "precision": "exact",
+      "note": "1939-01-01"
+    },
+    {
+      "start": 1945,
+      "end": 1945,
+      "precision": "exact",
+      "note": "1945-01-01"
+    },
+    {
+      "start": 1960,
+      "end": 1960,
+      "precision": "exact",
+      "note": "1960-01-01"
+    },
+    {
+      "start": 1975,
+      "end": 1975,
+      "precision": "exact",
+      "note": "1975-01-01"
+    },
+    {
+      "start": 1990,
+      "end": 1990,
+      "precision": "exact",
+      "note": "1990-01-01"
+    },
+    {
+      "start": 2000,
+      "end": 2000,
+      "precision": "exact",
+      "note": "2000-01-01"
+    },
+    {
+      "start": 2010,
+      "end": 2010,
+      "precision": "exact",
+      "note": "2010-01-01"
+    },
+    {
+      "start": 2019,
+      "end": 2019,
+      "precision": "exact",
+      "note": "2019-01-01"
+    }
+  ],
+  "entities": [
+    "GW series",
+    "GW 2",
+    "GW 3",
+    "GW 6",
+    "GW 20",
+    "GW 21",
+    "GW 31",
+    "GW 40",
+    "GW 41",
+    "GW 42",
+    "GW 51",
+    "GW 52",
+    "GW 53",
+    "GW 65",
+    "GW 66",
+    "GW 70",
+    "GW 80",
+    "GW 90",
+    "GW 91",
+    "GW 92",
+    "GW 93",
+    "GW 94",
+    "GW 100",
+    "GW 101",
+    "GW 110",
+    "GW 115",
+    "GW 120",
+    "GW 130",
+    "GW 135",
+    "GW 140",
+    "GW 145",
+    "GW 150",
+    "GW 155",
+    "GW 160",
+    "GW 165",
+    "GW 200",
+    "GW 210",
+    "GW 211",
+    "GW 212",
+    "GW 220",
+    "GW 225",
+    "GW 230",
+    "GW 235",
+    "GW 255",
+    "GW 300",
+    "GW 325",
+    "GW 338",
+    "GW 340",
+    "GW 341",
+    "GW 350",
+    "GW 355",
+    "GW 360",
+    "GW 365",
+    "GW 380",
+    "GW 390",
+    "GW 395",
+    "GW 402",
+    "GW 404",
+    "GW 411",
+    "GW 433",
+    "GW 450",
+    "GW 451",
+    "GW 452",
+    "GW 460",
+    "GW 470",
+    "GW 481",
+    "GW 484",
+    "GW 490",
+    "GW 521",
+    "GW 522",
+    "GW 530",
+    "GW 531",
+    "GW 540",
+    "GW 541",
+    "GW 561",
+    "GW 562",
+    "GW 563",
+    "GW 564",
+    "GW 565",
+    "GW 570",
+    "GW 571",
+    "GW 580",
+    "GW 585",
+    "GW 590",
+    "GW 600",
+    "GW 610",
+    "GW 615",
+    "GW 616",
+    "GW 630",
+    "GW 640",
+    "GW 651",
+    "GW 698",
+    "GW 700",
+    "GW 710",
+    "GW 730",
+    "GW 740",
+    "GW 750",
+    "GW 760",
+    "GW 780",
+    "GW 790",
+    "GW 800",
+    "GW 811",
+    "GW 815",
+    "GW 822",
+    "GW 827",
+    "GW 840",
+    "GW 850",
+    "GW 860",
+    "GW 901",
+    "GW 902",
+    "GW 903",
+    "GW 904",
+    "GW 905",
+    "GW 906",
+    "GW 911",
+    "GW 912",
+    "GW 920",
+    "GW 930",
+    "GW 950",
+    "GW 3461",
+    "GW 3462",
+    "GW 4781",
+    "GW 4782",
+    "GW 5612",
+    "GW 7020",
+    "GW 7030",
+    "GW 8201",
+    "GW 8202",
+    "GW 9401",
+    "GW 4",
+    "GW 420",
+    "GW 430",
+    "GW 434",
+    "GW 437",
+    "GW 438",
+    "GW 500",
+    "GW 501",
+    "GW 510",
+    "GW 511",
+    "GW 552",
+    "GW 553",
+    "GW 572",
+    "GW 625",
+    "GW 696",
+    "GW 713",
+    "GW 781",
+    "GW 812",
+    "GW 821",
+    "GW 823",
+    "GW 824",
+    "GW 835",
+    "GW 940",
+    "GW 4783",
+    "GW 4784",
+    "GW 5200",
+    "GW 95",
+    "GW 339",
+    "GW 385",
+    "GW 432",
+    "GW 435",
+    "GW 436",
+    "GW 475",
+    "GW 482",
+    "GW 483",
+    "GW 551",
+    "GW 560",
+    "GW 602",
+    "GW 620",
+    "GW 711",
+    "GW 900",
+    "GW 960",
+    "GW 7351",
+    "GW 205",
+    "GW 290",
+    "GW 291",
+    "GW 305",
+    "GW 310",
+    "GW 315",
+    "GW 345",
+    "GW 352",
+    "GW 366",
+    "GW 367",
+    "GW 368",
+    "GW 375",
+    "GW 439",
+    "GW 461",
+    "GW 462",
+    "GW 471",
+    "GW 472",
+    "GW 515",
+    "GW 645",
+    "GW 652",
+    "GW 660",
+    "GW 663",
+    "GW 665",
+    "GW 678",
+    "GW 694",
+    "GW 712",
+    "GW 670",
+    "GW 681",
+    "GW 775",
+    "GW 1201",
+    "GW 6812",
+    "GW 260",
+    "GW 265",
+    "GW 550",
+    "GW 581",
+    "GW 609",
+    "GW 666",
+    "GW 731",
+    "GW 732",
+    "GW 770",
+    "GW 816",
+    "GW 817",
+    "GW 820",
+    "GW 830",
+    "GW 851",
+    "GW 910",
+    "GW 6511",
+    "GW 6631",
+    "GW 516",
+    "GW 517",
+    "GW 520",
+    "GW 680",
+    "GW 690",
+    "GW 692",
+    "GW 771",
+    "GW 316",
+    "GW 317",
+    "GW 343",
+    "GW 344",
+    "GW 346",
+    "GW 349",
+    "GW 359",
+    "GW 369",
+    "GW 370",
+    "GW 371",
+    "GW 372",
+    "GW 373",
+    "GW 701",
+    "GW 702",
+    "GW 703",
+    "GW 704",
+    "GW 705",
+    "GW 347",
+    "GW 626"
+  ],
+  "categoriesWithoutEvidence": [
+    "Population and demographics",
+    "Economy and wealth",
+    "Trade and global connectivity",
+    "Cities and urban development",
+    "Infrastructure and megaprojects",
+    "Science and technology",
+    "Wars, diplomacy and geopolitics",
+    "Culture, religion and society",
+    "Everyday human life",
+    "Health, education and human development",
+    "Environment and climate",
+    "Energy and natural resources",
+    "Agriculture and food",
+    "Important people and historical events"
+  ],
+  "issues": []
+}
+{
+  profiles: 81,
+  historicalCities: 115,
+  basicIndexEntries: 1083,
+  basicHistoricalObservations: 2370,
+  basicModernRecords: 231,
+  snapshots: 50,
+  cityYears: [
+    -500,    1,  100,  500,  900,
+    1000, 1200, 1250, 1350, 1400,
+    1450, 1500, 1550, 1650, 1700,
+    1800, 1886, 1900, 1914, 1925,
+    1939, 1945, 1960, 1975, 1990,
+    2000, 2010, 2019
+  ],
+  earliestPoint: -500,
+  earliestBoundary: -3000,
+  latestHistoricalBoundary: 2019,
+  modernEdition: 'Natural Earth 5.1.1',
+  unresolved: [
+    'Label normalization and continuity outside curated crosswalks',
+    'Approximate founding and dissolution conventions',
+    'Unadjudicated sovereignty and colonial labels',
+    'Sparse point observations and incomplete capital sequences'
+  ],
+  historicalProfiles: 70,
+  modernProfiles: 11,
+  profilesWithMaps: 65,
+  profileRegions: {
+    Africa: 11,
+    'Middle East': 15,
+    Europe: 7,
+    'Central Asia': 2,
+    'South Asia': 10,
+    'East Asia': 15,
+    'Southeast Asia': 4,
+    'South America': 7,
+    'North America': 7,
+    Oceania: 3
+  },
+  profileEras: {
+    Ancient: 27,
+    Medieval: 32,
+    'Early modern': 7,
+    Industrial: 5,
+    Modern: 10
+  },
+  events: 173,
+  relationships: 11,
+  cities: 289,
+  observations: 572,
+  capitalObservations: 477,
+  art: 81,
+  modernTypes: {
+    'Sovereign country': 185,
+    Dependency: 28,
+    Country: 19,
+    Disputed: 4,
+    Indeterminate: 4,
+    Sovereignty: 2
+  },
+  mapIndexEntries: 1306,
+  gwGroups: 358,
+  regionalRecords: 706,
+  historicalFeatures: 2666,
+  politicalDates: [
+    -3000, -2500, -1500, -1000, -500, -300, -200,
+      -60,     1,   117,   200,  300,  500,  650,
+      750,   900,  1000,  1100, 1200, 1220, 1250,
+     1280,  1350,  1400,  1450, 1500, 1550, 1600,
+     1650,  1700,  1750,  1800, 1816, 1835, 1850,
+     1863,  1875,  1885,  1886, 1900, 1914, 1925,
+     1939,  1945,  1960,  1975, 1990, 2000, 2010,
+     2019
+  ],
+  pre1886: 38,
+  missingReferences: [],
+  missingVisuals: []
+}
+{
+  observations: 503306,
+  notes: 84,
+  metrics: 51,
+  events: 168,
+  profiles: 81
+}
+{ people: 12 }
+ports 1081 21122
+railroads 2840 96375
+roads 10029 326020
+plants 9126 253477
+density 212 339984
+events 6 713
+ancientRoads 1134 130261
+waterways 49 3388
+markets 8 819
+SP.POP.TOTL 13780 1960 2024 65 dates
+SP.URB.TOTL.IN.ZS 13780 1960 2024 65 dates
+SP.DYN.TFRT.IN 13778 1960 2024 65 dates
+SM.POP.NETM 13780 1960 2024 65 dates
+SP.POP.0014.TO.ZS 13780 1960 2024 65 dates
+SP.POP.65UP.TO.ZS 13780 1960 2024 65 dates
+NY.GDP.MKTP.CD 11497 1960 2024 65 dates
+NY.GDP.PCAP.CD 11497 1960 2024 65 dates
+NY.GDP.MKTP.KD.ZG 11155 1961 2024 64 dates
+NY.GDP.PCAP.KD 11276 1960 2024 65 dates
+NY.GDP.PCAP.PP.KD 6744 1990 2024 35 dates
+SL.UEM.TOTL.ZS 6250 1991 2024 34 dates
+FP.CPI.TOTL.ZG 8916 1960 2024 65 dates
+NV.IND.TOTL.ZS 8833 1960 2024 65 dates
+SI.POV.NAHC 1163 1985 2024 40 dates
+SI.POV.GINI 2402 1963 2024 62 dates
+NE.TRD.GNFS.ZS 8835 1960 2024 65 dates
+NE.EXP.GNFS.ZS 8835 1960 2024 65 dates
+NE.IMP.GNFS.ZS 8844 1960 2024 65 dates
+SP.URB.GROW 13567 1961 2024 64 dates
+IS.AIR.PSGR 7929 1970 2023 54 dates
+IT.NET.USER.ZS 6162 1990 2024 35 dates
+IT.CEL.SETS.P2 10496 1960 2024 53 dates
+IT.NET.BBND.P2 4286 1998 2024 27 dates
+SP.DYN.LE00.IN 13776 1960 2024 65 dates
+SH.DYN.MORT 11706 1960 2024 65 dates
+SP.DYN.IMRT.IN 11675 1960 2024 65 dates
+SE.ADT.LITR.ZS 1100 1970 2024 51 dates
+SE.PRM.ENRR 7422 1970 2024 55 dates
+SE.SEC.ENRR 6212 1970 2024 55 dates
+SE.TER.ENRR 5316 1970 2024 55 dates
+SH.XPD.CHEX.GD.ZS 4531 2000 2024 25 dates
+AG.LND.FRST.ZS 7156 1990 2024 35 dates
+EG.ELC.ACCS.ZS 6621 1990 2024 35 dates
+EG.FEC.RNEW.ZS 6671 1990 2022 33 dates
+EG.USE.PCAP.KG.OE 5241 1990 2024 35 dates
+EG.USE.ELEC.KH.PC 5120 1990 2024 35 dates
+EG.ELC.RNEW.ZS 5717 1990 2021 32 dates
+AG.LND.AGRI.ZS 12191 1961 2024 64 dates
+AG.LND.ARBL.ZS 11998 1961 2024 64 dates
+AG.YLD.CREL.KG 10397 1961 2024 64 dates
+NV.AGR.TOTL.ZS 8866 1960 2024 65 dates
+AG.PRD.CROP.XD 11353 1961 2024 64 dates
+IS.SHP.GOOD.TU 2220 2005 2024 20 dates
+SP.POP.TOTL.FE.ZS 13780 1960 2024 65 dates
+SP.URB.TOTL 13780 1960 2024 65 dates
+SE.XPD.TOTL.GD.ZS 5108 1970 2024 55 dates
+SH.MED.BEDS.ZS 4689 1960 2023 64 dates
+OWID.CO2 704 1960 2023 64 dates
+MPD.PC 20744 1 2022 776 dates
+HIST.POP 33783 100 1949 179 dates
+density 51144 -10000 2023 263 dates
+Mapped values 530386 matches 212 modern units 242
+595 distinct works, 81 linked profiles, 15 categories, 1404 verified WebPs, 109955812 bytes
+50 photos, 20 shared frames, 10 curated changes, 6367762 bytes
+95 discoveries incl. 33 projects, 25 journeys, 16 stories, 37 points
+coverage exited 0

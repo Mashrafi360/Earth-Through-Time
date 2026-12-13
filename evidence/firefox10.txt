@@ -1,0 +1,70 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+2026-12-13T03:34:48.786Z pw:browser <launching> /tmp/pw/firefox-1586/firefox/firefox -no-remote -headless -profile /tmp/ffhome/tmp/playwright_firefoxdev_profile-mlcJak -juggler-pipe -silent
+2026-12-13T03:34:48.792Z pw:browser <launched> pid=38825
+2026-12-13T03:34:48.998Z pw:browser [pid=38825][err] *** You are running in headless mode.
+2026-12-13T03:34:49.404Z pw:browser [pid=38825][err] JavaScript warning: resource://services-settings/Utils.sys.mjs, line 128: unreachable code after return statement
+2026-12-13T03:34:50.249Z pw:browser [pid=38825][out] 
+2026-12-13T03:34:50.249Z pw:browser [pid=38825][out] Juggler listening to the pipe
+Firefox 162.0 creating blank tab without a URL
+2026-12-13T03:34:50.587Z pw:browser [pid=38825][err] [38905] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-13T03:34:50.596Z pw:browser [pid=38825][err] [38910] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-13T03:34:50.623Z pw:browser [pid=38825][err] [Parent 38825, IPC I/O Parent] WARNING: process 38905 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+2026-12-13T03:34:50.680Z pw:browser [pid=38825][err] [38913] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-13T03:34:50.685Z pw:browser [pid=38825][err] [38916] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-13T03:34:50.829Z pw:browser [pid=38825][err] [Parent 38825, IPC I/O Parent] WARNING: process 38913 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+2026-12-13T03:34:50.876Z pw:browser [pid=38825][err] [38923] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-13T03:34:50.881Z pw:browser [pid=38825][err] [38926] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-13T03:34:50.898Z pw:browser [pid=38825][err] [Parent 38825, IPC I/O Parent] WARNING: process 38923 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+2026-12-13T03:34:50.929Z pw:browser [pid=38825][err] [38928] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-13T03:34:50.931Z pw:browser [pid=38825][err] [38931] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-13T03:34:51.098Z pw:browser [pid=38825][err] [38933] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-13T03:34:51.200Z pw:browser [pid=38825][err] [Parent 38825, IPC I/O Parent] WARNING: process 38928 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+2026-12-13T03:34:51.214Z pw:browser [pid=38825][err] [Parent 38825, IPC I/O Parent] WARNING: process 38933 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+2026-12-13T03:34:51.276Z pw:browser [pid=38825][err] [38937] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-13T03:34:51.278Z pw:browser [pid=38825][err] [38940] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-13T03:34:51.288Z pw:browser [pid=38825][out] console.error: (new TypeError("can't access property \"maybeCancelContentJSExecution\", this._browser.frameLoader.remoteTab is null", "moz-src:///toolkit/components/remotebrowserutils/RemoteWebNavigation.sys.mjs", 41))
+2026-12-13T03:34:51.469Z pw:browser [pid=38825][err] [Parent 38825, IPC I/O Parent] WARNING: process 38937 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+2026-12-13T03:34:51.483Z pw:browser [pid=38825] <gracefully close start>
+2026-12-13T03:34:51.732Z pw:browser [pid=38825][out] console.error: (new Error("SharedDataMap: in shutdown", "resource://nimbus/lib/SharedDataMap.sys.mjs", 184))
+2026-12-13T03:34:51.754Z pw:browser [pid=38825][err] JavaScript error: resource://nimbus/lib/SharedDataMap.sys.mjs, line 184: Error: SharedDataMap: in shutdown
+2026-12-13T03:34:51.764Z pw:browser [pid=38825][err] JavaScript error: resource://gre/modules/workers/require.js, line 139: Error: : 
+2026-12-13T03:34:51.798Z pw:browser [pid=38825][err] JavaScript error: resource://nimbus/lib/SharedDataMap.sys.mjs, line 184: Error: SharedDataMap: in shutdown
+2026-12-13T03:34:51.798Z pw:browser [pid=38825][err] JavaScript error: moz-src:///toolkit/components/search/SearchService.sys.mjs, line 1684: Error: Abandoning search service init due to shutting down
+2026-12-13T03:34:51.798Z pw:browser [pid=38825][err] JavaScript error: moz-src:///toolkit/components/search/SearchService.sys.mjs, line 1684: Error: Abandoning search service init due to shutting down
+2026-12-13T03:34:51.835Z pw:browser [pid=38825][out] console.error: "Error in processing browser-idle-startup for QuickSuggest.init"
+2026-12-13T03:34:51.836Z pw:browser [pid=38825][out] console.error: (new Error("SharedDataMap: in shutdown", "resource://nimbus/lib/SharedDataMap.sys.mjs", 184))
+2026-12-13T03:34:51.845Z pw:browser [pid=38825][out] console.error: NimbusMigrations: 
+2026-12-13T03:34:51.846Z pw:browser [pid=38825][out]   applyMigrations: error running migration 2 (import-enrollments-to-sql): Error: SharedDataMap: in shutdown
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out] console.error: ExperimentAPI: 
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out]   Failed to initialize ExperimentManager:
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out]   Message: Error: SharedDataMap: in shutdown
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out]   Stack:
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out]     _checkIfShutdownStarted@resource://nimbus/lib/SharedDataMap.sys.mjs:184:34
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out] SharedDataMap/this._shutdownBlocker@resource://nimbus/lib/SharedDataMap.sys.mjs:29:14
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out] trigger@resource://gre/modules/AsyncShutdown.sys.mjs:773:23
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out] trigger@resource://gre/modules/AsyncShutdown.sys.mjs:811:11
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out] _wait@resource://gre/modules/AsyncShutdown.sys.mjs:941:15
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out] wait@resource://gre/modules/AsyncShutdown.sys.mjs:922:34
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out] observe@resource://gre/modules/AsyncShutdown.sys.mjs:573:10
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out] observe/browserHandler<@chrome://juggler/content/components/Juggler.js:142:30
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out] Browser.close@chrome://juggler/content/protocol/BrowserHandler.js:156:10
+2026-12-13T03:34:51.849Z pw:browser [pid=38825][out] 
+2026-12-13T03:34:51.865Z pw:browser [pid=38825][out] console.error: "Error in processing browser-idle-startup for BuiltInThemes.ensureBuiltInThemes"
+2026-12-13T03:34:51.865Z pw:browser [pid=38825][out] console.error: (new Error("Phase \"quit-application\" is finished, it is too late to register completion condition \"maybeInstallBuiltinAddon: firefox-compact-light@mozilla.org\"", "resource://gre/modules/AsyncShutdown.sys.mjs", 737))
+2026-12-13T03:34:51.951Z pw:browser [pid=38825][out] console.error: "Failed to import bookmarks from chrome://browser/content/default-bookmarks.html:" [Exception... "<no message>"  nsresult: "0x8046001e (<unknown>)"  location: "JS frame :: resource://gre/modules/BookmarkHTMLUtils.sys.mjs :: fetchData/< :: line 1140"  data: no]
+2026-12-13T03:34:51.951Z pw:browser [pid=38825][out] console.error: "Bookmarks.html file could be corrupt. " [Exception... "<no message>"  nsresult: "0x8046001e (<unknown>)"  location: "JS frame :: resource://gre/modules/BookmarkHTMLUtils.sys.mjs :: fetchData/< :: line 1140"  data: no]
+2026-12-13T03:34:52.024Z pw:browser [pid=38825] <process did exit: exitCode=0, signal=null>
+2026-12-13T03:34:52.025Z pw:browser [pid=38825] starting temporary directories cleanup
+2026-12-13T03:34:52.031Z pw:browser [pid=38825] finished temporary directories cleanup
+2026-12-13T03:34:52.031Z pw:browser [pid=38825] <gracefully close end>
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browser.newPage: Target crashed 
+    at /workspace/earth-through-time/[eval1]:4:25 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.22.3

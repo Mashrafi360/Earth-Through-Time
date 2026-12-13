@@ -1,0 +1,20 @@
+
+> earth-through-time@0.0.0 test
+> playwright test tests/layers.spec.ts
+
+[WebServer] (node:54544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:54662) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/layers.spec.ts:21:1 › layer families and all measurement selectors load real data (18.9s)
+  ✓  2 tests/layers.spec.ts:76:1 › events and political gaps, playback, controls and evidence (4.9s)
+  ✓  3 tests/layers.spec.ts:102:1 › modern area hit, hover, opacity and series navigation (4.9s)
+  ✓  4 tests/layers.spec.ts:124:1 › aborted and corrupt loads, BCE reconstruction and no silent fallback (4.9s)
+  ✓  5 tests/layers.spec.ts:161:5 › touch layer index › inspect, collapse and close at 360 (4.1s)
+  ✓  6 tests/layers.spec.ts:161:5 › touch layer index › inspect, collapse and close at 820 (4.7s)
+  ✓  7 tests/layers.spec.ts:180:1 › point cluster and city evidence remain independent from area coverage (4.0s)
+
+  7 passed (51.2s)

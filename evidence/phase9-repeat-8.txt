@@ -1,0 +1,3 @@
+chromium 156.0.8078.79 phase 8
+{"width":1440,"FCP":220,"initialBytes":869032,"heap":3501545,"visuals":0,"politicalMs":515,"panMs":110,"zoomMs":178,"profileTextMs":248,"profileArtExtraMs":295,"galleryMs":930,"gallery":{"requests":19,"bytes":538361},"viewerMs":204}
+{"width":390,"FCP":204,"initialBytes":757858,"heap":3615848,"visuals":0,"politicalMs":382,"panMs":50,"zoomMs":78,"profileTextMs":172,"profileArtExtraMs":366,"galleryMs":929,"gallery":{"requests":19,"bytes":538361},"viewerMs":80}

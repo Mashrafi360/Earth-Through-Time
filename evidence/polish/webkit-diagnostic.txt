@@ -1,0 +1,22 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit 27.2
+1440 early maps, taps, keyboard, search, layer, slider and history passed
+820 early maps, taps, keyboard, search, layer, slider and history passed
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'50' !== '51'
+
+    at file:///workspace/earth-through-time/scripts/focus10.mjs:68:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '50',
+  expected: '51',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

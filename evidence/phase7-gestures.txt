@@ -1,0 +1,1 @@
+156.0.8078.79 390x844 touch emulation, reduced motion {"prior":["-438.625px -113.324px 1089px 640.588px","-438.625px -113.324px 1089px 640.588px"],"afterPan":["-532.924px -113.324px 1089px 640.588px","-532.924px -113.324px 1089px 640.588px"],"afterPinch":["-1247.35px -344.647px 2178px 1281.18px","-1247.35px -344.647px 2178px 1281.18px"],"split":"23"} OK

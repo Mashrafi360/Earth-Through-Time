@@ -1,0 +1,3795 @@
+{
+ "before": {
+  "totals": {
+   "Dated maps": 21,
+   "Between 200 and 1816": 0,
+   "Profiles": 38,
+   "With a map association": 18,
+   "With an archive work": 38,
+   "Profile milestone entries": 87,
+   "Study notes": 41,
+   "Relationships": 11,
+   "Cities and sites": 281,
+   "With historical observations": 107,
+   "Place records": 557,
+   "Indicators": 51,
+   "Values": 503306,
+   "Art records": 542,
+   "Image comparisons": 16,
+   "Discoveries including projects": 84,
+   "Engineering projects": 22,
+   "Journeys": 22,
+   "Connections": 15
+  },
+  "era": {
+   "Ancient": 8,
+   "Medieval": 12,
+   "Early modern": 3,
+   "Industrial": 5,
+   "Modern": 10
+  },
+  "region": {
+   "Africa": 6,
+   "Middle East": 5,
+   "Europe": 6,
+   "Central Asia": 2,
+   "South Asia": 6,
+   "East Asia": 3,
+   "Southeast Asia": 3,
+   "South America": 2,
+   "North America": 4,
+   "Oceania": 1
+  },
+  "art": {
+   "Africa": 53,
+   "East Asia": 96,
+   "Southeast Asia": 15,
+   "South Asia": 49,
+   "Middle East": 51,
+   "Europe": 133,
+   "South America": 7,
+   "Oceania": 14,
+   "North America": 109,
+   "Central Asia": 15
+  },
+  "category": {
+   "1": 38,
+   "5": 20,
+   "12": 13,
+   "14": 16,
+   "15": 38,
+   "6": 15,
+   "7": 18,
+   "10": 7,
+   "4": 18,
+   "9": 10,
+   "8": 9,
+   "2": 12,
+   "3": 15,
+   "11": 12,
+   "13": 11
+  },
+  "dates": [
+   -60,
+   117,
+   200,
+   1816,
+   1835,
+   1850,
+   1863,
+   1875,
+   1885,
+   1886,
+   1900,
+   1914,
+   1925,
+   1939,
+   1945,
+   1960,
+   1975,
+   1990,
+   2000,
+   2010,
+   2019
+  ],
+  "byProfile": {
+   "egypt": {
+    "name": "Ancient Egypt",
+    "region": "Africa",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 17,
+    "sources": 2,
+    "categories": [
+     1,
+     5,
+     12,
+     14,
+     15
+    ]
+   },
+   "persia": {
+    "name": "Achaemenid Empire",
+    "region": "Middle East",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 5,
+    "sources": 2,
+    "categories": [
+     1,
+     6,
+     7,
+     15
+    ]
+   },
+   "rome": {
+    "name": "Roman Empire",
+    "region": "Europe",
+    "era": "Ancient",
+    "years": [
+     117,
+     200
+    ],
+    "milestones": 3,
+    "visuals": 15,
+    "sources": 3,
+    "categories": [
+     1,
+     10,
+     15
+    ]
+   },
+   "byzantine": {
+    "name": "Byzantine Empire",
+    "region": "Middle East",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 3,
+    "visuals": 18,
+    "sources": 4,
+    "categories": [
+     1,
+     4,
+     5,
+     15
+    ]
+   },
+   "ottoman": {
+    "name": "Ottoman Empire",
+    "region": "Middle East",
+    "era": "Early modern",
+    "years": [
+     1886,
+     1900,
+     1914
+    ],
+    "milestones": 3,
+    "visuals": 16,
+    "sources": 6,
+    "categories": [
+     1,
+     5,
+     9,
+     15
+    ]
+   },
+   "mongol": {
+    "name": "Mongol Empire",
+    "region": "Central Asia",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 11,
+    "sources": 2,
+    "categories": [
+     1,
+     4,
+     6,
+     7,
+     15
+    ]
+   },
+   "maurya": {
+    "name": "Mauryan Empire",
+    "region": "South Asia",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 2,
+    "categories": [
+     1,
+     8,
+     9,
+     15
+    ]
+   },
+   "gupta": {
+    "name": "Gupta Empire",
+    "region": "South Asia",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 7,
+    "sources": 2,
+    "categories": [
+     1,
+     7,
+     15
+    ]
+   },
+   "mughal": {
+    "name": "Mughal Empire",
+    "region": "South Asia",
+    "era": "Early modern",
+    "years": [],
+    "milestones": 3,
+    "visuals": 14,
+    "sources": 3,
+    "categories": [
+     1,
+     7,
+     9,
+     15
+    ]
+   },
+   "qing": {
+    "name": "Qing dynasty",
+    "region": "East Asia",
+    "era": "Early modern",
+    "years": [
+     1886,
+     1900
+    ],
+    "milestones": 3,
+    "visuals": 20,
+    "sources": 2,
+    "categories": [
+     1,
+     2,
+     15
+    ]
+   },
+   "mali": {
+    "name": "Mali Empire",
+    "region": "Africa",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 2,
+    "categories": [
+     1,
+     3,
+     4,
+     9,
+     10,
+     11,
+     14,
+     15
+    ]
+   },
+   "khmer": {
+    "name": "Khmer Empire",
+    "region": "Southeast Asia",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 10,
+    "sources": 2,
+    "categories": [
+     1,
+     5,
+     6,
+     12,
+     15
+    ]
+   },
+   "inca": {
+    "name": "Inca Empire",
+    "region": "South America",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 6,
+    "sources": 2,
+    "categories": [
+     1,
+     3,
+     6,
+     7,
+     10,
+     14,
+     15
+    ]
+   },
+   "aztec": {
+    "name": "Aztec Triple Alliance",
+    "region": "North America",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 8,
+    "sources": 2,
+    "categories": [
+     1,
+     3,
+     15
+    ]
+   },
+   "dual": {
+    "name": "Austria-Hungary",
+    "region": "Europe",
+    "era": "Industrial",
+    "years": [
+     1886,
+     1900,
+     1914
+    ],
+    "milestones": 2,
+    "visuals": 7,
+    "sources": 3,
+    "categories": [
+     1,
+     8,
+     15
+    ]
+   },
+   "german": {
+    "name": "German Empire",
+    "region": "Europe",
+    "era": "Industrial",
+    "years": [
+     1886,
+     1900,
+     1914
+    ],
+    "milestones": 2,
+    "visuals": 5,
+    "sources": 3,
+    "categories": [
+     1,
+     15
+    ]
+   },
+   "russian": {
+    "name": "Russian Empire",
+    "region": "Europe",
+    "era": "Industrial",
+    "years": [
+     1886,
+     1900,
+     1914
+    ],
+    "milestones": 2,
+    "visuals": 12,
+    "sources": 3,
+    "categories": [
+     1,
+     8,
+     15
+    ]
+   },
+   "soviet": {
+    "name": "Soviet Union",
+    "region": "Europe",
+    "era": "Modern",
+    "years": [
+     1925,
+     1939,
+     1945,
+     1960,
+     1975,
+     1990
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 3,
+    "categories": [
+     1,
+     3,
+     10,
+     15
+    ]
+   },
+   "turkey": {
+    "name": "Republic of Turkey",
+    "region": "Middle East",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1925,
+     1939,
+     1945,
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 3,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "russia": {
+    "name": "Russian Federation",
+    "region": "Europe",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 3,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "india": {
+    "name": "India",
+    "region": "South Asia",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 4,
+    "sources": 3,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "pakistan": {
+    "name": "Pakistan",
+    "region": "South Asia",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 4,
+    "sources": 5,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "bangladesh": {
+    "name": "Bangladesh",
+    "region": "South Asia",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 3,
+    "visuals": 5,
+    "sources": 5,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "ghana": {
+    "name": "Ghana",
+    "region": "Africa",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 3,
+    "visuals": 2,
+    "sources": 3,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "chinese": {
+    "name": "People’s Republic of China",
+    "region": "East Asia",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 3,
+    "sources": 3,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "japan": {
+    "name": "Postwar Japan",
+    "region": "East Asia",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 4,
+    "sources": 2,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "australia": {
+    "name": "Commonwealth of Australia",
+    "region": "Oceania",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1914,
+     1925,
+     1939,
+     1945,
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 5,
+    "sources": 2,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "usa": {
+    "name": "United States",
+    "region": "North America",
+    "era": "Industrial",
+    "years": [
+     "Modern",
+     1886,
+     1900,
+     1914,
+     1925,
+     1939,
+     1945,
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 3,
+    "visuals": 9,
+    "sources": 9,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "mexico": {
+    "name": "Mexico",
+    "region": "North America",
+    "era": "Industrial",
+    "years": [
+     "Modern",
+     1886,
+     1900,
+     1914,
+     1925,
+     1939,
+     1945,
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 3,
+    "visuals": 3,
+    "sources": 5,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "maya": {
+    "name": "Classic Maya civilization",
+    "region": "North America",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 11,
+    "sources": 2,
+    "categories": [
+     1,
+     5,
+     7,
+     9,
+     15
+    ]
+   },
+   "sumer": {
+    "name": "Sumer",
+    "region": "Middle East",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 3,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     7,
+     9,
+     15
+    ]
+   },
+   "aksum": {
+    "name": "Kingdom of Aksum",
+    "region": "Africa",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     9,
+     15
+    ]
+   },
+   "zim": {
+    "name": "Great Zimbabwe",
+    "region": "Africa",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     5,
+     14,
+     15
+    ]
+   },
+   "songhai": {
+    "name": "Songhai Empire",
+    "region": "Africa",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 3,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     9,
+     15
+    ]
+   },
+   "sri": {
+    "name": "Srivijaya",
+    "region": "Southeast Asia",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     9,
+     15
+    ]
+   },
+   "majapahit": {
+    "name": "Majapahit",
+    "region": "Southeast Asia",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 1,
+    "categories": [
+     1,
+     8,
+     15
+    ]
+   },
+   "timur": {
+    "name": "Timurid dynasty",
+    "region": "Central Asia",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 3,
+    "visuals": 3,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     9,
+     15
+    ]
+   },
+   "chimu": {
+    "name": "Chimú civilization",
+    "region": "South America",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     14,
+     15
+    ]
+   }
+  }
+ },
+ "after": {
+  "totals": {
+   "Dated maps": 50,
+   "Between 200 and 1816": 21,
+   "Profiles": 81,
+   "With a map association": 65,
+   "With an archive work": 81,
+   "Profile milestone entries": 173,
+   "Study notes": 84,
+   "Relationships": 11,
+   "Cities and sites": 289,
+   "With historical observations": 115,
+   "Place records": 572,
+   "Indicators": 51,
+   "Values": 503306,
+   "Art records": 595,
+   "Image comparisons": 25,
+   "Discoveries including projects": 95,
+   "Engineering projects": 33,
+   "Journeys": 25,
+   "Connections": 16
+  },
+  "era": {
+   "Ancient": 27,
+   "Medieval": 32,
+   "Early modern": 7,
+   "Industrial": 5,
+   "Modern": 10
+  },
+  "region": {
+   "Africa": 11,
+   "Middle East": 15,
+   "Europe": 7,
+   "Central Asia": 2,
+   "South Asia": 10,
+   "East Asia": 15,
+   "Southeast Asia": 4,
+   "South America": 7,
+   "North America": 7,
+   "Oceania": 3
+  },
+  "art": {
+   "Africa": 58,
+   "East Asia": 108,
+   "Southeast Asia": 16,
+   "South Asia": 55,
+   "Middle East": 64,
+   "Europe": 137,
+   "South America": 12,
+   "Oceania": 16,
+   "North America": 114,
+   "Central Asia": 15
+  },
+  "category": {
+   "1": 81,
+   "5": 36,
+   "12": 13,
+   "14": 22,
+   "15": 81,
+   "6": 23,
+   "7": 23,
+   "10": 12,
+   "4": 29,
+   "9": 30,
+   "8": 14,
+   "2": 12,
+   "3": 19,
+   "11": 14,
+   "13": 11
+  },
+  "dates": [
+   -3000,
+   -2500,
+   -1500,
+   -1000,
+   -500,
+   -300,
+   -200,
+   -60,
+   1,
+   117,
+   200,
+   300,
+   500,
+   650,
+   750,
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400,
+   1450,
+   1500,
+   1550,
+   1600,
+   1650,
+   1700,
+   1750,
+   1800,
+   1816,
+   1835,
+   1850,
+   1863,
+   1875,
+   1885,
+   1886,
+   1900,
+   1914,
+   1925,
+   1939,
+   1945,
+   1960,
+   1975,
+   1990,
+   2000,
+   2010,
+   2019
+  ],
+  "byProfile": {
+   "egypt": {
+    "name": "Ancient Egypt",
+    "region": "Africa",
+    "era": "Ancient",
+    "years": [
+     -3000,
+     -2500,
+     -1500,
+     -1000
+    ],
+    "milestones": 2,
+    "visuals": 17,
+    "sources": 2,
+    "categories": [
+     1,
+     5,
+     12,
+     14,
+     15
+    ]
+   },
+   "persia": {
+    "name": "Achaemenid Empire",
+    "region": "Middle East",
+    "era": "Ancient",
+    "years": [
+     -500
+    ],
+    "milestones": 2,
+    "visuals": 5,
+    "sources": 2,
+    "categories": [
+     1,
+     6,
+     7,
+     15
+    ]
+   },
+   "rome": {
+    "name": "Roman Empire",
+    "region": "Europe",
+    "era": "Ancient",
+    "years": [
+     1,
+     117,
+     200,
+     300
+    ],
+    "milestones": 3,
+    "visuals": 16,
+    "sources": 3,
+    "categories": [
+     1,
+     10,
+     15
+    ]
+   },
+   "byzantine": {
+    "name": "Byzantine Empire",
+    "region": "Middle East",
+    "era": "Medieval",
+    "years": [
+     500,
+     650,
+     750,
+     900,
+     1000,
+     1100,
+     1200,
+     1220,
+     1280,
+     1350,
+     1400,
+     1450
+    ],
+    "milestones": 3,
+    "visuals": 18,
+    "sources": 4,
+    "categories": [
+     1,
+     4,
+     5,
+     15
+    ]
+   },
+   "ottoman": {
+    "name": "Ottoman Empire",
+    "region": "Middle East",
+    "era": "Early modern",
+    "years": [
+     1350,
+     1400,
+     1450,
+     1500,
+     1550,
+     1600,
+     1650,
+     1700,
+     1750,
+     1800,
+     1886,
+     1900,
+     1914
+    ],
+    "milestones": 3,
+    "visuals": 16,
+    "sources": 6,
+    "categories": [
+     1,
+     5,
+     9,
+     15
+    ]
+   },
+   "mongol": {
+    "name": "Mongol Empire",
+    "region": "Central Asia",
+    "era": "Medieval",
+    "years": [
+     1220,
+     1250
+    ],
+    "milestones": 2,
+    "visuals": 11,
+    "sources": 2,
+    "categories": [
+     1,
+     4,
+     6,
+     7,
+     15
+    ]
+   },
+   "maurya": {
+    "name": "Mauryan Empire",
+    "region": "South Asia",
+    "era": "Ancient",
+    "years": [
+     -300,
+     -200
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 2,
+    "categories": [
+     1,
+     8,
+     9,
+     15
+    ]
+   },
+   "gupta": {
+    "name": "Gupta Empire",
+    "region": "South Asia",
+    "era": "Ancient",
+    "years": [
+     500
+    ],
+    "milestones": 2,
+    "visuals": 7,
+    "sources": 2,
+    "categories": [
+     1,
+     7,
+     15
+    ]
+   },
+   "mughal": {
+    "name": "Mughal Empire",
+    "region": "South Asia",
+    "era": "Early modern",
+    "years": [
+     1550,
+     1600,
+     1650,
+     1700,
+     1750,
+     1800
+    ],
+    "milestones": 3,
+    "visuals": 15,
+    "sources": 3,
+    "categories": [
+     1,
+     7,
+     9,
+     15
+    ]
+   },
+   "qing": {
+    "name": "Qing dynasty",
+    "region": "East Asia",
+    "era": "Early modern",
+    "years": [
+     1650,
+     1700,
+     1750,
+     1800,
+     1886,
+     1900
+    ],
+    "milestones": 3,
+    "visuals": 20,
+    "sources": 2,
+    "categories": [
+     1,
+     2,
+     15
+    ]
+   },
+   "mali": {
+    "name": "Mali Empire",
+    "region": "Africa",
+    "era": "Medieval",
+    "years": [
+     1250,
+     1280,
+     1350,
+     1400,
+     1450,
+     1500,
+     1550,
+     1600
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 2,
+    "categories": [
+     1,
+     3,
+     4,
+     9,
+     10,
+     11,
+     14,
+     15
+    ]
+   },
+   "khmer": {
+    "name": "Khmer Empire",
+    "region": "Southeast Asia",
+    "era": "Medieval",
+    "years": [
+     900,
+     1000,
+     1100,
+     1200,
+     1220,
+     1250,
+     1280,
+     1350,
+     1400
+    ],
+    "milestones": 2,
+    "visuals": 10,
+    "sources": 2,
+    "categories": [
+     1,
+     5,
+     6,
+     12,
+     15
+    ]
+   },
+   "inca": {
+    "name": "Inca Empire",
+    "region": "South America",
+    "era": "Medieval",
+    "years": [
+     1450,
+     1500
+    ],
+    "milestones": 2,
+    "visuals": 6,
+    "sources": 2,
+    "categories": [
+     1,
+     3,
+     6,
+     7,
+     10,
+     14,
+     15
+    ]
+   },
+   "aztec": {
+    "name": "Aztec Triple Alliance",
+    "region": "North America",
+    "era": "Medieval",
+    "years": [
+     1450,
+     1500
+    ],
+    "milestones": 2,
+    "visuals": 8,
+    "sources": 2,
+    "categories": [
+     1,
+     3,
+     15
+    ]
+   },
+   "dual": {
+    "name": "Austria-Hungary",
+    "region": "Europe",
+    "era": "Industrial",
+    "years": [
+     1886,
+     1900,
+     1914
+    ],
+    "milestones": 2,
+    "visuals": 7,
+    "sources": 3,
+    "categories": [
+     1,
+     8,
+     15
+    ]
+   },
+   "german": {
+    "name": "German Empire",
+    "region": "Europe",
+    "era": "Industrial",
+    "years": [
+     1886,
+     1900,
+     1914
+    ],
+    "milestones": 2,
+    "visuals": 5,
+    "sources": 3,
+    "categories": [
+     1,
+     15
+    ]
+   },
+   "russian": {
+    "name": "Russian Empire",
+    "region": "Europe",
+    "era": "Industrial",
+    "years": [
+     1886,
+     1900,
+     1914
+    ],
+    "milestones": 2,
+    "visuals": 12,
+    "sources": 3,
+    "categories": [
+     1,
+     8,
+     15
+    ]
+   },
+   "soviet": {
+    "name": "Soviet Union",
+    "region": "Europe",
+    "era": "Modern",
+    "years": [
+     1925,
+     1939,
+     1945,
+     1960,
+     1975,
+     1990
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 3,
+    "categories": [
+     1,
+     3,
+     10,
+     15
+    ]
+   },
+   "turkey": {
+    "name": "Republic of Turkey",
+    "region": "Middle East",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1925,
+     1939,
+     1945,
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 3,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "russia": {
+    "name": "Russian Federation",
+    "region": "Europe",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 3,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "india": {
+    "name": "India",
+    "region": "South Asia",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 4,
+    "sources": 3,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "pakistan": {
+    "name": "Pakistan",
+    "region": "South Asia",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 4,
+    "sources": 5,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "bangladesh": {
+    "name": "Bangladesh",
+    "region": "South Asia",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 3,
+    "visuals": 5,
+    "sources": 5,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "ghana": {
+    "name": "Ghana",
+    "region": "Africa",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 3,
+    "visuals": 2,
+    "sources": 3,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "chinese": {
+    "name": "People’s Republic of China",
+    "region": "East Asia",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 3,
+    "sources": 3,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "japan": {
+    "name": "Postwar Japan",
+    "region": "East Asia",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 4,
+    "sources": 2,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "australia": {
+    "name": "Commonwealth of Australia",
+    "region": "Oceania",
+    "era": "Modern",
+    "years": [
+     "Modern",
+     1914,
+     1925,
+     1939,
+     1945,
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 2,
+    "visuals": 5,
+    "sources": 2,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "usa": {
+    "name": "United States",
+    "region": "North America",
+    "era": "Industrial",
+    "years": [
+     "Modern",
+     1886,
+     1900,
+     1914,
+     1925,
+     1939,
+     1945,
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 3,
+    "visuals": 10,
+    "sources": 9,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "mexico": {
+    "name": "Mexico",
+    "region": "North America",
+    "era": "Industrial",
+    "years": [
+     "Modern",
+     1886,
+     1900,
+     1914,
+     1925,
+     1939,
+     1945,
+     1960,
+     1975,
+     1990,
+     2000,
+     2010,
+     2019
+    ],
+    "milestones": 3,
+    "visuals": 3,
+    "sources": 5,
+    "categories": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "maya": {
+    "name": "Classic Maya civilization",
+    "region": "North America",
+    "era": "Ancient",
+    "years": [
+     300,
+     500,
+     650,
+     750
+    ],
+    "milestones": 2,
+    "visuals": 11,
+    "sources": 2,
+    "categories": [
+     1,
+     5,
+     7,
+     9,
+     15
+    ]
+   },
+   "sumer": {
+    "name": "Sumer",
+    "region": "Middle East",
+    "era": "Ancient",
+    "years": [
+     -3000,
+     -2500
+    ],
+    "milestones": 2,
+    "visuals": 3,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     7,
+     9,
+     15
+    ]
+   },
+   "aksum": {
+    "name": "Kingdom of Aksum",
+    "region": "Africa",
+    "era": "Ancient",
+    "years": [
+     300,
+     500,
+     650,
+     750
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     9,
+     15
+    ]
+   },
+   "zim": {
+    "name": "Great Zimbabwe",
+    "region": "Africa",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     5,
+     14,
+     15
+    ]
+   },
+   "songhai": {
+    "name": "Songhai Empire",
+    "region": "Africa",
+    "era": "Medieval",
+    "years": [
+     1500,
+     1550
+    ],
+    "milestones": 3,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     9,
+     15
+    ]
+   },
+   "sri": {
+    "name": "Srivijaya",
+    "region": "Southeast Asia",
+    "era": "Medieval",
+    "years": [
+     750,
+     900,
+     1000,
+     1100,
+     1200
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     9,
+     15
+    ]
+   },
+   "majapahit": {
+    "name": "Majapahit",
+    "region": "Southeast Asia",
+    "era": "Medieval",
+    "years": [
+     1350,
+     1400,
+     1450,
+     1500
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 1,
+    "categories": [
+     1,
+     8,
+     15
+    ]
+   },
+   "timur": {
+    "name": "Timurid dynasty",
+    "region": "Central Asia",
+    "era": "Medieval",
+    "years": [
+     1400,
+     1450,
+     1500
+    ],
+    "milestones": 3,
+    "visuals": 3,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     9,
+     15
+    ]
+   },
+   "chimu": {
+    "name": "Chimú civilization",
+    "region": "South America",
+    "era": "Medieval",
+    "years": [
+     1200,
+     1220,
+     1250,
+     1280,
+     1350,
+     1400,
+     1450
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     14,
+     15
+    ]
+   },
+   "indus": {
+    "name": "Indus Valley civilization",
+    "region": "South Asia",
+    "era": "Ancient",
+    "years": [
+     -3000,
+     -2500
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     6,
+     10,
+     15
+    ]
+   },
+   "shang": {
+    "name": "Shang dynasty",
+    "region": "East Asia",
+    "era": "Ancient",
+    "years": [
+     -1500
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     9,
+     14,
+     15
+    ]
+   },
+   "han": {
+    "name": "Han dynasty",
+    "region": "East Asia",
+    "era": "Ancient",
+    "years": [
+     -200,
+     1
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     8,
+     15
+    ]
+   },
+   "tang": {
+    "name": "Tang dynasty",
+    "region": "East Asia",
+    "era": "Medieval",
+    "years": [
+     650,
+     750,
+     900
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     9,
+     15
+    ]
+   },
+   "song": {
+    "name": "Song dynasty",
+    "region": "East Asia",
+    "era": "Medieval",
+    "years": [
+     1000,
+     1100,
+     1200,
+     1220,
+     1250
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     3,
+     7,
+     15
+    ]
+   },
+   "yuan": {
+    "name": "Yuan dynasty",
+    "region": "East Asia",
+    "era": "Medieval",
+    "years": [
+     1350
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     6,
+     15
+    ]
+   },
+   "ming": {
+    "name": "Ming dynasty",
+    "region": "East Asia",
+    "era": "Medieval",
+    "years": [
+     1400,
+     1450,
+     1500,
+     1550,
+     1600
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     8,
+     15
+    ]
+   },
+   "goryeo": {
+    "name": "Goryeo",
+    "region": "East Asia",
+    "era": "Medieval",
+    "years": [
+     1000,
+     1100,
+     1200,
+     1220,
+     1250
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     7,
+     9,
+     15
+    ]
+   },
+   "joseon": {
+    "name": "Joseon dynasty",
+    "region": "East Asia",
+    "era": "Early modern",
+    "years": [
+     1400,
+     1450,
+     1500,
+     1550,
+     1600,
+     1650,
+     1700,
+     1750,
+     1800
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     7,
+     11,
+     15
+    ]
+   },
+   "nara": {
+    "name": "Nara Japan",
+    "region": "East Asia",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     9,
+     15
+    ]
+   },
+   "heian": {
+    "name": "Heian Japan",
+    "region": "East Asia",
+    "era": "Medieval",
+    "years": [
+     900,
+     1000,
+     1100
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     9,
+     10,
+     15
+    ]
+   },
+   "kama": {
+    "name": "Kamakura Japan",
+    "region": "East Asia",
+    "era": "Medieval",
+    "years": [
+     1200,
+     1220,
+     1250,
+     1280
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     3,
+     15
+    ]
+   },
+   "tokugawa": {
+    "name": "Tokugawa Japan",
+    "region": "East Asia",
+    "era": "Early modern",
+    "years": [
+     1650,
+     1700,
+     1750,
+     1800
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     3,
+     10,
+     15
+    ]
+   },
+   "chola": {
+    "name": "Imperial Cholas",
+    "region": "South Asia",
+    "era": "Medieval",
+    "years": [
+     900,
+     1000,
+     1100,
+     1200,
+     1220,
+     1250
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     14,
+     15
+    ]
+   },
+   "pagan": {
+    "name": "Bagan",
+    "region": "Southeast Asia",
+    "era": "Medieval",
+    "years": [
+     1100,
+     1200,
+     1220,
+     1250,
+     1280
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     9,
+     15
+    ]
+   },
+   "parthian": {
+    "name": "Parthian Empire",
+    "region": "Middle East",
+    "era": "Ancient",
+    "years": [
+     -200,
+     1
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     15
+    ]
+   },
+   "sasanian": {
+    "name": "Sasanian Empire",
+    "region": "Middle East",
+    "era": "Ancient",
+    "years": [
+     300,
+     500
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 1,
+    "categories": [
+     1,
+     8,
+     15
+    ]
+   },
+   "umayyad": {
+    "name": "Umayyad Caliphate",
+    "region": "Middle East",
+    "era": "Medieval",
+    "years": [
+     750
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     3,
+     9,
+     15
+    ]
+   },
+   "abbasid": {
+    "name": "Abbasid Caliphate",
+    "region": "Middle East",
+    "era": "Medieval",
+    "years": [
+     750,
+     900,
+     1220,
+     1250
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 1,
+    "categories": [
+     1,
+     7,
+     9,
+     15
+    ]
+   },
+   "safavid": {
+    "name": "Safavid Iran",
+    "region": "Middle East",
+    "era": "Early modern",
+    "years": [
+     1550,
+     1600,
+     1650,
+     1700
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 1,
+    "categories": [
+     1,
+     9,
+     15
+    ]
+   },
+   "fati": {
+    "name": "Fatimid Caliphate",
+    "region": "Africa",
+    "era": "Medieval",
+    "years": [
+     1000,
+     1100
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     5,
+     15
+    ]
+   },
+   "babylon": {
+    "name": "Babylon",
+    "region": "Middle East",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     9,
+     15
+    ]
+   },
+   "assyria": {
+    "name": "Neo-Assyrian Empire",
+    "region": "Middle East",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     9,
+     11,
+     15
+    ]
+   },
+   "hittite": {
+    "name": "Hittite kingdom",
+    "region": "Middle East",
+    "era": "Ancient",
+    "years": [
+     -1500
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     8,
+     9,
+     15
+    ]
+   },
+   "minoan": {
+    "name": "Minoan Crete",
+    "region": "Europe",
+    "era": "Ancient",
+    "years": [
+     -1500
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     14,
+     15
+    ]
+   },
+   "carthage": {
+    "name": "Carthage",
+    "region": "Africa",
+    "era": "Ancient",
+    "years": [
+     -500,
+     -300,
+     -200
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     14,
+     15
+    ]
+   },
+   "kongo": {
+    "name": "Kingdom of Kongo",
+    "region": "Africa",
+    "era": "Early modern",
+    "years": [
+     1450,
+     1500,
+     1550,
+     1600,
+     1650
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     8,
+     15
+    ]
+   },
+   "kush": {
+    "name": "Kingdom of Kush",
+    "region": "Africa",
+    "era": "Ancient",
+    "years": [
+     -500,
+     -300,
+     -200,
+     1,
+     300
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     9,
+     15
+    ]
+   },
+   "olmec": {
+    "name": "Olmec centres",
+    "region": "North America",
+    "era": "Ancient",
+    "years": [
+     -500
+    ],
+    "milestones": 2,
+    "visuals": 2,
+    "sources": 1,
+    "categories": [
+     1,
+     6,
+     9,
+     15
+    ]
+   },
+   "zapotec": {
+    "name": "Zapotec Monte Albán",
+    "region": "North America",
+    "era": "Ancient",
+    "years": [
+     -500,
+     -300,
+     -200,
+     1,
+     300,
+     500,
+     650,
+     750
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     9,
+     15
+    ]
+   },
+   "teo": {
+    "name": "Teotihuacan",
+    "region": "North America",
+    "era": "Ancient",
+    "years": [
+     1,
+     300,
+     500
+    ],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     10,
+     15
+    ]
+   },
+   "wari": {
+    "name": "Wari",
+    "region": "South America",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     6,
+     14,
+     15
+    ]
+   },
+   "moche": {
+    "name": "Moche",
+    "region": "South America",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     10,
+     14,
+     15
+    ]
+   },
+   "nazca": {
+    "name": "Nazca",
+    "region": "South America",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     7,
+     9,
+     15
+    ]
+   },
+   "acha": {
+    "name": "Chavín",
+    "region": "South America",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     9,
+     15
+    ]
+   },
+   "muisca": {
+    "name": "Muisca chiefdoms",
+    "region": "South America",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     9,
+     15
+    ]
+   },
+   "ethiopia": {
+    "name": "Lalibela",
+    "region": "Africa",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     9,
+     15
+    ]
+   },
+   "rapa": {
+    "name": "Rapa Nui monument builders",
+    "region": "Oceania",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     6,
+     15
+    ]
+   },
+   "petra": {
+    "name": "Nabataean Petra",
+    "region": "Middle East",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     6,
+     15
+    ]
+   },
+   "persepolis": {
+    "name": "Persepolis",
+    "region": "Middle East",
+    "era": "Ancient",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     9,
+     15
+    ]
+   },
+   "nan": {
+    "name": "Nan Madol",
+    "region": "Oceania",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     6,
+     15
+    ]
+   },
+   "hampi": {
+    "name": "Vijayanagara at Hampi",
+    "region": "South Asia",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     4,
+     5,
+     15
+    ]
+   },
+   "bagerhat": {
+    "name": "Khalifatabad",
+    "region": "South Asia",
+    "era": "Medieval",
+    "years": [],
+    "milestones": 2,
+    "visuals": 1,
+    "sources": 1,
+    "categories": [
+     1,
+     5,
+     6,
+     15
+    ]
+   }
+  }
+ },
+ "classes": {
+  "Political estimate": 593,
+  "Group of settlements": 29,
+  "Cultural extent": 20
+ },
+ "dates": {
+  "-3000": {
+   "Political estimate": 2,
+   "Group of settlements": 1,
+   "Cultural extent": 1
+  },
+  "-2500": {
+   "Group of settlements": 1,
+   "Political estimate": 1,
+   "Cultural extent": 1
+  },
+  "-1500": {
+   "Political estimate": 7,
+   "Cultural extent": 2
+  },
+  "-1000": {
+   "Political estimate": 6
+  },
+  "-500": {
+   "Political estimate": 10,
+   "Group of settlements": 1,
+   "Cultural extent": 2
+  },
+  "-300": {
+   "Political estimate": 9,
+   "Group of settlements": 1,
+   "Cultural extent": 1
+  },
+  "-200": {
+   "Political estimate": 9,
+   "Group of settlements": 2,
+   "Cultural extent": 1
+  },
+  "1": {
+   "Political estimate": 11,
+   "Group of settlements": 2,
+   "Cultural extent": 1
+  },
+  "300": {
+   "Political estimate": 13,
+   "Group of settlements": 2,
+   "Cultural extent": 1
+  },
+  "500": {
+   "Political estimate": 20,
+   "Group of settlements": 2,
+   "Cultural extent": 1
+  },
+  "650": {
+   "Political estimate": 15,
+   "Group of settlements": 2,
+   "Cultural extent": 2
+  },
+  "750": {
+   "Political estimate": 23,
+   "Group of settlements": 2,
+   "Cultural extent": 2
+  },
+  "900": {
+   "Political estimate": 22,
+   "Group of settlements": 2,
+   "Cultural extent": 1
+  },
+  "1000": {
+   "Political estimate": 31,
+   "Group of settlements": 2,
+   "Cultural extent": 1
+  },
+  "1100": {
+   "Political estimate": 31,
+   "Group of settlements": 1,
+   "Cultural extent": 1
+  },
+  "1200": {
+   "Political estimate": 29,
+   "Group of settlements": 1,
+   "Cultural extent": 1
+  },
+  "1220": {
+   "Political estimate": 34,
+   "Group of settlements": 1,
+   "Cultural extent": 1
+  },
+  "1250": {
+   "Political estimate": 32,
+   "Group of settlements": 1
+  },
+  "1280": {
+   "Political estimate": 26,
+   "Group of settlements": 1
+  },
+  "1350": {
+   "Political estimate": 33,
+   "Group of settlements": 1
+  },
+  "1400": {
+   "Political estimate": 35,
+   "Group of settlements": 1
+  },
+  "1450": {
+   "Political estimate": 31,
+   "Group of settlements": 1
+  },
+  "1500": {
+   "Political estimate": 30,
+   "Group of settlements": 1
+  },
+  "1550": {
+   "Political estimate": 29
+  },
+  "1600": {
+   "Political estimate": 25
+  },
+  "1650": {
+   "Political estimate": 24
+  },
+  "1700": {
+   "Political estimate": 20
+  },
+  "1750": {
+   "Political estimate": 21
+  },
+  "1800": {
+   "Political estimate": 14
+  }
+ },
+ "byLabel": {
+  "Early Dynastic Period of Egypt": [
+   -3000
+  ],
+  "Sumerian City-States": [
+   -3000,
+   -2500
+  ],
+  "Elam": [
+   -3000,
+   -1500,
+   -1000
+  ],
+  "Indus Valley Civilization": [
+   -3000,
+   -2500
+  ],
+  "Old Kingdom of Egypt": [
+   -2500
+  ],
+  "New Kingdom of Egypt": [
+   -1500
+  ],
+  "Mitanni": [
+   -1500
+  ],
+  "Shang Dynasty": [
+   -1500
+  ],
+  "Babylonia": [
+   -1500,
+   -1000
+  ],
+  "Hittites": [
+   -1500
+  ],
+  "Mycenaean Greece": [
+   -1500
+  ],
+  "Assyria": [
+   -1500,
+   -1000
+  ],
+  "Minoan civilization": [
+   -1500
+  ],
+  "Zhou Dynasty": [
+   -1000
+  ],
+  "Twenty-first Dynasty of Egypt": [
+   -1000
+  ],
+  "Kingdom of Kush": [
+   -1000,
+   -500,
+   -300,
+   -200,
+   1,
+   300
+  ],
+  "Achaemenid Empire": [
+   -500
+  ],
+  "Chu": [
+   -500,
+   -300
+  ],
+  "Greek City-States": [
+   -500,
+   -300,
+   -200,
+   1
+  ],
+  "Carthage": [
+   -500,
+   -300,
+   -200
+  ],
+  "Qin": [
+   -500,
+   -300
+  ],
+  "Magadha - Haryanka Dynasty": [
+   -500
+  ],
+  "Olmec Civilization": [
+   -500
+  ],
+  "Eastern Zhou": [
+   -500,
+   -300
+  ],
+  "Zapotec Civilization": [
+   -500,
+   -300,
+   -200,
+   1,
+   300,
+   500,
+   650,
+   750
+  ],
+  "Janapada of Kosala": [
+   -500
+  ],
+  "Janapada of Avanti": [
+   -500
+  ],
+  "Roman Republic": [
+   -500,
+   -300,
+   -200
+  ],
+  "Seleucid Empire": [
+   -300,
+   -200
+  ],
+  "Maurya Empire": [
+   -300,
+   -200
+  ],
+  "Kingdom of Armenia": [
+   -300,
+   1,
+   300
+  ],
+  "Han Dynasty": [
+   -200,
+   1
+  ],
+  "Satavahana Dynasty": [
+   -200,
+   1
+  ],
+  "Parthian Empire": [
+   -200,
+   1
+  ],
+  "Mayan City-States": [
+   -200,
+   1,
+   300,
+   500,
+   650,
+   750
+  ],
+  "Anurādhapura": [
+   -200,
+   1,
+   300,
+   500,
+   650,
+   750,
+   900,
+   1000
+  ],
+  "Roman Empire": [
+   1,
+   300
+  ],
+  "Himyarite Kingdom": [
+   1,
+   300,
+   500
+  ],
+  "Goguryeo": [
+   1,
+   300,
+   500,
+   650
+  ],
+  "Kingdom of Axum": [
+   1,
+   300,
+   500,
+   650,
+   750,
+   900
+  ],
+  "Teotihuacan": [
+   1,
+   300,
+   500,
+   650
+  ],
+  "Sasanian Empire": [
+   300,
+   500
+  ],
+  "Vakataka Kingdom": [
+   300,
+   500
+  ],
+  "Lakhmid Kingdom": [
+   300,
+   500
+  ],
+  "Funan": [
+   300,
+   500
+  ],
+  "Pyu City-States": [
+   300,
+   500,
+   650,
+   750,
+   900,
+   1000
+  ],
+  "Chámpa": [
+   300,
+   500,
+   650,
+   750,
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400,
+   1450,
+   1500,
+   1550,
+   1600,
+   1650
+  ],
+  "Rouran Khaganate": [
+   500
+  ],
+  "Southern Qi": [
+   500
+  ],
+  "Eastern Roman Empire": [
+   500
+  ],
+  "Northern Wei": [
+   500
+  ],
+  "Gupta Empire": [
+   500
+  ],
+  "Visigothic Kingdom": [
+   500,
+   650
+  ],
+  "Ostrogothic Kingdom": [
+   500
+  ],
+  "Alodia": [
+   500,
+   650,
+   750,
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400,
+   1450,
+   1500
+  ],
+  "Makuria": [
+   500,
+   650,
+   750,
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1350,
+   1400
+  ],
+  "Kingdom of the Franks": [
+   500,
+   650,
+   750
+  ],
+  "Tang Dynasty": [
+   650,
+   750,
+   900
+  ],
+  "Rashidun Caliphate": [
+   650
+  ],
+  "Tibetan Empire": [
+   650,
+   750
+  ],
+  "Byzantine Empire": [
+   650,
+   750,
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1280,
+   1350,
+   1400,
+   1450
+  ],
+  "Chalukya Dynasty": [
+   650,
+   750
+  ],
+  "Kingdom of the Lombards": [
+   650,
+   750
+  ],
+  "Classic Veracruz Culture": [
+   650,
+   750,
+   900,
+   1000,
+   1100,
+   1200,
+   1220
+  ],
+  "Umayyad Caliphate": [
+   750
+  ],
+  "Uyghur Khaganate": [
+   750
+  ],
+  "Abbasid Caliphate": [
+   750,
+   900,
+   1220,
+   1250
+  ],
+  "Srivijaya": [
+   750,
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280
+  ],
+  "Balhae": [
+   750,
+   900
+  ],
+  "Nara Japan": [
+   750
+  ],
+  "First Bulgarian Empire": [
+   750,
+   900,
+   1000
+  ],
+  "Water Chenla": [
+   750
+  ],
+  "Land Chenla": [
+   750
+  ],
+  "Pala Empire": [
+   750,
+   900,
+   1000,
+   1100
+  ],
+  "Sunda Kingdom": [
+   750,
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400,
+   1450,
+   1500,
+   1550
+  ],
+  "Republic of Venice": [
+   750,
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400,
+   1450,
+   1500,
+   1550,
+   1600,
+   1650,
+   1700,
+   1750
+  ],
+  "Samanid Empire": [
+   900
+  ],
+  "Kievan Rus'": [
+   900,
+   1000,
+   1100,
+   1200,
+   1220
+  ],
+  "Old Kingdom of Norway": [
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400
+  ],
+  "Khmer Empire": [
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400
+  ],
+  "Heian Japan": [
+   900,
+   1000,
+   1100
+  ],
+  "Ghana Empire": [
+   900,
+   1000,
+   1100,
+   1200
+  ],
+  "Later Mayan City-States": [
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400,
+   1450,
+   1500
+  ],
+  "Chola Empire": [
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1250
+  ],
+  "Pagan Kingdom": [
+   900,
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280
+  ],
+  "Northern Song": [
+   1000,
+   1100
+  ],
+  "Liao Dynasty": [
+   1000,
+   1100
+  ],
+  "Ghaznavid Empire": [
+   1000,
+   1100
+  ],
+  "Fatimid Caliphate": [
+   1000,
+   1100
+  ],
+  "Holy Roman Empire": [
+   1000,
+   1100,
+   1200,
+   1220,
+   1250
+  ],
+  "Caliphate of Córdoba": [
+   1000
+  ],
+  "Kingdom of Poland": [
+   1000,
+   1100,
+   1350,
+   1400
+  ],
+  "Kingdom of Hungary": [
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400,
+   1500
+  ],
+  "Kingdom of England": [
+   1000,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400,
+   1450,
+   1500,
+   1550,
+   1600,
+   1650,
+   1700
+  ],
+  "Kingdom of Sweden": [
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400,
+   1550,
+   1600,
+   1750,
+   1800
+  ],
+  "Goryeo": [
+   1000,
+   1100,
+   1200,
+   1220,
+   1250
+  ],
+  "Western Xia": [
+   1000,
+   1100,
+   1200,
+   1220
+  ],
+  "Kingdom of France": [
+   1000,
+   1100,
+   1200,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400,
+   1450,
+   1500,
+   1550,
+   1600,
+   1650,
+   1700,
+   1750
+  ],
+  "Chimor": [
+   1000,
+   1100
+  ],
+  "Sena Dynasty": [
+   1100,
+   1200,
+   1220
+  ],
+  "Sultanate of Rum": [
+   1100,
+   1200,
+   1220,
+   1250
+  ],
+  "Empire of Kanem": [
+   1100,
+   1200,
+   1220,
+   1250,
+   1280,
+   1350
+  ],
+  "Kingdom of Jerusalem": [
+   1100,
+   1200,
+   1220,
+   1250,
+   1280
+  ],
+  "Great Jin": [
+   1200,
+   1220
+  ],
+  "Southern Song": [
+   1200,
+   1220,
+   1250
+  ],
+  "Almohad Caliphate": [
+   1200,
+   1220,
+   1250
+  ],
+  "Novgorod Republic": [
+   1200,
+   1220,
+   1350,
+   1400,
+   1450
+  ],
+  "Kamakura Shogunate": [
+   1200,
+   1220,
+   1250,
+   1280
+  ],
+  "Chimu Empire": [
+   1200,
+   1220,
+   1250,
+   1280,
+   1350,
+   1400,
+   1450
+  ],
+  "Mongol Empire": [
+   1220,
+   1250,
+   1280
+  ],
+  "Khwarezmid Empire": [
+   1220
+  ],
+  "Grand Duchy of Lithuania": [
+   1220,
+   1250,
+   1280,
+   1350,
+   1400
+  ],
+  "Pandya Empire": [
+   1220,
+   1250,
+   1280
+  ],
+  "Mamluk Sultanate": [
+   1250,
+   1280,
+   1350,
+   1400,
+   1450,
+   1500
+  ],
+  "Mali Empire": [
+   1250,
+   1280,
+   1350,
+   1400,
+   1450,
+   1500,
+   1550,
+   1600
+  ],
+  "Crown of Castile": [
+   1250,
+   1280,
+   1350,
+   1400,
+   1450,
+   1500
+  ],
+  "Sukhothai Kingdom": [
+   1250,
+   1280,
+   1350,
+   1400
+  ],
+  "Hafsid Dynasty": [
+   1250,
+   1280,
+   1350,
+   1400,
+   1450,
+   1500,
+   1550
+  ],
+  "Ethiopian Empire": [
+   1280,
+   1350,
+   1400,
+   1450,
+   1500,
+   1550,
+   1600,
+   1650,
+   1700,
+   1750,
+   1800
+  ],
+  "Yuan Dynasty": [
+   1350
+  ],
+  "Golden Horde": [
+   1350,
+   1400,
+   1450,
+   1500
+  ],
+  "Chagatai Khanate": [
+   1350,
+   1400,
+   1450
+  ],
+  "Majapahit": [
+   1350,
+   1400,
+   1450,
+   1500
+  ],
+  "Ashikaga Shogunate": [
+   1350,
+   1400,
+   1450,
+   1500,
+   1550
+  ],
+  "Grand Principality of Moscow": [
+   1350,
+   1400,
+   1450,
+   1500
+  ],
+  "Ottoman Empire": [
+   1350,
+   1400,
+   1450,
+   1500,
+   1550,
+   1600,
+   1650,
+   1700,
+   1750,
+   1800
+  ],
+  "Vijayanagara Empire": [
+   1350,
+   1400,
+   1450,
+   1500,
+   1550
+  ],
+  "Jaffna kingdom": [
+   1350,
+   1400,
+   1450,
+   1500,
+   1550
+  ],
+  "Sultanate of Bengal": [
+   1350,
+   1400,
+   1450,
+   1500
+  ],
+  "Ming Dynasty": [
+   1400,
+   1450,
+   1500,
+   1550,
+   1600
+  ],
+  "Timurid Empire": [
+   1400,
+   1450,
+   1500
+  ],
+  "Ayutthaya Kingdom": [
+   1400,
+   1450,
+   1500,
+   1550,
+   1600,
+   1650,
+   1700,
+   1750
+  ],
+  "Joseon": [
+   1400,
+   1450,
+   1500,
+   1550,
+   1600,
+   1650,
+   1700,
+   1750,
+   1800
+  ],
+  "Inca Empire": [
+   1450,
+   1500,
+   1550
+  ],
+  "Kingdom of Kongo": [
+   1450,
+   1500,
+   1550,
+   1600,
+   1650
+  ],
+  "Aztec Triple Alliance": [
+   1450,
+   1500
+  ],
+  "Sultanate of Malacca": [
+   1450,
+   1500
+  ],
+  "Kazakh Khanate": [
+   1500,
+   1550,
+   1600,
+   1650,
+   1700,
+   1750,
+   1800
+  ],
+  "Songhai Empire": [
+   1500,
+   1550,
+   1600
+  ],
+  "Tsardom of Russia": [
+   1550,
+   1600,
+   1650,
+   1700
+  ],
+  "Safavid Dynasty": [
+   1550,
+   1600,
+   1650,
+   1700
+  ],
+  "Kingdom of Spain": [
+   1550,
+   1650,
+   1700,
+   1750,
+   1800
+  ],
+  "Funj Sultanate": [
+   1550,
+   1600,
+   1650,
+   1700,
+   1750,
+   1800
+  ],
+  "Mughal Empire": [
+   1550,
+   1600,
+   1650,
+   1700,
+   1750,
+   1800
+  ],
+  "Toungoo Dynasty": [
+   1550,
+   1600,
+   1650,
+   1700,
+   1750
+  ],
+  "Khanate of Khiva": [
+   1550,
+   1600,
+   1650,
+   1700,
+   1750,
+   1800
+  ],
+  "Sultanate of Perak": [
+   1550,
+   1600,
+   1650,
+   1700,
+   1750,
+   1800
+  ],
+  "Sultanate of Gowa": [
+   1550,
+   1600,
+   1650
+  ],
+  "Polish-Lithuanian Commonwealth": [
+   1600,
+   1650,
+   1700,
+   1750
+  ],
+  "Saadi Sultanate": [
+   1600,
+   1650
+  ],
+  "Tokugawa Shogunate": [
+   1600,
+   1650,
+   1700,
+   1750,
+   1800
+  ],
+  "Qing Dynasty": [
+   1650,
+   1700,
+   1750,
+   1800
+  ],
+  "Dzungar Khanate": [
+   1650,
+   1700,
+   1750
+  ],
+  "Kingdom of Great Britain": [
+   1750,
+   1800
+  ],
+  "Maratha Empire": [
+   1750,
+   1800
+  ],
+  "Nawabs of Bengal": [
+   1750
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+firefox 162.0
+2026-12-12T05:30:06.758Z pw:browser [pid=20166][err] [20230] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-12T05:30:06.764Z pw:browser [pid=20166][err] [20235] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-12T05:30:06.967Z pw:browser [pid=20166][err] [20237] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-12T05:30:06.971Z pw:browser [pid=20166][err] [20240] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-12T05:30:07.082Z pw:browser [pid=20166][err] [20258] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-12T05:30:07.089Z pw:browser [pid=20166][err] [20261] Sandbox: writing /proc/self/uid_map: EROFS
+2026-12-12T05:30:07.453Z pw:browser [pid=20166][err] [20263] Sandbox: writing /proc/self/uid_map: EROFS
+browser.newPage: Target crashed 

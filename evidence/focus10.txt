@@ -1,0 +1,4 @@
+chromium 156.0.8078.79
+1440 early maps, taps, keyboard, search, layer, slider and history passed
+820 early maps, taps, keyboard, search, layer, slider and history passed
+390 early maps, taps, keyboard, search, layer, slider and history passed

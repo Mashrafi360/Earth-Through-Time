@@ -1,0 +1,16 @@
+src/library/profiles.json 30 38
+profile events 69 87
+src/studies/metrics.json 49 51
+values 448203 503306
+public/visual/index.json 259 542
+src/discover/stops.json 40 84
+projects 16 22
+public/library/cities.json 79 281
+city observations 355 557
+research/pairs.json 9 16
+src/library/maps.json 7 10
+src/studies/events.json 64 82
+research/discovery.json 3 3
+records 40 84
+journeys 10 22
+stories 8 15

@@ -1,0 +1,40 @@
+
+> earth-through-time@0.0.0 build
+> tsc -b && vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2281 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                  0.77 kB │ gzip:   0.46 kB
+dist/assets/source-sans-3-latin-600-normal-DeckBYAU.woff2       15.66 kB
+dist/assets/source-sans-3-latin-400-normal-DQi5PRDE.woff2       15.69 kB
+dist/assets/source-sans-3-latin-400-normal-RR2C27NP.woff        19.99 kB
+dist/assets/source-sans-3-latin-600-normal-Ck0n4g8U.woff        19.99 kB
+dist/assets/libre-baskerville-latin-400-normal-C42RasBZ.woff2   20.10 kB
+dist/assets/libre-baskerville-latin-400-italic-Dx5Rrf3o.woff2   21.56 kB
+dist/assets/libre-baskerville-latin-400-normal-BTm3cn9P.woff    24.30 kB
+dist/assets/libre-baskerville-latin-400-italic-DvfstiAl.woff    26.38 kB
+dist/assets/Chart-SOM40TRn.css                                   4.02 kB │ gzip:   1.42 kB
+dist/assets/Discover-DGLyFF2Z.css                                6.24 kB │ gzip:   2.12 kB
+dist/assets/Room-BfHQHX6z.css                                    6.68 kB │ gzip:   2.21 kB
+dist/assets/compare-6OVfNrAN.css                                 8.90 kB │ gzip:   2.88 kB
+dist/assets/index-pon_2yHW.css                                  31.74 kB │ gzip:   8.23 kB
+dist/assets/evidence-Bvk0NdJ3.js                                 0.16 kB │ gzip:   0.15 kB
+dist/assets/catalog-BGdabR09.js                                  0.38 kB │ gzip:   0.29 kB
+dist/assets/history-B6s2n47A.js                                  0.48 kB │ gzip:   0.30 kB
+dist/assets/Chart-GNSV_lb4.js                                    3.48 kB │ gzip:   1.68 kB
+dist/assets/data-BRpe9bps.js                                     8.32 kB │ gzip:   4.27 kB
+dist/assets/Room-BaRNousQ.js                                     9.47 kB │ gzip:   3.57 kB
+dist/assets/Layer-BSOnB1kp.js                                   13.13 kB │ gzip:   5.62 kB
+dist/assets/Compare-7LGUy8ut.js                                 22.43 kB │ gzip:   8.57 kB
+dist/assets/Topics-J3xxia9Y.js                                  34.28 kB │ gzip:   7.61 kB
+dist/assets/notes-CZIP3Tio.js                                   47.96 kB │ gzip:  13.88 kB
+dist/assets/compare-Bu6XDtHX.js                                 50.74 kB │ gzip:  15.84 kB
+dist/assets/Discover-UI7weoES.js                                63.84 kB │ gzip:  21.82 kB
+dist/assets/model-QtYEa6y8.js                                   87.58 kB │ gzip:   8.76 kB
+dist/assets/Study-Cc_PpiY5.js                                  441.22 kB │ gzip: 182.58 kB
+dist/assets/index-hGBye2ZQ.js                                  461.23 kB │ gzip: 127.94 kB
+
+✓ built in 2.46s
