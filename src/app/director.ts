@@ -1,0 +1,200 @@
+import { useSyncExternalStore } from 'react'
+import { Planet } from '../planet/engine'
+import { Sheet, type Globe } from '../planet/flat'
+import { Overlay, empty } from '../planet/overlay'
+import type { Geometry, Place } from '../planet/geometry'
+import { geometry } from '../planet/geometry'
+import type { View } from '../planet/camera'
+import { ageOf } from '../time/ages'
+import { nameOf } from '../data/names'
+import type { Territory } from '../data/political'
+import { read, stops, yearOf } from './route'
+import { MODERN } from '../dates'
+
+// One planet serves every page. Scenes direct it from here.
+export type State = {
+  year: number
+  geometry?: Geometry
+  loading: boolean
+  failed?: number
+  ready: boolean
+  sheet: boolean
+  broken: boolean
+  // The ground fills the frame, so controls need solid paper behind them.
+  close: boolean
+  flat: boolean
+}
+export const still = matchMedia('(prefers-reduced-motion: reduce)')
+const opening = () => yearOf(read().parts[0]) ?? stops[0]
+let state: State = {
+  year: opening(),
+  loading: true,
+  ready: false,
+  sheet: false,
+  broken: false,
+  close: false,
+  flat: false,
+}
+const listeners = new Set<() => void>()
+function set(change: Partial<State>) {
+  state = { ...state, ...change }
+  listeners.forEach((f) => f())
+}
+const subscribe = (f: () => void) => {
+  listeners.add(f)
+  return () => void listeners.delete(f)
+}
+export const useDirector = () => useSyncExternalStore(subscribe, () => state)
+export const current = () => state
+export let planet: Globe | undefined
+export let overlay: Overlay | undefined
+export type Pick = { place?: Place; pin?: string }
+export const label = (p: Place, year: number) =>
+  nameOf(p as unknown as Territory, year)
+
+export function mount(
+  canvas: HTMLCanvasElement,
+  page: HTMLCanvasElement,
+  letters: HTMLCanvasElement,
+) {
+  const options = {
+    reduced: still.matches,
+    onError: () => set({ broken: true }),
+  }
+  try {
+    planet = new Planet(canvas, page, options, state.year)
+  } catch {
+    planet = new Sheet(canvas, page, options, state.year)
+    set({ sheet: true })
+  }
+  const globe = planet
+  overlay = new Overlay(letters, globe as Planet)
+  overlay.name = label
+  dress(state.year)
+  const watch = globe.on(() => {
+    if (globe.ready && !state.ready) {
+      set({ ready: true })
+      globe.fade(
+        Number(
+          getComputedStyle(document.documentElement).getPropertyValue(
+            '--veil',
+          ) || 1,
+        ),
+      )
+    }
+    const close = globe.view.zoom > 1.12,
+      flat = globe.view.flat > 0.25
+    if (close !== state.close || flat !== state.flat) set({ close, flat })
+  })
+  void go(state.year)
+  return () => {
+    watch()
+    overlay?.destroy()
+    planet?.destroy()
+    planet = overlay = undefined
+  }
+}
+// Put the page in the colours and letterforms of the age.
+export function dress(year: number) {
+  const a = ageOf(year),
+    root = document.documentElement
+  root.dataset.age = a.id
+  for (const k of [
+    'ground',
+    'deep',
+    'ink',
+    'soft',
+    'plate',
+    'pen',
+    'dim',
+    'accent',
+    'on',
+    'land',
+    'line',
+    'sea',
+  ] as const)
+    root.style.setProperty('--' + k, a[k])
+  const [w, f, v] = a.type
+  root.style.setProperty('--wght', String(w))
+  root.style.setProperty('--flar', String(f))
+  root.style.setProperty('--volm', String(v))
+  document
+    .querySelector('meta[name=theme-color]')
+    ?.setAttribute('content', a.ground)
+}
+let ticket = 0
+export async function go(year: number, origin?: { x: number; y: number }) {
+  const mine = ++ticket
+  set({ year, loading: true, failed: undefined })
+  try {
+    const g = await geometry(year)
+    if (mine !== ticket) return false
+    if (planet) await planet.show(year, origin)
+    if (mine !== ticket) return false
+    dress(year)
+    set({ geometry: g, loading: false })
+    // Have the neighbours ready, so scrubbing and playback never wait.
+    const i = stops.indexOf(year)
+    for (const n of [i + 1, i - 1])
+      if (stops[n] !== undefined) void geometry(stops[n]).catch(() => {})
+    return true
+  } catch {
+    if (mine === ticket) set({ loading: false, failed: year })
+    return false
+  }
+}
+export const nearest = (year: number) =>
+  year === MODERN
+    ? MODERN
+    : stops.reduce((a, b) =>
+        b !== MODERN && Math.abs(b - year) < Math.abs(a - year) ? b : a,
+      )
+
+// Show or hide the planet and its lettering. The page keeps its colours.
+export function veil(amount: number) {
+  document.documentElement.style.setProperty('--veil', String(1 - amount))
+  planet?.fade(1 - amount)
+}
+let base: Partial<View> = {}
+// Where a scene rests the planet. Pages call this once when they open.
+export function pose(view: Partial<View>, time?: number) {
+  base = view
+  return planet?.fly(view, time) ?? Promise.resolve()
+}
+export const rest = () => base
+export function clear() {
+  overlay?.set({ ...empty })
+  planet?.paint()
+  planet?.select()
+  planet?.hover()
+  planet?.rotate(0)
+  planet?.divide(-1)
+  veil(0)
+}
+// Frame a territory inside a share of the stage.
+export function frame(
+  p: Place,
+  extra: Partial<View> = {},
+  cap = 7,
+): Partial<View> {
+  const [w, s, e, n] = p.bounds,
+    wide = e - w > 180,
+    span = Math.max(
+      4,
+      Math.max(
+        (wide ? 90 : e - w) * Math.cos((p.center[1] * Math.PI) / 180),
+        n - s,
+      ),
+    ),
+    lon = wide ? p.center[0] : (w + e) / 2,
+    zoom = Math.min(cap, Math.max(1, 62 / span))
+  return {
+    lon,
+    lat: Math.max(-70, Math.min(70, (s + n) / 2)),
+    zoom,
+    tilt: lean(zoom),
+    ...extra,
+  }
+}
+export const lean = (zoom: number) =>
+  Math.max(0, Math.min(34, (Math.log2(zoom) - 0.7) * 17))

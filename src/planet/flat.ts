@@ -1,0 +1,274 @@
+import { rgb, css } from './color'
+import { ageOf, type Age } from '../time/ages'
+import tints from './tints.json'
+import { geometry, hit, type Geometry, type Place } from './geometry'
+import {
+  clamp,
+  equal,
+  flight,
+  HEIGHT,
+  WIDTH,
+  type Stage,
+  type View,
+} from './camera'
+import type { Frame, Ink, Options, Planet } from './engine'
+
+// A plain equal-area map for browsers without WebGL 2. Same data, same colours.
+export class Sheet {
+  view: View = {
+    lon: 0,
+    lat: 10,
+    zoom: 1,
+    tilt: 0,
+    flat: 1,
+    x: 0,
+    y: 0,
+    fit: 1,
+  }
+  stage: Stage = { w: 1, h: 1 }
+  busy = false
+  ready = false
+  sides: { year: number; age: Age; geometry?: Geometry }[]
+  private canvas: HTMLCanvasElement
+  private page: HTMLCanvasElement
+  private options: Options
+  private frame = 0
+  private listeners = new Set<(f: Frame) => void>()
+  private request = 0
+  private split = -1
+  private chosen?: number
+  private hovered?: number
+  private ink?: Ink
+  private trip?: {
+    from: number
+    time: number
+    at: (t: number) => View
+    done: () => void
+  }
+  constructor(
+    canvas: HTMLCanvasElement,
+    page: HTMLCanvasElement,
+    options: Options,
+    year: number,
+  ) {
+    this.canvas = canvas
+    this.page = page
+    this.options = options
+    this.sides = [
+      { year, age: ageOf(year) },
+      { year, age: ageOf(year) },
+    ]
+  }
+  get side() {
+    return this.split >= 0 ? this.sides[1] : this.sides[0]
+  }
+  private scale() {
+    return (
+      Math.min((this.stage.w * 0.94) / WIDTH, (this.stage.h * 0.8) / HEIGHT) *
+      this.view.fit *
+      this.view.zoom
+    )
+  }
+  private project = (lon: number, lat: number) => {
+    const s = this.scale(),
+      [x, y] = equal(lon, lat),
+      [cx, cy] = equal(this.view.lon, this.view.lat)
+    return {
+      x: this.stage.w * (0.5 + this.view.x) + (x - cx) * s,
+      y: this.stage.h * (0.5 + this.view.y) - (y - cy) * s,
+      z: 1,
+      front: true,
+    }
+  }
+  locate(px: number, py: number): [number, number] | undefined {
+    // Invert numerically. The projection is monotonic along both axes.
+    let lat = 0
+    for (let step = 45; step > 0.01; step /= 2)
+      lat += this.project(0, lat).y > py ? step : -step
+    const a = this.project(0, lat).x,
+      b = this.project(1, lat).x,
+      lon = (px - a) / (b - a)
+    return Math.abs(lon) <= 180 && Math.abs(lat) < 89.9 ? [lon, lat] : undefined
+  }
+  pick(x: number, y: number): Place | undefined {
+    const at = this.locate(x, y),
+      s = this.split >= 0 && x < this.split ? this.sides[0] : this.side
+    return at && s.geometry && hit(s.geometry, ...at)
+  }
+  resize(w: number, h: number) {
+    this.stage = { w, h }
+    this.wake()
+  }
+  on(f: (f: Frame) => void) {
+    this.listeners.add(f)
+    this.wake()
+    return () => void this.listeners.delete(f)
+  }
+  async show(year: number) {
+    const ticket = ++this.request,
+      g = await geometry(year)
+    if (ticket !== this.request) return false
+    this.sides[0] = { year, age: ageOf(year), geometry: g }
+    this.ready = true
+    this.wake()
+    return true
+  }
+  async compare(a: number, b: number) {
+    const ticket = ++this.request,
+      [A, B] = await Promise.all([geometry(a), geometry(b)])
+    if (ticket !== this.request) return false
+    this.sides = [
+      { year: a, age: ageOf(a), geometry: A },
+      { year: b, age: ageOf(b), geometry: B },
+    ]
+    if (this.split < 0) this.split = this.stage.w / 2
+    this.ready = true
+    this.wake()
+    return true
+  }
+  divide(x: number) {
+    if (x < 0 && this.split >= 0) this.sides[0] = this.sides[1]
+    this.split = x
+    this.wake()
+  }
+  select(code?: number) {
+    this.chosen = code
+    this.wake()
+  }
+  hover(code?: number) {
+    if (this.hovered === code) return
+    this.hovered = code
+    this.wake()
+  }
+  paint(ink?: Ink) {
+    this.ink = ink
+    this.wake()
+  }
+  rotate() {}
+  fade() {}
+  fly(to: Partial<View>, time?: number) {
+    const f = flight(this.view, { ...to, flat: 1, tilt: 0 })
+    this.trip?.done()
+    return new Promise<void>((done) => {
+      if (this.options.reduced || time === 0) {
+        this.view = f.at(1)
+        done()
+      } else this.trip = { from: 0, time: time ?? f.time, at: f.at, done }
+      this.wake()
+    })
+  }
+  move(change: Partial<View>) {
+    this.trip?.done()
+    this.trip = undefined
+    const v = { ...this.view, ...change, flat: 1, tilt: 0 }
+    this.view = {
+      ...v,
+      lon: clamp(v.lon, -180, 180),
+      lat: clamp(v.lat, -80, 85),
+    }
+    this.wake()
+  }
+  wake() {
+    this.frame ||= requestAnimationFrame(this.tick)
+  }
+  destroy() {
+    cancelAnimationFrame(this.frame)
+    this.listeners.clear()
+  }
+  private tick = (now: number) => {
+    this.frame = 0
+    if (this.trip) {
+      this.trip.from ||= now
+      const t = clamp((now - this.trip.from) / this.trip.time, 0, 1)
+      this.view = this.trip.at(t)
+      if (t === 1) {
+        const { done } = this.trip
+        this.trip = undefined
+        done()
+      } else this.wake()
+    }
+    this.busy = !!this.trip
+    this.draw()
+    const frame: Frame = {
+      view: this.view,
+      stage: this.stage,
+      side: this.side,
+      project: this.project,
+      moving: this.busy,
+    }
+    this.listeners.forEach((f) => f(frame))
+  }
+  private draw() {
+    const { w, h } = this.stage,
+      r = Math.min(devicePixelRatio || 1, 2)
+    for (const c of [this.canvas, this.page])
+      if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) {
+        c.width = Math.round(w * r)
+        c.height = Math.round(h * r)
+      }
+    const back = this.page.getContext('2d')!,
+      ctx = this.canvas.getContext('2d')!
+    back.setTransform(r, 0, 0, r, 0, 0)
+    ctx.setTransform(r, 0, 0, r, 0, 0)
+    ctx.clearRect(0, 0, w, h)
+    const parts =
+      this.split >= 0
+        ? [
+            { s: this.sides[0], x: 0, w: this.split },
+            { s: this.sides[1], x: this.split, w: w - this.split },
+          ]
+        : [{ s: this.sides[0], x: 0, w }]
+    for (const part of parts) {
+      const { age, geometry: g, year } = part.s
+      back.fillStyle = age.ground
+      back.fillRect(part.x, 0, part.w, h)
+      ctx.save()
+      ctx.beginPath()
+      ctx.rect(part.x, 0, part.w, h)
+      ctx.clip()
+      ctx.beginPath()
+      for (let i = -90; i <= 90; i += 3) {
+        const p = this.project(-180, i)
+        ctx.lineTo(p.x, p.y)
+      }
+      for (let i = 90; i >= -90; i -= 3) {
+        const p = this.project(180, i)
+        ctx.lineTo(p.x, p.y)
+      }
+      ctx.fillStyle = age.sea
+      ctx.fill()
+      const slots = (tints as Record<string, string>)[year] ?? ''
+      g?.places
+        .map((p, i) => ({ p, i }))
+        .sort((a, b) => b.p.area - a.p.area)
+        .forEach(({ p, i }) => {
+          ctx.beginPath()
+          for (const rings of p.rings)
+            for (let k = 0; k + 1 < rings.length; k++) {
+              for (let n = rings[k]; n < rings[k + 1]; n++) {
+                const q = this.project(g.points[n * 2], g.points[n * 2 + 1])
+                if (n === rings[k]) ctx.moveTo(q.x, q.y)
+                else ctx.lineTo(q.x, q.y)
+              }
+              ctx.closePath()
+            }
+          const c = this.ink
+            ? this.ink.get(p.gwcode)
+            : rgb(age.washes[Number(slots[i] ?? 0)])
+          ctx.globalAlpha =
+            this.chosen !== undefined && this.chosen !== p.gwcode ? 0.45 : 1
+          ctx.fillStyle = c ? css(c) : age.land
+          ctx.fill('evenodd')
+          ctx.strokeStyle =
+            p.gwcode === this.chosen || p.gwcode === this.hovered
+              ? age.mark
+              : age.line
+          ctx.lineWidth = p.gwcode === this.chosen ? 2.5 : 0.8
+          ctx.stroke()
+          ctx.globalAlpha = 1
+        })
+      ctx.restore()
+    }
+  }
+}
+export type Globe = Omit<Pick<Planet, keyof Sheet & keyof Planet>, 'sides'>

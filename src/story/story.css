@@ -1,0 +1,265 @@
+.lost {
+  position: relative;
+  z-index: 5;
+  padding: calc(var(--top) + 12vh) var(--gap);
+}
+.lost h1 {
+  font-size: clamp(48px, 9vw, 130px);
+}
+.lost p {
+  margin: 20px 0 28px;
+  font-size: 20px;
+}
+.story {
+  position: relative;
+  z-index: 5;
+}
+.story .title {
+  min-height: 100svh;
+  padding: calc(var(--top) + 20px) var(--gap) 6vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+/* Long words set the size, so no name is ever broken. */
+.story h1 {
+  font-size: clamp(44px, min(17vw, calc(84vw / var(--n) * 1.05), 27vh), 300px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  max-width: 9ch;
+  margin-left: -0.04em;
+}
+.story .title > div {
+  width: min(430px, 100%);
+}
+.story .kind {
+  font-weight: 560;
+  margin-bottom: 10px;
+}
+.story .overview {
+  font-size: clamp(19px, 1.65vw, 24px);
+  line-height: 1.36;
+}
+.telling {
+  width: min(46vw, 640px);
+  background: var(--card);
+  color: var(--pen);
+  --soft: var(--dim);
+  position: relative;
+  padding: 4vh 0;
+}
+.telling section {
+  min-height: 74vh;
+  padding: 9vh clamp(28px, 4vw, 64px) 6vh var(--gap);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.telling .year {
+  font-size: clamp(76px, 9.4vw, 148px);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  margin: 0 0 18px -0.03em;
+  white-space: nowrap;
+}
+.telling .year small {
+  font-size: 0.2em;
+  letter-spacing: 0;
+  margin-left: 0.4em;
+}
+.telling .year small:first-child {
+  margin: 0 0.5em 0 0.15em;
+  font-size: 20px;
+  font-weight: 480;
+}
+.telling h2 {
+  font-size: clamp(28px, 2.9vw, 44px);
+  line-height: 1.04;
+  margin-bottom: 14px;
+}
+.telling p:not(.year) {
+  font-size: clamp(17.5px, 1.35vw, 20px);
+  line-height: 1.52;
+  max-width: 36em;
+}
+.telling h3 {
+  font-size: 19px;
+  margin: 34px 0 10px;
+}
+.telling dl {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 6px 14px;
+  margin-top: 22px;
+  font-size: 16px;
+}
+.telling dt {
+  color: var(--dim);
+}
+.telling .outlines {
+  margin: 0 calc(-1 * clamp(28px, 4vw, 64px)) 0 -12px;
+  padding: 4px 12px 12px;
+}
+.globe {
+  position: fixed;
+  z-index: 4;
+  right: var(--gap);
+  bottom: 22px;
+  max-width: min(400px, 40vw);
+  padding: 10px 14px;
+  background: var(--card);
+  color: var(--pen);
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 3px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms,
+    visibility 300ms;
+}
+.globe.on {
+  opacity: 1;
+  visibility: visible;
+}
+.after {
+  position: relative;
+  z-index: 5;
+  background: var(--card);
+  padding: clamp(40px, 7vw, 96px) var(--gap);
+}
+.after > section {
+  margin-bottom: clamp(72px, 10vw, 150px);
+}
+.after h2 {
+  font-size: clamp(36px, 5vw, 76px);
+  margin-bottom: clamp(24px, 3vw, 44px);
+  max-width: 15ch;
+}
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 0 clamp(28px, 6vw, 100px);
+  align-items: start;
+}
+.ask > div > p,
+.ask .list {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+}
+.ask .fine {
+  font-size: 14px !important;
+  color: var(--soft);
+  margin-top: 14px;
+}
+.ask .list li {
+  padding: 14px 0;
+}
+.ask .list a {
+  display: inline;
+}
+.ask .list li > a {
+  display: block;
+  font-weight: 430;
+}
+.sources ul {
+  margin-top: 18px;
+  columns: 2;
+}
+.sources li {
+  padding: 5px 0;
+}
+.sources h2 {
+  font-size: clamp(28px, 3vw, 44px);
+}
+.sources > div > p {
+  font-size: 16px !important;
+  margin-bottom: 10px;
+}
+.peers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 34px 28px;
+  margin-bottom: 24px;
+}
+.peers a {
+  display: block;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.peers svg,
+.peers .none {
+  display: block;
+  width: 100%;
+  height: 130px;
+  fill: currentColor;
+  margin-bottom: 12px;
+}
+.peers .none {
+  border-bottom: 2px solid currentColor;
+}
+.peers a:hover svg {
+  fill: var(--accent);
+}
+.peers b {
+  display: block;
+  font-size: 17px;
+  font-weight: 680;
+}
+.peers a:hover b {
+  text-decoration: underline;
+}
+.peers small {
+  font-size: 14px;
+  color: var(--soft);
+}
+@media (max-width: 960px) {
+  .story .title {
+    justify-content: flex-start;
+    padding-bottom: 24px;
+  }
+  .story .title > div {
+    margin-top: auto;
+  }
+  .story h1 {
+    font-size: clamp(44px, min(calc(150vw / var(--n)), 21vw), 130px);
+    max-width: 100%;
+  }
+  /* The map stays put while cards of the story pass over it. */
+  .telling {
+    width: auto;
+    background: none;
+    padding: 0 14px 40vh;
+  }
+  .telling section {
+    min-height: 0;
+    margin: 62vh 0 0;
+    background: var(--card);
+    padding: 24px 20px 26px;
+    border-radius: 6px;
+  }
+  .telling section:first-child {
+    margin-top: 40vh;
+  }
+  .telling .year {
+    font-size: 76px;
+    margin-bottom: 12px;
+  }
+  .telling .outlines {
+    margin: 0 -20px;
+    padding: 4px 20px 10px;
+  }
+  .globe {
+    left: 14px;
+    right: 14px;
+    bottom: auto;
+    top: calc(var(--top) + 4px);
+    max-width: none;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .ask {
+    display: block;
+  }
+}

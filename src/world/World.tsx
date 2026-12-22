@@ -1,0 +1,453 @@
+import { useCallback, useEffect, useState } from 'react'
+import { Icon } from '../app/Icon'
+import {
+  clear,
+  current,
+  frame,
+  go,
+  label,
+  overlay,
+  planet,
+  pose,
+  still,
+  useDirector,
+} from '../app/director'
+import { at, note, stops, useRoute, yearOf } from '../app/route'
+import { zoomAt } from '../app/Stage'
+import { River } from '../time/River'
+import { ageOf } from '../time/ages'
+import { say, survey } from '../time/words'
+import { mapped, type Cities } from '../library/records'
+import { useRecord } from '../library/useRecord'
+import { MODERN } from '../dates'
+import type { Place } from '../planet/geometry'
+import type { View } from '../planet/camera'
+import { around } from './annals'
+import { collect, extras, type Extra } from './extras'
+import { Paints, Polity, Roster } from './Plate'
+
+const narrow = () => innerWidth <= 720
+// The planet sits right of the year on wide screens and under it on phones.
+export function home(open: boolean): Partial<View> {
+  const w = innerWidth,
+    h = innerHeight,
+    slim = narrow(),
+    // The band the planet may fill, between the numeral or menu and the river.
+    top = slim ? (open ? 56 : Math.min(190, h * 0.24)) : 66,
+    foot = slim ? (open ? h * 0.38 : h - 200) : h - 98,
+    side = slim ? w * 0.56 : w * 0.36,
+    r = Math.max(60, Math.min((foot - top) / 2, side)),
+    plate = Math.min(440, w * 0.34)
+  return {
+    x: slim ? 0 : open ? -plate / 2 / w : w > 1100 ? 0.125 : 0.1,
+    y: (top + foot) / 2 / h - 0.5,
+    fit: r / (0.41 * Math.min(w, h)),
+  }
+}
+// The unrolled map keeps clear of the menu and the river.
+export function unrolled(): Partial<View> {
+  const w = innerWidth,
+    h = innerHeight,
+    top = 76,
+    foot = h - (narrow() ? 200 : 186),
+    natural = Math.min((w * 0.94) / 2.056, h * 0.8)
+  return {
+    x: 0,
+    y: (top + foot) / 2 / h - 0.5,
+    fit: Math.min(1, (foot - top) / natural),
+  }
+}
+type Side = 'list' | 'paint' | undefined
+export type WorldEvents = {
+  pick?: (p?: Place, pin?: string) => void
+  touch?: () => void
+  jump?: (y: number) => void
+}
+export const bridge: WorldEvents = {}
+
+export function World() {
+  const route = useRoute(),
+    wanted = yearOf(route.parts[0]),
+    code = route.parts[1] ? Number(route.parts[1]) : undefined,
+    { year, geometry, loading, failed, sheet, ready, close } = useDirector(),
+    [intro, setIntro] = useState(wanted === undefined),
+    [playing, play] = useState(wanted === undefined && !still.matches),
+    [side, setSide] = useState<Side>(),
+    [menu, setMenu] = useState(false),
+    [flat, setFlat] = useState(false),
+    [on, setOn] = useState<Set<Extra>>(new Set(['cities'])),
+    { value: cities } = useRecord<Cities>('cities')
+  const fits = geometry?.year === year,
+    place = fits ? geometry.places.find((p) => p.gwcode === code) : undefined,
+    open = !!place || !!side
+
+  // Settle the scene once when it opens.
+  useEffect(() => {
+    clear()
+    document.title = 'Earth Through Time'
+    void pose({ lon: 42, lat: 24, zoom: 1, tilt: 0, flat: 0, ...home(false) })
+    return () => {
+      clear()
+    }
+  }, [])
+  useEffect(() => {
+    if (wanted !== undefined && wanted !== current().year) void go(wanted)
+  }, [wanted])
+  useEffect(() => {
+    if (!intro) document.title = say(year) + ' · Earth Through Time'
+  }, [year, intro])
+  const settle = useCallback((y: number, c?: number) => {
+    setIntro(false)
+    note(at(y, c))
+  }, [])
+  const travel = useCallback(
+    (y: number, x?: number, c?: number) => {
+      play(false)
+      planet?.rotate(0)
+      settle(y, c)
+      void go(y, x === undefined ? undefined : { x, y: innerHeight - 60 })
+    },
+    [settle],
+  )
+  // Turn slowly while history plays.
+  useEffect(() => {
+    planet?.rotate(playing && !open ? 3.4 : intro && !open ? 1.6 : 0)
+  }, [playing, intro, open, ready])
+  useEffect(() => {
+    if (!playing || loading || !ready) return
+    const i = stops.indexOf(year)
+    if (i === stops.length - 1) {
+      const t = setTimeout(() => {
+        if (intro) void go(stops[0])
+        else play(false)
+      }, 4200)
+      return () => clearTimeout(t)
+    }
+    const t = setTimeout(
+      () => {
+        void go(stops[i + 1])
+        if (!intro) note(at(stops[i + 1]))
+      },
+      ageOf(stops[i + 1]) === ageOf(year) ? 2100 : 2900,
+    )
+    return () => clearTimeout(t)
+  }, [playing, year, loading, ready, intro])
+  // Selection drives the camera.
+  useEffect(() => {
+    planet?.select(place?.gwcode)
+    if (place)
+      void pose({
+        ...frame(place, home(true), 5),
+        flat: flat ? 1 : 0,
+        ...(flat && { tilt: 0 }),
+      })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [place?.gwcode, year])
+  useEffect(() => {
+    if (!ready || place) return
+    void planet?.fly(flat && !open ? unrolled() : home(open), 900)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, place, ready])
+  useEffect(() => {
+    const size = () => planet?.move(flat && !open ? unrolled() : home(open))
+    addEventListener('resize', size)
+    return () => removeEventListener('resize', size)
+  }, [open, flat])
+  useEffect(() => {
+    let live = true
+    collect(on, year, cities)
+      .then((l) => live && overlay?.set(l))
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [on, year, cities, ready])
+  const choose = useCallback(
+    (p?: Place) => {
+      play(false)
+      setSide(undefined)
+      setMenu(false)
+      settle(current().year, p?.gwcode)
+    },
+    [settle],
+  )
+  useEffect(() => {
+    bridge.pick = (p, pin) => {
+      if (pin?.startsWith('city/'))
+        location.hash =
+          '#/compare?tab=places&place=' + pin.slice(5) + '&x=' + current().year
+      else choose(p)
+    }
+    bridge.touch = () => {
+      if (intro) {
+        play(false)
+        settle(current().year)
+      }
+    }
+    bridge.jump = (y) => travel(y)
+    return () => {
+      bridge.pick = bridge.touch = bridge.jump = undefined
+    }
+  }, [choose, intro, settle, travel])
+  const moments = around(year, narrow() ? 1 : 3),
+    info = survey(year),
+    age = ageOf(year),
+    options = extras.filter((x) => x.when(year))
+  return (
+    <main
+      id="main"
+      className={
+        'world' +
+        (close ? ' close' : '') +
+        (open ? ' open' : '') +
+        (intro ? ' intro' : '')
+      }
+      tabIndex={-1}
+    >
+      <div className="sill" aria-hidden="true" />
+      {intro ? (
+        <div className="lead">
+          <h1>Earth Through Time</h1>
+          <p>
+            Five thousand years of changing powers on one globe, painted in the
+            pigments each age had to hand.
+          </p>
+          <div className="acts">
+            <button
+              className="solid"
+              onClick={() => {
+                play(false)
+                settle(year)
+              }}
+            >
+              Start exploring
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="around">
+          <h1 className="hidden">The world, {say(year)}</h1>
+          {moments.length > 0 && (
+            <>
+              <h2>{year === MODERN ? 'Lately' : 'Around this time'}</h2>
+              <ul>
+                {moments.map((m) => (
+                  <li key={m.id}>
+                    <a href={'#/profile/' + m.entity}>
+                      <b>{m.title}</b>
+                      <span>
+                        {m.about ? 'about ' : ''}
+                        {say(m.year)}, {m.people}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
+      <p className="hidden" role="status">
+        {loading
+          ? 'Loading map'
+          : geometry &&
+            `${say(year)}, ${geometry.places.length} mapped areas, ${info.source}`}
+      </p>
+      <div className="survey">
+        <button
+          className="text"
+          disabled={!fits}
+          onClick={() => {
+            play(false)
+            choose()
+            setSide(side === 'list' ? undefined : 'list')
+          }}
+        >
+          {fits
+            ? geometry.places.length === 1
+              ? 'One polity mapped'
+              : geometry.places.length + ' mapped'
+            : 'Loading map'}
+        </button>
+        <button
+          className="text paint"
+          onClick={() => {
+            play(false)
+            choose()
+            setSide(side === 'paint' ? undefined : 'paint')
+          }}
+        >
+          <i className="swatches" aria-hidden="true">
+            {age.pigments.map((p) => (
+              <i key={p.name} style={{ background: p.hex }} />
+            ))}
+          </i>
+          <span>Painted in </span>
+          {age.name}
+        </button>
+        <a className="text" href={info.url}>
+          {info.source}
+        </a>
+      </div>
+      {!open && (
+        <div className="tools">
+          {menu && (
+            <div className="popover plate" role="group" aria-label="Map layers">
+              {options.length ? (
+                options.map((x) => (
+                  <label key={x.id}>
+                    <input
+                      type="checkbox"
+                      checked={on.has(x.id)}
+                      onChange={() =>
+                        setOn((s) => {
+                          const n = new Set(s)
+                          if (!n.delete(x.id)) n.add(x.id)
+                          return n
+                        })
+                      }
+                    />
+                    <span>
+                      {x.name}
+                      <small>{x.text}</small>
+                    </span>
+                  </label>
+                ))
+              ) : (
+                <p>No extra layers for this date.</p>
+              )}
+            </div>
+          )}
+          <button
+            className="square"
+            onClick={() => zoomAt(1.6)}
+            aria-label="Zoom in"
+          >
+            <Icon name="plus" />
+          </button>
+          <button
+            className="square"
+            onClick={() => zoomAt(1 / 1.6)}
+            aria-label="Zoom out"
+          >
+            <Icon name="minus" />
+          </button>
+          {!sheet && (
+            <button
+              className="square"
+              aria-label={flat ? 'Show as globe' : 'Unroll into a flat map'}
+              title={flat ? 'Show as globe' : 'Unroll into a flat map'}
+              onClick={() => {
+                const next = !flat
+                bridge.touch?.()
+                planet?.rotate(0)
+                setFlat(next)
+                void pose(
+                  next
+                    ? {
+                        flat: 1,
+                        zoom: 1,
+                        tilt: 0,
+                        lat: 8,
+                        lon: 11,
+                        ...unrolled(),
+                      }
+                    : { flat: 0, zoom: 1, tilt: 0, lat: 24, ...home(false) },
+                )
+              }}
+            >
+              <Icon name={flat ? 'globe' : 'sheet'} />
+            </button>
+          )}
+          <button
+            className="square"
+            aria-pressed={menu}
+            aria-expanded={menu}
+            onClick={() => setMenu(!menu)}
+            aria-label="Map layers"
+            title="Map layers"
+          >
+            <Icon name="layers" />
+          </button>
+        </div>
+      )}
+      <div className="river">
+        <div className="keys">
+          <button
+            className="square step"
+            onClick={() => travel(stops[Math.max(0, stops.indexOf(year) - 1)])}
+            disabled={year === stops[0]}
+            aria-label="Previous survey"
+          >
+            <Icon name="left" />
+          </button>
+          <button
+            className="square"
+            onClick={() => {
+              if (!playing && year === stops.at(-1)) void go(stops[0])
+              if (!playing) setSide(undefined)
+              if (!playing && !intro) note(at(year))
+              play(!playing)
+            }}
+            aria-label={playing ? 'Pause' : 'Play history'}
+          >
+            <Icon name={playing ? 'pause' : 'play'} />
+          </button>
+          <button
+            className="square step"
+            onClick={() =>
+              travel(stops[Math.min(stops.length - 1, stops.indexOf(year) + 1)])
+            }
+            disabled={year === stops.at(-1)}
+            aria-label="Next survey"
+          >
+            <Icon name="right" />
+          </button>
+        </div>
+        <River
+          year={year}
+          own={place && mapped(year, place.gwcode)?.id}
+          go={(y, x) => travel(y, x)}
+        />
+      </div>
+      {place && geometry && (
+        <Polity
+          key={place.gwcode}
+          place={place}
+          year={year}
+          geometry={geometry}
+          close={() => choose()}
+          go={(y, c) => travel(y, undefined, c)}
+        />
+      )}
+      {side === 'list' && fits && (
+        <Roster
+          geometry={geometry}
+          year={year}
+          close={() => setSide(undefined)}
+          pick={choose}
+        />
+      )}
+      {side === 'paint' && (
+        <Paints year={year} close={() => setSide(undefined)} />
+      )}
+      {failed !== undefined && (
+        <div className="alert plate" role="alert">
+          The map for {say(failed)} did not load.
+          <button className="text" onClick={() => void go(failed)}>
+            Try again
+          </button>
+        </div>
+      )}
+      {code !== undefined && fits && !place && (
+        <div className="alert plate" role="status">
+          That territory is not on this map.
+          <button className="text" onClick={() => choose()}>
+            Clear
+          </button>
+        </div>
+      )}
+    </main>
+  )
+}
+export { label }

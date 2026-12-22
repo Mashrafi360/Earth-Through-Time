@@ -1,0 +1,472 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import {
+  clear,
+  frame,
+  go,
+  label,
+  overlay,
+  planet,
+  pose,
+  useDirector,
+} from '../app/director'
+import { Foot } from '../app/Foot'
+import { Outline } from '../app/Outline'
+import { useShapes } from '../app/shapes'
+import { at, useRoute } from '../app/route'
+import {
+  entity,
+  profiles,
+  span,
+  type Profile,
+  type Summary,
+} from '../library/records'
+import { useRecord } from '../library/useRecord'
+import { MODERN } from '../dates'
+import { journeys } from '../discover/routes'
+import stopsData from '../discover/stops.json'
+import notes from '../studies/notes.json'
+import people from '../studies/people.json'
+import { digits, era, say, survey } from '../time/words'
+import { all } from '../world/annals'
+import { pictures, useWorks } from '../world/art'
+import { Outlines } from '../world/Plate'
+import { nearest } from '../app/director'
+import { Wall } from '../gallery/Wall'
+import { Lightbox } from '../gallery/Lightbox'
+import '../gallery/gallery.css'
+import sites from './sites.json'
+import './story.css'
+
+type Step = {
+  key: string
+  year?: number
+  about?: boolean
+  title: string
+  text: string
+  map: number
+  extra?: ReactNode
+}
+const site = (id: string) =>
+  (
+    sites as unknown as Record<
+      string,
+      { name: string; at: [number, number]; source: string }
+    >
+  )[id]
+const real = (y: number) => (y === MODERN || y === 0 ? 2022 : y)
+// The mapped date closest to a moment in the story.
+function chart(p: Summary, year: number) {
+  if (!p.maps.length) return nearest(year)
+  const y = p.maps.reduce((a, b) =>
+    Math.abs(real(b[0]) - year) < Math.abs(real(a[0]) - year) ? b : a,
+  )[0]
+  return y || MODERN
+}
+const codeAt = (p: Summary, y: number) =>
+  p.maps.find(([a]) => (a || MODERN) === y)?.[1]
+
+export default function Story() {
+  const id = useRoute().parts[0],
+    p = entity(id ?? '')
+  if (!p)
+    return (
+      <main id="main" tabIndex={-1} className="lost">
+        <h1>No such story</h1>
+        <p>This atlas has no page under that name.</p>
+        <a className="solid" href="#/ages">
+          See all ages
+        </a>
+      </main>
+    )
+  return <Told key={p.id} p={p} />
+}
+function Told({ p }: { p: Summary }) {
+  const { value: record, failed, retry } = useRecord<Profile>(p.id),
+    { geometry, year, ready } = useDirector(),
+    { works, failed: noArt, retry: moreArt } = useWorks(),
+    shapes = useShapes(),
+    art = useMemo(() => pictures(works, p.id), [works, p.id]),
+    [active, setActive] = useState(0),
+    [chosen, choose] = useState<number>(),
+    [open, setOpen] = useState<string>(),
+    box = useRef<HTMLDivElement>(null)
+  const steps = useMemo<Step[]>(() => {
+    if (!record) return []
+    const last = p.end?.year ?? 2022,
+      moments = all
+        .filter(
+          (m) =>
+            record.events.some((e) => e.date.year === m.year) &&
+            (m.entity === p.id || m.id.startsWith(p.id)),
+        )
+        .map((m) => ({
+          m,
+          e: record.events.find((e) => e.date.year === m.year)!,
+        })),
+      // Shared events are stored once, under the first society involved.
+      told = record.events.map((e) => ({
+        e,
+        title:
+          moments.find(({ m }) => m.year === e.date.year)?.m.title ?? e.title,
+      })),
+      mid = Math.round((p.start.year + last) / 2)
+    return [
+      {
+        key: 'origins',
+        year: p.start.year,
+        about: p.start.precision !== 'year',
+        title: 'Beginnings',
+        text: record.origins,
+        map: chart(p, p.start.year),
+      },
+      ...told.map(({ e, title }, i) => ({
+        key: 'e' + i,
+        year: e.date.year,
+        about: e.date.precision !== 'year',
+        title,
+        text: e.text,
+        map: chart(p, e.date.year),
+      })),
+      {
+        key: 'development',
+        title: 'What changed along the way',
+        text: record.development,
+        map: chart(p, mid),
+      },
+      {
+        key: 'legacy',
+        year: p.end?.year,
+        about: p.end?.precision !== 'year',
+        title: p.end ? 'What came after' : 'Now',
+        text: record.legacy,
+        map: chart(p, last),
+      },
+    ]
+  }, [record, p])
+  const opening = chart(p, p.start.year),
+    wanted = chosen ?? (active ? steps[active - 1]?.map : undefined) ?? opening,
+    spot = site(p.id)
+  useEffect(() => {
+    document.title = p.name + ' · Earth Through Time'
+    clear()
+    return clear
+  }, [p])
+  useEffect(() => {
+    void go(wanted)
+  }, [wanted])
+  // Turn the planet to this society. Zoom in once the reading begins.
+  const place =
+    geometry?.year === wanted && year === wanted
+      ? geometry.places.find((o) => o.gwcode === codeAt(p, wanted))
+      : undefined
+  useEffect(() => {
+    if (!ready || year !== wanted) return
+    const slim = innerWidth <= 960,
+      reading = active > 0,
+      seat = slim
+        ? {
+            x: 0,
+            y: reading ? -0.12 : -0.06,
+            fit: reading
+              ? 1
+              : (0.92 * Math.min(innerWidth, innerHeight * 0.7)) /
+                Math.min(innerWidth, innerHeight),
+          }
+        : { x: reading ? 0.24 : 0.2, y: 0.02, fit: 1 }
+    planet?.select(place?.gwcode)
+    if (place) {
+      const f = frame(place, seat, 5)
+      void pose(
+        reading ? { ...f, flat: 0 } : { ...f, zoom: 1, tilt: 0, flat: 0 },
+        1500,
+      )
+    } else if (spot)
+      void pose(
+        {
+          lon: spot.at[0],
+          lat: spot.at[1],
+          zoom: reading ? 3.4 : 1,
+          tilt: reading ? 24 : 0,
+          flat: 0,
+          ...seat,
+        },
+        1500,
+      )
+    overlay?.set({
+      pins: spot
+        ? [{ id: 'site', at: spot.at, label: spot.name, kind: 'capital' }]
+        : [],
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [place?.gwcode, wanted, year, ready, active > 0])
+  useEffect(() => {
+    const items = box.current?.querySelectorAll<HTMLElement>('[data-step]')
+    if (!items?.length) return
+    const read = () => {
+      const line = innerHeight * 0.6
+      let n = 0
+      items.forEach((e, i) => {
+        if (e.getBoundingClientRect().top < line) n = i + 1
+      })
+      setActive((a) => {
+        if (a !== n) choose(undefined)
+        return n
+      })
+    }
+    let frame = 0
+    const scroll = () => {
+      frame ||= requestAnimationFrame(() => {
+        frame = 0
+        read()
+      })
+    }
+    read()
+    addEventListener('scroll', scroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      removeEventListener('scroll', scroll)
+    }
+  }, [steps])
+  const questions = notes.filter((n) => n.entity === p.id),
+    who = people.filter((o) => o.entity === p.id),
+    [a, b] = [p.start.year, p.end?.year ?? 2026],
+    // Societies that shared the most years, one for each region.
+    peers = profiles
+      .filter((o) => o.id !== p.id)
+      .map((o) => ({
+        o,
+        shared:
+          Math.min(b, o.end?.year ?? 2026) - Math.max(a, o.start.year),
+      }))
+      .filter((o) => o.shared > 0)
+      .sort((x, y) => y.shared - x.shared)
+      .filter((x, i, l) => l.findIndex((y) => y.o.region === x.o.region) === i)
+      .slice(0, 6),
+    mine = new Set(works?.filter((w) => w.entity === p.id).map((w) => w.id)),
+    trips = journeys.filter((j) =>
+      j.ids.some((s) => mine.has(stopsData.find((o) => o.id === s)?.art ?? '')),
+    )
+  return (
+    <main id="main" tabIndex={-1} className="story">
+      <header className="title">
+        <h1
+          style={
+            {
+              '--n': Math.max(...p.name.split(/[ -]/).map((w) => w.length)),
+            } as React.CSSProperties
+          }
+        >
+          {p.name}
+        </h1>
+        <div>
+          <p className="kind">
+            {p.type}, {p.region}, {span(p)}
+          </p>
+          {record && <p className="overview">{record.overview}</p>}
+          {failed && (
+            <p className="overview" role="alert">
+              This story did not load.{' '}
+              <button className="text" onClick={retry}>
+                Try again
+              </button>
+            </p>
+          )}
+        </div>
+      </header>
+      {record && (
+        <>
+          <div className="telling" ref={box}>
+            {steps.map((s, i) => (
+              <section
+                key={s.key}
+                data-step
+                className={i + 1 === active ? 'now' : ''}
+              >
+                {s.year !== undefined && (
+                  <p className="display year">
+                    {s.about && <small>about</small>}
+                    {digits(s.year)}
+                    <small>{era(s.year)}</small>
+                  </p>
+                )}
+                <h2>{s.title}</h2>
+                <p>{s.text}</p>
+                {s.key === 'development' && (
+                  <dl>
+                    <dt>Rule</dt>
+                    <dd>{record.government}</dd>
+                    <dt>Centres</dt>
+                    <dd>{record.places}</dd>
+                    <dt>Reach</dt>
+                    <dd>{record.extent}</dd>
+                  </dl>
+                )}
+                {s.key === 'legacy' && p.maps.length > 1 && (
+                  <>
+                    <h3>Its outline over time</h3>
+                    <Outlines p={p} year={wanted} pick={choose} />
+                  </>
+                )}
+              </section>
+            ))}
+          </div>
+          <p className={'globe' + (active ? ' on' : '')}>
+            {place ? (
+              <>
+                {label(place, wanted)} in {say(wanted)}, {survey(wanted).source}
+                . <a href={at(wanted, place.gwcode)}>Open this map</a>
+              </>
+            ) : (
+              spot && (
+                <>
+                  {spot.name}, <a href={spot.source}>location</a>. World map of{' '}
+                  {say(wanted)}, which has no outline for {p.name}.
+                </>
+              )
+            )}
+          </p>
+          <div className="after plate">
+            {(art.length > 0 || noArt) && (
+              <section>
+                <h2>What survives</h2>
+                {noArt ? (
+                  <p>
+                    The pictures did not load.{' '}
+                    <button className="text" onClick={moreArt}>
+                      Try again
+                    </button>
+                  </p>
+                ) : (
+                  <Wall works={art} open={setOpen} height={300} />
+                )}
+              </section>
+            )}
+            {questions.map((n) => (
+              <section className="ask" key={n.id}>
+                <h2>{n.q}</h2>
+                <div>
+                  <p>{n.text}</p>
+                  <p className="fine">
+                    {n.scope}, <a href={n.ref}>source</a>
+                  </p>
+                </div>
+              </section>
+            ))}
+            {(who.length > 0 || record.links.length > 0) && (
+              <section className="ask">
+                <h2>{who.length ? 'Names to know' : 'Tied to'}</h2>
+                <ul className="list">
+                  {who.map((o) => (
+                    <li key={o.id}>
+                      <span>
+                        <b>{o.name}</b> {o.role}
+                        {o.year ? ', ' + say(o.year) : ''}
+                      </span>
+                    </li>
+                  ))}
+                  {record.links.map((l) => {
+                    const other = entity(l.a === p.id ? l.b : l.a)
+                    return (
+                      <li key={l.a + l.b + l.start.year}>
+                        <span>
+                          <b>
+                            <a href={'#/profile/' + other?.id}>{other?.name}</a>
+                          </b>{' '}
+                          {l.text}
+                        </span>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
+            )}
+            {peers.length > 0 && (
+              <section>
+                <h2>Alive at the same time</h2>
+                <ul className="peers">
+                  {peers.map(({ o, shared }) => (
+                    <li key={o.id}>
+                      <a href={'#/profile/' + o.id}>
+                        {shapes?.[o.id] ? (
+                          <Outline id={o.id} />
+                        ) : (
+                          <span className="none" />
+                        )}
+                        <b>{o.name}</b>
+                        <small>
+                          {o.region}, {shared.toLocaleString('en')} shared years
+                        </small>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  className="text"
+                  href={`#/compare?tab=societies&a=${p.id}&b=${peers[0].o.id}`}
+                >
+                  Compare {p.name} with {peers[0].o.name}
+                </a>
+              </section>
+            )}
+            {trips.length > 0 && (
+              <section className="ask">
+                <h2>In these stories</h2>
+                <ul className="list">
+                  {trips.map((j) => (
+                    <li key={j.id}>
+                      <a href={'#/discover?path=' + j.id}>
+                        <span>
+                          <b>{j.title}</b>
+                          <br />
+                          {j.description}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            <section className="ask sources">
+              <h2>Sources</h2>
+              <div>
+                <p>
+                  {record.names?.map((n) => n.name).join(', ')}
+                  {p.aliases.length
+                    ? ' (also ' + p.aliases.join(', ') + ')'
+                    : ''}
+                  . Dates and wording were last reviewed on {record.reviewed}.
+                </p>
+                {record.uncertainty && <p>{record.uncertainty}</p>}
+                {record.capitals.length > 0 && (
+                  <p>
+                    Recorded capitals:{' '}
+                    {record.capitals
+                      .map((c) => `${c.name}, ${say(c.year)}`)
+                      .join('; ')}
+                    .
+                  </p>
+                )}
+                <ul>
+                  {Object.entries(record.sources).map(([k, u]) => (
+                    <li key={k}>
+                      <a href={u}>{new URL(u).hostname.replace('www.', '')}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          </div>
+          <Foot />
+        </>
+      )}
+      {open && (
+        <Lightbox
+          list={art}
+          id={open}
+          show={setOpen}
+          close={() => setOpen(undefined)}
+        />
+      )}
+    </main>
+  )
+}

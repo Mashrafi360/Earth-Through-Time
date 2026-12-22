@@ -1,0 +1,287 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Icon } from '../app/Icon'
+import { Outline } from '../app/Outline'
+import { useShapes } from '../app/shapes'
+import { label } from '../app/director'
+import type { Geometry, Place } from '../planet/geometry'
+import {
+  cities,
+  entity,
+  mapped,
+  span,
+  type Profile,
+  type Summary,
+} from '../library/records'
+import { useRecord } from '../library/useRecord'
+import { statuses } from '../data/political'
+import { MODERN } from '../dates'
+import { say, survey } from '../time/words'
+import { ageOf } from '../time/ages'
+import { pictures, src, srcset, useWorks } from './art'
+
+export function Panel({
+  title,
+  close,
+  children,
+  focus = true,
+}: {
+  title: string
+  close: () => void
+  children: ReactNode
+  focus?: boolean
+}) {
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null
+    if (focus) ref.current?.focus({ preventScroll: true })
+    return () => {
+      if (before?.isConnected) before.focus({ preventScroll: true })
+    }
+  }, [focus])
+  return (
+    <aside
+      ref={ref}
+      className="panel plate"
+      aria-label={title}
+      tabIndex={-1}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          e.stopPropagation()
+          close()
+        }
+      }}
+    >
+      <button className="square shut" onClick={close} aria-label="Close">
+        <Icon name="close" />
+      </button>
+      {children}
+    </aside>
+  )
+}
+const compact = new Intl.NumberFormat('en', {
+  notation: 'compact',
+  maximumSignificantDigits: 2,
+})
+export function Outlines({
+  p,
+  year,
+  pick,
+}: {
+  p: Summary
+  year?: number
+  pick: (y: number) => void
+}) {
+  const s = useShapes()?.[p.id],
+    row = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const on = row.current?.querySelector<HTMLElement>('[aria-pressed=true]')
+    if (on && row.current)
+      row.current.scrollLeft = on.offsetLeft - row.current.clientWidth / 2 + 46
+  }, [year, s])
+  if (!s) return null
+  const dates = Object.entries(s.dates).sort((a, b) => +a[0] - +b[0])
+  return (
+    <div className="outlines" ref={row}>
+      {dates.map(([y, [, km]]) => (
+        <button key={y} aria-pressed={+y === year} onClick={() => pick(+y)}>
+          <Outline id={p.id} year={+y} />
+          {say(+y)}
+          <br />
+          <span style={{ fontWeight: 430 }}>{compact.format(km)} km²</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+export function Polity({
+  place,
+  year,
+  geometry,
+  close,
+  go,
+}: {
+  place: Place
+  year: number
+  geometry: Geometry
+  close: () => void
+  go: (y: number, code?: number) => void
+}) {
+  const p = mapped(year, place.gwcode),
+    name = label(place, year),
+    { value: record, failed, retry } = useRecord<Profile>(p?.id),
+    { works } = useWorks(),
+    art = p && pictures(works, p.id)[0],
+    ruler =
+      place.status !== 'external' && place.status !== 'independent'
+        ? geometry.places.find((o) => String(o.gwcode) === String(place.owner))
+        : undefined,
+    capital = record?.capitals.filter((c) => c.year <= year).at(-1)
+  return (
+    <Panel title={name} close={close}>
+      {art && (
+        <img
+          key={art.id}
+          className="art"
+          src={src(art)}
+          srcSet={srcset(art)}
+          sizes="440px"
+          alt={art.alt}
+        />
+      )}
+      <div className="body">
+        <h2>{name}</h2>
+        {p ? (
+          <>
+            <p className="fact">
+              {p.name !== name && p.name + ' · '}
+              {p.type}, {span(p)}
+            </p>
+            {record ? (
+              <>
+                <p>{record.overview}</p>
+                <dl className="fact">
+                  <Fact name="Government">{record.government}</Fact>
+                  <Fact name={capital ? 'Capital then' : 'Centres'}>
+                    {capital?.name ?? record.places}
+                  </Fact>
+                </dl>
+              </>
+            ) : failed ? (
+              <p>
+                The full record did not load.{' '}
+                <button className="text" onClick={retry}>
+                  Try again
+                </button>
+              </p>
+            ) : (
+              <p className="fact">Loading the record…</p>
+            )}
+            <a className="solid" href={'#/profile/' + p.id}>
+              Read its story
+            </a>
+            {p.maps.length > 1 && (
+              <>
+                <h3>Its outline over time</h3>
+                <Outlines
+                  p={p}
+                  year={year}
+                  pick={(y) => {
+                    const m = p.maps.find(([a]) => (a || MODERN) === y)
+                    go(y, m?.[1])
+                  }}
+                />
+              </>
+            )}
+          </>
+        ) : (
+          <p>
+            This atlas has an outline for {name} on this date, but no researched
+            story yet.
+          </p>
+        )}
+        <h3>About this outline</h3>
+        <p className="fact">
+          {place.status === 'external'
+            ? place.external?.note || survey(year).note
+            : statuses[place.status] +
+              (ruler ? ' of ' + label(ruler, year) : '') +
+              ' in the CShapes record for 1 January ' +
+              year +
+              '.'}
+          {place.b_def === 0 &&
+            ' The source marks this frontier as uncertain, so its edge is drawn softer.'}
+        </p>
+        {art && (
+          <p className="credit">
+            Picture: <a href={'#/archive?work=' + art.id}>{art.title}</a>,{' '}
+            {art.date}. {art.creator}. {art.license}.
+          </p>
+        )}
+      </div>
+    </Panel>
+  )
+}
+const Fact = ({ name, children }: { name: string; children: ReactNode }) => (
+  <div style={{ margin: '6px 0' }}>
+    <dt style={{ display: 'inline', fontWeight: 650 }}>{name}: </dt>
+    <dd style={{ display: 'inline' }}>{children}</dd>
+  </div>
+)
+export function Roster({
+  geometry,
+  year,
+  close,
+  pick,
+}: {
+  geometry: Geometry
+  year: number
+  close: () => void
+  pick: (p: Place) => void
+}) {
+  const [q, set] = useState(''),
+    rows = geometry.places
+      .map((p) => ({ p, name: label(p, year), story: mapped(year, p.gwcode) }))
+      .filter((r) => r.name.toLowerCase().includes(q.trim().toLowerCase()))
+      .sort((a, b) => a.name.localeCompare(b.name)),
+    s = survey(year)
+  return (
+    <Panel title="Mapped polities" close={close}>
+      <div className="body">
+        <h2>On the map, {say(year)}</h2>
+        <p>
+          {s.note} Source: <a href={s.url}>{s.source}</a>.
+        </p>
+        {geometry.places.length > 12 && (
+          <input
+            className="filter"
+            value={q}
+            onChange={(e) => set(e.target.value)}
+            placeholder="Filter by name"
+            aria-label="Filter by name"
+          />
+        )}
+        <ul className="list">
+          {rows.map(({ p, name, story }) => (
+            <li key={p.gwcode + '-' + p.fid}>
+              <button onClick={() => pick(p)}>
+                {name}
+                {story && <small>has a story</small>}
+              </button>
+            </li>
+          ))}
+        </ul>
+        {!rows.length && <p>No mapped name contains “{q}”.</p>}
+      </div>
+    </Panel>
+  )
+}
+export function Paints({ year, close }: { year: number; close: () => void }) {
+  const age = ageOf(year)
+  return (
+    <Panel title="Pigments of this age" close={close}>
+      <div className="body">
+        <h2>{age.name}</h2>
+        <p>
+          Every page of this atlas is painted with materials people had at the
+          time. The colours set a mood. They say nothing about any one
+          territory.
+        </p>
+        <ul className="pigments">
+          {age.pigments.map((p) => (
+            <li key={p.name}>
+              <span className="chip" style={{ background: p.hex }} />
+              <div>
+                <h3>{p.name}</h3>
+                <small>{p.date}</small>
+                <p>
+                  {p.text} <a href={p.ref}>Source</a>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Panel>
+  )
+}
+export { cities, entity }
