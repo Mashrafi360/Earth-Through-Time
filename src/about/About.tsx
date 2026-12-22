@@ -209,8 +209,7 @@ function Coverage() {
             >
               <span className="fill" />
               <span className="row" aria-hidden="true">
-                <b>{say(y)}</b>
-                <i />
+                <b>{say(y)}</b> <i />
                 {share}%
               </span>
               <span className="read">

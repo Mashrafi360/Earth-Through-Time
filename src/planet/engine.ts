@@ -142,6 +142,7 @@ export class Planet {
   private size = [0, 0]
   private stale = true
   private quality = 1
+  private covered = false
   private ratio = 1
   private slow = 0
   private frame = 0
@@ -288,8 +289,7 @@ export class Planet {
       if (name === 'grain') this.page.grain(bitmap)
       bitmap.close()
       this.images.set(name, t)
-      if (/-s$/.test(name) && this.atlas > 2048)
-        void this.image(name.replace('-s', '-m'))
+      if (/-s$/.test(name)) this.sharpen()
       if (/-m$/.test(name)) this.drop(name.replace('-m', '-s'))
       const tiles = [...this.images.keys()].filter((k) => /-\d-\d$/.test(k))
       if (tiles.length > 18) this.drop(tiles[0], true)
@@ -300,6 +300,12 @@ export class Planet {
       if (/^(relief-s|water-s|ground|grain)$/.test(name))
         this.options.onError(e)
     }
+  }
+  // The larger textures wait while a page covers the planet.
+  private sharpen() {
+    if (this.covered || this.atlas <= 2048) return
+    for (const n of ['relief', 'water'])
+      if (this.images.has(n + '-s')) void this.image(n + '-m')
   }
   private drop(name: string, again = false) {
     const t = this.images.get(name)
@@ -440,6 +446,8 @@ export class Planet {
   }
   // Opacity of the planet's shadow and halo on the page.
   fade(n: number) {
+    this.covered = n === 0
+    this.sharpen()
     this.presence = n
     this.wake()
   }

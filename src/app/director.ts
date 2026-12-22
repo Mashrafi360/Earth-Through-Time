@@ -68,6 +68,7 @@ export function mount(
     set({ sheet: true })
   }
   const globe = planet
+  globe.fade(shown)
   overlay = new Overlay(letters, globe as Planet)
   overlay.name = label
   dress(state.year)
@@ -181,7 +182,9 @@ export const mapOf = (year: number) => {
   return year !== MODERN && year - y > 2022 - year ? MODERN : y
 }
 // Show or hide the planet and its lettering. The page keeps its colours.
+let shown = 1
 export function veil(amount: number) {
+  shown = 1 - amount
   document.documentElement.style.setProperty('--veil', String(1 - amount))
   planet?.fade(1 - amount)
 }

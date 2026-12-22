@@ -1,0 +1,1 @@
+Rights text matches the installed packages

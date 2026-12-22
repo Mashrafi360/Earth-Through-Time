@@ -9,4 +9,4 @@ echo "Lint exited 0" >> evidence/lint.txt
 npm run coverage > evidence/coverage.txt 2>&1
 python3 scripts/notices.py --check > evidence/notices.txt
 npm run build > evidence/build.txt 2>&1
-npm test > evidence/tests.txt 2>&1
+npm test -- --trace off > evidence/tests.txt 2>&1

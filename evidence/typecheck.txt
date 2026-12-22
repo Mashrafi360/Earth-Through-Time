@@ -1,0 +1,5 @@
+
+> earth-through-time@0.0.0 typecheck
+> tsc -b
+
+TypeScript exited 0

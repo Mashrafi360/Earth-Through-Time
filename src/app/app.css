@@ -726,6 +726,7 @@ svg.icon {
   margin: 18px 0 22px;
   font-size: 18px;
   max-width: 34ch;
+  text-wrap: balance;
 }
 .lead .acts {
   display: flex;
