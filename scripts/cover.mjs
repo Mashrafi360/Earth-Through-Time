@@ -54,7 +54,9 @@ const modern = packs.find((m) => m.id === 'modern'),
         ['clio-', 'awmc-', 'europe-'].some((p) => m.id === p + year),
       ),
       rows = load(
-        pack ? 'public/maps/' + pack.file : 'public/history/' + entry(year).file,
+        pack
+          ? 'public/maps/' + pack.file
+          : 'public/history/' + entry(year).file,
       )
     return [
       year,

@@ -218,8 +218,8 @@ function Year({ s }: { s: Stop }) {
     </p>
   )
 }
-function Words({ s }: { s: Stop }) {
-  const w = works0(s),
+function Words({ s, works }: { s: Stop; works: Works }) {
+  const w = works.get(s.art)?.entity,
     p = w && entity(w)
   return (
     <>
@@ -252,8 +252,6 @@ function Words({ s }: { s: Stop }) {
     </>
   )
 }
-let known: Works = new Map()
-const works0 = (s: Stop) => known.get(s.art)?.entity
 
 function Picture({
   s,
@@ -395,7 +393,7 @@ function Reader({
       </header>
       <Picture s={s} works={works} open={setOpen} />
       <article>
-        <Words s={s} />
+        <Words s={s} works={works} />
         <p className="fine map">
           {year === mapOf(s.year) &&
             `The globe shows ${say(year)}, ${survey(year).source}. `}
@@ -500,7 +498,7 @@ function Pair({ path, works }: { path: Path; works: Works }) {
             <div>
               <Year s={s} />
               <h2>{s.title}</h2>
-              <Words s={s} />
+              <Words s={s} works={works} />
             </div>
           </section>
         ))}
@@ -538,7 +536,6 @@ export default function Journeys() {
       () => (path ? stopsOf(path) : item ? [item] : []),
       [path, item],
     )
-  known = map
   return (
     <>
       {pair ? (

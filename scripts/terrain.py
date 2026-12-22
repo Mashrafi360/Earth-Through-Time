@@ -105,7 +105,7 @@ save('relief', .5 + .5 * gx * q / (1 + np.abs(gx * q)), .5 + .5 * gy * q / (1 + 
 
 # Height: square-root scale, sea level at one third. Plus vegetation and ice.
 h = np.where(sd > 0, 1 / 3 + 2 / 3 * np.sqrt(e.clip(0) / 8800), 1 / 3 - 1 / 3 * np.sqrt((-e).clip(0) / 11000))
-old = np.asarray(Image.open('public/relief-hd.webp').convert('RGB').resize((2048, 1024), Image.LANCZOS)).astype(np.float32) / 255
+old = np.asarray(Image.open('research/relief-hd.webp').convert('RGB').resize((2048, 1024), Image.LANCZOS)).astype(np.float32) / 255
 green = nd.gaussian_filter(((old[..., 1] - old[..., 0]) * 3.2 + .45).clip(0, 1), 1.2)
 ice = raster(rings('ne_10m_glaciated_areas'), W, H).astype(np.float32)
 small = lambda a: np.asarray(Image.fromarray(a.astype(np.float32)).resize((2048, 1024), Image.BOX))

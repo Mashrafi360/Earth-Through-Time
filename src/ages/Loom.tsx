@@ -64,7 +64,7 @@ function warp() {
 export default function Loom() {
   const box = useRef<HTMLDivElement>(null),
     track = useRef<HTMLDivElement>(null),
-    { strands, heads, rows } = useMemo(warp, []),
+    { strands, heads, rows } = useMemo(() => warp(), []),
     [year, setYear] = useState(range[0]),
     [over, setOver] = useState<Summary>()
   const age = ageOf(year)

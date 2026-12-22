@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { useRoute, visit, at } from './route'
 import { Header } from './Header'
-import { Search } from './Search'
 import { Stage } from './Stage'
 import { nearest, useDirector } from './director'
 import { Versus, mapping } from '../compare/Versus'
@@ -9,6 +8,9 @@ import { World, bridge } from '../world/World'
 import { MODERN } from '../dates'
 import { digits, era, say } from '../time/words'
 import './app.css'
+const Search = lazy(() =>
+  import('./Search').then((m) => ({ default: m.Search })),
+)
 const Loom = lazy(() => import('../ages/Loom'))
 const Gallery = lazy(() => import('../gallery/Gallery'))
 const Journeys = lazy(() => import('../journeys/Journeys'))
@@ -104,14 +106,16 @@ export default function App() {
         {route.scene === 'about' && <About />}
       </Suspense>
       {searching && (
-        <Search
-          close={() => search(false)}
-          jump={(y) => {
-            const s = nearest(y)
-            if (world) bridge.jump?.(s)
-            else visit(at(s))
-          }}
-        />
+        <Suspense fallback={null}>
+          <Search
+            close={() => search(false)}
+            jump={(y) => {
+              const s = nearest(y)
+              if (world) bridge.jump?.(s)
+              else visit(at(s))
+            }}
+          />
+        </Suspense>
       )}
       {broken && (
         <div className="alert plate" role="alert">
