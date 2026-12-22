@@ -1,0 +1,198 @@
+import { useEffect, useRef } from 'react'
+import { Icon } from '../app/Icon'
+import { entity, span } from '../library/records'
+import {
+  link,
+  moment,
+  moments,
+  onMap,
+  useWords,
+  when,
+  type Moment,
+  type Tour,
+} from '../time/moments'
+import { periodOf, periods } from '../time/periods'
+import { say, survey } from '../time/words'
+import { src, srcset, useWorks } from './art'
+import { Panel } from './Plate'
+
+// An encyclopedia page goes by its title, any other source by its address.
+const name = (u: string) => {
+  const { hostname, pathname } = new URL(u)
+  return hostname.endsWith('wikipedia.org')
+    ? decodeURIComponent(pathname.split('/').at(-1)!).replaceAll('_', ' ') +
+        ' (Wikipedia)'
+    : hostname.replace(/^(www|en)\./, '')
+}
+// One turning point: what happened, why it matters and where to go next.
+export function Event({
+  m,
+  tour,
+  year,
+  close,
+  step,
+}: {
+  m: Moment
+  tour?: Tour
+  year: number
+  close: () => void
+  step: (m: Moment) => void
+}) {
+  const { words, failed, retry } = useWords(),
+    { works } = useWorks(),
+    art = m.art ? works?.find((w) => w.id === m.art) : undefined,
+    list = tour ? tour.ids.map((id) => moment(id)!) : moments,
+    i = list.indexOf(m),
+    text = words?.[m.id],
+    people = m.of.map((id) => entity(id)!).filter(Boolean)
+  return (
+    <Panel title={m.title} close={close} turn={m.id}>
+      {art && (
+        <img
+          key={art.id}
+          className="art"
+          src={src(art)}
+          srcSet={srcset(art)}
+          sizes="440px"
+          alt={art.alt}
+        />
+      )}
+      {art && (
+        <p className="shown">
+          <a href={'#/archive?work=' + art.id}>{art.title}</a>, {art.date}
+        </p>
+      )}
+      <div className="body event">
+        {tour && (
+          <p className="tour">
+            <b>{tour.title}</b> Stop {i + 1} of {list.length}
+            <span
+              className="walked"
+              style={{ width: ((i + 1) / list.length) * 100 + '%' }}
+            />
+          </p>
+        )}
+        <p className="display happened">{when(m)}</p>
+        <h2>{m.title}</h2>
+        <p className="fact">{m.place}</p>
+        {text ? (
+          <>
+            <p>{text.what}</p>
+            <h3>Why it matters</h3>
+            <p>{text.why}</p>
+          </>
+        ) : failed ? (
+          <p role="alert">
+            The text did not load.{' '}
+            <button className="text" onClick={retry}>
+              Try again
+            </button>
+          </p>
+        ) : (
+          <p className="fact">Loading the story…</p>
+        )}
+        {people.length > 0 && (
+          <>
+            <h3>Read more</h3>
+            <ul className="list">
+              {people.map((p) => (
+                <li key={p.id}>
+                  <a href={'#/profile/' + p.id}>
+                    {p.name}
+                    <small>{span(p)}</small>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <p className="credit">
+          {text && (
+            <>
+              Sources:{' '}
+              {text.refs.map((u, n) => (
+                <span key={u}>
+                  {n > 0 && ', '}
+                  <a href={u}>{name(u)}</a>
+                </span>
+              ))}
+              .{' '}
+            </>
+          )}
+          The map shows {say(year)}, {survey(year).source}.
+          {art && (
+            <>
+              {' '}
+              Picture: {art.creator}. {art.provider}, {art.license}.
+            </>
+          )}
+        </p>
+      </div>
+      <nav className="turns" aria-label={tour?.title ?? 'Turning points'}>
+        <button
+          className="square"
+          disabled={!i}
+          onClick={() => step(list[i - 1])}
+          aria-label="Previous event"
+        >
+          <Icon name="left" />
+        </button>
+        {list[i + 1] ? (
+          <button className="solid" onClick={() => step(list[i + 1])}>
+            <span>
+              Next<small>{list[i + 1].title}</small>
+            </span>
+            <Icon name="right" />
+          </button>
+        ) : (
+          <a className="solid" href={tour ? '#/discover' : '#/ages'}>
+            {tour ? 'Choose another tour' : 'See the whole timeline'}
+            <Icon name="right" />
+          </a>
+        )}
+      </nav>
+    </Panel>
+  )
+}
+// Every turning point in order, open at the date on the map.
+export function Chronicle({
+  year,
+  close,
+}: {
+  year: number
+  close: () => void
+}) {
+  const now = useRef<HTMLLIElement>(null),
+    first = onMap(year)[0] ?? moments.findLast((m) => m.year <= year)
+  useEffect(() => {
+    now.current?.scrollIntoView({ block: 'center' })
+  }, [])
+  return (
+    <Panel title="All events" close={close}>
+      <div className="body">
+        <h2>All events</h2>
+        <p>
+          {moments.length} turning points that changed how people live, think or
+          rule. Choose one to see it on the map.
+        </p>
+        {periods.map((p) => (
+          <section key={p.id}>
+            <h3>{p.name}</h3>
+            <ul className="list dated">
+              {moments
+                .filter((m) => periodOf(m.year) === p)
+                .map((m) => (
+                  <li key={m.id} ref={m === first ? now : undefined}>
+                    <a href={link(m)}>
+                      <small>{when(m)}</small>
+                      {m.title}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </Panel>
+  )
+}

@@ -5,6 +5,7 @@ import {
   mapOf,
   overlay,
   pose,
+  stacked,
   still,
   useDirector,
   veil,
@@ -19,16 +20,17 @@ import {
   get,
   journeys,
   stops as allStops,
-  stories,
   type Stop,
 } from '../discover/routes'
 import { Lightbox } from '../gallery/Lightbox'
 import { entity } from '../library/records'
+import { link, moment, moments, tours, type Tour } from '../time/moments'
 import { say, survey } from '../time/words'
 import type { Work } from '../visual/catalog'
 import { src, srcset, useWorks } from '../world/art'
 import '../gallery/gallery.css'
 import { dated } from './dated'
+import { Dots } from '../time/Dots'
 import './journeys.css'
 
 type Path = (typeof journeys)[number]
@@ -58,131 +60,107 @@ export const surprise = () => {
   if (s) visit('#/discover?item=' + s.id)
 }
 
-function Strip({ list, works }: { list: Stop[]; works: Works }) {
+function Strip({ list }: { list: Work[] }) {
   return (
     <span className="strip" aria-hidden="true">
-      {list.map((s) => {
-        const w = works.get(s.art),
-          v = w?.variants.at(-1)
-        return (
-          <span
-            key={s.id}
-            style={{ '--r': v ? v.w / v.h : 1.3 } as React.CSSProperties}
-          >
-            {w && (
-              <img
-                src={src(w, 360)}
-                srcSet={srcset(w)}
-                sizes="(max-width: 960px) 50vw, 24vw"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-          </span>
-        )
-      })}
+      {list.map((w) => (
+        <img
+          key={w.id}
+          src={src(w, 360)}
+          srcSet={srcset(w)}
+          sizes="(max-width: 960px) 24vw, 9vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      ))}
     </span>
   )
 }
+const start = (t: Tour) => link(moment(t.ids[0])!, t.id)
 
 function Index({ works }: { works: Works }) {
   const { ready } = useDirector(),
-    [active, activate] = useState(0),
-    page = useRef<HTMLDivElement>(null),
-    list = journeys[active]
+    size = useSize(),
+    [first, ...rest] = tours
   useEffect(() => {
     document.title = 'Stories · Earth Through Time'
     clear()
-    const read = () => {
-      frame = 0
-      let n = 0
-      page.current?.querySelectorAll('[data-trip]').forEach((e, i) => {
-        if (e.getBoundingClientRect().top < innerHeight * 0.52) n = i
-      })
-      activate(n)
-      // The pairs below fill the page, so the planet steps aside.
-      const pairs = page.current?.querySelector('.pairs')
-      veil(
-        innerWidth <= 960 ||
-          (pairs && pairs.getBoundingClientRect().top < innerHeight * 0.75)
-          ? 1
-          : 0,
-      )
-    }
-    let frame = 0
-    const scroll = () => {
-      frame ||= requestAnimationFrame(read)
-    }
-    read()
-    addEventListener('scroll', scroll, { passive: true })
-    addEventListener('resize', scroll)
-    return () => {
-      cancelAnimationFrame(frame)
-      removeEventListener('scroll', scroll)
-      removeEventListener('resize', scroll)
-      clear()
-    }
+    return clear
   }, [])
   useEffect(() => {
     if (!ready) return
-    const all = stopsOf(list),
-      placed = all.filter(spotOf),
-      first = placed[0] ?? all[0],
-      [lon, lat] = lookAt(first)
-    void go(mapOf(first.year))
+    void go(1500)
+    const places = first.ids.map((id) => moment(id)!)
+    if (stacked()) return veil(1)
+    veil(0)
     void pose(
-      { lon, lat, zoom: 1, tilt: 0, flat: 0, x: 0.255, y: 0.02, fit: 0.98 },
+      { lon: 38, lat: 24, zoom: 1, tilt: 0, flat: 0, x: 0.25, y: 0.05, fit: 1 },
       1500,
     )
     overlay?.set({
       names: false,
-      pins: placed.map((s) => ({
-        id: s.id,
-        at: spotOf(s)!,
-        label: s.title,
-        kind: 'stop',
+      pins: places.map((m) => ({
+        id: m.id,
+        at: m.at,
+        label: m.title,
+        kind: 'event',
       })),
-      chain: placed.map((s) => spotOf(s)!),
     })
-    return trace(0, placed.length - 1, 1900)
-  }, [list, ready])
+  }, [ready, first, size])
   return (
-    <main id="main" tabIndex={-1} className="trips" ref={page}>
+    <main id="main" tabIndex={-1} className="trips">
       <header>
         <h1>Stories</h1>
         <p>
-          {journeys.length} journeys through {allStops.length} places, objects
-          and photographs.
+          Follow one idea through history. A tour walks you across the map, one
+          event at a time. A picture journey leads you from object to object.
         </p>
-        <button className="solid" onClick={surprise}>
-          Take me somewhere
-        </button>
+        <a className="solid" href={start(first)}>
+          Start with the big picture
+          <Icon name="right" />
+        </a>
+        <p className="fine">{first.text}</p>
       </header>
-      <ol className="paths">
-        {journeys.map((j, i) => (
-          <li key={j.id} data-trip className={i === active ? 'now' : ''}>
-            <a href={'#/discover?path=' + j.id}>
-              <h2>{j.title}</h2>
-              <p>{j.description}</p>
-              <Strip list={stopsOf(j)} works={works} />
-            </a>
-          </li>
-        ))}
-      </ol>
-      <section className="pairs plate">
-        <h2>Two things, side by side</h2>
-        <ul>
-          {stories.map((j) => (
-            <li key={j.id}>
-              <a href={'#/discover?path=' + j.id}>
-                <Strip list={stopsOf(j)} works={works} />
-                <h3>{j.title}</h3>
-                <p>{j.description}</p>
+      <section className="shelf plate">
+        <h2>Guided tours of the map</h2>
+        <ul className="covers">
+          {rest.map((t) => (
+            <li key={t.id}>
+              <a href={start(t)}>
+                <Dots at={t.ids.map((id) => moment(id)!.at)} />
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+                <small>{t.ids.length} stops</small>
               </a>
             </li>
           ))}
         </ul>
+        <h2>Picture journeys</h2>
+        <ul className="covers">
+          {journeys.map((j) => (
+            <li key={j.id}>
+              <a href={'#/discover?path=' + j.id}>
+                <Strip
+                  list={stopsOf(j)
+                    .map((s) => works.get(s.art)!)
+                    .filter(Boolean)
+                    .slice(0, 4)}
+                />
+                <h3>{j.title}</h3>
+                <p>{j.description}</p>
+                <small>{j.ids.length} stops</small>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="else">
+          Not sure where to begin?{' '}
+          <button className="text" onClick={surprise}>
+            Show me something
+          </button>{' '}
+          or read all <a href="#/ages">{moments.length} turning points</a>.
+        </p>
       </section>
       <Foot />
     </main>
@@ -475,68 +453,11 @@ function Reader({
     </main>
   )
 }
-// Two works on two grounds. Each half is painted in its own age.
-function Pair({ path, works }: { path: Path; works: Works }) {
-  const list = stopsOf(path),
-    [open, setOpen] = useState<string>(),
-    after = stories[(stories.indexOf(path) + 1) % stories.length]
-  useEffect(() => {
-    document.title = path.title + ' · Earth Through Time'
-    clear()
-    veil(1)
-    void go(mapOf(list[0].year))
-    return () => veil(0)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [path])
-  return (
-    <main id="main" tabIndex={-1} className="pair">
-      <header>
-        <h1>{path.title}</h1>
-        <div>
-          <p>{path.description}</p>
-          <p className="fine">{path.relation}</p>
-        </div>
-      </header>
-      <div className="halves" key={path.id}>
-        {list.map((s) => (
-          <section key={s.id} style={wear(s.year)}>
-            <Picture s={s} works={works} open={setOpen} />
-            <div>
-              <Year s={s} />
-              <h2>{s.title}</h2>
-              <Words s={s} works={works} />
-            </div>
-          </section>
-        ))}
-      </div>
-      <nav className="track" aria-label="Pairs">
-        <a href="#/discover" className="up">
-          All stories
-        </a>
-        <span className="moves">
-          <a className="solid" href={'#/discover?path=' + after.id}>
-            {after.title}
-            <Icon name="right" />
-          </a>
-        </span>
-      </nav>
-      {open && (
-        <Lightbox
-          list={list.map((p) => works.get(p.art)!).filter(Boolean)}
-          id={open}
-          show={setOpen}
-          close={() => setOpen(undefined)}
-        />
-      )}
-    </main>
-  )
-}
 export default function Journeys() {
   const { query } = useRoute(),
     { works, failed, retry } = useWorks(),
     map = useMemo(() => new Map(works?.map((w) => [w.id, w])), [works]),
     path = journeys.find((j) => j.id === query.get('path')),
-    pair = stories.find((j) => j.id === query.get('path')),
     item = get(query.get('item') ?? ''),
     list = useMemo(
       () => (path ? stopsOf(path) : item ? [item] : []),
@@ -544,9 +465,7 @@ export default function Journeys() {
     )
   return (
     <>
-      {pair ? (
-        <Pair key={pair.id} path={pair} works={map} />
-      ) : list.length ? (
+      {list.length ? (
         <Reader
           key={path?.id ?? 'one'}
           path={path}

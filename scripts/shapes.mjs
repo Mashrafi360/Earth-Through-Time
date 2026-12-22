@@ -15,10 +15,7 @@ const read = (f) => JSON.parse(readFileSync(f)),
 function rows(year) {
   if (!cache.has(year)) {
     const pack = packs.find((m) =>
-        m.id === 'modern'
-          ? year === MODERN
-          : m.id === m.source.replace('gw', 'europe') + '-' + year ||
-            m.id === 'europe-' + year,
+        m.id === 'modern' ? year === MODERN : m.id === 'clio-' + year,
       ),
       file = pack
         ? 'public/maps/' + pack.file

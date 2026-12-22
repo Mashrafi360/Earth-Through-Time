@@ -17,19 +17,13 @@ const sources: [string, Source[]][] = [
       [
         'Cliopatria',
         'https://github.com/Seshat-Global-History-Databank/cliopatria',
-        '3000 BCE to 1800. Estimated extents of selected polities, gathered by the Seshat databank. Bennett and others, 2025.',
+        '3000 BCE to 1860. Estimated extents of selected polities, gathered by the Seshat databank. Bennett and others, 2025.',
         'CC BY 4.0',
       ],
       [
-        'Ancient World Mapping Center',
-        'https://github.com/AWMC/geodata',
-        'The Roman Empire in 60 BCE, 117 and 200, after the Barrington Atlas. Horne, Moss and contributors, © OpenStreetMap contributors.',
-        'ODbL 1.0',
-      ],
-      [
-        'CShapes 2.0 and CShapes Europe',
+        'CShapes 2.0',
         'https://icr.ethz.ch/data/cshapes/',
-        '1816 to 2019. States and dependencies on 1 January of each mapped year. Schvitz, Rüegger, Girardin, Cederman, Weidmann and Gleditsch, 2022.',
+        '1886 to 2019. States and dependencies on 1 January of each mapped year. Schvitz, Rüegger, Girardin, Cederman, Weidmann and Gleditsch, 2022.',
         'CC BY-NC-SA 4.0',
       ],
       [
@@ -57,7 +51,7 @@ const sources: [string, Source[]][] = [
       [
         'World Development Indicators',
         'https://datatopics.worldbank.org/world-development-indicators/',
-        '48 series from 1960, World Bank, edition of 11 November 2026.',
+        '22 series from 1960, World Bank, edition of 11 November 2026.',
         'CC BY 4.0',
       ],
       [
@@ -90,6 +84,12 @@ const sources: [string, Source[]][] = [
     'Map layers',
     [
       [
+        'Ancient World Mapping Center',
+        'https://github.com/AWMC/geodata',
+        'Roman roads and aqueducts, after the Barrington Atlas. Horne, Moss and contributors, © OpenStreetMap contributors.',
+        'ODbL 1.0',
+      ],
+      [
         'Pleiades',
         'https://pleiades.stoa.org/',
         'Ancient settlements, each linked to its own record and authors.',
@@ -115,13 +115,19 @@ const sources: [string, Source[]][] = [
       [
         'Cleveland Museum of Art',
         'https://www.clevelandart.org/open-access',
-        '509 objects from the open collection.',
+        'Objects from the open collection.',
+        'CC0',
+      ],
+      [
+        'Smithsonian Open Access',
+        'https://www.si.edu/openaccess',
+        'Objects, portraits and prints from seven of its museums.',
         'CC0',
       ],
       [
         'Wikimedia Commons',
         'https://commons.wikimedia.org/',
-        '86 photographs and scans. Every picture shows its author and terms when you open it.',
+        'Photographs and scans. Every picture shows its author and terms when you open it.',
         'Per picture',
       ],
       [
@@ -158,6 +164,10 @@ const sources: [string, Source[]][] = [
 ]
 const limits = [
   [
+    'This is a selection',
+    'The atlas keeps to events and societies that shaped much of the world, from every inhabited continent. Many others mattered to the people who lived them.',
+  ],
+  [
     'Bare land was lived on',
     'Where a map has no outline, its source drew none. People, languages and governments were there all the same.',
   ],
@@ -175,7 +185,7 @@ const limits = [
   ],
   [
     'Colour is paint',
-    'Colours on historical maps only tell neighbours apart. In Measures they show a number.',
+    'Colours on historical maps only tell neighbours apart. In Data they show a number.',
   ],
   [
     'Pictures have two dates',
@@ -224,7 +234,9 @@ function Coverage() {
       </ol>
       <div className="marks" aria-hidden="true">
         {(cover as [number, number, number][]).map(([y], i) =>
-          [0, 8, 16, 23, 32, 38, 43].includes(i) || i === cover.length - 1 ? (
+          [-500, 1, 800, 1400, 1700, 1886, 1960].includes(y) ||
+          !i ||
+          i === cover.length - 1 ? (
             <span key={y} style={{ '--n': i } as React.CSSProperties}>
               {say(y)}
             </span>
@@ -232,9 +244,9 @@ function Coverage() {
         )}
       </div>
       <p className="gloss">
-        The maps for 60 BCE, 117 and 200 show Rome alone. Those from 1816 to
-        1885 cover part of Europe. From 1886 a survey of the whole world takes
-        over.
+        Maps before 1886 keep the largest and best known polities of each date
+        and leave smaller ones out, so they stay readable. From 1886 a survey of
+        the whole world takes over.
       </p>
     </section>
   )
@@ -359,9 +371,9 @@ export default function About() {
         <div>
           <h3>Words</h3>
           <p>
-            The stories are short summaries written for this atlas. Each one
-            links the pages it was written from, often UNESCO, Britannica or
-            World History Encyclopedia.
+            The events and stories are short summaries written for this atlas.
+            Each one links the pages it was written from or checked against,
+            often Wikipedia, UNESCO, museums or World History Encyclopedia.
           </p>
         </div>
         <div>

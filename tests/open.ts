@@ -1,17 +1,18 @@
 import { expect, type Page } from '@playwright/test'
 
 export const scenes = [
-  ['World', '#/at/1200', /^1200 CE/],
-  ['Ages', '#/ages', /^Ages/],
+  ['Map', '#/at/1200', /^1200 CE/],
+  ['Event', '#/at/1500?event=columbus&tour=big', /^1500 CE/],
+  ['Timeline', '#/ages', /^Timeline/],
   ['Story', '#/profile/mali', /^Mali Empire/],
   ['Stories', '#/discover', /^Stories/],
-  ['Journey', '#/discover?path=records', /^Two views in one garden/],
+  ['Journey', '#/discover?path=records', /^A ruler in stone/],
   ['Gallery', '#/archive', /^Gallery/],
   ['Two dates', '#/compare?tab=maps', /^Two dates/],
   ['Then and now', '#/compare?tab=photos', /then and now/],
   ['Two societies', '#/compare?tab=societies', /^Mali Empire and Khmer Empire/],
   ['One city', '#/compare?tab=places', /^Byzantium/],
-  ['Measures', '#/study', /^Life expectancy/],
+  ['Data', '#/study', /^Life expectancy/],
   ['Sources', '#/about', /^Sources and methods/],
 ] as const
 
@@ -33,5 +34,7 @@ export async function open(page: Page, hash = '') {
 }
 // The map for a date has arrived and can be picked from.
 export async function mapped(page: Page) {
-  await expect(page.locator('.survey button').first()).toHaveText(/mapped$/)
+  await expect(page.locator('.survey button').first()).toHaveText(
+    /on this map$/,
+  )
 }

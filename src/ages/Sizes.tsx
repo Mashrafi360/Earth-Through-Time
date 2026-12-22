@@ -1,24 +1,26 @@
+import { useState } from 'react'
 import { entity, profiles, span } from '../library/records'
 import { say } from '../time/words'
 import { useSizes } from './useSizes'
 
-const UNIT = 4
+const UNIT = 4,
+  FIRST = 12
 const compact = new Intl.NumberFormat('en', {
   notation: 'compact',
   maximumSignificantDigits: 2,
 })
 // Every polity at its largest mapped extent, all drawn at the same scale.
 export function Sizes() {
-  const { rows, failed, retry } = useSizes()
+  const { rows, failed, retry } = useSizes(),
+    [all, setAll] = useState(false)
   const have = new Set(rows?.map((r) => r[0])),
     rest = profiles.filter((p) => !have.has(p.id))
   return (
     <section className="sizes plate">
       <h2>One scale for all</h2>
       <p>
-        Each society at the largest extent this atlas has mapped, drawn on
-        equal-area paper so the sizes compare. Older borders are modern
-        estimates.
+        The largest civilizations at the greatest extent this atlas has mapped,
+        all drawn at one scale. Older borders are modern estimates.
       </p>
       {failed ? (
         <p role="alert">
@@ -32,7 +34,7 @@ export function Sizes() {
       ) : (
         <>
           <ul>
-            {rows.map(([id, y, w, h, km, d]) => (
+            {(all ? rows : rows.slice(0, FIRST)).map(([id, y, w, h, km, d]) => (
               <li key={id}>
                 <a href={'#/profile/' + id}>
                   <svg
@@ -53,6 +55,13 @@ export function Sizes() {
               </li>
             ))}
           </ul>
+          <button
+            className="solid"
+            aria-expanded={all}
+            onClick={() => setAll(!all)}
+          >
+            {all ? 'Show only the largest' : `Show all ${rows.length}`}
+          </button>
           <h3>Stories without an outline</h3>
           <p>
             The map sources used here have no extent for these places and

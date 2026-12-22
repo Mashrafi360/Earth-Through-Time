@@ -106,6 +106,7 @@ const crosswalk = {
   MEX: 'mexico',
 }
 const verifiedGW = {
+  200: ['britain'],
   640: ['ottoman', 'turkey'],
   365: ['russian', 'soviet', 'russia'],
   300: ['dual'],
@@ -172,14 +173,6 @@ for (const summary of profiles) {
           key[0] === 'clio-' + y &&
           m.key === key[1] &&
           json('research/clio-links.json')[key[2]] === p.id,
-      )
-    } else if (m.provider === 'awmc') {
-      assert(
-        p.id === 'rome' &&
-          [117, 200].includes(y) &&
-          m.date === y &&
-          units[c - 20000][0] === 'awmc-' + y &&
-          units[c - 20000][1] === m.key,
       )
     } else if (y) {
       assert(
@@ -391,7 +384,7 @@ const linkedIndex =
     .length +
   units.filter((u, i) =>
     mapped.has(
-      String([u[0] === 'modern' ? 0 : +u[0].replace(/^[^-]+-/, ''), 20000 + i]),
+      String([u[0] === 'modern' ? 0 : +u[0].slice(5), 20000 + i]),
     ),
   ).length
 const cityInventory = Object.entries(cities).map(([id, obs]) => ({
@@ -434,7 +427,7 @@ const summary = {
     units.filter(
       (u, i) =>
         u[0] !== 'modern' &&
-        !mapped.has(String([+u[0].replace(/^[^-]+-/, ''), 20000 + i])),
+        !mapped.has(String([+u[0].slice(5), 20000 + i])),
     ).length,
   basicModernRecords: units.filter(
     (u, i) => u[0] === 'modern' && !mapped.has(String([0, 20000 + i])),
@@ -474,12 +467,7 @@ const summary = {
   politicalDates: [
     ...packs
       .slice(1)
-      .map(
-        (m) =>
-          +m.id.slice(
-            m.source === 'europe' || m.id.startsWith('europe-') ? 7 : 5,
-          ),
-      ),
+      .map((m) => +m.id.slice(5)),
     ...gw.keys(),
   ].sort((a, b) => a - b),
   pre1886: packs.length - 1,

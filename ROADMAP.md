@@ -2,6 +2,24 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Focus and finding your way · December 2026
+
+**Done**
+
+- 108 turning points on the map, each with what happened, why it matters, its sources and the next one a click away.
+- 17 guided tours, from the big picture in 15 stops to China, Africa and the Americas.
+- A timeline page with every civilization on one chart and seven periods to read through.
+- A new strip under the map: every date equally easy to hit, periods as buttons, dots for events.
+- Plain names for the six sections and for every measure. Search shows its word, finds events by the names people use, and offers places to start.
+- Little-known societies, events, pictures, places and measures taken out, and seven missing great powers brought in. See [docs/data/FOCUS.md](docs/data/FOCUS.md).
+- 29 museum pictures from the Smithsonian and 7 from Wikimedia Commons, so every civilization and 55 of the events have one.
+- Early maps show the largest and best known polities. A place without a page here links to Wikipedia.
+
+**Open**
+
+- Pictures for the 53 turning points that show a small map instead. Wikimedia limited downloads while this was made.
+- A reader who knows each region should look at the choice of events.
+
 ## The rebuild · December 2026
 
 **Done**
@@ -26,9 +44,9 @@ A pass over every page at nine window sizes, with lost connections, broken links
 - Close in, every area that fills a fair part of the map keeps its name. The name moves to the land in sight, folds onto two or three lines when it has to, keeps out from under bars and buttons, and never stands on the land of another. In 66 sampled views the old lettering missed 63 of 138 such areas and the new one misses none.
 - Measures: the menu and the zoom buttons stay readable over a map that fills the page.
 
-**Kept as it was**
+**Kept as it was at the time**
 
-The records from phases 1 to 10: maps, series, societies, events, pictures and credits. The rebuild changed how they are shown. Map layers still cover cities, trading places, Roman roads, railways, roads, ports and power plants, each only for the dates it belongs to.
+The records from phases 1 to 10: maps, series, societies, events, pictures and credits. The rebuild changed how they are shown. The later focus made the selection smaller. Map layers still cover cities, trading places, Roman roads, railways, roads, ports and power plants, each only for the dates it belongs to.
 
 **Left out on purpose**
 
@@ -43,4 +61,4 @@ The records from phases 1 to 10: maps, series, societies, events, pictures and c
 - Ask regional historians to review the societies, above all where only one has been chosen for a region.
 - Find dated borders for the many places and centuries that have none.
 - CO₂ covers 12 countries. The full series could be imported.
-- Settle rights for the 1816 to 2019 borders before any commercial use.
+- Settle rights for the 1886 to 2019 borders before any commercial use.

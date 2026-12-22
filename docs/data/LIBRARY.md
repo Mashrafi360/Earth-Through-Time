@@ -1,5 +1,9 @@
 # Historical entities and source review
 
+## Since December 2026
+
+Counts below describe earlier editions. The atlas was made smaller on purpose. See [FOCUS.md](FOCUS.md) for the rule, today's counts and the full list of cuts.
+
 ## Phase 10 · current scope
 
 The library now holds 81 sourced accounts, 173 milestone entries and 84 topic notes. All accounts have a linked work and 65 have a dated or modern map association. A topical link or one artifact alone is not a full cultural history. Eleven explicit relationships remain. See research/phase10-profiles.txt for the 43 new short accounts, research/references.json for links and research/audit10.json for per-profile coverage. The city file has 289 sites, including 115 with historical observations. The other records do not acquire a historical date through proximity. See [coverage audit](COVERAGE10.md).

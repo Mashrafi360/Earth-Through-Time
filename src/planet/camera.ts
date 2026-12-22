@@ -29,7 +29,7 @@ export function equal(lon: number, lat: number): [number, number] {
     t * (A[3] * t6 * t2 + A[2] * t6 + A[1] * t2 + A[0]),
   ]
 }
-function unequal(x: number, y: number): [number, number] | undefined {
+export function unequal(x: number, y: number): [number, number] | undefined {
   let t = y
   for (let i = 0; i < 12; i++) {
     const t2 = t * t,

@@ -21,15 +21,35 @@ const alias: Record<string, string> = { SDS: 'SSD', KOS: 'XKX', PSX: 'PSE' }
 export const codeOf = (key = '') => alias[key] ?? key
 export const nameOf = (id: string) => geo[id]?.[0] ?? id
 
-// The publisher's name without its unit, which is shown beside it.
+// Plain names for the page. The publisher's own name stands with the source.
+const plain: Record<string, string> = {
+  'MPD.PC': 'Income per person since the year 1',
+  'HIST.POP': 'Population before 1950',
+  'SP.URB.TOTL.IN.ZS': 'People living in cities',
+  'SP.DYN.TFRT.IN': 'Children per woman',
+  'SM.POP.NETM': 'Migration in and out',
+  'SP.POP.65UP.TO.ZS': 'People aged 65 and over',
+  'NY.GDP.MKTP.CD': 'Size of the economy',
+  'NY.GDP.PCAP.PP.KD': 'Income per person since 1990',
+  'SL.UEM.TOTL.ZS': 'Unemployment',
+  'FP.CPI.TOTL.ZG': 'Rising prices',
+  'SI.POV.GINI': 'Income inequality',
+  'NE.TRD.GNFS.ZS': 'Trade as a share of the economy',
+  'IS.AIR.PSGR': 'Air passengers',
+  'IT.NET.USER.ZS': 'People using the internet',
+  'IT.CEL.SETS.P2': 'Mobile phones',
+  'SP.DYN.LE00.IN': 'Life expectancy',
+  'SH.DYN.MORT': 'Deaths of children under five',
+  'SE.ADT.LITR.ZS': 'Adults who can read',
+  'SH.XPD.CHEX.GD.ZS': 'Spending on health',
+  'AG.LND.FRST.ZS': 'Land covered by forest',
+  'EG.ELC.ACCS.ZS': 'People with electricity',
+  'EG.FEC.RNEW.ZS': 'Renewable energy',
+  'AG.YLD.CREL.KG': 'Cereal harvest',
+  'OWID.CO2': 'CO₂ per person',
+}
 export const title = (m: Metric) =>
-  m.id === 'MPD.PC'
-    ? 'Income per person, reconstructed'
-    : m.id === 'HIST.POP'
-      ? 'Population before 1950, reconstructed'
-      : m.name
-          .replace(/\s*\([^()]*(\([^()]*\))?[^()]*\)/g, '')
-          .replace(/, total$/, '')
+  plain[m.id] ?? m.name.replace(/, total$/, '')
 export const past = (m: Metric) => m.id === 'MPD.PC' || m.id === 'HIST.POP'
 
 const long = new Intl.NumberFormat('en', {
@@ -54,9 +74,7 @@ const size = (v: number) =>
 // Signed measures split at zero. The rest use the published breaks.
 const split: Record<string, number[]> = {
   'SM.POP.NETM': [-100000, -10000, 0, 10000, 100000],
-  'NY.GDP.MKTP.KD.ZG': [-3, 0, 3, 6],
   'FP.CPI.TOTL.ZG': [0, 3, 10, 50],
-  'SP.URB.GROW': [0, 1, 2, 4],
 }
 // One hue from light to dark, checked for even steps. Green runs below zero.
 const up = ['#ee86ab', '#dc4c82', '#b8135a', '#820b43', '#4a0528'],

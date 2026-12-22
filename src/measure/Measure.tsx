@@ -54,7 +54,7 @@ function seat(open: boolean): Partial<View> {
       fit: r / (0.41 * Math.min(w, h)),
     }
   }
-  const plate = open ? Math.min(440, w * 0.34) : 0,
+  const plate = open ? Math.min(440, Math.max(330, w * 0.34)) : 0,
     // Matches the lower floor in measure.css for phones on their side.
     low = h <= 560,
     top = low ? 56 : 70,
@@ -292,7 +292,7 @@ export default function Measure() {
                 <optgroup key={k} label={t}>
                   {l.map((x) => (
                     <option key={x.id} value={x.id}>
-                      {x.name}
+                      {title(x)}
                     </option>
                   ))}
                 </optgroup>
@@ -505,6 +505,7 @@ export default function Measure() {
           <div className="body">
             <h2>About the data</h2>
             <p>{pack.definition}</p>
+            <p className="fact">The publisher calls it “{m.name}”.</p>
             <p className="fact">{pack.provider}</p>
             <p className="fact">
               Edition {m.release}, CC BY 4.0.{' '}

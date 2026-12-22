@@ -50,9 +50,7 @@ const modern = packs.find((m) => m.id === 'modern'),
   },
   whole = weigh(land),
   out = timeline.map((year) => {
-    const pack = packs.find((m) =>
-        ['clio-', 'awmc-', 'europe-'].some((p) => m.id === p + year),
-      ),
+    const pack = packs.find((m) => m.id === 'clio-' + year),
       rows = load(
         pack
           ? 'public/maps/' + pack.file

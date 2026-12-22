@@ -39,6 +39,54 @@
         "soviet",
         "russia"
       ]
+    },
+    "-338": {
+      "id": "chaeronea",
+      "name": "Battle of Chaeronea",
+      "entities": [
+        "greece",
+        "macedon"
+      ]
+    },
+    "-146": {
+      "id": "carthage-falls",
+      "name": "Destruction of Carthage",
+      "entities": [
+        "carthage",
+        "rome"
+      ]
+    },
+    "-1259": {
+      "id": "hittite-treaty",
+      "name": "Treaty between Egypt and the Hittites",
+      "entities": [
+        "egypt",
+        "hittite"
+      ]
+    },
+    "1398": {
+      "id": "delhi-sacked",
+      "name": "Timur’s sack of Delhi",
+      "entities": [
+        "timur",
+        "delhi"
+      ]
+    },
+    "1521": {
+      "id": "tenochtitlan-falls",
+      "name": "Fall of Tenochtitlan",
+      "entities": [
+        "aztec",
+        "spain"
+      ]
+    },
+    "1526": {
+      "id": "panipat",
+      "name": "First Battle of Panipat",
+      "entities": [
+        "delhi",
+        "mughal"
+      ]
     }
   },
   "people": [

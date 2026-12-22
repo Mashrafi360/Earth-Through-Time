@@ -10,17 +10,7 @@ import { mapped } from '../src/library/records.ts'
 const units = JSON.parse(readFileSync('src/library/units.json'))
 const packs = JSON.parse(readFileSync('src/library/maps.json'))
 const extra = (y) =>
-  packs.find(
-    (m) =>
-      m.id ===
-      (y === MODERN
-        ? 'modern'
-        : m.source === 'clio'
-          ? 'clio-' + y
-          : m.source === 'awmc'
-            ? 'awmc-' + y
-            : 'europe-' + y),
-  )
+  packs.find((m) => m.id === (y === MODERN ? 'modern' : 'clio-' + y))
 const index = new Map(units.map(([m, k], i) => [m + '/' + k, 20000 + i]))
 const W = 1800,
   H = 900,

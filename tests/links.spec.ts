@@ -18,6 +18,9 @@ for (const [from, to] of [
   ['#/nowhere', /nowhere|#\//],
   ['#/constructor', /constructor|#\//],
   ['#/archive?work=nonsense', /#\/archive/],
+  ['#/ages?y=1600', /#\/ages/],
+  ['#/discover?path=nonsense', /#\/discover/],
+  ['#/at/1500?event=nonsense', /#\/at\/1500/],
 ] as const)
   test(`${from} still leads somewhere`, async ({ page }) => {
     const errors: string[] = []

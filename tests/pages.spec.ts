@@ -98,7 +98,7 @@ test('story titles stay clear of the planet', async ({ page }) => {
     [1024, 768],
   ]) {
     await page.setViewportSize({ width, height })
-    for (const id of ['inca', 'teo', 'ottoman', 'rapa', 'chinese']) {
+    for (const id of ['inca', 'teo', 'ottoman', 'macedon', 'chinese']) {
       await open(page, '#/profile/' + id)
       await expect(page.locator('h1')).toBeVisible()
       // How far the widest line reaches into the disc the planet rests in.

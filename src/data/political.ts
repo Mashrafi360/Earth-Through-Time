@@ -31,7 +31,13 @@ export type Identity = {
   status: keyof typeof statuses | 'external'
 }
 export type Territory = Identity & {
-  external?: { key: string; type: string; note: string; authority: string }
+  external?: {
+    key: string
+    type: string
+    note: string
+    authority: string
+    wiki?: string
+  }
   owner: string
   start: string
   end: string

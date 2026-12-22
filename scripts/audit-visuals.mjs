@@ -39,7 +39,7 @@ for (const k of ['id', 'source', 'hash'])
 for (const [i, { variants, width, height, ...a }] of list.entries()) {
   assert.deepEqual(a, pinned[i])
   assert.match(a.hash, /^[a-f0-9]{64}$/)
-  assert.match(a.id, /^(wm-[a-f0-9]+|cma-\d+)$/)
+  assert.match(a.id, /^((wm|si)-[a-f0-9]+|cma-\d+)$/)
   for (const k of [
     'title',
     'caption',
@@ -58,7 +58,8 @@ for (const [i, { variants, width, height, ...a }] of list.entries()) {
     assert.ok(a[k]?.trim() && a[k] !== '[]', a.id + ' ' + k)
   for (const k of ['source', 'terms', 'download'])
     assert.equal(new URL(a[k]).protocol, 'https:')
-  if (a.provider === 'Cleveland Museum of Art') assert.equal(a.license, 'CC0')
+  if (['Cleveland Museum of Art', 'Smithsonian'].includes(a.provider))
+    assert.equal(a.license, 'CC0')
   else {
     assert.equal(a.provider, 'Wikimedia Commons')
     assert.ok(a.original)

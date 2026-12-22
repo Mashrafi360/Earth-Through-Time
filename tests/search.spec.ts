@@ -7,12 +7,12 @@ test.beforeEach(async ({ page }) => {
   await page.keyboard.press('/')
   await expect(page.getByRole('dialog', { name: 'Search' })).toBeVisible()
 })
-const box = 'Search people, places and years'
+const box = 'Search events, places, people and years'
 test('finds a story', async ({ page }) => {
   await page.getByLabel(box).fill('inca')
   await page
     .getByRole('dialog')
-    .getByRole('link', { name: /Inca/ })
+    .getByRole('link', { name: /^Inca/ })
     .first()
     .click()
   await expect(page).toHaveURL(/#\/profile\/inca$/)
@@ -51,10 +51,21 @@ test('reads names without their accents, and years with AD', async ({
   page,
 }) => {
   const first = page.getByRole('dialog').getByRole('listitem').first()
-  await page.getByLabel(box).fill('chavin')
-  await expect(first).toContainText('Chavín')
+  await page.getByLabel(box).fill('gdansk')
+  await expect(first).toContainText('Gdańsk')
   await page.getByLabel(box).fill('AD 100')
   await expect(first).toContainText('100 CE')
   await page.getByLabel(box).fill('?')
   await expect(page.getByText('Nothing here matches')).toBeVisible()
+})
+test('finds an event by the name people know it by', async ({ page }) => {
+  await page.getByLabel(box).fill('ww2')
+  await page.getByLabel(box).press('Enter')
+  await expect(page).toHaveURL(/event=ww2$/)
+})
+test('lists the events of a year', async ({ page }) => {
+  await page.getByLabel(box).fill('1945')
+  await expect(
+    page.getByRole('dialog').getByRole('link', { name: /1945 ·/ }),
+  ).toHaveCount(3)
 })

@@ -2,40 +2,35 @@ import { useEffect, useRef, useState } from 'react'
 import { Icon } from './Icon'
 import type { Route } from './route'
 export const sections: [Route['scene'][], string, string, string][] = [
-  [
-    ['world'],
-    '#/',
-    'World',
-    'One globe, fifty-one surveys, five thousand years',
-  ],
+  [['world'], '#/', 'Map', 'Turn the globe and see the world at any date'],
   [
     ['ages', 'profile'],
     '#/ages',
-    'Ages',
-    'Every civilization in the atlas, side by side in time',
+    'Timeline',
+    'Every turning point and civilization, period by period',
   ],
   [
     ['journeys'],
     '#/discover',
     'Stories',
-    'Short trips between places, objects and turning points',
+    'Guided tours of the map and short picture journeys',
   ],
   [
     ['gallery'],
     '#/archive',
     'Gallery',
-    'Nearly six hundred objects, buildings and photographs',
+    'Objects, buildings and photographs from every age',
   ],
   [
     ['compare'],
     '#/compare',
     'Compare',
-    'Two dates, two places or two lives, face to face',
+    'Two dates, two places or two lives, side by side',
   ],
   [
     ['measure'],
     '#/study',
-    'Measures',
+    'Data',
     'Population, health, energy and trade on the globe',
   ],
 ]
@@ -75,13 +70,9 @@ export function Header({
             </a>
           ))}
         </nav>
-        <button
-          className="square find"
-          onClick={search}
-          aria-label="Search"
-          title="Search ( / )"
-        >
+        <button className="find" onClick={search} title="Search ( / )">
           <Icon name="search" />
+          <span>Search</span>
         </button>
         <button
           className="square menu"

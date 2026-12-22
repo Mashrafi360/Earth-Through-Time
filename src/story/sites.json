@@ -1,82 +1,58 @@
 {
   "zim": {
     "name": "Great Zimbabwe",
-    "at": [30.933, -20.267],
+    "at": [
+      30.933,
+      -20.267
+    ],
     "source": "https://whc.unesco.org/en/list/364/"
-  },
-  "nara": {
-    "name": "Heijō Palace site",
-    "at": [135.7947, 34.6911],
-    "source": "https://en.wikipedia.org/wiki/Heij%C5%8D_Palace"
   },
   "babylon": {
     "name": "Babylon",
-    "at": [44.455, 32.5188],
+    "at": [
+      44.455,
+      32.5188
+    ],
     "source": "https://whc.unesco.org/en/list/278/"
   },
   "assyria": {
     "name": "Nineveh",
-    "at": [43.1599, 36.3608],
+    "at": [
+      43.1599,
+      36.3608
+    ],
     "source": "https://pleiades.stoa.org/places/874621"
-  },
-  "wari": {
-    "name": "Huari",
-    "at": [-74.199, -13.061],
-    "source": "https://en.wikipedia.org/wiki/Huari_(archaeological_site)"
-  },
-  "moche": {
-    "name": "Huaca del Sol",
-    "at": [-78.9947, -8.1322],
-    "source": "https://en.wikipedia.org/wiki/Huaca_del_Sol"
   },
   "nazca": {
     "name": "Cahuachi",
-    "at": [-75.1167, -14.8186],
+    "at": [
+      -75.1167,
+      -14.8186
+    ],
     "source": "https://en.wikipedia.org/wiki/Cahuachi"
-  },
-  "acha": {
-    "name": "Chavín de Huántar",
-    "at": [-77.1783, -9.5928],
-    "source": "https://whc.unesco.org/en/list/330/"
-  },
-  "muisca": {
-    "name": "Lake Guatavita",
-    "at": [-73.775, 4.9775],
-    "source": "https://en.wikipedia.org/wiki/Lake_Guatavita"
-  },
-  "ethiopia": {
-    "name": "Lalibela",
-    "at": [39.04333, 12.0325],
-    "source": "https://whc.unesco.org/en/list/18/"
   },
   "rapa": {
     "name": "Rano Raraku",
-    "at": [-109.2886, -27.1247],
+    "at": [
+      -109.2886,
+      -27.1247
+    ],
     "source": "https://www.eisp.org/756/"
   },
   "petra": {
     "name": "Petra",
-    "at": [35.44194, 30.32861],
+    "at": [
+      35.44194,
+      30.32861
+    ],
     "source": "https://whc.unesco.org/en/list/326/"
-  },
-  "persepolis": {
-    "name": "Persepolis",
-    "at": [52.89, 29.935],
-    "source": "https://whc.unesco.org/en/list/114/"
-  },
-  "nan": {
-    "name": "Nan Madol",
-    "at": [158.33222, 6.84194],
-    "source": "https://whc.unesco.org/en/list/1503/"
   },
   "hampi": {
     "name": "Hampi",
-    "at": [76.46222, 15.33444],
+    "at": [
+      76.46222,
+      15.33444
+    ],
     "source": "https://whc.unesco.org/en/list/241/"
-  },
-  "bagerhat": {
-    "name": "Khalifatabad",
-    "at": [89.74194, 22.67444],
-    "source": "https://whc.unesco.org/en/list/321/"
   }
 }

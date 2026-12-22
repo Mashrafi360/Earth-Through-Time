@@ -81,7 +81,8 @@
   --card: color-mix(in srgb, var(--plate) 99.5%, transparent);
   --face: 'Commissioner Variable', system-ui, sans-serif;
   --gap: clamp(16px, 2.8vw, 40px);
-  --river: 118px;
+  --river: 128px;
+  --side: min(440px, max(34vw, 330px));
   --top: 72px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   font-family: var(--face);
@@ -446,6 +447,17 @@ svg.icon {
 .top .square {
   margin-right: -12px;
 }
+.find {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  font-weight: 560;
+}
+.find:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
 .top .menu {
   display: none;
 }
@@ -547,9 +559,19 @@ svg.icon {
   color: inherit;
   opacity: 0.55;
 }
+.search h2 {
+  max-width: 1100px;
+  margin: 22px auto 0;
+  font-size: 18px;
+}
+.search li .icon {
+  justify-self: center;
+  width: 26px;
+  height: 26px;
+}
 .search ul {
   max-width: 1100px;
-  margin: 18px auto 60px;
+  margin: 12px auto 60px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 0 36px;
@@ -600,75 +622,156 @@ svg.icon {
 .river .keys {
   display: flex;
   align-items: flex-end;
-  padding: 0 6px 22px calc(var(--gap) - 12px);
+  padding: 0 14px 34px calc(var(--gap) - 12px);
 }
-.river .bed {
-  position: relative;
+.flow {
+  container: strip / inline-size;
   flex: 1;
   min-width: 0;
   margin-right: var(--gap);
-  cursor: ew-resize;
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.bed {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-width: calc(48 * 21px);
+  cursor: pointer;
   touch-action: none;
-  outline-offset: 0;
-  container: bed / inline-size;
+  outline-offset: -3px;
 }
-.river .bed > svg {
+.stop {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* One dot for each turning point on this map. */
+.stop i {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+  left: 50%;
+  bottom: 27px;
+  width: 6px;
+  height: calc(var(--n) * 7px);
+  margin-left: -3px;
+  opacity: 0.6;
+  background: radial-gradient(circle at 3px 3px, var(--ink) 2.4px, #0000 2.9px)
+    0 0 / 6px 7px;
 }
-.river .life {
-  stroke: var(--ink);
-  stroke-width: 1.5;
-  opacity: 0.38;
-  transition: opacity 400ms;
-}
-.river .life.now {
-  opacity: 1;
-  stroke-width: 2;
-}
-.river .life.own {
-  stroke: var(--accent);
-  stroke-width: 5;
-  opacity: 1;
-}
-.river .tick {
-  fill: var(--ink);
-}
-.river .hand {
-  stroke: var(--ink);
-  stroke-width: 2;
-}
-.river .flag {
+.stop::after {
+  content: '';
   position: absolute;
-  top: 0;
-  white-space: nowrap;
-  font-size: 15px;
-  font-weight: 720;
-  line-height: 1;
-  transform: translateX(-50%);
-  padding: 5px 9px;
+  left: 50%;
+  bottom: 17px;
+  width: 1.5px;
+  height: 8px;
+  margin-left: -0.75px;
   background: var(--ink);
-  color: var(--ground);
-  border-radius: 3px;
-  pointer-events: none;
 }
-.river .scale {
+.stop b {
   position: absolute;
-  bottom: 3px;
-  font-size: 12.5px;
-  line-height: 1;
+  z-index: 1;
+  left: 50%;
+  bottom: 1px;
   transform: translateX(-50%);
+  font-size: 12.5px;
+  font-weight: 540;
+  line-height: 1.1;
   white-space: nowrap;
-  font-weight: 520;
-  pointer-events: none;
+  visibility: hidden;
 }
-@container bed (max-width: 900px) {
-  .river .scale:not(.main) {
-    display: none;
+.stop.first b,
+.stop:last-child b {
+  visibility: visible;
+}
+.stop:first-child b {
+  left: 0;
+  transform: none;
+}
+.stop:last-child b {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+/* On a shorter strip the first two labels would touch. */
+@container strip (max-width: 1340px) {
+  .stop:first-child b,
+  .stop:has(+ .stop + .stop + .stop.now) b {
+    visibility: hidden;
   }
+}
+/* The chosen date is wider than its column, so its neighbours make room. */
+.stop.now + .stop b,
+.stop.now + .stop + .stop b,
+.stop.now:first-child + .stop + .stop + .stop b,
+.stop:first-child:has(+ .stop + .stop + .stop.now) b,
+.stop:has(+ .stop.now) b,
+.stop:has(+ .stop + .stop.now) b {
+  visibility: hidden;
+}
+.stop.lit i {
+  opacity: 1;
+}
+.stop.near::after,
+.stop.now::after {
+  height: 14px;
+  width: 4px;
+  margin-left: -2px;
+}
+.stop.now i {
+  background-image: radial-gradient(
+    circle at 3px 3px,
+    var(--accent) 2.9px,
+    #0000 3.4px
+  );
+}
+.stop.now b,
+.stop.near b {
+  visibility: visible;
+  z-index: 2;
+  bottom: -4px;
+  padding: 4px 8px;
+  font-size: 14px;
+  font-weight: 720;
+  color: var(--ground);
+  background: var(--ink);
+  border-radius: 3px;
+}
+.stop.now b {
+  z-index: 3;
+  color: var(--on);
+  background: var(--accent);
+}
+.eras {
+  display: flex;
+  min-width: calc(48 * 21px);
+  padding-bottom: 6px;
+}
+.eras button {
+  flex: var(--n) 1 0;
+  min-width: 0;
+  height: 30px;
+  margin-top: 5px;
+  padding: 0 6px 0 0;
+  font-size: 13.5px;
+  font-weight: 560;
+  line-height: 1.1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-top: 3px solid color-mix(in srgb, currentColor 40%, transparent);
+  margin-right: 3px;
+}
+.eras button:hover {
+  border-color: currentColor;
+}
+.eras [aria-current] {
+  font-weight: 720;
+  border-color: var(--accent);
 }
 
 /* World */
@@ -704,7 +807,7 @@ svg.icon {
     visibility 300ms;
 }
 .world.open .river {
-  right: min(440px, 34vw);
+  right: var(--side);
 }
 .world {
   position: relative;
@@ -741,7 +844,19 @@ svg.icon {
   position: absolute;
   left: var(--gap);
   top: calc(var(--top) + 8px);
-  width: min(300px, calc(100vw - 2 * var(--gap)));
+  width: min(310px, calc(100vw - 2 * var(--gap)));
+}
+.around > .text {
+  font-size: 15px;
+}
+.around .hint {
+  margin-top: 4px;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--on);
+  background: var(--accent);
+  border-radius: 3px;
 }
 .around h2 {
   font-size: 15px;
@@ -877,7 +992,7 @@ svg.icon {
   right: 0;
   top: var(--top);
   bottom: 0;
-  width: min(440px, 34vw);
+  width: var(--side);
   overflow: auto;
   overscroll-behavior: contain;
   animation: slide 560ms var(--ease);
@@ -913,9 +1028,21 @@ svg.icon {
   width: 100%;
   max-height: 46vh;
   object-fit: cover;
+  /* Tall pictures keep their upper part, where the faces are. */
+  object-position: 50% 15%;
 }
 .panel .art + .body {
   padding-top: 24px;
+}
+/* What the picture is and when it was made, right below it. */
+.panel .shown {
+  padding: 9px 28px 0;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--soft);
+}
+.panel .shown + .body {
+  padding-top: 14px;
 }
 .panel .body > p {
   margin: 14px 0;
@@ -992,6 +1119,78 @@ svg.icon {
 .list a:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+.dated a {
+  justify-content: flex-start;
+}
+.dated small {
+  flex: 0 0 104px;
+  text-align: left !important;
+}
+/* One event, with its way on kept in reach. */
+.event .happened {
+  font-size: 30px;
+}
+.event h2 {
+  margin-top: 2px;
+}
+.event .tour {
+  position: relative;
+  margin: 0 44px 18px 0 !important;
+  padding-bottom: 9px;
+  font-size: 14.5px;
+  border-bottom: 3px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+.event .tour b {
+  display: block;
+}
+.event .walked {
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 3px;
+  background: var(--pen);
+  transition: width 500ms var(--ease);
+}
+.panel:has(.turns) {
+  display: flex;
+  flex-direction: column;
+}
+.panel:has(.turns) > * {
+  flex-shrink: 0;
+}
+.panel:has(.turns) .shut {
+  align-self: flex-end;
+}
+.turns {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: stretch;
+  background: var(--plate);
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.turns .square {
+  width: 56px;
+  height: auto;
+  min-height: 60px;
+}
+.turns .solid {
+  flex: 1;
+  min-width: 0;
+  justify-content: space-between;
+  border-radius: 0;
+  line-height: 1.2;
+}
+.turns .solid:hover {
+  transform: none;
+  text-decoration: underline;
+}
+.turns small {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 500;
 }
 .list small {
   font-weight: 430;
@@ -1094,6 +1293,34 @@ svg.icon {
   padding: 8px 0;
   min-height: 40px;
 }
+/* Too narrow for all dates at once. The strip scrolls and names every one. */
+@media (max-width: 1239px) {
+  .bed,
+  .eras {
+    min-width: 0;
+    width: calc(48 * 68px);
+    flex-shrink: 0;
+  }
+  .bed {
+    flex: 1 0 auto;
+    touch-action: pan-x;
+  }
+  .stop b {
+    visibility: visible !important;
+  }
+  .stop.now b,
+  .stop.near b {
+    font-size: 12.5px;
+    padding: 4px 6px;
+  }
+  .eras button {
+    overflow: visible;
+  }
+  /* The name of a long period stays in view while its dates pass. */
+  .eras button {
+    position: relative;
+  }
+}
 @media (max-width: 960px) {
   .top nav {
     display: none;
@@ -1102,22 +1329,25 @@ svg.icon {
     display: inline-grid;
   }
   .top .find {
-    margin-right: -16px;
+    padding: 0 6px;
   }
 }
 @media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
   :root {
-    --river: 104px;
+    --river: 112px;
     --top: 60px;
   }
   .river .keys {
-    padding: 0 0 18px 8px;
+    padding: 0 0 36px 4px;
   }
   .river .keys .step {
     display: none;
   }
-  .river .bed {
-    margin-right: 18px;
+  .flow {
+    margin-right: 0;
+  }
+  .top .find span {
+    display: none;
   }
   .numeral {
     /* The heaviest year, 3000 BCE, still fits with its era. */
@@ -1128,14 +1358,25 @@ svg.icon {
   }
   .around {
     top: auto;
-    bottom: calc(var(--river) + 44px);
-    width: calc(100vw - 110px);
+    bottom: calc(var(--river) + 48px);
+    width: calc(100vw - 96px);
   }
-  .around h2 {
+  /* Two ways into the same page are one too many here. */
+  .survey .twice {
     display: none;
   }
+  .lead .acts .text {
+    padding: 0 16px;
+    border-radius: 3px;
+    background: var(--ground);
+  }
+  .around h2,
+  .around .hint,
   .around li:nth-child(n + 2) {
     display: none;
+  }
+  .around li a {
+    padding: 4px 0;
   }
   .lead {
     top: calc(var(--top) + 6px);
@@ -1164,9 +1405,6 @@ svg.icon {
   .numeral.word {
     font-size: min(29vw, 25vh) !important;
   }
-  .river .scale:not(.main) {
-    display: none;
-  }
   .world.open .river {
     right: 0;
   }
@@ -1179,6 +1417,9 @@ svg.icon {
   }
   .panel .art {
     max-height: 24dvh;
+  }
+  .panel .shown {
+    padding-inline: 20px;
   }
   .panel {
     top: auto;
@@ -1239,11 +1480,19 @@ svg.icon {
     --top: 60px;
   }
   .around h2,
+  .around .hint,
   .around li:nth-child(n + 2) {
     display: none;
   }
   .numeral {
     font-size: 32vh;
+  }
+  .panel .art {
+    max-height: 30vh;
+  }
+  /* No room to stack the dots. The list names the events instead. */
+  .stop i {
+    display: none;
   }
   .lead h1 {
     font-size: min(40px, 4.6vw);
@@ -1263,8 +1512,10 @@ svg.icon {
   }
 }
 @media (forced-colors: active) {
-  .river .life {
-    stroke: CanvasText;
+  .stop i,
+  .stop::after {
+    forced-color-adjust: none;
+    background-color: CanvasText;
   }
   .top nav a[aria-current] {
     text-decoration: underline;
@@ -1274,4 +1525,28 @@ svg.icon {
   .foot {
     grid-template-columns: 1fr;
   }
+}
+
+/* Small dotted maps on the tour and event cards. */
+.dots {
+  display: block;
+  width: 100%;
+  border-radius: 3px;
+  background: var(--ground);
+  color: var(--ink);
+}
+.dots path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.62;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+.dots circle {
+  fill: var(--accent);
+  stroke: var(--ground);
+  stroke-width: 0.5;
+}
+a:hover > .dots path {
+  opacity: 0.75;
 }

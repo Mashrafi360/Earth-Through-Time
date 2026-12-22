@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import moments from '../src/time/moments.json' with { type: 'json' }
 import { mapped, open, watch } from './open.ts'
 
 test('history plays on arrival and waits once someone starts exploring', async ({
@@ -12,7 +13,7 @@ test('history plays on arrival and waits once someone starts exploring', async (
   await expect(year).not.toHaveAttribute('aria-valuetext', before!, {
     timeout: 40_000,
   })
-  await page.getByRole('button', { name: 'Start exploring' }).click()
+  await page.getByRole('button', { name: 'Explore the map' }).click()
   await expect(page.getByRole('button', { name: 'Play history' })).toBeVisible()
   await expect(page).toHaveURL(/#\/at\//)
 })
@@ -127,4 +128,70 @@ test('the globe answers to the keyboard and picks what is under the pointer', as
   // Central Africa sits near the middle of the opening view.
   await page.mouse.click(box.x + box.width * 0.6, box.y + box.height * 0.56)
   await expect(page).toHaveURL(/#\/at\/today\/\d+$/)
+})
+
+test('an event opens on its own map and the next one follows', async ({
+  page,
+}) => {
+  await open(page, '#/at/1500')
+  await mapped(page)
+  await page.getByRole('link', { name: /Columbus reaches/ }).click()
+  await expect(page).toHaveURL(/#\/at\/1500\?event=columbus$/)
+  const panel = page.locator('.panel')
+  await expect(panel.getByRole('heading', { level: 2 })).toHaveText(
+    /Columbus reaches/,
+  )
+  await expect(panel).toContainText('Why it matters')
+  await expect(panel.locator('.credit a').first()).toHaveAttribute(
+    'href',
+    /^https:/,
+  )
+  await panel.getByRole('button', { name: /^Next/ }).click()
+  await expect(page).toHaveURL(/event=gama$/)
+  await page.getByRole('button', { name: 'Close', exact: true }).click()
+  await expect(page).toHaveURL(/#\/at\/1500$/)
+  // Moving to another date also closes an event.
+  await page.goBack()
+  await page.goto('/#/at/1500?event=gama')
+  await expect(panel).toBeVisible()
+  await page.getByRole('slider', { name: 'Year' }).press('ArrowRight')
+  await expect(panel).toHaveCount(0)
+})
+test('the tour starts from the opening and says how far it is', async ({
+  page,
+}) => {
+  await open(page)
+  await page.getByRole('link', { name: 'Take the tour' }).click()
+  const panel = page.locator('.panel')
+  await expect(panel).toContainText('Stop 1 of 15')
+  await panel.getByRole('button', { name: /^Next/ }).click()
+  await expect(panel).toContainText('Stop 2 of 15')
+  await expect(page).toHaveURL(/#\/at\/-2500\?event=pyramid&tour=big$/)
+})
+test('the words of an event can be asked for again', async ({ page }) => {
+  let block = true
+  await page.route('**/moment-text-*.js', (r) =>
+    block ? r.abort() : r.continue(),
+  )
+  await open(page, '#/at/1500?event=columbus')
+  const alert = page.locator('.panel').getByRole('alert')
+  await expect(alert).toContainText('did not load')
+  block = false
+  await alert.getByRole('button').click()
+  await expect(page.locator('.panel')).toContainText('Why it matters')
+})
+test('a period name leads to its first map', async ({ page }) => {
+  await open(page, '#/at/1500')
+  await mapped(page)
+  await page.getByRole('button', { name: 'World wars' }).click()
+  await expect(page).toHaveURL(/#\/at\/1914$/)
+})
+test('every event can be listed from the map', async ({ page }) => {
+  await open(page, '#/at/1500')
+  await mapped(page)
+  await page.getByRole('button', { name: /all events/ }).click()
+  const panel = page.locator('.panel')
+  await expect(panel.getByRole('link')).toHaveCount(moments.length)
+  await panel.getByRole('link', { name: /Black Death/ }).click()
+  await expect(page).toHaveURL(/event=plague$/)
 })

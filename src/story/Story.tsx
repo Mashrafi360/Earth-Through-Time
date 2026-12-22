@@ -29,6 +29,7 @@ import { journeys } from '../discover/routes'
 import stopsData from '../discover/stops.json'
 import notes from '../studies/notes.json'
 import people from '../studies/people.json'
+import { link, moments, when } from '../time/moments'
 import { digits, era, say, survey } from '../time/words'
 import { all } from '../world/annals'
 import { pictures, useWorks } from '../world/art'
@@ -107,7 +108,7 @@ export default function Story() {
       <Lost title="No such story">
         <p>This atlas has no page under that name.</p>
         <a className="solid" href="#/ages">
-          See all ages
+          See the timeline
         </a>
       </Lost>
     )
@@ -128,7 +129,7 @@ function Told({ p }: { p: Summary }) {
   const steps = useMemo<Step[]>(() => {
     if (!record) return []
     const last = p.end?.year ?? 2022,
-      moments = all
+      known = all
         .filter(
           (m) =>
             record.events.some((e) => e.date.year === m.year) &&
@@ -142,7 +143,7 @@ function Told({ p }: { p: Summary }) {
       told = record.events.map((e) => ({
         e,
         title:
-          moments.find(({ m }) => m.year === e.date.year)?.m.title ?? e.title,
+          known.find(({ m }) => m.year === e.date.year)?.m.title ?? e.title,
       })),
       mid = Math.round((p.start.year + last) / 2)
     return [
@@ -266,6 +267,12 @@ function Told({ p }: { p: Summary }) {
     }
   }, [steps])
   const questions = notes.filter((n) => n.entity === p.id),
+    turning = moments.filter(
+      (m) =>
+        m.of.includes(p.id) &&
+        m.year >= p.start.year &&
+        m.year <= (p.end?.year ?? 2026),
+    ),
     who = people.filter((o) => o.entity === p.id),
     [a, b] = [p.start.year, p.end?.year ?? 2026],
     // Societies that shared the most years, one for each region.
@@ -366,6 +373,21 @@ function Told({ p }: { p: Summary }) {
             )}
           </p>
           <div className="after plate">
+            {turning.length > 0 && (
+              <section className="ask">
+                <h2>Turning points</h2>
+                <ul className="list dated">
+                  {turning.map((m) => (
+                    <li key={m.id}>
+                      <a href={link(m)}>
+                        <small>{when(m)}</small>
+                        {m.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {(art.length > 0 || noArt) && (
               <section>
                 <h2>What survives</h2>

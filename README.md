@@ -19,15 +19,15 @@ Open the address Vite prints. For the finished build run `npm run build` and the
 
 | Place | Address | What it does |
 |---|---|---|
-| World | `#/` | One globe and 51 surveys. Play history, drag the timeline, pick a polity, unroll the globe into a flat map. |
-| Ages | `#/ages` | 81 societies woven side by side, everyone alive as dots, and every polity drawn at one scale. |
-| Stories | `#/discover` | 25 journeys through 95 places, plus pairs to read side by side. |
-| Gallery | `#/archive` | 595 works arranged by time, place or colour. |
+| Map | `#/` | One globe and 48 dates. Choose a date, a country or an event, take a guided tour, or unroll the globe into a flat map. |
+| Timeline | `#/ages` | 108 turning points and 74 civilizations in seven periods, then everyone alive as dots and every polity drawn at one scale. |
+| Stories | `#/discover` | 17 guided tours of the map and 13 picture journeys. |
+| Gallery | `#/archive` | Pictures arranged by time, place or colour. |
 | Compare | `#/compare` | Two dates on one map, two photographs, two societies, or one city through time. |
-| Measures | `#/study` | 51 measures painted onto the globe, with every published figure in a table. |
+| Data | `#/study` | 25 measures painted onto the globe, with every published figure in a table. |
 | Sources | `#/about` | Where everything comes from and what the atlas cannot show. |
 
-Each society has its own page, such as `#/profile/mali`. Any year works in the address. `#/at/1234` opens the closest survey and says which one it is.
+Each society has its own page, such as `#/profile/mali`. Any year works in the address. `#/at/1234` opens the closest survey and says which one it is. Each event has an address too, such as `#/at/1500?event=columbus`.
 
 **Keys.** `/` searches. With the globe in focus, arrows turn it, `+` and `−` zoom and `0` resets. With the timeline in focus, arrows step through surveys and Home and End jump to the ends. Escape closes what is open.
 
@@ -47,7 +47,7 @@ Set `CHROMIUM_PATH` to use a Chromium you already have, or run `npx playwright i
 
 ## Rights
 
-**This atlas as a whole is for noncommercial use.** Borders from 1816 to 2019 come from CShapes, whose licence is [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Other sources have their own terms. Keep the notices in `public/` with any copy and read [SOURCES.md](SOURCES.md) before sharing.
+**This atlas as a whole is for noncommercial use.** Borders from 1886 to 2019 come from CShapes, whose licence is [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Other sources have their own terms. Keep the notices in `public/` with any copy and read [SOURCES.md](SOURCES.md) before sharing.
 
 ## Find your way in the code
 

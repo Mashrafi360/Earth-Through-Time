@@ -1,5 +1,9 @@
 # Discovery and Journey Mode
 
+## Since December 2026
+
+Counts below describe earlier editions. The atlas was made smaller on purpose. See [FOCUS.md](FOCUS.md) for the rule, today's counts and the full list of cuts.
+
 ## Phase 10 · current scope
 
 The curated collection now has 95 stops including 33 engineering projects, 25 journeys and 16 connected stories. See research/discovery.json, src/discover/stops.json and evidence/touch10.txt. Eight further site records have separate period and position evidence. The stops are viewing examples. Their dates can differ from the photographs, and a project does not supply a national border. Check the linked site and reference on reuse. Project specifications remain selective, and some context still depends on general reference sources.

@@ -49,8 +49,11 @@ test('a turned phone keeps every control inside the window', async ({
     await page.setViewportSize({ width: 844, height: 390 })
     for (const b of await page.locator('#main button:visible').all()) {
       const r = (await b.boundingBox())!
-      expect(r.x).toBeGreaterThanOrEqual(-1)
-      expect(r.x + r.width).toBeLessThanOrEqual(845)
+      // The strip of dates scrolls sideways, and its period names with it.
+      if (!(await b.evaluate((e) => !!e.closest('.flow')))) {
+        expect(r.x).toBeGreaterThanOrEqual(-1)
+        expect(r.x + r.width).toBeLessThanOrEqual(845)
+      }
       expect(r.y + r.height).toBeLessThanOrEqual(391)
     }
     await page.setViewportSize({ width: 390, height: 844 })
@@ -65,7 +68,7 @@ test('a page that cannot be downloaded leaves the others working', async ({
   await page.evaluate(() => (location.hash = '#/archive'))
   await expect(page.locator('h1')).toHaveText('This page did not load')
   await page.evaluate(() => (location.hash = '#/ages'))
-  await expect(page.locator('.loom')).toBeVisible()
+  await expect(page.locator('.lives')).toBeVisible()
 })
 test('a story whose map is missing offers another try', async ({ page }) => {
   let block = true
@@ -101,7 +104,7 @@ test('the name in the corner leads back to the opening', async ({ page }) => {
   await expect(page.locator('h1')).toContainText('1500')
   await page.getByRole('link', { name: /home/ }).click()
   await expect(
-    page.getByRole('button', { name: 'Start exploring' }),
+    page.getByRole('button', { name: 'Explore the map' }),
   ).toBeVisible()
   await expect(page).toHaveTitle('Earth Through Time')
   await page.goBack()
@@ -117,17 +120,19 @@ test('Back closes a picture and stays in the gallery', async ({ page }) => {
   await expect(page).toHaveURL(/#\/archive$/)
   await expect(page.locator('main button:has(img)').first()).toBeVisible()
 })
-test('the menu starts the gallery and the ages afresh', async ({ page }) => {
+test('the menu starts the gallery and the timeline afresh', async ({
+  page,
+}) => {
   const menu = page.getByRole('navigation', { name: 'Main' })
   await open(page, '#/archive?q=gold')
   await expect(page.locator('main input[type=search]')).toHaveValue('gold')
   await menu.getByRole('link', { name: 'Gallery' }).click()
   await expect(page.locator('main input[type=search]')).toHaveValue('')
-  await menu.getByRole('link', { name: 'Ages' }).click()
-  await expect(page.locator('.loom')).toBeVisible()
+  await menu.getByRole('link', { name: 'Timeline' }).click()
+  await expect(page.locator('.lives')).toBeVisible()
   await page.evaluate(() => scrollTo(0, 4000))
-  await expect(page).toHaveURL(/#\/ages\?y=\d+/)
-  await menu.getByRole('link', { name: 'Ages' }).click()
+  await expect(page).toHaveURL(/#\/ages\?p=\w+/)
+  await menu.getByRole('link', { name: 'Timeline' }).click()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
 test('browser shortcuts do not step a journey', async ({ page }) => {

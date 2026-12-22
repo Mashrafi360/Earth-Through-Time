@@ -1,5 +1,9 @@
 # The visual archive
 
+## Since December 2026
+
+Counts below describe earlier editions. The archive now has 312 works: 200 from Cleveland, 83 from Wikimedia Commons and 29 from the Smithsonian. Smithsonian records are matched by the museum’s own title, date and place, and only items marked CC0 are used. The atlas was made smaller on purpose. See [FOCUS.md](FOCUS.md) for the rule, today's counts and the full list of cuts.
+
 ## Phase 10 · current scope
 
 The archive now has 595 distinct works across all 81 profiles and all 15 subjects. The 1,404 resized WebP variants total 109,955,812 bytes. The 50 comparison images are separate. Retain individual source URLs, creator, displayed subject dates, creation dates, transformations and share-alike versions. An object or a modern view can illustrate a subject without depicting an event directly. Published attribution is in public/visual/index.json. The original-file audit used scripts/inputs10.py with the retained acquisition cache. See evidence/inputs10.txt for rights counts.

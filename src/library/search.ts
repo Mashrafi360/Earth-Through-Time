@@ -47,19 +47,13 @@ function makeIndex() {
     })),
     ...unitsIndex.map(([key, code, name, type, region, alt], i) => {
       const y =
-        key === 'modern'
-          ? MODERN
-          : Number(key.slice(/^(awmc|clio)-/.test(key) ? 5 : 7))
+        key === 'modern' ? MODERN : Number(key.slice(5))
       return {
         name,
         detail:
           y === MODERN
             ? 'Modern · NE 5.1.1'
-            : key.startsWith('clio-')
-              ? format(y) + ' · Cliopatria estimate'
-              : y < 500
-                ? format(y) + ' · AWMC estimate'
-                : y + ' · Regional Europe',
+            : format(y) + ' · Cliopatria estimate',
         region,
         type,
         era:

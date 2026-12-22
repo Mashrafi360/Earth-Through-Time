@@ -111,7 +111,7 @@
   bottom: 222px;
 }
 .measure.open .tools {
-  right: calc(min(440px, 34vw) + 10px);
+  right: calc(var(--side) + 10px);
 }
 .floor {
   position: absolute;
@@ -123,7 +123,7 @@
   background: var(--paper);
 }
 .measure.open .floor {
-  right: min(440px, 34vw);
+  right: var(--side);
 }
 .swarm {
   position: relative;
@@ -504,7 +504,7 @@
     padding: 0;
   }
   .measure.open .floor {
-    right: min(440px, 34vw);
+    right: var(--side);
   }
   .measure.open .run p {
     display: none;

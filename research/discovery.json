@@ -323,29 +323,6 @@
       "entity": "chinese"
     },
     {
-      "id": "dish",
-      "art": "wm-b31a15dbf7c7",
-      "title": "Listening to cold space",
-      "location": "Sierra Negra, Mexico",
-      "year": 2011,
-      "date": "Construction from 1998 · first observations 2011",
-      "region": "North America",
-      "subject": "Engineering",
-      "text": "On Sierra Negra, engineers assembled the collecting surface in stages. In 2017 the telescope joined a planet-wide network observing at a wavelength of 1.3 mm. Together the observatories captured the shadow of the black hole in galaxy M87.",
-      "point": [
-        -97.31472,
-        18.98583
-      ],
-      "ref": "https://en.wikipedia.org/wiki/Large_Millimeter_Telescope",
-      "scale": "50 m full dish diameter",
-      "pair": "",
-      "relatedSource": "https://www.eso.org/public/news/eso1907/",
-      "era": "Modern",
-      "source": "https://commons.wikimedia.org/wiki/File:GTM_imagen.JPG",
-      "license": "CC BY-SA 3.0",
-      "entity": "mexico"
-    },
-    {
       "id": "padma",
       "art": "wm-56d0562c4841",
       "title": "Two decks across the Padma",
@@ -527,25 +504,6 @@
       "license": "CC0"
     },
     {
-      "id": "canoe",
-      "art": "cma-142299",
-      "title": "Art aboard a canoe",
-      "location": "Trobriand Islands",
-      "year": 1850,
-      "date": "1800s",
-      "region": "Oceania",
-      "subject": "Travel",
-      "text": "This carved wooden splashboard from the Trobriand Islands belongs to a watercraft. Imagine how differently its design would appear on a moving canoe.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Industrial",
-      "source": "https://clevelandart.org/art/1966.130",
-      "license": "CC0"
-    },
-    {
       "id": "boats",
       "art": "wm-37ccb13e7f5a",
       "title": "A street made of water",
@@ -564,66 +522,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Xu_Yang_-_Commerce_on_the_water.jpg",
       "license": "Public domain",
       "entity": "qing"
-    },
-    {
-      "id": "arrival",
-      "art": "wm-92c855c336c6",
-      "title": "A new shore",
-      "location": "Australia",
-      "year": 1954,
-      "date": "1954",
-      "region": "Oceania",
-      "subject": "Travel",
-      "text": "A government photographer recorded arrivals from the Netherlands in postwar Australia. The image marks one moment in migration and leaves the families’ later lives untold.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Modern",
-      "source": "https://commons.wikimedia.org/wiki/File:Dutch_Migrant_1954_MariaScholte%3D50000thToAustraliaPostWW2.jpg",
-      "license": "Public domain",
-      "entity": "australia"
-    },
-    {
-      "id": "orbit",
-      "art": "wm-798f8aced27c",
-      "title": "A laboratory in orbit",
-      "location": "Earth orbit",
-      "year": 2008,
-      "date": "2008",
-      "region": "East Asia",
-      "subject": "Inventions",
-      "text": "Japan’s Kibō laboratory includes a pressurized module. The photograph captures a room for scientific work becoming part of an international station in space.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Modern",
-      "source": "https://commons.wikimedia.org/wiki/File:Kibo_PM_and_ELM-PS.jpg",
-      "license": "Public domain",
-      "entity": "japan"
-    },
-    {
-      "id": "surf",
-      "art": "wm-88db4e1356ea",
-      "title": "A day on the Atlantic",
-      "location": "Busua",
-      "year": 2012,
-      "date": "2012",
-      "region": "Africa",
-      "subject": "Daily life",
-      "text": "A surfboard gives this view of Busua a human scale. One beach scene records a moment of leisure along Ghana’s coast.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Modern",
-      "source": "https://commons.wikimedia.org/wiki/File:Surfers_Surfing_at_Busua_Beach_in_Western_region,_Ghana.jpg",
-      "license": "CC BY-SA 2.0",
-      "entity": "ghana"
     },
     {
       "id": "rice",
@@ -687,26 +585,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Shanghai_photos_(14370159373).jpg",
       "license": "CC BY-SA 2.0",
       "entity": "chinese"
-    },
-    {
-      "id": "workers",
-      "art": "wm-25c9faa4f270",
-      "title": "A shift in the frame",
-      "location": "Soligorsk",
-      "year": 1968,
-      "date": "1968",
-      "region": "Europe",
-      "subject": "Daily life",
-      "text": "This portrait at a Soviet potash plant records a group of workers together. Its careful arrangement tells us little about the pace or conditions of their shift.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Modern",
-      "source": "https://commons.wikimedia.org/wiki/File:RIAN_archive_633872_Workers_of_Soligorsk_potash_plant.jpg",
-      "license": "CC BY-SA 3.0",
-      "entity": "soviet"
     },
     {
       "id": "train",
@@ -795,89 +673,6 @@
       "entity": "bangladesh"
     },
     {
-      "id": "mosaic",
-      "art": "wm-eb7d460cbc67",
-      "title": "An emperor in mosaic",
-      "location": "Ravenna",
-      "year": 550,
-      "date": "Justinian’s reign · 6th century",
-      "region": "Europe",
-      "subject": "Power",
-      "text": "The mosaic in Ravenna sets Justinian beneath a halo at the center of his attendants. Its composition directs attention to imperial authority.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "https://en.wikipedia.org/wiki/Basilica_of_San_Vitale",
-      "era": "Medieval",
-      "source": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Justinianus_I_-_Basilica_San_Vitale_(Ravenna).jpg",
-      "license": "CC BY-SA 4.0",
-      "entity": "byzantine"
-    },
-    {
-      "id": "ice",
-      "art": "wm-4479ea0ae41e",
-      "title": "Winter on Baikal",
-      "location": "Lake Baikal",
-      "year": 2016,
-      "date": "2016",
-      "region": "North Asia",
-      "subject": "Landscapes",
-      "text": "A frozen lake surface preserves the look of one winter. A climate trend would require observations across many years.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Modern",
-      "source": "https://commons.wikimedia.org/wiki/File:Lake_Baikal_in_winter.jpg",
-      "license": "CC BY-SA 4.0",
-      "entity": "russia"
-    },
-    {
-      "id": "palace",
-      "art": "wm-d44d519b69bb",
-      "title": "Inside the palace",
-      "location": "Mexico City",
-      "year": 1914,
-      "date": "1914",
-      "region": "North America",
-      "subject": "Power",
-      "text": "A photograph places Urbina, Villa and Zapata in Mexico’s National Palace during the revolution. The choice of setting makes the image a statement about power.",
-      "point": [
-        -99.132934,
-        19.444388
-      ],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Industrial",
-      "source": "https://commons.wikimedia.org/wiki/File:Urbina,_Villa_y_Zapata_en_Palacio,_Museo_de_la_Ciudad_de_M%C3%A9xico,_M%C3%A9xico_D.F.,_M%C3%A9xico,_2013-10-16,_DD_138.JPG",
-      "license": "Public domain",
-      "entity": "mexico"
-    },
-    {
-      "id": "bull",
-      "art": "cma-150548",
-      "title": "A procession around a cup",
-      "location": "Sumer",
-      "year": -3000,
-      "date": "c. 3100–2900 BCE",
-      "region": "Middle East",
-      "subject": "Daily life",
-      "text": "A line of bulls wraps a drinking vessel. Imagine turning it in your hands to follow the procession. The vessel links a practical form with an animal motif.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Ancient",
-      "source": "https://clevelandart.org/art/1982.1",
-      "license": "CC0",
-      "entity": "sumer"
-    },
-    {
       "id": "gudea",
       "art": "cma-138765",
       "title": "A ruler in stone",
@@ -896,66 +691,6 @@
       "source": "https://clevelandart.org/art/1963.154",
       "license": "CC0",
       "entity": "sumer"
-    },
-    {
-      "id": "calf",
-      "art": "cma-145396",
-      "title": "An animal above the crowd",
-      "location": "Sumer",
-      "year": -2700,
-      "date": "c. 2700 BCE",
-      "region": "Middle East",
-      "subject": "Daily life",
-      "text": "The museum identifies this calf as a pole mount. Looking at the object alone, can you imagine the larger structure that once held it?",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Ancient",
-      "source": "https://clevelandart.org/art/1970.61",
-      "license": "CC0",
-      "entity": "sumer"
-    },
-    {
-      "id": "pig",
-      "art": "cma-149924",
-      "title": "Saving in clay",
-      "location": "Java",
-      "year": 1400,
-      "date": "14th–15th centuries",
-      "region": "Southeast Asia",
-      "subject": "Daily life",
-      "text": "A pig-shaped savings vessel survives from Majapahit Java. It gives a household scale to a kingdom often remembered for its reach across islands.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Medieval",
-      "source": "https://clevelandart.org/art/1980.16",
-      "license": "CC0",
-      "entity": "majapahit"
-    },
-    {
-      "id": "verses",
-      "art": "cma-122621",
-      "title": "Turn the page",
-      "location": "Shiraz",
-      "year": 1480,
-      "date": "Late 15th century",
-      "region": "Central Asia",
-      "subject": "Daily life",
-      "text": "These Persian verses belong to a Book of Kings manuscript. Follow the columns across the page and notice how a scribe organised a long story for reading.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Medieval",
-      "source": "https://clevelandart.org/art/1942.871.b",
-      "license": "CC0",
-      "entity": "timur"
     },
     {
       "id": "prose",
@@ -978,26 +713,6 @@
       "entity": "timur"
     },
     {
-      "id": "cloth",
-      "art": "cma-130555",
-      "title": "A cloth across a conquest",
-      "location": "North coast of Peru",
-      "year": 1500,
-      "date": "1460–1632 estimated range",
-      "region": "South America",
-      "subject": "Daily life",
-      "text": "The museum’s radiocarbon range crosses a political divide. A Chimú-Inka attribution reminds us that a textile tradition can outlive independent government.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Early modern",
-      "source": "https://clevelandart.org/art/1953.288",
-      "license": "CC0",
-      "entity": "chimu"
-    },
-    {
       "id": "harbour",
       "art": "cma-100582",
       "title": "Harbour at dusk",
@@ -1014,82 +729,6 @@
       "relatedSource": "",
       "era": "Industrial",
       "source": "https://clevelandart.org/art/1919.992",
-      "license": "CC0"
-    },
-    {
-      "id": "bordeaux",
-      "art": "cma-99414",
-      "title": "The working waterfront",
-      "location": "Bordeaux",
-      "year": 1869,
-      "date": "1869",
-      "region": "Europe",
-      "subject": "Trade",
-      "text": "A print turns the port into a landscape. Trace the meeting of land and water to see where the movement of goods had to change from one form of transport to another.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Industrial",
-      "source": "https://clevelandart.org/art/1918.98",
-      "license": "CC0"
-    },
-    {
-      "id": "market",
-      "art": "cma-101498",
-      "title": "Remembering the old market",
-      "location": "Cleveland",
-      "year": 1920,
-      "date": "1920",
-      "region": "North America",
-      "subject": "Trade",
-      "text": "The title already calls this the old market. A drawing can preserve the appearance of a place that people remembered for buying, selling and meeting.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Industrial",
-      "source": "https://clevelandart.org/art/1920.279",
-      "license": "CC0"
-    },
-    {
-      "id": "fish",
-      "art": "cma-74228",
-      "title": "A crowd at the fish market",
-      "location": "France",
-      "year": 1902,
-      "date": "1902",
-      "region": "Europe",
-      "subject": "Trade",
-      "text": "Camille Pissarro built up a crowded market with touches of colour. Try following one figure through the bustle of the painted crowd.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Industrial",
-      "source": "https://clevelandart.org/art/2020.113",
-      "license": "CC0"
-    },
-    {
-      "id": "flowers",
-      "art": "cma-105128",
-      "title": "Flowers for sale",
-      "location": "Brussels",
-      "year": 1887,
-      "date": "1887",
-      "region": "Europe",
-      "subject": "Trade",
-      "text": "A Brussels flower market offered an artist a temporary cityscape. Stalls and customers could give a public space a different shape for just part of the day.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Industrial",
-      "source": "https://clevelandart.org/art/1923.33",
       "license": "CC0"
     },
     {
@@ -1166,7 +805,8 @@
       "relatedSource": "",
       "era": "Industrial",
       "source": "https://clevelandart.org/art/1921.169",
-      "license": "CC0"
+      "license": "CC0",
+      "entity": "britain"
     },
     {
       "id": "shower",
@@ -1207,63 +847,6 @@
       "license": "CC0"
     },
     {
-      "id": "photographer",
-      "art": "cma-121536",
-      "title": "A portrait of the photographer",
-      "location": "United States",
-      "year": 1859,
-      "date": "1859",
-      "region": "North America",
-      "subject": "Inventions",
-      "text": "Samuel Masury worked with photography. The museum identifies this portrait of him as a print, a reminder that different image technologies circulated together.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Industrial",
-      "source": "https://clevelandart.org/art/1942.1375",
-      "license": "CC0"
-    },
-    {
-      "id": "lens",
-      "art": "cma-102854",
-      "title": "Who looks at whom?",
-      "location": "France",
-      "year": 1862,
-      "date": "1862 · printed 1920",
-      "region": "Europe",
-      "subject": "Inventions",
-      "text": "A print about photographers makes both sides of the camera its subject. The people who made images could themselves become the focus of an artist’s attention.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Industrial",
-      "source": "https://clevelandart.org/art/1921.1488",
-      "license": "CC0"
-    },
-    {
-      "id": "laundry",
-      "art": "cma-79190",
-      "title": "Work behind clean clothes",
-      "location": "France",
-      "year": 1850,
-      "date": "1850",
-      "region": "Europe",
-      "subject": "Daily life",
-      "text": "The washerwoman takes centre stage in this print. Laundry appears as a subject in its own right, bringing attention to work often left outside formal portraits.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Industrial",
-      "source": "https://clevelandart.org/art/2016.201",
-      "license": "CC0"
-    },
-    {
       "id": "tea",
       "art": "cma-103248",
       "title": "Tea as a performance",
@@ -1299,25 +882,6 @@
       "relatedSource": "",
       "era": "Early modern",
       "source": "https://clevelandart.org/art/1920.515",
-      "license": "CC0"
-    },
-    {
-      "id": "shop",
-      "art": "cma-102806",
-      "title": "At the blacksmith’s shop",
-      "location": "France",
-      "year": 1865,
-      "date": "1865",
-      "region": "Europe",
-      "subject": "Daily life",
-      "text": "A workshop becomes the subject of a print. Look for how the artist directs attention between the people at work and the space that surrounds them.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Industrial",
-      "source": "https://clevelandart.org/art/1921.1444",
       "license": "CC0"
     },
     {
@@ -1398,26 +962,6 @@
       "entity": "aksum"
     },
     {
-      "id": "talang",
-      "art": "wm-1434e12c15db",
-      "title": "Words from a maritime kingdom",
-      "location": "Sumatra",
-      "year": 684,
-      "date": "684 CE",
-      "region": "Southeast Asia",
-      "subject": "Trade",
-      "text": "The Talang Tuo inscription survives on stone. It offers a different kind of evidence for Srivijaya from later accounts of its maritime connections.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "",
-      "era": "Medieval",
-      "source": "https://commons.wikimedia.org/wiki/File:Talang_Tuo_Inscription.jpg",
-      "license": "CC BY-SA 3.0",
-      "entity": "sri"
-    },
-    {
       "id": "towerzim",
       "art": "wm-5cb636ecb2de",
       "title": "A tower inside a wall",
@@ -1436,26 +980,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Conical_Tower_-_Great_Enclosure_III_(33736918448).jpg",
       "license": "CC BY-SA 2.0",
       "entity": "zim"
-    },
-    {
-      "id": "inside",
-      "art": "wm-4f8ec09e313c",
-      "title": "Behind the harbour silhouette",
-      "location": "Sydney",
-      "year": 2017,
-      "date": "2017",
-      "region": "Oceania",
-      "subject": "Cities",
-      "text": "From the harbour the Opera House reads as a group of sails. Step inside through this photograph and the scale shifts from skyline to individual audience member.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "",
-      "relatedSource": "https://whc.unesco.org/en/list/166/",
-      "era": "Modern",
-      "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Sydney_Opera_House_Concert_Hall_during_performance.jpg",
-      "license": "CC BY-SA 4.0",
-      "entity": "australia"
     },
     {
       "id": "athabasca-oil-sands",
@@ -1478,26 +1002,6 @@
       "entity": ""
     },
     {
-      "id": "burn-recovery-in-yellowstone",
-      "art": "burn-recovery-in-yellowstone1",
-      "title": "Yellowstone",
-      "location": "Yellowstone, United States",
-      "year": 2019,
-      "date": "1987–2019",
-      "region": "North America",
-      "subject": "Landscapes",
-      "text": "The 1988 fires fall between these views. Vegetation returned at different rates. Compare the patchwork around the lake.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "burn-recovery-in-yellowstone",
-      "relatedSource": "",
-      "era": "Modern",
-      "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/burn-recovery-in-yellowstone/",
-      "license": "NASA editorial use",
-      "entity": "usa"
-    },
-    {
       "id": "columbia-glacier",
       "art": "columbia-glacier1",
       "title": "Columbia Glacier",
@@ -1514,26 +1018,6 @@
       "relatedSource": "",
       "era": "Modern",
       "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/",
-      "license": "NASA editorial use",
-      "entity": "usa"
-    },
-    {
-      "id": "hobet",
-      "art": "hobet1",
-      "title": "Hobet mine",
-      "location": "Hobet mine, West Virginia",
-      "year": 2015,
-      "date": "1984–2015",
-      "region": "North America",
-      "subject": "Landscapes",
-      "text": "Surface mining changed the shape of forested ridges. Compare the expanding mine with the narrow branching valleys.",
-      "point": [],
-      "ref": "",
-      "scale": "",
-      "pair": "hobet",
-      "relatedSource": "",
-      "era": "Modern",
-      "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/hobet/",
       "license": "NASA editorial use",
       "entity": "usa"
     },
@@ -1753,7 +1237,7 @@
       "era": "Ancient",
       "source": "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg",
       "license": "CC BY 4.0",
-      "entity": "persepolis"
+      "entity": "persia"
     },
     {
       "id": "cisterns",
@@ -1844,31 +1328,7 @@
       "relatedSource": "https://whc.unesco.org/en/list/18/",
       "era": "Medieval",
       "source": "https://commons.wikimedia.org/wiki/File:Lalibela,_san_giorgio,_esterno_24.jpg",
-      "license": "CC BY 3.0",
-      "entity": "ethiopia"
-    },
-    {
-      "id": "reef",
-      "art": "wm-7b25d170d2aa",
-      "title": "A capital on the reef",
-      "location": "Nan Madol, Pohnpei",
-      "year": 1350,
-      "date": "c. 1200–1500",
-      "region": "Oceania",
-      "subject": "Engineering",
-      "text": "Basalt columns and coral created foundations for tombs, homes and ceremonial buildings. Boats could pass through channels between the compounds of the Saudeleur centre.",
-      "point": [
-        158.33222,
-        6.84194
-      ],
-      "ref": "https://en.wikipedia.org/wiki/Nan_Madol",
-      "scale": "Over 100 artificial islets",
-      "pair": "",
-      "relatedSource": "https://whc.unesco.org/en/list/1503/",
-      "era": "Medieval",
-      "source": "https://commons.wikimedia.org/wiki/File:Nan_madol.jpg",
-      "license": "Public domain",
-      "entity": "nan"
+      "license": "CC BY 3.0"
     },
     {
       "id": "bazaar",
@@ -1913,8 +1373,7 @@
       "relatedSource": "https://whc.unesco.org/en/list/321/",
       "era": "Medieval",
       "source": "https://commons.wikimedia.org/wiki/File:Sixty_Dome_Mosque,Bagerhat.jpg",
-      "license": "CC BY-SA 4.0",
-      "entity": "bagerhat"
+      "license": "CC BY-SA 4.0"
     },
     {
       "id": "marble",
@@ -1987,452 +1446,178 @@
   ],
   "journeys": [
     {
-      "id": "stonecities",
-      "title": "Carved, stacked, afloat",
-      "description": "Follow builders from a Persian terrace to a Pacific reef. Each chose a different way to make a foundation.",
+      "id": "wonders",
+      "title": "Wonders of the world",
+      "description": "Eight places that people cross the planet to see, and who built them.",
       "ids": [
+        "giza",
         "terrace",
-        "cisterns",
-        "bedrock",
-        "reef"
-      ],
-      "relation": ""
+        "ramparts",
+        "gard",
+        "angkor",
+        "ridge",
+        "marble",
+        "iron"
+      ]
     },
     {
-      "id": "passages",
-      "title": "A journey through arches",
-      "description": "Cross a valley, circle a tower and step into the domed spaces of Bengal and Agra.",
+      "id": "worship",
+      "title": "Places of worship",
+      "description": "A great dome, a spiral tower, a terraced mountain and churches cut down into the rock.",
       "ids": [
-        "gard",
+        "dome",
         "spiral",
+        "steps",
+        "bayon",
+        "bedrock",
         "brick",
-        "marble"
-      ],
-      "relation": ""
+        "templo",
+        "bazaar"
+      ]
     },
     {
-      "id": "spans",
-      "title": "Across open air",
-      "description": "Look for the forces hidden in a stone arch, iron lattice and suspended roadway.",
+      "id": "frontiers",
+      "title": "Walls and frontiers",
+      "description": "What did a wall keep out, and what did it hold in?",
       "ids": [
-        "gard",
-        "iron",
-        "gate"
-      ],
-      "relation": ""
+        "circle",
+        "ramparts",
+        "wall",
+        "walls",
+        "enclosure"
+      ]
+    },
+    {
+      "id": "africa",
+      "title": "Kingdoms of Africa",
+      "description": "Tall stones in Aksum, gold in Mali, an earthen tomb in Gao and granite walls in the south.",
+      "ids": [
+        "giza",
+        "axum",
+        "gold",
+        "earth",
+        "towerzim",
+        "weight"
+      ]
     },
     {
       "id": "water",
-      "title": "Across the water",
-      "description": "Follow the changing relationship between rivers, cities and the people who cross them.",
+      "title": "Water for cities",
+      "description": "Rock basins, an aqueduct and giant dams. Every city has to solve the same problem.",
       "ids": [
-        "boats",
+        "cisterns",
+        "gard",
+        "rice",
+        "tarbela",
+        "gorges"
+      ]
+    },
+    {
+      "id": "bridges",
+      "title": "Across open air",
+      "description": "Look for the forces hidden in stone, iron and steel.",
+      "ids": [
+        "gard",
         "tower",
+        "iron",
         "sydney",
+        "gate",
         "padma"
-      ],
-      "relation": ""
+      ]
     },
     {
-      "id": "stone",
-      "title": "Written in stone",
-      "description": "Start on the Giza plateau. Look for the changing uses of stone in worship and public life.",
+      "id": "japan",
+      "title": "Japan in pictures",
+      "description": "Rain on a bridge, tea by the river and a fast train under Mount Fuji.",
       "ids": [
-        "giza",
-        "dome",
-        "angkor",
-        "bayon",
-        "templo"
-      ],
-      "relation": ""
+        "buffalo",
+        "tearoom",
+        "tea",
+        "rain",
+        "shower",
+        "drum",
+        "rice",
+        "train"
+      ]
     },
     {
-      "id": "bengal",
-      "title": "A delta in motion",
-      "description": "From cyclone flooding to the Padma crossing, see four views of life in Bangladesh.",
+      "id": "harvest",
+      "title": "How we feed ourselves",
+      "description": "From a flint blade in Egypt to terraces in India, see how people make land grow food.",
       "ids": [
+        "flint",
+        "garden",
+        "banquet",
+        "buffalo",
+        "wheat",
+        "grape",
+        "rice",
+        "hills"
+      ]
+    },
+    {
+      "id": "steam",
+      "title": "The age of steam",
+      "description": "A muddy line through England, a missed train and the great halls that railways left behind.",
+      "ids": [
+        "tracks",
+        "late",
+        "sunday",
+        "terminal",
+        "sheds",
+        "train"
+      ]
+    },
+    {
+      "id": "delta",
+      "title": "Life on the delta",
+      "description": "Storm water, crowded streets and one very long bridge in Bangladesh.",
+      "ids": [
+        "brick",
+        "assembly",
         "storm",
         "survey",
         "city",
         "padma"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "harvest",
-      "title": "The shape of a harvest",
-      "description": "From a single blade to whole hillsides, pull back to see how people make land productive.",
-      "ids": [
-        "flint",
-        "garden",
-        "rice",
-        "hills"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "travel",
-      "title": "Moving millions",
-      "description": "From a traveler on foot to high-speed rail, trace the spaces that shape a journey.",
-      "ids": [
-        "rain",
-        "terminal",
-        "sydney",
-        "train"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "court",
-      "title": "Images of power",
-      "description": "See how rulers have been represented in monuments, mosaics, maps and political photographs.",
-      "ids": [
-        "giza",
-        "mosaic",
-        "gold",
-        "palace"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "everyday",
-      "title": "A day away from work",
-      "description": "A painted feast, a journey in rain and a day on a beach. Look for what each artist or photographer leaves outside the frame.",
-      "ids": [
-        "banquet",
-        "rain",
-        "surf"
-      ],
-      "relation": ""
+      ]
     },
     {
       "id": "records",
-      "title": "Memory beyond words",
-      "description": "Read a garden painting, a knotted cord, an alphabet exercise and a survey through their very different ways of preserving knowledge.",
+      "title": "How people kept records",
+      "description": "A statue, a map, a knotted cord and an alphabet exercise all store something for later.",
       "ids": [
-        "garden",
+        "gudea",
+        "gold",
         "knots",
+        "prose",
         "letters",
         "survey"
-      ],
-      "relation": ""
+      ]
     },
     {
-      "id": "science",
-      "title": "Beyond the visible",
-      "description": "Two ways to observe the universe, from an orbiting laboratory to a mountain telescope. Then return to Earth to see the limits of one observation.",
-      "ids": [
-        "orbit",
-        "dish",
-        "ice"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "land",
-      "title": "Reshaping the land",
-      "description": "Explore how slopes and water guided builders from the Andes to the great river basins of Asia.",
-      "ids": [
-        "ridge",
-        "tarbela",
-        "gorges",
-        "padma"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "clay",
-      "title": "What survives in clay?",
-      "description": "Walk forward through four millennia of animal forms, from the plains of Sumer to Java.",
-      "ids": [
-        "bull",
-        "calf",
-        "pig"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "stonework",
-      "title": "Builders without mortar",
-      "description": "Compare three ways of arranging stone, from upright supports to enclosing walls.",
-      "ids": [
-        "circle",
-        "giza",
-        "enclosure"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "coasts",
-      "title": "Courts and coastlines",
-      "description": "Move from the Red Sea to Sumatra and Java, following the material traces of courts linked to trade.",
-      "ids": [
-        "axum",
-        "talang",
-        "pig"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "west",
-      "title": "Wealth across the Sahel",
-      "description": "Read power in a map, an earthen monument and a gold weight. These are three distinct political settings.",
-      "ids": [
-        "gold",
-        "earth",
-        "weight"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "fields-of-work",
-      "title": "Making the harvest",
-      "description": "Cross from East Asian farms to European fields and vineyards through the eyes of artists.",
-      "ids": [
-        "buffalo",
-        "wheat",
-        "grape"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "markets",
-      "title": "A market for every morning",
-      "description": "Move from flowers to fish to the memory of a neighbourhood gathering place.",
-      "ids": [
-        "flowers",
-        "fish",
-        "market"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "steam",
-      "title": "A minute too late",
-      "description": "A missed train, a Sunday journey and the roofs that sheltered the railway.",
-      "ids": [
-        "late",
-        "sunday",
-        "sheds"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "crossings",
-      "title": "Weather on the crossing",
-      "description": "Cross Edo in two seasons before visiting the moving spans of London.",
-      "ids": [
-        "shower",
-        "drum",
-        "tower"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "riverfront",
-      "title": "Water at the city’s edge",
-      "description": "Visit painted and photographed watersides from Kyoto to Bordeaux and New York.",
-      "ids": [
-        "tearoom",
-        "bordeaux",
-        "harbour"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "recovery",
-      "title": "After the disturbance",
-      "description": "Compare decades of change around a volcano, a burned forest and a retreating glacier. Look for different timescales of recovery and loss.",
+      "id": "planet",
+      "title": "A changing planet",
+      "description": "Satellites and cameras have watched these places for decades. What is different now?",
       "ids": [
         "mt-st-helens",
-        "burn-recovery-in-yellowstone",
-        "columbia-glacier"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "hand",
-      "title": "Traces of work",
-      "description": "Read the details of painted and printed workspaces, from a washday to a smithy and a market.",
-      "ids": [
-        "laundry",
-        "shop",
-        "fish"
-      ],
-      "relation": ""
-    },
-    {
-      "id": "delta",
-      "title": "Where water goes",
-      "description": "Compare wetland change in Iraq, the Yellow River mouth and a bridge across a mobile river in Bangladesh.",
-      "ids": [
+        "columbia-glacier",
         "mesopotamia-marshes",
         "yellow-river-delta",
-        "padma"
-      ],
-      "relation": ""
-    }
-  ],
-  "stories": [
-    {
-      "id": "waterworks",
-      "title": "Two ways to tame water",
-      "description": "Compare water stored in desert rock with a channel carried across a valley.",
-      "ids": [
-        "cisterns",
-        "gard"
-      ],
-      "relation": "Independent solutions to moving water by gravity. No direct transmission is inferred."
+        "athabasca-oil-sands"
+      ]
     },
     {
-      "id": "capital",
-      "title": "From walls to worship",
-      "description": "The land walls defended Constantinople. After the Ottoman conquest in 1453, Hagia Sophia became a mosque. The change in political control altered the use of a sacred building.",
-      "ids": [
-        "walls",
-        "dome"
-      ],
-      "relation": "Documented transformation"
-    },
-    {
-      "id": "temples",
-      "title": "A new sacred center",
-      "description": "Two state temples in the same region preserve different expressions of Khmer kingship and religious patronage.",
-      "ids": [
-        "angkor",
-        "bayon"
-      ],
-      "relation": "Regional association"
-    },
-    {
-      "id": "goldwork",
-      "title": "How do you picture wealth?",
-      "description": "A cartographer placed gold in a ruler’s hand. Centuries later an Asante artisan put measurement into the shape of a fish. The objects come from different societies.",
-      "ids": [
-        "gold",
-        "weight"
-      ],
-      "relation": "Thematic comparison"
-    },
-    {
-      "id": "canals",
-      "title": "A city that needs its river",
-      "description": "Waterfront commerce and bridges compete for space. In London, the need for shipping access directly shaped the lifting design. Suzhou offers a different waterfront setting.",
+      "id": "skylines",
+      "title": "Cities that grew",
+      "description": "Harbours and towers from Suzhou to New York, Sydney and Shanghai.",
       "ids": [
         "boats",
-        "tower"
-      ],
-      "relation": "Comparison and documented design constraint"
-    },
-    {
-      "id": "fields",
-      "title": "Who gets the water?",
-      "description": "Rice fields show water at plot scale. Tarbela stores water for irrigation on another river system. These sites have no direct supply connection.",
-      "ids": [
-        "rice",
-        "tarbela"
-      ],
-      "relation": "Comparison of scale"
-    },
-    {
-      "id": "speed",
-      "title": "A different pace",
-      "description": "An Edo print and a modern train photograph show how movement through Japan is pictured across two centuries. They do not establish an identical route.",
-      "ids": [
-        "rain",
-        "train"
-      ],
-      "relation": "Visual association"
-    },
-    {
-      "id": "assembly-hall",
-      "title": "Independence interrupts construction",
-      "description": "War in 1971 interrupted work on the Assembly complex. Independent Bangladesh later completed it in Dhaka. The city photograph gives a wider view of the capital.",
-      "ids": [
-        "assembly",
-        "city"
-      ],
-      "relation": "Documented interruption and later context"
-    },
-    {
-      "id": "power",
-      "title": "From reservoir to generator",
-      "description": "Both dams turn moving water into electricity. Storage and navigation also shape their designs. Power capacity alone cannot describe their costs for displaced people.",
-      "ids": [
-        "tarbela",
-        "gorges"
-      ],
-      "relation": "Shared engineering principle"
-    },
-    {
-      "id": "paired",
-      "title": "From roof to room",
-      "description": "The same Sydney building seen from outside and inside. Roof geometry shapes both the harbour skyline and the spaces for performance.",
-      "ids": [
+        "harbour",
+        "terminal",
         "opera",
-        "inside"
-      ],
-      "relation": "Same building · different viewpoints"
-    },
-    {
-      "id": "stonepair",
-      "title": "Reading a plan from above",
-      "description": "A close look at the conical tower shows individual courses of stone. The aerial photograph places that technique within the larger enclosure.",
-      "ids": [
-        "towerzim",
-        "enclosure"
-      ],
-      "relation": "Same site · two scales"
-    },
-    {
-      "id": "print",
-      "title": "A clock and a crowd",
-      "description": "These designs share a date and a railway theme. Their later printing shows how transport jokes circulated beyond their original moment.",
-      "ids": [
-        "late",
-        "sunday"
-      ],
-      "relation": "Shared print context"
-    },
-    {
-      "id": "rainy",
-      "title": "One city in two seasons",
-      "description": "Two prints from the same series vary the weather and the shape of the crossing. These are different bridges, both in Edo.",
-      "ids": [
-        "shower",
-        "drum"
-      ],
-      "relation": "Artistic comparison"
-    },
-    {
-      "id": "shutter",
-      "title": "Print meets photography",
-      "description": "A print portrays a photographer. A second design puts the act of being photographed on display. The media coexisted.",
-      "ids": [
-        "photographer",
-        "lens"
-      ],
-      "relation": "Overlapping technologies"
-    },
-    {
-      "id": "river",
-      "title": "Cultivating an image",
-      "description": "A Japanese painting of buffalo and a Dutch wheat field both invite us to look at labour through landscape. Neither documents a shared farming technique.",
-      "ids": [
-        "buffalo",
-        "wheat"
-      ],
-      "relation": "Thematic comparison"
-    },
-    {
-      "id": "manuscript",
-      "title": "Working with words",
-      "description": "Two manuscript leaves from the Timurid period set Persian writing on the page in different ways. They belong to separate objects.",
-      "ids": [
-        "prose",
-        "verses"
-      ],
-      "relation": "Shared cultural setting"
+        "city",
+        "skyline"
+      ]
     }
   ]
 }

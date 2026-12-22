@@ -1,5 +1,13 @@
 # Source and licensing registry
 
+## The focused atlas · December 2026
+
+- **Turning points.** 108 events, each with its own sources in [research/moments.txt](research/moments.txt), shown in the event's panel. Most link to Wikipedia, with museums, UNESCO and archives where one was found. Facts were checked through search results, because this workspace could not open most reference sites.
+- **Seven new societies.** Their sources are in `public/library/<id>.json` and at the foot of each page.
+- **Maps before 1886.** Still [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria), CC BY 4.0, now a selection of its polities for each date. The outlines are unchanged. The three maps from the Ancient World Mapping Center and the six from CShapes Europe are no longer used. The Center's roads and aqueducts still are.
+- **New pictures.** 29 CC0 works from [Smithsonian Open Access](https://www.si.edu/openaccess), fetched from its [public data on AWS](https://registry.opendata.aws/smithsonian-open-access/), and 7 files from Wikimedia Commons. Each keeps its museum record, author and date in [research/visuals.json](research/visuals.json).
+- What was cut and why is in [docs/data/FOCUS.md](docs/data/FOCUS.md).
+
 ## Added in the rebuild · December 2026
 
 The rebuild reuses the maps, series, records and pictures described further down. It adds the sources here. Reference pages were checked through search results, because this workspace could not open them directly. Check a page itself before quoting it.
@@ -51,27 +59,18 @@ One point for a society that has no mapped extent. Positions are approximate and
 | Site | Society | Longitude, latitude | Reference |
 |---|---|---|---|
 | Great Zimbabwe | zim | 30.933, -20.267 | [source](https://whc.unesco.org/en/list/364/) |
-| Heijō Palace site | nara | 135.7947, 34.6911 | [source](https://en.wikipedia.org/wiki/Heij%C5%8D_Palace) |
 | Babylon | babylon | 44.455, 32.5188 | [source](https://whc.unesco.org/en/list/278/) |
 | Nineveh | assyria | 43.1599, 36.3608 | [source](https://pleiades.stoa.org/places/874621) |
-| Huari | wari | -74.199, -13.061 | [source](https://en.wikipedia.org/wiki/Huari_(archaeological_site)) |
-| Huaca del Sol | moche | -78.9947, -8.1322 | [source](https://en.wikipedia.org/wiki/Huaca_del_Sol) |
 | Cahuachi | nazca | -75.1167, -14.8186 | [source](https://en.wikipedia.org/wiki/Cahuachi) |
-| Chavín de Huántar | acha | -77.1783, -9.5928 | [source](https://whc.unesco.org/en/list/330/) |
-| Lake Guatavita | muisca | -73.775, 4.9775 | [source](https://en.wikipedia.org/wiki/Lake_Guatavita) |
-| Lalibela | ethiopia | 39.04333, 12.0325 | [source](https://whc.unesco.org/en/list/18/) |
 | Rano Raraku | rapa | -109.2886, -27.1247 | [source](https://www.eisp.org/756/) |
 | Petra | petra | 35.44194, 30.32861 | [source](https://whc.unesco.org/en/list/326/) |
-| Persepolis | persepolis | 52.89, 29.935 | [source](https://whc.unesco.org/en/list/114/) |
-| Nan Madol | nan | 158.33222, 6.84194 | [source](https://whc.unesco.org/en/list/1503/) |
 | Hampi | hampi | 76.46222, 15.33444 | [source](https://whc.unesco.org/en/list/241/) |
-| Khalifatabad | bagerhat | 89.74194, 22.67444 | [source](https://whc.unesco.org/en/list/321/) |
 
 ## Phase 10 · current scope
 
 Consulted 13 December 2026. [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria/tree/04b4e06bb4cce4f4834a057efbd23d4453619256) is a CC BY 4.0 source for 29 new selections. Retain [credit and changes](public/maps/NOTICE.txt), [methods](docs/history/PHASE10.md) and [source record](research/clio.json). The older CShapes layers remain noncommercial share-alike. The ETH data license is separate from R software licensing. Cliopatria can support commercial adaptations of its own records. Its annual estimates are not interchangeable with January ETH records. AWMC derivatives require their own ODbL compliance. The density layer includes FAO terms in public/layers/NOTICE.txt.
 
-The new accounts use original summaries with World History Encyclopedia, UNESCO, Britannica and other references linked per entry. A citation is not permission to copy prose. The 509 Cleveland CC0 image records and 86 Commons files have per-work credits. The separate image pairs include 42 NASA editorial images. Keep the original terms with every copy. Do not treat a museum accession, an open website or a source's publication year as an image license or a depicted date. Preserve credit for the Paris pictures in public/pairs/NOTICE.txt.
+The new accounts use original summaries with World History Encyclopedia, UNESCO, Britannica and other references linked per entry. A citation is not permission to copy prose. The Cleveland, Smithsonian and Commons pictures have per-work credits. The separate image pairs include 42 NASA editorial images. Keep the original terms with every copy. Do not treat a museum accession, an open website or a source's publication year as an image license or a depicted date. Preserve credit for the Paris pictures in public/pairs/NOTICE.txt.
 
 Run scripts/notices.py after dependency installation to write the rights text for Commissioner, Earcut, React, React DOM, Scheduler, Vite and Rolldown. Reassess after any lockfile update. Current review is technical provenance work. It does not grant commercial rights, clear trademarks or establish legal status in every jurisdiction.
 
@@ -108,7 +107,7 @@ The Metropolitan Museum of Art [open access policy](https://www.metmuseum.org/ab
 Read [layer methods and research decisions](docs/data/LAYERS.md), [source hashes, original URLs, editions, matching keys and licenses](research/layers.json), [candidate list](research/layer-urls.txt) and [distribution notice](public/layers/NOTICE.txt) together with the separate administrative, historical, library and statistical notices. Added public-domain Natural Earth roads, railroads and ports, WRI and contributors under CC BY 4.0, and a separate density extract retaining attribution and CC BY-NC-SA 3.0 IGO terms. The event references combine original narratives and Natural Earth city locations. No additional historical political source was cleared. Commercial redistribution of the whole bundle remains restricted.
 
 ## Phase 6 image rights
-See [visual register](research/visuals.json), [distribution manifest](public/visual/index.json), [rights notice](public/visual/NOTICE.txt) and [acquisition](docs/data/VISUAL_ARCHIVE.md). Cleveland Museum of Art CC0 images and Wikimedia Commons works are separately licensed. Each work keeps its own author, URL, terms and credit. The new collection does not relicense the statistical or territorial layers. CShapes remains CC BY-NC-SA 4.0. Check the density source terms in LAYERS.md before redistribution.
+See [visual register](research/visuals.json), [distribution manifest](public/visual/index.json), [rights notice](public/visual/NOTICE.txt) and [acquisition](docs/data/VISUAL_ARCHIVE.md). Cleveland Museum of Art and Smithsonian CC0 images and Wikimedia Commons works are separately licensed. Each work keeps its own author, URL, terms and credit. The new collection does not relicense the statistical or territorial layers. CShapes remains CC BY-NC-SA 4.0. Check the density source terms in LAYERS.md before redistribution.
 
 ## Phase 7 additions · 12 December 2026
 The [pair registry](research/pairs.json) and [credit guide](docs/data/COMPARISON.md) cover 12 NASA Earth Observatory satellite views and six individually reviewed Wikimedia Commons photographs. Keep the [adaptation notice](public/pairs/NOTICE.txt), creator names, source and terms links with copies. Two images have share-alike licenses, the 2014 Tower Bridge and 2025 Grand Central photographs, each at its own license version. The 1985 MTA view requires attribution. Keep NASA credits and follow the agency guidelines. The comparison route adds no new statistical or territorial source. The limitations and noncommercial terms for the existing CShapes and density data remain in force.

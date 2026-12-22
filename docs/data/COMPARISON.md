@@ -1,5 +1,9 @@
 # Comparing evidence across time
 
+## Since December 2026
+
+Counts below describe earlier editions. The atlas was made smaller on purpose. See [FOCUS.md](FOCUS.md) for the rule, today's counts and the full list of cuts.
+
 ## Phase 10 · current scope
 
 There are 25 photographic pairs. Twenty support the shared-frame slider. The other five retain independent views. Three within-year changes use calendar dates, including the 2002 Larsen B sequence. Same-year observations are not annual averages. Preserve the Paris construction view beside the modern photograph, with their separate credits. See research/pairs.json, scripts/pairs.mjs and public/pairs/NOTICE.txt.

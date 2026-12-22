@@ -1,4 +1,4 @@
-import { stops, get, journeys, stories, era } from '../src/discover/routes.ts'
+import { stops, get, journeys, era } from '../src/discover/routes.ts'
 import { readFileSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const read = (f) => JSON.parse(readFileSync(f))
@@ -53,23 +53,22 @@ const records = stops.map((s) => {
     entity: art.entity || pair?.entity,
   }
 })
-const all = [...journeys, ...stories]
-for (const j of all) {
+for (const j of journeys) {
   assert.ok(
     j.description &&
       j.ids.every((id) => get(id)) &&
       new Set(j.ids).size === j.ids.length,
   )
-  assert.ok(j.ids.length >= (j.relation ? 2 : 3))
+  assert.ok(j.ids.length >= 5)
 }
 assert.equal(
-  new Set([...stops, ...all].map((s) => s.id)).size,
-  stops.length + all.length,
+  new Set([...stops, ...journeys].map((s) => s.id)).size,
+  stops.length + journeys.length,
 )
 assert.equal(new Set(stops.map((s) => s.art)).size, stops.length)
 writeFileSync(
   'research/discovery.json',
-  JSON.stringify({ records, journeys, stories }, null, 2) + '\n',
+  JSON.stringify({ records, journeys }, null, 2) + '\n',
 )
 console.log(
   stops.length,
@@ -78,8 +77,6 @@ console.log(
   'projects,',
   journeys.length,
   'journeys,',
-  stories.length,
-  'stories,',
   stops.filter((s) => s.point.length).length,
   'points',
 )

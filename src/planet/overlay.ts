@@ -19,7 +19,9 @@ export type Pin = {
   id: string
   at: [number, number]
   label?: string
-  kind?: 'city' | 'capital' | 'stop' | 'here'
+  kind?: 'city' | 'capital' | 'stop' | 'event' | 'here'
+  // The name shows on request only.
+  quiet?: boolean
 }
 export type Layer = {
   names: boolean
@@ -53,7 +55,13 @@ type Spot = {
 const RAD = Math.PI / 180,
   SHIFTS = [0, 0.45, -0.45, 0.9, -0.9]
 // A piece of an area, with the part of it that is in sight.
-type Piece = { part: Part; lon: number; view: Room; whole: Point; size: number }
+type Piece = {
+  part: Part
+  lon: number
+  view: Room
+  whole: Point
+  size: number
+}
 type Strip = {
   part: Part
   lat: number
@@ -188,8 +196,19 @@ export class Overlay {
     const boxes: Box[] = []
     this.lines(f)
     this.chain(f)
-    this.pins(f, boxes)
+    const shown = this.pins(f, boxes)
+    this.title(
+      f,
+      boxes,
+      shown.filter((p) => p.kind !== 'event'),
+    )
     if (this.layer.names) this.names(f, boxes, side)
+    // Events take the room that the names of places leave.
+    this.title(
+      f,
+      boxes,
+      shown.filter((p) => p.kind === 'event'),
+    )
   }
   private free(boxes: Box[], b: Box) {
     return boxes.every(
@@ -367,7 +386,10 @@ export class Overlay {
             view[2] = Math.max(view[2], q.x)
             view[3] = Math.max(view[3], q.y)
           }
-        const whole = { x: (view[0] + view[2]) / 2, y: (view[1] + view[3]) / 2 }
+        const whole = {
+          x: (view[0] + view[2]) / 2,
+          y: (view[1] + view[3]) / 2,
+        }
         view[0] = Math.max(view[0], room[0])
         view[1] = Math.max(view[1], room[1])
         view[2] = Math.min(view[2], room[2])
@@ -698,7 +720,6 @@ export class Overlay {
   private pins(f: Frame, boxes: Box[]) {
     const { ctx } = this,
       age = f.side.age
-    const labelled = this.layer.pins.length < 40 || f.view.zoom > 2.2
     const shown = this.layer.pins.flatMap((p) => {
       const s = f.project(...p.at),
         out =
@@ -710,21 +731,21 @@ export class Overlay {
         big = p.kind === 'here'
       const r = big
         ? 6
-        : p.kind === 'stop'
+        : p.kind === 'stop' || p.kind === 'event'
           ? 4.5
           : p.kind === 'capital'
             ? 3.4
             : 2.4
       return out ? [] : [{ ...p, s, big, r }]
     })
-    for (const { s, big, r } of shown) {
+    for (const { s, big, r, kind } of shown) {
       ctx.beginPath()
       ctx.arc(s.x, s.y, r + 1.8, 0, 7)
       ctx.fillStyle = css(rgb(age.land))
       ctx.fill()
       ctx.beginPath()
       ctx.arc(s.x, s.y, r, 0, 7)
-      ctx.fillStyle = css(rgb(big ? age.mark : age.line))
+      ctx.fillStyle = css(rgb(big || kind === 'event' ? age.mark : age.line))
       ctx.fill()
       if (big) {
         ctx.beginPath()
@@ -734,14 +755,27 @@ export class Overlay {
         ctx.stroke()
       }
     }
-    if (!labelled) return
     // Every dot is taken before a word is set, so none lands on a word.
-    for (const { s, r } of shown)
-      boxes.push([s.x - r - 1, s.y - r - 1, s.x + r + 1, s.y + r + 1])
-    for (const { s, big, r, label } of shown) {
-      if (!label) continue
-      const size = big ? 15 : 12
-      ctx.font = `${big ? 700 : 560} ${size}px ${FACE}`
+    if (this.labelled(f))
+      for (const { s, r } of shown)
+        boxes.push([s.x - r - 1, s.y - r - 1, s.x + r + 1, s.y + r + 1])
+    return shown
+  }
+  private labelled(f: Frame) {
+    return this.layer.pins.length < 40 || f.view.zoom > 2.2
+  }
+  private title(
+    f: Frame,
+    boxes: Box[],
+    shown: (Pin & { s: { x: number; y: number }; big: boolean; r: number })[],
+  ) {
+    if (!this.labelled(f)) return
+    const { ctx } = this,
+      age = f.side.age
+    for (const { s, big, r, label, kind, quiet } of shown) {
+      if (!label || quiet) continue
+      const size = big ? 15 : kind === 'event' ? 13 : 12
+      ctx.font = `${big ? 700 : kind === 'event' ? 660 : 560} ${size}px ${FACE}`
       const wide = ctx.measureText(label).width,
         side = r + (big ? 12 : 5),
         drop = side + size * 0.55,

@@ -1,4 +1,4 @@
-import { MODERN, ancient, clio, regional } from '../dates'
+import { MODERN, clio } from '../dates'
 export const era = (y: number) => (y === MODERN ? '' : y < 0 ? 'BCE' : 'CE')
 export const digits = (y: number) =>
   y === MODERN ? 'Today' : String(Math.abs(y))
@@ -17,18 +17,6 @@ export function survey(y: number) {
       source: 'Cliopatria',
       note: 'Estimated extents of selected polities. Bare ground means this source maps nothing there. It does not mean the land was empty.',
       url: 'https://github.com/Seshat-Global-History-Databank/cliopatria',
-    }
-  if (ancient.includes(y))
-    return {
-      source: 'Ancient World Mapping Center',
-      note: 'This survey maps the Roman Empire only. Every other society of the time is missing here.',
-      url: 'https://awmc.unc.edu/',
-    }
-  if (regional.includes(y))
-    return {
-      source: 'CShapes Europe',
-      note: 'This survey covers selected states in Europe only.',
-      url: 'https://icr.ethz.ch/data/cshapes/',
     }
   return {
     source: 'CShapes 2.0',

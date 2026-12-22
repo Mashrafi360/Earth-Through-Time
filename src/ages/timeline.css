@@ -1,0 +1,466 @@
+.ages {
+  position: relative;
+  z-index: 5;
+}
+.opening {
+  padding: calc(var(--top) + 26px) var(--gap) 22px;
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+}
+.opening h1 {
+  font-size: clamp(56px, 8vw, 128px);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  margin-left: -0.03em;
+}
+.opening p {
+  font-size: 18px;
+  max-width: 34ch;
+}
+.chapters {
+  position: sticky;
+  z-index: 8;
+  top: var(--top);
+  display: flex;
+  gap: 4px clamp(14px, 2vw, 30px);
+  padding: 0 var(--gap);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--paper);
+}
+.chapters button {
+  flex: none;
+  min-height: 46px;
+  font-weight: 620;
+  border-bottom: 3px solid transparent;
+}
+.chapters button:hover {
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.chapters [aria-current] {
+  border-color: currentColor;
+}
+.ages .top::before {
+  background: var(--paper);
+}
+
+/* Every civilization on one sheet. */
+.lives {
+  background: var(--card);
+  color: var(--pen);
+  --soft: var(--dim);
+  padding: clamp(30px, 4vw, 56px) var(--gap) clamp(36px, 5vw, 70px);
+}
+.lives h2 {
+  font-size: clamp(30px, 3.4vw, 52px);
+}
+.lives h2 + p {
+  margin: 10px 0 20px;
+  max-width: 62ch;
+}
+.lives .scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin: 0 calc(-1 * var(--gap));
+  padding: 0 var(--gap) 8px;
+}
+.lives .sheetlike {
+  position: relative;
+  min-width: 1080px;
+  margin-top: 19px;
+  padding-top: 30px;
+}
+.lives .bounds {
+  position: absolute;
+  inset: 0 0 0 124px;
+}
+.lives .bounds span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding: 0 0 0 7px;
+  font-size: 13px;
+  font-weight: 640;
+  line-height: 1.2;
+  white-space: nowrap;
+  border-left: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+}
+/* The world wars are a thin slice on this scale, so their name sits higher. */
+.lives .bounds span:nth-child(6) {
+  top: -19px;
+}
+.region {
+  position: relative;
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  padding: 7px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+.region h3 {
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0;
+  font-weight: 640;
+}
+.region ul {
+  position: relative;
+  height: calc(var(--lanes) * 27px);
+}
+.region li {
+  position: absolute;
+  top: calc(var(--lane) * 27px);
+  height: 24px;
+}
+.region a {
+  position: absolute;
+  inset: 0;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 620;
+  line-height: 24px;
+  white-space: nowrap;
+  color: #14161c;
+}
+.region i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 5px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.3);
+}
+.region a span {
+  position: absolute;
+  left: 7px;
+  padding-right: 6px;
+}
+/* A short life carries its name beside the bar, on the paper itself. */
+.region .left a span {
+  left: auto;
+  right: 7px;
+}
+.region a:hover span,
+.region a:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.region a:hover i {
+  box-shadow: inset 0 0 0 2px #14161c;
+}
+
+.chapter {
+  color: var(--ink);
+  background: var(--ground);
+  padding: clamp(44px, 6vw, 92px) var(--gap) clamp(40px, 5vw, 76px);
+}
+.chapter > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 6px 48px;
+  align-items: end;
+  margin-bottom: 34px;
+}
+.chapter .dates {
+  grid-column: 1 / -1;
+  font-weight: 640;
+}
+.chapter h2 {
+  grid-row: 2 / 4;
+  align-self: start;
+  font-size: clamp(48px, 7.4vw, 122px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  margin-left: -0.03em;
+}
+.chapter header p:not(.dates) {
+  font-size: clamp(17px, 1.4vw, 20px);
+  max-width: 46ch;
+}
+.chapter .solid {
+  justify-self: start;
+  margin-top: 12px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 44vw), 1fr));
+  gap: 30px clamp(12px, 1.6vw, 24px);
+}
+.cards a {
+  display: block;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.cards img,
+.cards .dots {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  /* Tall pictures keep their upper part, where the faces are. */
+  object-position: 50% 12%;
+  border-radius: 3px;
+  background: var(--deep);
+  margin-bottom: 11px;
+}
+.cards .happened {
+  display: block;
+  font-weight: var(--wght);
+  font-variation-settings:
+    'FLAR' var(--flar),
+    'VOLM' var(--volm);
+  font-size: 25px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.cards b {
+  display: block;
+  font-size: 17px;
+  font-weight: 680;
+  margin: 3px 0 2px;
+  text-wrap: balance;
+}
+.cards small {
+  font-size: 14px;
+  color: var(--soft);
+}
+.cards a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.people {
+  margin-top: 44px;
+}
+.people h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.people ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.people a {
+  display: inline-block;
+  padding: 9px 0;
+  font-weight: 560;
+}
+@media (max-width: 760px) {
+  .chapter > header {
+    display: block;
+  }
+  .chapter h2 {
+    margin: 4px 0 14px;
+  }
+}
+
+.sizes {
+  background: var(--card);
+  position: relative;
+  z-index: 6;
+  padding: clamp(56px, 9vw, 130px) var(--gap);
+}
+.sizes h2 {
+  font-size: clamp(48px, 9vw, 150px);
+  max-width: 9ch;
+}
+.sizes h2 + p {
+  font-size: clamp(18px, 1.7vw, 23px);
+  max-width: 44ch;
+  margin: 24px 0 60px;
+}
+.sizes ul:not(.names) {
+  --km: calc((100vw - 2 * var(--gap)) / 8100 * 0.29);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 44px 34px;
+}
+.sizes li a {
+  display: block;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.sizes li svg {
+  display: block;
+  fill: var(--pen);
+  margin-bottom: 12px;
+  min-width: 6px;
+  transition: fill 300ms;
+  overflow: visible;
+  max-width: calc(100vw - 2 * var(--gap));
+}
+.sizes li a:hover svg,
+.sizes li a:focus-visible svg {
+  fill: var(--accent);
+}
+.sizes li b {
+  display: block;
+  font-weight: 680;
+  font-size: 16px;
+}
+.sizes li a:hover b {
+  text-decoration: underline;
+}
+.sizes small {
+  font-size: 13.5px;
+  color: var(--soft);
+}
+.sizes .solid {
+  margin-top: 40px;
+}
+.sizes h3 {
+  font-size: 26px;
+  margin: 90px 0 10px;
+}
+.sizes .names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 34px;
+  margin-top: 18px;
+}
+.sizes .names a {
+  padding: 8px 0;
+}
+
+@media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
+  .sizes ul:not(.names) {
+    --km: calc((100vw - 2 * var(--gap)) / 8100 * 0.62);
+    gap: 36px 22px;
+  }
+}
+.crowd {
+  position: relative;
+  z-index: 6;
+  height: calc(var(--steps) * 13vh + 100vh);
+  background: #0e131f;
+  color: #fff;
+}
+.crowd .hold {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.crowd canvas {
+  position: absolute;
+  top: calc(var(--top) + 6px);
+  right: calc(var(--gap) - 8px);
+  width: min(62vw, calc(100svh - var(--top) - 26px));
+  height: calc(100svh - var(--top) - 26px);
+}
+.crowd .count {
+  position: absolute;
+  left: var(--gap);
+  top: calc(var(--top) + 5vh);
+}
+.crowd h2 {
+  font-size: clamp(24px, 2.4vw, 38px);
+}
+.crowd .display {
+  font-size: clamp(90px, 13.5vw, 240px);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  margin-top: 5vh;
+  font-variant-numeric: tabular-nums;
+}
+.crowd .display small {
+  font-size: 0.2em;
+  letter-spacing: 0;
+  margin-left: -0.6em;
+}
+.crowd .many {
+  font-size: clamp(23px, 2.5vw, 42px);
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  margin-top: 18px;
+}
+.crowd .key {
+  position: absolute;
+  left: var(--gap);
+  bottom: 44px;
+  width: min(30vw, 400px);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.crowd .key small {
+  display: block;
+  font-size: 14px;
+  margin-top: 10px;
+  color: #b9c2d4;
+}
+.crowd .key a {
+  color: inherit;
+}
+.crowd .bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 5px;
+  background: #fff;
+  transition: width 200ms linear;
+}
+@media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
+  .crowd canvas {
+    top: auto;
+    bottom: 150px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    height: min(calc(100vw - 24px), calc(100svh - 400px));
+  }
+  .crowd .count {
+    top: calc(var(--top) + 8px);
+  }
+  .crowd h2 {
+    font-size: 21px;
+  }
+  .crowd .display {
+    font-size: 25vw;
+    margin-top: 8px;
+  }
+  .crowd .many {
+    margin-top: 8px;
+  }
+  .crowd .key {
+    bottom: 18px;
+    right: var(--gap);
+    width: auto;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .crowd .key small {
+    font-size: 13px;
+    margin-top: 5px;
+  }
+}
+@media (max-height: 560px) and (min-width: 560px) {
+  .crowd .count {
+    top: calc(var(--top) + 4px);
+  }
+  .crowd h2 {
+    font-size: 20px;
+  }
+  .crowd .display {
+    font-size: 25vh;
+    margin-top: 2vh;
+  }
+  .crowd .many {
+    font-size: 21px;
+    margin-top: 8px;
+  }
+  .crowd .key {
+    bottom: 16px;
+    width: 44vw;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .crowd .key small {
+    font-size: 12.5px;
+    margin-top: 4px;
+  }
+  .crowd canvas {
+    right: 0;
+    width: min(50vw, calc(100svh - var(--top) - 26px));
+  }
+}

@@ -3,7 +3,7 @@ import { Icon } from '../app/Icon'
 import { Outline } from '../app/Outline'
 import { useShapes } from '../app/shapes'
 import { label } from '../app/director'
-import type { Geometry, Place } from '../planet/geometry'
+import { inside, type Geometry, type Place } from '../planet/geometry'
 import {
   cities,
   entity,
@@ -17,6 +17,8 @@ import { statuses } from '../data/political'
 import { MODERN } from '../dates'
 import { say, survey } from '../time/words'
 import { ageOf } from '../time/ages'
+import { link, moments, onMap, when } from '../time/moments'
+import packs from '../library/maps.json'
 import { pictures, src, srcset, useWorks } from './art'
 
 export function Panel({
@@ -24,11 +26,14 @@ export function Panel({
   close,
   children,
   focus = true,
+  turn,
 }: {
   title: string
   close: () => void
   children: ReactNode
   focus?: boolean
+  // Changes when the panel moves on to another subject.
+  turn?: string
 }) {
   const ref = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -38,6 +43,10 @@ export function Panel({
       if (before?.isConnected) before.focus({ preventScroll: true })
     }
   }, [focus])
+  useEffect(() => {
+    ref.current?.scrollTo(0, 0)
+    if (turn) ref.current?.focus({ preventScroll: true })
+  }, [turn])
   return (
     <aside
       ref={ref}
@@ -93,6 +102,14 @@ export function Outlines({
     </div>
   )
 }
+// Where to read on. Only the source's own article title is trusted by itself.
+function wiki(place: Place, name: string) {
+  const title = place.external?.wiki?.split(';')[0].trim()
+  return title
+    ? 'https://en.wikipedia.org/wiki/' +
+        encodeURIComponent(title.replace(/ /g, '_'))
+    : 'https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(name)
+}
 export function Polity({
   place,
   year,
@@ -115,7 +132,20 @@ export function Polity({
       place.status !== 'external' && place.status !== 'independent'
         ? geometry.places.find((o) => String(o.gwcode) === String(place.owner))
         : undefined,
-    capital = record?.capitals.filter((c) => c.year <= year).at(-1)
+    capital = record?.capitals.filter((c) => c.year <= year).at(-1),
+    // Events tied to this society, and those on this map that lie inside it.
+    happened = p
+      ? moments
+          .filter(
+            (m) =>
+              m.of.includes(p.id) &&
+              m.year >= p.start.year &&
+              m.year <= (p.end?.year ?? 2026),
+          )
+          .sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year))
+          .slice(0, 6)
+          .sort((a, b) => a.year - b.year)
+      : onMap(year).filter((m) => inside(geometry, place, ...m.at))
   return (
     <Panel title={name} close={close}>
       {art && (
@@ -174,10 +204,27 @@ export function Polity({
             )}
           </>
         ) : (
-          <p>
-            This atlas has an outline for {name} on this date, but no researched
-            story yet.
-          </p>
+          <>
+            <p>This atlas has no page of its own about {name}.</p>
+            <a className="solid" href={wiki(place, name)}>
+              Read about it on Wikipedia
+            </a>
+          </>
+        )}
+        {happened.length > 0 && (
+          <>
+            <h3>What happened there</h3>
+            <ul className="list dated">
+              {happened.map((m) => (
+                <li key={m.id}>
+                  <a href={link(m)}>
+                    <small>{when(m)}</small>
+                    {m.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
         <h3>About this outline</h3>
         <p className="fact">
@@ -222,13 +269,20 @@ export function Roster({
     rows = geometry.places
       .map((p) => ({ p, name: label(p, year), story: mapped(year, p.gwcode) }))
       .filter((r) => r.name.toLowerCase().includes(q.trim().toLowerCase()))
-      .sort((a, b) => a.name.localeCompare(b.name)),
-    s = survey(year)
+      .sort(
+        (a, b) =>
+          Number(!!b.story) - Number(!!a.story) || a.name.localeCompare(b.name),
+      ),
+    s = survey(year),
+    of = packs.find((m) => m.id === 'clio-' + year)?.of
   return (
     <Panel title="Mapped polities" close={close}>
       <div className="body">
         <h2>On the map, {say(year)}</h2>
         <p>
+          {of && of > geometry.places.length
+            ? `The source lists ${of} polities for this date. This map keeps the ${geometry.places.length} largest and best known, so it stays readable. `
+            : ''}
           {s.note} Source: <a href={s.url}>{s.source}</a>.
         </p>
         {geometry.places.length > 12 && (

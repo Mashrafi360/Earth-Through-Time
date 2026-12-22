@@ -1,5 +1,9 @@
 # Statistical evidence and historical readings
 
+## Since December 2026
+
+Counts below describe earlier editions. The atlas was made smaller on purpose. See [FOCUS.md](FOCUS.md) for the rule, today's counts and the full list of cuts.
+
 ## Phase 10 · current scope
 
 Series content remains unchanged from Phase 9. The deep source check compared all 503,306 retained observations from 51 indicators, including 6,000 World Bank zeros. There were 205,200 absent annual cells within retained WDI rows in 1960–2024. See scripts/check-observations.py and evidence/observations10.txt. The map validator counts eligible joins separately and includes the derived density layer. Exact reproduction does not establish historical comparability or settle scholarly differences.

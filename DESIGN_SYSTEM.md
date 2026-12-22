@@ -30,7 +30,7 @@ A single globe stays on stage. Scenes do not own it. They ask the director (`src
 | Mauveine | 1856 | lithograph |
 | Titanium white | 1950 | offset print |
 
-Each pigment has a date and a source, shown under "Painted in" and on the Sources page. **Colour on a historical map only tells neighbours apart.** It never says anything about a people. In Measures it shows a number and the scale is always visible.
+Each pigment has a date and a source, shown under "Painted in" and on the Sources page. **Colour on a historical map only tells neighbours apart.** It never says anything about a people. In Data it shows a number and the scale is always visible.
 
 `scripts/palette.mjs` fails if an age's text is hard to read or its painted land looks like bare ground.
 
@@ -48,6 +48,17 @@ One family, Commissioner, with three axes: weight, flare and volume. Each age se
 - Names on the map keep out from under whatever `src/app/covers.ts` lists. Add a new bar, card or button over the map there.
 - Class names are global. Check for an existing one before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate` or `.tools`.
 
+## Finding your way
+
+- Six sections with plain names: Map, Timeline, Stories, Gallery, Compare, Data. Search stands beside them with its word, not only an icon.
+- Seven periods (`src/time/periods.ts`) run through the whole atlas. They are signposts, not claims that every region changed at once.
+- The strip under the map gives every date the same room, so each is easy to hit. Dots count the turning points of a date. Narrow screens scroll it sideways.
+- A card always has something to look at. Where no fitting picture exists it shows a dotted map with the place marked (`src/time/Dots.tsx`), never a picture that only looks right.
+- An event is always one click away: a dot on the globe, a line beside the year, the timeline, a tour, a story or search. It opens in the same panel each time, with Previous and Next in reach.
+- A first visit shows one hint. It goes away once something has been opened.
+- Names of places come before names of events when both want the same spot on the map.
+- A picture beside an event says what it is and when it was made right below it, so a later picture is never taken for a view of the event.
+
 ## Motion
 
 Motion explains something: which way time moved, where a place is, what changed. The opening plays by itself and stops the moment someone acts. With reduced motion nothing plays, turns or slides by itself, and changes are immediate. No sound.
@@ -58,7 +69,7 @@ On slow hardware the globe lowers its resolution while moving and sharpens when 
 
 - Everything on the globe is also in a list, a table or a link.
 - Words keep full contrast. Pictures may dim.
-- Targets are at least 24px. The thin threads on the Ages page repeat as full-size links below.
+- Targets are at least 24px. On the chart of civilizations a short life keeps a full-size link, wider than its bar.
 - Every loading, empty and failed state says what happened and offers a way on.
 - Without WebGL the atlas draws the same surveys on a flat map.
 

@@ -15,17 +15,18 @@ import {
   still,
   useDirector,
 } from '../app/director'
-import { at, note, read, stops, useRoute, yearOf } from '../app/route'
+import { at, note, read, stops, useRoute, visit, yearOf } from '../app/route'
 import { zoomAt } from '../app/Stage'
 import { River } from '../time/River'
 import { ageOf } from '../time/ages'
+import { link, moment, onMap, tour as tourOf } from '../time/moments'
 import { say, survey } from '../time/words'
-import { mapped, type Cities } from '../library/records'
+import type { Cities } from '../library/records'
 import { useRecord } from '../library/useRecord'
-import { MODERN } from '../dates'
 import type { Place } from '../planet/geometry'
 import type { View } from '../planet/camera'
 import { around } from './annals'
+import { Chronicle, Event } from './Event'
 import { collect, extras, trading, type Extra } from './extras'
 import { Paints, Polity, Roster } from './Plate'
 
@@ -44,7 +45,7 @@ export function home(open: boolean, intro = false): Partial<View> {
         : h - (intro ? 150 : 236),
     side = slim ? w * 0.56 : w * 0.36,
     r = Math.max(60, Math.min((foot - top) / 2, side)),
-    plate = Math.min(440, w * 0.34)
+    plate = Math.min(440, Math.max(330, w * 0.34))
   return {
     x: slim ? 0 : open ? -plate / 2 / w : w > 1100 ? 0.125 : 0.1,
     y: (top + foot) / 2 / h - 0.5,
@@ -65,7 +66,23 @@ export function unrolled(): Partial<View> {
     fit: Math.min(1, (foot - top) / natural),
   }
 }
-type Side = 'list' | 'paint' | undefined
+type Side = 'list' | 'paint' | 'events' | undefined
+// The first hint goes away for good once someone has opened something.
+const HINT = 'ett-hint'
+const learned = () => {
+  try {
+    return !!localStorage.getItem(HINT)
+  } catch {
+    return false
+  }
+}
+const learn = () => {
+  try {
+    localStorage.setItem(HINT, '1')
+  } catch {
+    // Private windows may refuse. The hint then simply stays.
+  }
+}
 export type WorldEvents = {
   pick?: (p?: Place, pin?: string) => void
   touch?: () => void
@@ -115,6 +132,8 @@ export function World() {
       yearOf(route.parts[0]) ??
       (Number.isFinite(asked) ? nearest(asked) : undefined),
     code = route.parts[1] ? Number(route.parts[1]) : undefined,
+    event = moment(route.query.get('event')),
+    tour = event && tourOf(route.query.get('tour')),
     { year, geometry, loading, failed, sheet, ready, close } = useDirector(),
     [intro, setIntro] = useState(wanted === undefined),
     [playing, play] = useState(wanted === undefined && !still.matches),
@@ -131,7 +150,7 @@ export function World() {
     } = useRecord<Cities>('cities')
   const fits = geometry?.year === year,
     place = fits ? geometry.places.find((p) => p.gwcode === code) : undefined,
-    open = !!place || !!side
+    open = !!place || !!side || !!event
 
   // Settle the scene once when it opens.
   useEffect(() => {
@@ -167,6 +186,7 @@ export function World() {
       setIntro(false)
       play(false)
     }
+    if (event) setSide(undefined)
   }
   useEffect(() => {
     if (wanted !== undefined) {
@@ -234,11 +254,29 @@ export function World() {
       })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [place?.gwcode, year])
+  // An event turns the globe to where it happened.
   useEffect(() => {
-    if (!ready || place) return
+    if (!event || !ready) return
+    learn()
+    const [lon, lat] = event.at
+    void pose(
+      {
+        lon,
+        lat,
+        zoom: 2.1,
+        tilt: flat ? 0 : lean(2.1),
+        flat: flat ? 1 : 0,
+        ...home(true),
+      },
+      1500,
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [event, ready])
+  useEffect(() => {
+    if (!ready || place || event) return
     void planet?.fly(flat && !open ? unrolled() : home(open, intro), 900)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, place, ready, intro])
+  }, [open, place, event, ready, intro])
   useEffect(() => {
     const size = () =>
       planet?.seat(flat && !open ? unrolled() : home(open, intro))
@@ -249,25 +287,46 @@ export function World() {
     let live = true
     void collect(on, year, cities).then(({ pins, lines, missing }) => {
       if (!live) return
-      overlay?.set({ pins, lines })
+      overlay?.set({
+        pins: [
+          // First in the list, first to be named. The open event always has its
+          // pin, even when an address asks for it on another date.
+          ...[...new Set([...(event ? [event] : []), ...onMap(year)])].map(
+            (m) => ({
+              id: 'event/' + m.id,
+              at: m.at,
+              label: m.title,
+              kind: m === event ? ('here' as const) : ('event' as const),
+              quiet: phone() && m !== event,
+            }),
+          ),
+          ...pins,
+        ],
+        lines,
+      })
       setMissing(missing)
     })
     return () => {
       live = false
     }
-  }, [on, year, cities, ready])
+  }, [on, year, cities, ready, event])
   const choose = useCallback(
     (p?: Place) => {
       play(false)
       setSide(undefined)
       setMenu(false)
+      if (p) learn()
       settle(current().year, p?.gwcode)
     },
     [settle],
   )
   useEffect(() => {
     bridge.pick = (p, pin) => {
-      if (pin?.startsWith('city/'))
+      const told = pin?.startsWith('event/') && moment(pin.slice(6))
+      if (told) {
+        play(false)
+        visit(link(told))
+      } else if (pin?.startsWith('city/'))
         location.hash =
           '#/compare?tab=places&place=' + pin.slice(5) + '&x=' + current().year
       // Ports and markets have a label but no page of their own.
@@ -317,7 +376,8 @@ export function World() {
       removeEventListener('keydown', key)
     }
   }, [menu])
-  const moments = around(year, phone() ? 1 : 3),
+  const news = around(year, phone() ? 1 : 4),
+    more = onMap(year).length - news.length,
     info = survey(year),
     age = ageOf(year),
     options = extras.filter((x) => x.when(year))
@@ -338,8 +398,8 @@ export function World() {
         <div className="lead">
           <h1>Earth Through Time</h1>
           <p>
-            Five thousand years of changing powers on one globe, painted in the
-            pigments each age had to hand.
+            Five thousand years of world history on one globe. Choose a date,
+            then click a country or an event to read about it.
           </p>
           <div className="acts">
             <button
@@ -349,30 +409,46 @@ export function World() {
                 settle(year)
               }}
             >
-              Start exploring
+              Explore the map
             </button>
+            <a className="text" href={link(moment('writing')!, 'big')}>
+              Take the tour
+            </a>
           </div>
         </div>
       ) : (
         <div className="around">
           <h1 className="hidden">The world, {say(year)}</h1>
-          {moments.length > 0 && (
+          {news.length > 0 && (
             <>
-              <h2>{year === MODERN ? 'Lately' : 'Around this time'}</h2>
+              <h2>What was happening</h2>
               <ul>
-                {moments.map((m) => (
+                {news.map((m) => (
                   <li key={m.id}>
-                    <a href={'#/profile/' + m.entity}>
+                    <a href={m.href}>
                       <b>{m.title}</b>
-                      <span>
-                        {m.about ? 'about ' : ''}
-                        {say(m.year)}, {m.people}
-                      </span>
+                      <span>{m.detail}</span>
                     </a>
                   </li>
                 ))}
               </ul>
             </>
+          )}
+          <button
+            className="text"
+            onClick={() => {
+              play(false)
+              choose()
+              setSide('events')
+            }}
+          >
+            {more > 0 ? more + ' more, and all events' : 'All events'}
+          </button>
+          {!learned() && (
+            <p className="hint">
+              Drag to turn the globe. Click a coloured area to see who ruled it,
+              or a dot to see what happened.
+            </p>
           )}
         </div>
       )}
@@ -393,9 +469,7 @@ export function World() {
           }}
         >
           {fits
-            ? geometry.places.length === 1
-              ? 'One polity mapped'
-              : geometry.places.length + ' mapped'
+            ? geometry.places.length + ' places on this map'
             : failed === undefined
               ? 'Loading map'
               : 'No map loaded'}
@@ -416,6 +490,12 @@ export function World() {
           <span>Painted in </span>
           {age.name}
         </button>
+        <a
+          className="text twice"
+          href={`#/compare?tab=maps&x=${year}&y=${stops[Math.min(stops.length - 1, stops.indexOf(year) + 1)]}`}
+        >
+          Compare dates
+        </a>
         <a className="text" href={info.url}>
           {info.source}
         </a>
@@ -539,7 +619,7 @@ export function World() {
             className="square step"
             onClick={() => travel(stops[Math.max(0, stops.indexOf(year) - 1)])}
             disabled={year === stops[0]}
-            aria-label="Previous survey"
+            aria-label="Earlier date"
           >
             <Icon name="left" />
           </button>
@@ -564,16 +644,12 @@ export function World() {
               travel(stops[Math.min(stops.length - 1, stops.indexOf(year) + 1)])
             }
             disabled={year === stops.at(-1)}
-            aria-label="Next survey"
+            aria-label="Later date"
           >
             <Icon name="right" />
           </button>
         </div>
-        <River
-          year={year}
-          own={place && mapped(year, place.gwcode)?.id}
-          go={(y, x) => travel(y, x)}
-        />
+        <River year={year} go={(y, x) => travel(y, x)} />
       </div>
       {place && geometry && (
         <Polity
@@ -584,6 +660,21 @@ export function World() {
           close={() => choose()}
           go={(y, c) => travel(y, undefined, c)}
         />
+      )}
+      {event && !place && (
+        <Event
+          m={event}
+          tour={tour}
+          year={year}
+          close={() => choose()}
+          step={(m) => {
+            play(false)
+            note(link(m, tour?.id))
+          }}
+        />
+      )}
+      {side === 'events' && (
+        <Chronicle year={year} close={() => setSide(undefined)} />
       )}
       {side === 'list' && fits && (
         <Roster

@@ -13,7 +13,7 @@ import './app.css'
 const Search = lazy(() =>
   import('./Search').then((m) => ({ default: m.Search })),
 )
-const Loom = lazy(() => import('../ages/Loom'))
+const Timeline = lazy(() => import('../ages/Timeline'))
 const Gallery = lazy(() => import('../gallery/Gallery'))
 const Journeys = lazy(() => import('../journeys/Journeys'))
 const Compare = lazy(() => import('../compare/Compare'))
@@ -122,7 +122,7 @@ export default function App() {
             </p>
           }
         >
-          {route.scene === 'ages' && <Loom />}
+          {route.scene === 'ages' && <Timeline />}
           {route.scene === 'profile' && <Story />}
           {route.scene === 'journeys' && <Journeys />}
           {route.scene === 'compare' && <Compare />}

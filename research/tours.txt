@@ -1,0 +1,19 @@
+# Tours. Each one walks the map from one turning point to the next.
+# id | title | text | turning points in order
+big|The big picture|Five thousand years in fifteen stops, from the first writing to the World Wide Web.|writing pyramid democracy qin augustus islam genghis gutenberg columbus steam bastille sarajevo hiroshima moon web
+cities|The first cities and states|People learned to write, to plan streets and to raise monuments. Then many of these kingdoms fell at once.|writing pyramid stonehenge indus hammurabi kadesh collapse alphabet
+rome|The rise and fall of Rome|A city beat Carthage, lost its republic, ruled the Mediterranean and changed its religion.|hannibal caesar augustus jesus trajan constantine fall constantinople
+ideas|Ideas that millions follow|Teachers and prophets whose words still guide most of the people on Earth.|buddha confucius ashoka jesus constantine islam luther
+rights|The long road to equal rights|From the first votes in Athens to the end of apartheid. Every step left someone out, and someone fought on.|democracy magnacarta america bastille haiti emancipation votes dream mandela
+words|From clay tablets to the web|Seven inventions that let people store what they know and share it.|writing alphabet paper zero type gutenberg web
+science|Science that changed daily life|Ideas and machines that changed how people see the world, move through it and stay alive.|copernicus newton steam vaccine darwin electric flight penicillin dna
+asia|Across Asia|Follow the roads, conquests and ships that joined China, India and the Middle East.|silkroad paper baghdad genghis sack plague zhenghe gama
+oceans|Oceans connect the world|Sailors reached every coast. For many of the people they met, that was the start of a catastrophe.|vikings aotearoa zhenghe columbus gama tenochtitlan magellan cajamarca slavery
+revolutions|Revolutions and empires|In little more than a century kings fell, countries were born and Europe took over most of Africa.|america bastille haiti waterloo bolivar opium uprising scramble adwa
+wars|Two world wars|How one shot in Sarajevo led to thirty years of disaster, and to a new world order.|sarajevo revolution versailles crash hitler ww2 stalingrad dday holocaust hiroshima un
+coldwar|The Cold War|Two superpowers raced into space and came close to destroying the Earth.|prc gagarin missiles moon vietnam wall ussr
+freedom|The end of empires|Colonies became countries, by war, by protest and by vote.|america haiti bolivar adwa partition ghana bangladesh mandela
+china|China through time|From the first emperor to the world’s workshop.|confucius qin silkroad paper type zhenghe opium prc reform
+southasia|South Asia through time|From the planned streets of the Indus to the birth of Bangladesh.|indus buddha ashoka zero taj uprising partition bangladesh
+africa|Africa through time|Builders, traders and generals, and the long fight against slavery and colonial rule.|pyramid hannibal musa slavery scramble adwa ghana mandela
+americas|The Americas through time|Cities in the rainforest and on the mountain ridge, then conquest and independence.|maya vikings machu columbus tenochtitlan cajamarca america bolivar

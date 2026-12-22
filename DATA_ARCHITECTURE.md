@@ -14,8 +14,11 @@ The rebuild of December 2026 changed the interface and kept every record. These 
 | `src/ages/crowd.json` | built by `scripts/crowd.mjs` | World population at published dates only, with the lowest and highest estimates. |
 | `public/library/shapes.json`, `sizes.json` | built by `scripts/shapes.mjs` | Outlines on an equal-area projection. |
 | `src/gallery/tones.json` | built by `scripts/tones.mjs` | Dominant colour of each picture, for the colour arrangement. |
-| `src/story/sites.json` | by hand | One representative site for 16 societies that have no mapped extent. A point, never a border. |
-| `src/time/headlines.json` | by hand | A short headline for each of 168 recorded events. Wording only. |
+| `src/story/sites.json` | by hand | One representative site for 7 societies that have no mapped extent. A point, never a border. |
+| `src/time/headlines.json` | by hand | A short headline for each of 180 recorded events. Wording only. |
+| `src/time/moments.json`, `moment-text.json`, `tours.json` | built by `scripts/moments.mjs` from `research/moments.txt` and `tours.txt` | 108 turning points and 17 tours. The longer text loads when an event is opened. See [FOCUS.md](docs/data/FOCUS.md). |
+| `src/time/periods.ts` | by hand | Seven periods used for finding your way. Not evidence. |
+| `research/focus.json` | by hand | What was cut in December 2026 and why. `scripts/focus.mjs` keeps it out. |
 | `public/planet` | built by `scripts/terrain.py`, `terrain.mjs` | Modern relief and sea floor. Heights are exaggerated. |
 
 The globe is seen through a long lens from a distance. The flat map uses Equal Earth, so areas compare fairly. Older notes about a cylindrical map apply to the previous interface. `src/dates.ts` still decides which survey answers a year.

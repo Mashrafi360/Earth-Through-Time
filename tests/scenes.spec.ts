@@ -18,22 +18,7 @@ for (const [name, hash, title] of scenes)
           () => document.documentElement.scrollWidth - innerWidth,
         ),
       ).toBeLessThanOrEqual(0)
-      const check = new AxeBuilder({ page })
-      // The threads of the loom are thin. Each one is also a full-size link
-      // further down the same page, which the guidelines accept.
-      if (name === 'Ages') {
-        const targets = (sel: string) =>
-          page
-            .locator(sel)
-            .evaluateAll((l) => l.map((a) => a.getAttribute('href')))
-        await expect(page.locator('.sizes li svg').first()).toBeVisible()
-        const below = new Set(await targets('.sizes a'))
-        expect((await targets('.strand')).filter((h) => !below.has(h))).toEqual(
-          [],
-        )
-        check.exclude('.strand')
-      }
-      const axe = await check
+      const axe = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze()
       expect(
@@ -51,13 +36,13 @@ test('every section can be reached from the menu', async ({ page }) => {
     'Stories',
     'Gallery',
     'Compare',
-    'Measures',
-    'Ages',
-    'World',
+    'Data',
+    'Timeline',
+    'Map',
   ]) {
     await page
       .getByRole('navigation', { name: 'Main' })
-      .getByRole('link', { name })
+      .getByRole('link', { name, exact: true })
       .click()
     await expect(
       page.locator('nav[aria-label="Main"] [aria-current]'),

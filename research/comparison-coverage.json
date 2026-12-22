@@ -1,57 +1,50 @@
 {
-  "images": 50,
-  "bytes": 6367762,
-  "aligned": 20,
+  "images": 30,
+  "bytes": 3783226,
+  "aligned": 11,
   "pairs": [
     "shanghai",
     "aral-sea",
     "padma-river",
     "amazon-deforestation",
-    "orlando",
-    "lake-powell",
     "london",
     "sydney",
     "new-york",
     "athabasca-oil-sands",
-    "burn-recovery-in-yellowstone",
     "columbia-glacier",
-    "hobet",
     "mesopotamia-marshes",
     "mt-st-helens",
     "yellow-river-delta",
     "dubai",
-    "indus-river",
-    "wax-lake",
     "larsen-b",
-    "etosha",
-    "glacier-national-park",
-    "green-seasons-of-maine",
-    "sierra-nevada",
     "paris-tower"
   ],
-  "profiles": 81,
-  "places": 289,
+  "profiles": 74,
+  "places": 286,
   "areas": 217,
-  "indicators": 51,
+  "indicators": 25,
   "empires": {
     "persia": [
       -500
     ],
     "rome": [
+      -500,
+      -323,
+      -250,
+      -210,
+      -100,
       1,
       117,
-      200,
       300
     ],
     "byzantine": [
-      500,
+      450,
       650,
-      750,
-      900,
+      720,
+      800,
       1000,
       1100,
       1200,
-      1220,
       1280,
       1350,
       1400,
@@ -67,21 +60,23 @@
       1650,
       1700,
       1750,
-      1800,
+      1783,
+      1812,
+      1830,
+      1860,
       1886,
       1900,
       1914
     ],
     "mongol": [
-      1220,
-      1250
+      1227
     ],
     "maurya": [
-      -300,
-      -200
+      -250,
+      -210
     ],
     "gupta": [
-      500
+      450
     ],
     "mughal": [
       1550,
@@ -89,33 +84,33 @@
       1650,
       1700,
       1750,
-      1800
+      1783,
+      1812
     ],
     "qing": [
       1650,
       1700,
       1750,
-      1800,
+      1783,
+      1812,
+      1830,
+      1860,
       1886,
       1900
     ],
     "mali": [
-      1250,
       1280,
       1350,
       1400,
       1450,
       1500,
-      1550,
-      1600
+      1550
     ],
     "khmer": [
-      900,
       1000,
       1100,
       1200,
-      1220,
-      1250,
+      1227,
       1280,
       1350,
       1400
@@ -135,6 +130,11 @@
       1914
     ],
     "russian": [
+      1750,
+      1783,
+      1812,
+      1830,
+      1860,
       1886,
       1900,
       1914
@@ -143,28 +143,21 @@
       1500,
       1550
     ],
-    "sri": [
-      750,
-      900,
-      1000,
-      1100,
-      1200
-    ],
     "han": [
-      -200,
-      1
+      -100,
+      1,
+      117
     ],
     "tang": [
       650,
-      750,
-      900
+      720,
+      800
     ],
     "song": [
       1000,
       1100,
       1200,
-      1220,
-      1250
+      1227
     ],
     "yuan": [
       1350
@@ -177,21 +170,21 @@
       1600
     ],
     "parthian": [
-      -200,
-      1
+      -210,
+      -100,
+      1,
+      117
     ],
     "sasanian": [
       300,
-      500
+      450
     ],
     "umayyad": [
-      750
+      720
     ],
     "abbasid": [
-      750,
-      900,
-      1220,
-      1250
+      800,
+      1227
     ],
     "safavid": [
       1550,
@@ -203,7 +196,43 @@
       1000,
       1100
     ],
-    "assyria": []
+    "assyria": [
+      -660
+    ],
+    "macedon": [
+      -323
+    ],
+    "qin": [
+      -210
+    ],
+    "spain": [
+      1550,
+      1600,
+      1650,
+      1700,
+      1750,
+      1783,
+      1812,
+      1830,
+      1860
+    ],
+    "britain": [
+      1750,
+      1783,
+      1812,
+      1830,
+      1860,
+      1886,
+      1900,
+      1914,
+      1925,
+      1939,
+      1945,
+      1960
+    ],
+    "napoleon": [
+      1812
+    ]
   },
   "stories": [
     "Europe after the First World War",

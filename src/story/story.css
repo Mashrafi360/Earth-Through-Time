@@ -173,6 +173,10 @@
   display: block;
   font-weight: 430;
 }
+.ask .dated li > a {
+  display: flex;
+  font-weight: 640;
+}
 .sources ul {
   margin-top: 18px;
   columns: 2;
