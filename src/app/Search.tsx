@@ -4,6 +4,7 @@ import { Outline } from './Outline'
 import { libraryMatches, type Item } from '../library/search'
 import { entity } from '../library/records'
 import { findHistory } from '../searchHistory'
+import { regions, type Region } from './regions'
 import { at, visit } from './route'
 import { MODERN, format } from '../dates'
 import { say } from '../time/words'
@@ -54,6 +55,24 @@ function hits(q: string): Hit[] {
         href: '#year/' + y,
       })
   }
+  const words = q.trim().toLowerCase().split(/\s+/)
+  for (const r of regions)
+    if (
+      words.every((w) =>
+        r.name
+          .toLowerCase()
+          .split(' ')
+          .some((n) => n.startsWith(w)),
+      )
+    )
+      add({
+        key: 'r' + r.name,
+        name: r.name,
+        detail: r.ocean
+          ? 'Turn the globe to this ocean'
+          : 'Turn the globe here',
+        href: '#region/' + r.name,
+      })
   for (const i of libraryMatches(q)) {
     if (i.profile && !i.target && !i.city) add(profile(i))
     else if (i.city)
@@ -107,9 +126,11 @@ function profile(i: Item): Hit {
 export function Search({
   close,
   jump,
+  turn,
 }: {
   close: () => void
   jump: (year: number) => void
+  turn: (to: Region) => void
 }) {
   const ref = useRef<HTMLDialogElement>(null),
     [q, set] = useState(''),
@@ -117,12 +138,15 @@ export function Search({
   const list = useMemo(() => hits(slow), [slow])
   useEffect(() => {
     const d = ref.current!
-    d.showModal()
-    return () => d.close()
+    if (!d.open) d.showModal()
   }, [])
+  // Closing the dialog hands focus back, then tells the page.
+  const shut = () => ref.current?.close()
   const open = (h: Hit) => {
-    close()
+    shut()
     if (h.href.startsWith('#year/')) jump(+h.href.slice(6))
+    else if (h.href.startsWith('#region/'))
+      turn(regions.find((r) => r.name === h.href.slice(8))!)
     else visit(h.href)
   }
   return (
@@ -130,8 +154,8 @@ export function Search({
       ref={ref}
       className="sheet search"
       aria-label="Search"
-      onCancel={close}
       onClose={close}
+      onClick={(e) => e.target === e.currentTarget && shut()}
     >
       <form
         role="search"
@@ -152,7 +176,7 @@ export function Search({
         <button
           type="button"
           className="square"
-          onClick={close}
+          onClick={shut}
           aria-label="Close search"
         >
           <Icon name="close" />

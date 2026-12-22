@@ -44,6 +44,7 @@ export class Sheet {
     time: number
     at: (t: number) => View
     done: () => void
+    goal: Partial<View>
   }
   constructor(
     canvas: HTMLCanvasElement,
@@ -150,13 +151,22 @@ export class Sheet {
   rotate() {}
   fade() {}
   fly(to: Partial<View>, time?: number) {
-    const f = flight(this.view, { ...to, flat: 1, tilt: 0 })
+    const under = !!this.trip,
+      goal = { ...this.trip?.goal, ...to, flat: 1, tilt: 0 },
+      f = flight(this.view, goal)
     this.trip?.done()
     return new Promise<void>((done) => {
       if (this.options.reduced || time === 0) {
         this.view = f.at(1)
         done()
-      } else this.trip = { from: 0, time: time ?? f.time, at: f.at, done }
+      } else
+        this.trip = {
+          from: 0,
+          time: Math.max(time ?? 0, under || time === undefined ? f.time : 0),
+          at: f.at,
+          done,
+          goal,
+        }
       this.wake()
     })
   }

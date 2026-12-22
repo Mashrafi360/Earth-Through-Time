@@ -385,9 +385,8 @@ export default function Measure() {
                 }}
               />
               <p>
-                {dots.length} of {countries.length} countries report
-                {past(m) ? '' : ' in ' + digits(year)}. Bare ground has no
-                figure.
+                {dots.length} of {countries.length} countries have a figure here
+                {past(m) ? '' : ' for ' + digits(year)}. Bare ground has none.
               </p>
             </div>
           </>

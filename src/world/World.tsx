@@ -6,6 +6,7 @@ import {
   frame,
   go,
   label,
+  lean,
   overlay,
   planet,
   pose,
@@ -34,7 +35,7 @@ export function home(open: boolean): Partial<View> {
     slim = narrow(),
     // The band the planet may fill, between the numeral or menu and the river.
     top = slim ? (open ? 56 : Math.min(190, h * 0.24)) : 66,
-    foot = slim ? (open ? h * 0.38 : h - 200) : h - 98,
+    foot = slim ? (open ? h * 0.38 : h - 200) : h - (open ? 184 : 98),
     side = slim ? w * 0.56 : w * 0.36,
     r = Math.max(60, Math.min((foot - top) / 2, side)),
     plate = Math.min(440, w * 0.34)
@@ -48,7 +49,8 @@ export function home(open: boolean): Partial<View> {
 export function unrolled(): Partial<View> {
   const w = innerWidth,
     h = innerHeight,
-    top = 76,
+    // Wide screens keep a row for the headlines above the map.
+    top = narrow() || h < 640 ? 76 : 150,
     foot = h - (narrow() ? 200 : 186),
     natural = Math.min((w * 0.94) / 2.056, h * 0.8)
   return {
@@ -62,6 +64,9 @@ export type WorldEvents = {
   pick?: (p?: Place, pin?: string) => void
   touch?: () => void
   jump?: (y: number) => void
+  // A place to face, kept until the globe is there to turn.
+  aim?: { lon: number; lat: number; zoom: number }
+  turn?: () => void
   tell?: (p: Place) => string
   over?: (p?: Place) => void
 }
@@ -87,7 +92,9 @@ export function World() {
   useEffect(() => {
     clear()
     document.title = 'Earth Through Time'
-    void pose({ lon: 42, lat: 24, zoom: 1, tilt: 0, flat: 0, ...home(false) })
+    const { lon, lat, zoom } = bridge.aim ?? { lon: 42, lat: 24, zoom: 1 }
+    setTimeout(() => (bridge.aim = undefined))
+    void pose({ lon, lat, zoom, tilt: lean(zoom), flat: 0, ...home(false) })
     return () => {
       clear()
     }
@@ -187,10 +194,23 @@ export function World() {
       }
     }
     bridge.jump = (y) => travel(y)
-    return () => {
-      bridge.pick = bridge.touch = bridge.jump = undefined
+    bridge.turn = () => {
+      const { lon, lat, zoom } = bridge.aim!
+      bridge.aim = undefined
+      choose()
+      planet?.rotate(0)
+      void pose({
+        lon,
+        lat,
+        zoom,
+        tilt: flat ? 0 : lean(zoom),
+        ...(flat ? unrolled() : home(false)),
+      })
     }
-  }, [choose, intro, settle, travel])
+    return () => {
+      bridge.pick = bridge.touch = bridge.jump = bridge.turn = undefined
+    }
+  }, [choose, flat, intro, settle, travel])
   const moments = around(year, narrow() ? 1 : 3),
     info = survey(year),
     age = ageOf(year),
@@ -202,6 +222,7 @@ export function World() {
         'world' +
         (close ? ' close' : '') +
         (open ? ' open' : '') +
+        (flat ? ' flat' : '') +
         (intro ? ' intro' : '')
       }
       tabIndex={-1}
@@ -301,13 +322,16 @@ export function World() {
                     <input
                       type="checkbox"
                       checked={on.has(x.id)}
-                      onChange={() =>
+                      onChange={() => {
+                        // Roman roads need a closer look to be read.
+                        if (x.id === 'roman' && !on.has(x.id) && !flat)
+                          void pose({ lon: 17, lat: 40, zoom: 2.5 })
                         setOn((s) => {
                           const n = new Set(s)
                           if (!n.delete(x.id)) n.add(x.id)
                           return n
                         })
-                      }
+                      }}
                     />
                     <span>
                       {x.name}

@@ -65,6 +65,10 @@ export default function App() {
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
   }, [])
+  // History waits while someone searches.
+  useEffect(() => {
+    if (searching) bridge.touch?.()
+  }, [searching])
   const world = route.scene === 'world',
     duel = route.scene === 'compare' && mapping(route.query)
   return (
@@ -113,6 +117,11 @@ export default function App() {
               const s = nearest(y)
               if (world) bridge.jump?.(s)
               else visit(at(s))
+            }}
+            turn={(to) => {
+              bridge.aim = to
+              if (world) bridge.turn?.()
+              else visit(at(year))
             }}
           />
         </Suspense>

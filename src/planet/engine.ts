@@ -151,6 +151,7 @@ export class Planet {
     time: number
     at: (t: number) => View
     done: () => void
+    goal: Partial<View>
   }
   private wave?: {
     from: number
@@ -443,10 +444,14 @@ export class Planet {
     this.wake()
   }
   fly(to: Partial<View>, time?: number) {
-    const f = flight(this.view, {
-      ...to,
-      ...(to.lon !== undefined && { lon: wrap(to.lon) }),
-    })
+    const under = !!this.trip
+    // Anything this move leaves out keeps heading where it was already going.
+    const goal = {
+        ...this.trip?.goal,
+        ...to,
+        ...(to.lon !== undefined && { lon: wrap(to.lon) }),
+      },
+      f = flight(this.view, goal)
     this.trip?.done()
     return new Promise<void>((done) => {
       if (this.options.reduced || time === 0) {
@@ -455,7 +460,13 @@ export class Planet {
         this.wake()
         done()
       } else {
-        this.trip = { from: 0, time: time ?? f.time, at: f.at, done }
+        this.trip = {
+          from: 0,
+          time: Math.max(time ?? 0, under || time === undefined ? f.time : 0),
+          at: f.at,
+          done,
+          goal,
+        }
         this.wake()
       }
     })

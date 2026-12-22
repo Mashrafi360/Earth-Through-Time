@@ -38,6 +38,12 @@ export default function Compare() {
         {tabs.map(([k, t]) => (
           <a
             key={k}
+            ref={(el) => {
+              // On phones the strip scrolls, so keep the open one in sight.
+              if (el && k === tab)
+                el.parentElement!.scrollLeft =
+                  el.offsetLeft - (innerWidth - el.offsetWidth) / 2
+            }}
             href={'#/compare?tab=' + k}
             aria-current={k === tab ? 'page' : undefined}
           >
