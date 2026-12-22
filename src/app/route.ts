@@ -66,8 +66,11 @@ export function read(): Route {
     if (periods.some((p) => p.id === id))
       route = { scene: 'time', parts: [id!], query }
   }
+  if (route.scene === 'world' && parts[0]) lastMap = location.hash
   return route
 }
+// The map as it was left, so that its door leads back to it.
+export let lastMap: string | undefined
 // Which of the three doors a page is behind.
 export function door({ scene, query }: Route) {
   if (scene === 'world') return 'Map'

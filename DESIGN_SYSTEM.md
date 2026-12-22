@@ -46,7 +46,7 @@ One family, Commissioner, with three axes: weight, flare and volume. Each age se
 - Panels slide over the stage. The planet moves aside and stays in view.
 - Full-width sections use `--plate` or `--ground` at 99.5% opacity. Fully opaque sections over the canvas can crop it in Chromium.
 - Names on the map keep out from under whatever `src/app/covers.ts` lists. Add a new bar, card or button over the map there.
-- Class names are global. Check for an existing one before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate`, `.tools`, `.ask` or `.relics`.
+- Class names are global. Check for an existing one before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate`, `.tools`, `.ask`, `.relic`, `.horizon`, `.stand` or `.pair`.
 
 ## Finding your way
 
@@ -56,20 +56,37 @@ One family, Commissioner, with three axes: weight, flare and volume. Each age se
 - Explore and Play are made of posters: a flat sheet in the colours of its time with real objects standing on it (`src/explore/cast.ts` names them). No icons where an object, an outline or a number can stand.
 - A link opens a page at its top. Back returns to the same place.
 - Seven periods (`src/time/periods.ts`) run through the whole atlas. They are signposts, not claims that every region changed at once.
-- The strip under the map gives every date the same room, so each is easy to hit. Dots count the turning points of a date. Narrow screens scroll it sideways.
+- The timeline under the map (`src/time/River.tsx`) shows the seven ages. The age in view opens and gives each of its dates the same room. The others fold to a short line. The date is always written over the marker, also when the map is close, flat or beside a panel. While a finger drags, the line holds still, and it opens the new age afterwards.
 - A card always has something to look at. Where no fitting picture exists it shows a dotted map with the place marked (`src/time/Dots.tsx`), never a picture that only looks right.
-- An event is always one click away: a dot on the globe, a line beside the year, the page of its time, a tour, a story or search. It opens in the same panel each time, with Previous and Next in reach.
-- A first visit shows one hint. It goes away once something has been opened.
+- An event is always one click away: a dot on the globe, the headline beside the year, the list behind it, the page of its time, a tour, a story or search. It opens in the same panel each time, with Previous and Next in reach.
+- A first visit shows one hint on the globe. It goes away for good once someone has turned the globe or opened something.
+- Everything else about the map waits behind one button, Map tools. Do not put a new control beside the globe.
 - Names of places come before names of events when both want the same spot on the map.
 - A picture beside an event says what it is and when it was made right below it, so a later picture is never taken for a view of the event.
 
+## The opening
+
+The first page is a poster that moves (`src/world/Opening.tsx`). The same globe stands close, so its edge is a horizon at a little under half the height. The year is set behind it and rises like a sun. One object stands on the ground where it was made or found.
+
+- Three things to do: Start exploring, pick an age, pause. A click on the object opens its page. A click anywhere else starts the map, and on touch screens a sideways swipe turns to the next age. Keep it to that.
+- The year must stay readable. On wide windows the object stands to one side and the figures move to the other. On tall windows it stands in the middle, under them. BCE and CE stand where nothing covers them.
+- The object has a small label with its name, its place and its own date. The year behind the Earth is the date of the map.
+- White words stand on a dark shade over the near side of the Earth, so they can be read over any land.
+- `src/world/seat.ts` says where the globe stands, here and on the map. The media queries in `src/world/world.css` draw the same lines between wide, tall and low windows. Change them together.
+- The next turn waits until the Earth has arrived. On slow hardware the globe rests between turns, because it is sharper at rest.
+- Without WebGL the flat map lies in the lower half and its upper edge is the horizon.
+
+## The map
+
+The globe has the middle of the page to itself. A small year and one headline stand in the upper left corner, one object on the right, the timeline below. Their boxes may reach into the corners that the round globe leaves free, never over the globe. `rest()` finds the largest globe that fits between them. `tests/clear.ts` checks that no two words or pictures touch.
+
 ## Things of the time
 
-The front page shows what the atlas holds instead of naming its sources. Up to five real objects made around the date stand along the edge of the globe (`src/world/Finds.tsx`).
+The front page shows what the atlas holds instead of naming its sources. One real object made around the date stands beside the globe, and dots or a swipe lead to up to four others (`src/world/Finds.tsx`).
 
-- They are the things people know a time by, or should: what it invented, wrote, built and believed. The best known comes first, because small windows show fewer. Fame alone is not enough. Each date mixes parts of the world where free pictures allow it.
+- They are the things people know a time by, or should: what it invented, wrote, built and believed. The best known comes first, because it is the one that shows. Fame alone is not enough. Each date mixes parts of the world where free pictures allow it.
 - A model or type that was made for years says so in its date (“2011 model”). A copy, a test unit or a later portrait says so in its text.
-- On a wide window they run down the right side, on a tall one over the top, and on a phone they are a small row. They leave when the map is close, flat or beside a panel, and the row stays.
+- On a wide window it stands at the right, on a tall one in the upper right corner. It leaves when the map is close or a panel is open.
 - Each has a plain short name and its own date. It never takes the date of the map.
 - Opening one turns the globe to the part of the world it comes from. Nothing is marked there, because the museums often name only a country.
 - They change with the date, so playing history also plays through what people made.
@@ -88,7 +105,7 @@ Four short games live in `src/play`. They are for fun and they also teach.
 
 ## Motion
 
-Motion explains something: which way time moved, where a place is, what changed. The opening plays by itself and stops the moment someone acts. With reduced motion nothing plays, turns or slides by itself, and changes are immediate. No sound.
+Motion explains something: which way time moved, where a place is, what changed. The opening plays by itself, can be paused and stops the moment someone starts. Things travel to their new place instead of disappearing and coming back. With reduced motion nothing plays, turns or slides by itself, and changes are immediate. No sound.
 
 On slow hardware the globe lowers its resolution while moving and sharpens when it rests.
 

@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { clear, go, overlay, planet, pose, useDirector } from '../app/director'
+import {
+  clear,
+  go,
+  overlay,
+  phone,
+  planet,
+  pose,
+  useDirector,
+} from '../app/director'
 import { Icon } from '../app/Icon'
 import { Numeral } from '../app/Numeral'
 import { at as address, stops } from '../app/route'
@@ -9,7 +17,7 @@ import { link, onMap } from '../time/moments'
 import { River } from '../time/River'
 import { say } from '../time/words'
 import { findsAt, thingAt, Cut } from '../world/things'
-import { bridge, home } from '../world/World'
+import { bridge } from '../world/World'
 import { keep, shuffle } from './best'
 import { Board, End } from './Parts'
 import { Zoom } from './Where'
@@ -29,6 +37,21 @@ const deal = () =>
 const gap = (a: number, b: number) =>
   Math.abs(stops.indexOf(a) - stops.indexOf(b))
 
+// The globe stands right of the question, and on phones above it.
+function seat() {
+  const w = innerWidth,
+    h = innerHeight,
+    slim = phone(),
+    top = slim ? Math.min(190, h * 0.24) : 66,
+    foot = h - (slim ? 236 : 98),
+    r = Math.max(60, Math.min((foot - top) / 2, w * (slim ? 0.56 : 0.36))),
+    middle = Math.min(w * 0.625, Math.max(r + 390, w - r - 224))
+  return {
+    x: slim ? 0 : w > 1100 ? middle / w - 0.5 : 0.1,
+    y: (top + foot) / 2 / h - 0.5,
+    fit: r / (0.41 * Math.min(w, h)),
+  }
+}
 export default function Year() {
   const [n, again] = useState(0)
   return <Rounds key={n} again={() => again(n + 1)} />
@@ -64,13 +87,10 @@ function Rounds({ again }: { again: () => void }) {
     clear()
     overlay?.set({ names: true, pins: [], chain: [] })
     void go(year, undefined, PAINT)
-    void pose(
-      { lon: 42, lat: 24, zoom: 1, tilt: 0, flat: 0, ...home(false) },
-      900,
-    )
+    void pose({ lon: 42, lat: 24, zoom: 1, tilt: 0, flat: 0, ...seat() }, 900)
   }, [ready, year, at, over])
   useEffect(() => {
-    if (ready && !over) planet?.seat(home(false))
+    if (ready && !over) planet?.seat(seat())
   }, [size, ready, over])
   if (over)
     return (

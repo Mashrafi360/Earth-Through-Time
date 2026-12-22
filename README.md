@@ -19,7 +19,7 @@ Open the address Vite prints. For the finished build run `npm run build` and the
 
 | Place | Address | What it does |
 |---|---|---|
-| Map | `#/` | One globe and 48 dates, with the famous and important objects of each time beside it. Choose a date, a country, an event or an object, take a guided tour, or unroll the globe into a flat map. |
+| Map | `#/` | It opens close to the Earth, with the year rising behind it and one famous object standing where it was made. Start leads to the whole globe and its 48 dates. Choose a date, a country, an event or an object. Map tools holds the flat map, the layers and the list of places. |
 | Explore | `#/explore` | The way into everything else: seven times in history, tours, civilizations, pictures, cities and numbers. |
 | A time | `#/time/medieval` | What people made, what happened and who was there, for each of the seven times. |
 | Tours | `#/tours` | 17 guided tours on the globe and 13 in pictures. |

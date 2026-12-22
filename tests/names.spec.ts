@@ -62,7 +62,7 @@ for (const [year, x, y, width, height] of [
       for (let i = 0; i < turns; i++) await page.mouse.wheel(0, -160)
       await page.waitForTimeout(500)
       const top = (await page.locator('.top').boundingBox())!,
-        foot = (await page.locator('.survey').boundingBox())!,
+        foot = (await page.locator('.river').boundingBox())!,
         tools = (await page.locator('.tools').boundingBox())!,
         seen = await under(page, [
           8,

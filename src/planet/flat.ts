@@ -1,4 +1,5 @@
 import { rgb, css } from './color'
+import { MODERN } from '../dates'
 import { ageOf, type Age } from '../time/ages'
 import tints from './tints.json'
 import { geometry, hit, type Geometry, type Place } from './geometry'
@@ -29,6 +30,8 @@ export class Sheet {
   busy = false
   ready = false
   sides: { year: number; age: Age; geometry?: Geometry }[]
+  // The land under the mapped areas, as today's coasts have it.
+  private land?: Geometry
   private canvas: HTMLCanvasElement
   private page: HTMLCanvasElement
   private options: Options
@@ -59,6 +62,13 @@ export class Sheet {
       { year, age: ageOf(year) },
       { year, age: ageOf(year) },
     ]
+    void geometry(MODERN).then(
+      (g) => {
+        this.land = g
+        this.wake()
+      },
+      () => {},
+    )
   }
   get side() {
     return this.split >= 0 ? this.sides[1] : this.sides[0]
@@ -149,6 +159,7 @@ export class Sheet {
     this.ink = ink
     this.wake()
   }
+  swift = false
   rotate() {}
   fade() {}
   fly(to: Partial<View>, time?: number) {
@@ -223,6 +234,17 @@ export class Sheet {
     }
     this.listeners.forEach((f) => f(frame))
   }
+  private trace(ctx: CanvasRenderingContext2D, p: Place, g: Geometry) {
+    for (const rings of p.rings)
+      for (let k = 0; k + 1 < rings.length; k++) {
+        for (let n = rings[k]; n < rings[k + 1]; n++) {
+          const q = this.project(g.points[n * 2], g.points[n * 2 + 1])
+          if (n === rings[k]) ctx.moveTo(q.x, q.y)
+          else ctx.lineTo(q.x, q.y)
+        }
+        ctx.closePath()
+      }
+  }
   private draw() {
     const { w, h } = this.stage,
       r = Math.min(devicePixelRatio || 1, 2)
@@ -263,20 +285,20 @@ export class Sheet {
       ctx.fillStyle = age.sea
       ctx.fill()
       const slots = (tints as Record<string, string>)[year] ?? ''
+      if (this.land) {
+        ctx.beginPath()
+        for (const p of this.land.places) this.trace(ctx, p, this.land)
+        ctx.fillStyle = ctx.strokeStyle = age.land
+        ctx.lineWidth = 0.6
+        ctx.fill()
+        ctx.stroke()
+      }
       g?.places
         .map((p, i) => ({ p, i }))
         .sort((a, b) => b.p.area - a.p.area)
         .forEach(({ p, i }) => {
           ctx.beginPath()
-          for (const rings of p.rings)
-            for (let k = 0; k + 1 < rings.length; k++) {
-              for (let n = rings[k]; n < rings[k + 1]; n++) {
-                const q = this.project(g.points[n * 2], g.points[n * 2 + 1])
-                if (n === rings[k]) ctx.moveTo(q.x, q.y)
-                else ctx.lineTo(q.x, q.y)
-              }
-              ctx.closePath()
-            }
+          this.trace(ctx, p, g)
           const c = this.ink
             ? this.ink.get(p.gwcode)
             : rgb(age.washes[Number(slots[i] ?? 0)])

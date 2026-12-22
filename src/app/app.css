@@ -81,7 +81,7 @@
   --card: color-mix(in srgb, var(--plate) 99.5%, transparent);
   --face: 'Commissioner Variable', system-ui, sans-serif;
   --gap: clamp(16px, 2.8vw, 40px);
-  --river: 128px;
+  --river: 100px;
   --side: min(440px, max(34vw, 330px));
   --top: 72px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -353,7 +353,7 @@ svg.icon {
 .numeral {
   position: absolute;
   left: calc(var(--gap) - 0.04em);
-  bottom: calc(var(--river) + 54px);
+  bottom: calc(var(--river) + 68px);
   margin: 0;
   transition: opacity 300ms;
   pointer-events: none;
@@ -373,20 +373,6 @@ svg.icon {
 }
 .numeral.away {
   opacity: 0;
-}
-/* The opening words stand above the year, so the year gives them room. */
-@media (min-width: 721px), (min-width: 560px) and (max-height: 560px) {
-  body:has(.world.intro) .numeral:not(.word) {
-    font-size: min(22vw, calc(103vh - 623px));
-  }
-}
-@media (min-width: 721px) and (max-height: 740px),
-  (min-width: 560px) and (max-height: 560px),
-  (max-width: 559px),
-  (max-width: 720px) and (min-height: 561px) {
-  body:has(.world.intro) .numeral {
-    opacity: 0;
-  }
 }
 .numeral small {
   font-size: 0.2em;
@@ -640,463 +626,12 @@ svg.icon {
   object-fit: contain;
 }
 
-/* River of time */
-.river {
-  position: fixed;
-  z-index: 12;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--river);
-  display: flex;
-  align-items: stretch;
-}
-.river .keys {
-  display: flex;
-  align-items: flex-end;
-  padding: 0 14px 34px calc(var(--gap) - 12px);
-}
-.flow {
-  container: strip / inline-size;
-  flex: 1;
-  min-width: 0;
-  margin-right: var(--gap);
-  display: flex;
-  flex-direction: column;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-}
-.bed {
-  position: relative;
-  flex: 1;
-  display: flex;
-  min-width: calc(48 * 21px);
-  cursor: pointer;
-  touch-action: none;
-  outline-offset: -3px;
-}
-.stop {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-}
-/* One dot for each turning point on this map. */
-.stop i {
-  position: absolute;
-  left: 50%;
-  bottom: 27px;
-  width: 6px;
-  height: calc(var(--n) * 7px);
-  margin-left: -3px;
-  opacity: 0.6;
-  background: radial-gradient(circle at 3px 3px, var(--ink) 2.4px, #0000 2.9px)
-    0 0 / 6px 7px;
-}
-.stop::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 17px;
-  width: 1.5px;
-  height: 8px;
-  margin-left: -0.75px;
-  background: var(--ink);
-}
-.stop b {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  bottom: 1px;
-  transform: translateX(-50%);
-  font-size: 12.5px;
-  font-weight: 540;
-  line-height: 1.1;
-  white-space: nowrap;
-  visibility: hidden;
-}
-.stop.first b,
-.stop:last-child b {
-  visibility: visible;
-}
-.stop:first-child b {
-  left: 0;
-  transform: none;
-}
-.stop:last-child b {
-  left: auto;
-  right: 0;
-  transform: none;
-}
-/* On a shorter strip the first two labels would touch. */
-@container strip (max-width: 1340px) {
-  .stop:first-child b,
-  .stop:has(+ .stop + .stop + .stop.now) b {
-    visibility: hidden;
-  }
-}
-/* The chosen date is wider than its column, so its neighbours make room. */
-.stop.now + .stop b,
-.stop.now + .stop + .stop b,
-.stop.now:first-child + .stop + .stop + .stop b,
-.stop:first-child:has(+ .stop + .stop + .stop.now) b,
-.stop:has(+ .stop.now) b,
-.stop:has(+ .stop + .stop.now) b {
-  visibility: hidden;
-}
-.stop.lit i {
-  opacity: 1;
-}
-.stop.near::after,
-.stop.now::after {
-  height: 14px;
-  width: 4px;
-  margin-left: -2px;
-}
-.stop.now i {
-  background-image: radial-gradient(
-    circle at 3px 3px,
-    var(--accent) 2.9px,
-    #0000 3.4px
-  );
-}
-.stop.now b,
-.stop.near b {
-  visibility: visible;
-  z-index: 2;
-  bottom: -4px;
-  padding: 4px 8px;
-  font-size: 14px;
-  font-weight: 720;
-  color: var(--ground);
-  background: var(--ink);
-  border-radius: 3px;
-}
-.stop.now b {
-  z-index: 3;
-  color: var(--on);
-  background: var(--accent);
-}
-.eras {
-  display: flex;
-  min-width: calc(48 * 21px);
-  padding-bottom: 6px;
-}
-.eras button {
-  flex: var(--n) 1 0;
-  min-width: 0;
-  height: 30px;
-  margin-top: 5px;
-  padding: 0 6px 0 0;
-  font-size: 13.5px;
-  font-weight: 560;
-  line-height: 1.1;
-  text-align: left;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  border-top: 3px solid color-mix(in srgb, currentColor 40%, transparent);
-  margin-right: 3px;
-}
-.eras button:hover {
-  border-color: currentColor;
-}
-.eras [aria-current] {
-  font-weight: 720;
-  border-color: var(--accent);
-}
-
-/* World */
-.sill {
-  position: fixed;
-  inset: auto 0 0;
-  height: calc(var(--river) + 48px);
-  background: var(--paper);
-  opacity: 0;
-  transition: opacity 400ms;
-  pointer-events: none;
-}
-.sill::before {
-  content: '';
-  position: fixed;
-  inset: 0 0 auto;
-  height: var(--top);
-  background: var(--paper);
-}
-.world.close .sill {
-  opacity: 1;
-}
-.world.close .around,
-.world.close .lead,
-.world.open .around {
-  visibility: hidden;
-  opacity: 0;
-}
-.around,
-.lead {
-  transition:
-    opacity 300ms,
-    visibility 300ms;
-}
-.world.open .river {
-  right: var(--side);
-}
-.world {
-  position: relative;
-  z-index: 5;
-  pointer-events: none;
-  min-height: 100dvh;
-}
-.world > * {
-  pointer-events: auto;
-}
-.lead {
-  position: absolute;
-  left: var(--gap);
-  top: calc(var(--top) + clamp(4px, 3vh, 34px));
-  width: min(400px, calc(100vw - 2 * var(--gap)));
-}
-.lead h1 {
-  font-size: clamp(44px, min(6.2vw, 8.4vh), 104px);
-  line-height: 0.9;
-}
-.lead > p {
-  margin: 18px 0 22px;
-  font-size: 18px;
-  max-width: 34ch;
-  text-wrap: balance;
-}
-.lead .acts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  align-items: center;
-}
-.around {
-  position: absolute;
-  left: var(--gap);
-  top: calc(var(--top) + 8px);
-  width: min(310px, calc(100vw - 2 * var(--gap)));
-}
-.around > .text {
-  font-size: 15px;
-}
-.around .hint {
-  margin-top: 4px;
-  padding: 10px 14px;
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--on);
-  background: var(--accent);
-  border-radius: 3px;
-}
-.around h2 {
-  font-size: 15px;
-  font-weight: 620;
-  letter-spacing: 0;
-  margin-bottom: 8px;
-  font-variation-settings:
-    'FLAR' 30,
-    'VOLM' 20;
-  line-height: 1.3;
-}
-.around li a {
-  display: block;
-  padding: 7px 0;
-  text-decoration: none;
-  line-height: 1.3;
-}
-.around li b {
-  font-weight: 700;
-  display: block;
-  font-size: 17px;
-}
-.around li a:hover b {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.around li span {
-  font-size: 14px;
-  color: var(--soft);
-}
-@media (min-width: 721px), (min-width: 560px) and (max-height: 560px) {
-  .world.flat .around {
-    right: var(--gap);
-    width: auto;
-  }
-  .world.flat .around h2 {
-    margin-bottom: 0;
-  }
-  .world.flat .around ul {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-  }
-  /* One row above the map, and nothing about turning a globe. */
-  .world.flat .around li:nth-child(n + 4),
-  .world.flat .around .hint {
-    display: none;
-  }
-}
-@media (min-width: 721px) and (max-height: 639px),
-  (min-width: 560px) and (max-height: 560px) {
-  .world.flat .around {
-    visibility: hidden;
-  }
-}
-.survey {
-  position: absolute;
-  left: var(--gap);
-  right: var(--gap);
-  bottom: calc(var(--river) + 2px);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 22px;
-  font-size: 14px;
-  pointer-events: none;
-}
-.survey > * {
-  pointer-events: auto;
-}
-.survey .text {
-  font-size: 14px;
-}
-/* An open panel moves the things of the time onto this row. */
-@media (max-width: 1100px) {
-  .world.open .survey .else {
-    display: none;
-  }
-}
-/* Things people made around this date. They stand along the edge of the globe,
-   or as a small row where there is no room beside it. */
-.relics {
-  position: absolute;
-  right: var(--gap);
-  bottom: calc(var(--river) + 2px);
-  pointer-events: none;
-}
-.relics ul {
-  display: flex;
-  gap: 0 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.relics li {
-  pointer-events: auto;
-  animation: land 620ms calc(var(--i) * 80ms) var(--ease) backwards;
-}
+/* Things land where they belong. */
 @keyframes land {
   from {
     opacity: 0;
     transform: translateY(26px) scale(0.72) rotate(5deg);
   }
-}
-.relics button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  text-align: left;
-  line-height: 1.2;
-}
-.relics .thing {
-  display: grid;
-  place-items: center;
-  min-width: 44px;
-  transition: transform 320ms var(--ease);
-}
-.relics button:hover .thing {
-  transform: translateY(-3px) scale(1.07);
-}
-.relics b,
-.relics small {
-  display: none;
-}
-.relics img {
-  display: block;
-  /* A thin rim in the colour of the text keeps dark things clear of dark ground. */
-  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink) 60%, transparent))
-    drop-shadow(0 2px 2px rgb(0 0 0 / 0.28));
-}
-.relics button[aria-pressed='true'] {
-  box-shadow: 0 2px 0 var(--ink);
-}
-.relics.ring {
-  position: static;
-}
-.relics.ring li {
-  position: absolute;
-}
-.relics.ring button {
-  display: block;
-  width: 100%;
-  height: auto;
-  padding: 0 5px;
-  text-align: center;
-}
-.relics.ring b,
-.relics.ring small {
-  display: block;
-}
-.relics.ring b {
-  margin-top: 6px;
-  font-size: 14px;
-  font-weight: 680;
-}
-.relics.ring small {
-  font-size: 13px;
-  color: var(--soft);
-}
-.relics.ring button:hover b {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.relics.ring img {
-  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink) 60%, transparent))
-    drop-shadow(0 9px 7px rgb(0 0 0 / 0.26));
-  animation: drift 7s calc(var(--i) * -1.7s) ease-in-out infinite alternate;
-}
-@keyframes drift {
-  from {
-    transform: translateY(-4px) rotate(-1.2deg);
-  }
-  to {
-    transform: translateY(4px) rotate(1.2deg);
-  }
-}
-.world.open .relics {
-  right: calc(var(--side) + var(--gap));
-}
-.tools {
-  position: absolute;
-  right: calc(var(--gap) - 12px);
-  bottom: calc(var(--river) + 44px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-.world.close .tools .square {
-  background: var(--ground);
-  border-radius: 0;
-}
-.tools .square[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--ground);
-}
-.popover {
-  position: absolute;
-  right: 56px;
-  bottom: 0;
-  width: 280px;
-  padding: 18px 20px;
-  border-radius: 4px;
 }
 .popover label {
   display: grid;
@@ -1401,47 +936,9 @@ svg.icon {
   padding: 8px 0;
   min-height: 40px;
 }
-/* Too narrow for all dates at once. The strip scrolls and names every one. */
-@media (max-width: 1239px) {
-  .bed,
-  .eras {
-    min-width: 0;
-    width: calc(48 * 68px);
-    flex-shrink: 0;
-  }
-  .bed {
-    flex: 1 0 auto;
-    touch-action: pan-x;
-  }
-  .stop b {
-    visibility: visible !important;
-  }
-  .stop.now b,
-  .stop.near b {
-    font-size: 12.5px;
-    padding: 4px 6px;
-  }
-  .eras button {
-    overflow: visible;
-  }
-  /* The name of a long period stays in view while its dates pass. */
-  .eras button {
-    position: relative;
-  }
-}
 @media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
   :root {
-    --river: 112px;
     --top: 60px;
-  }
-  .river .keys {
-    padding: 0 0 36px 4px;
-  }
-  .river .keys .step {
-    display: none;
-  }
-  .flow {
-    margin-right: 0;
   }
   .top {
     grid-template-columns: auto 1fr auto;
@@ -1468,65 +965,18 @@ svg.icon {
     justify-content: center;
     min-width: 44px;
   }
-  .numeral {
+  .numeral:not(.dawn, .corner) {
     /* The heaviest year, 3000 BCE, still fits with its era. */
     font-size: min(33vw, 25vh) !important;
     bottom: auto;
     top: calc(var(--top) + 4px);
     line-height: 0.86;
   }
-  .around {
-    top: auto;
-    bottom: calc(var(--river) + 48px);
-    width: calc(100vw - 96px);
-  }
-  .lead .acts .text {
-    padding: 0 16px;
-    border-radius: 3px;
-    background: var(--ground);
-  }
-  .around h2,
-  .around .hint,
-  .around li:nth-child(n + 2) {
-    display: none;
-  }
-  .around li a {
-    padding: 4px 0;
-  }
-  .lead {
-    top: calc(var(--top) + 6px);
-  }
-  .lead > p {
-    font-size: 16.5px;
-    margin: 12px 0 16px;
-  }
-  /* The things of the time share this row. */
-  .survey .else {
-    display: none;
-  }
-  .tools {
-    bottom: calc(var(--river) + 40px);
-    right: 6px;
-  }
-  /* The planet reaches the edge here, so the buttons bring their own ground. */
-  .tools .square:not([aria-pressed='true']) {
-    background: var(--ground);
-  }
   .popover {
     width: min(280px, calc(100vw - 80px));
   }
-  .numeral.word {
+  .numeral.word:not(.dawn, .corner) {
     font-size: min(29vw, 25vh) !important;
-  }
-  .world.open .river {
-    right: 0;
-  }
-  .world.open .sill {
-    height: 0;
-    opacity: 1;
-  }
-  .world.open .survey {
-    visibility: hidden;
   }
   .panel .art {
     max-height: 24dvh;
@@ -1558,58 +1008,24 @@ svg.icon {
     transform: translateY(100%);
   }
 }
-@media (max-width: 359px) {
-  .relics li:nth-child(n + 5) {
-    display: none;
-  }
-}
-/* The year grows with the window faster than the headlines above it. */
-@media (min-width: 961px) and (max-height: 890px) {
-  .world:not(.flat) .around li:nth-child(n + 4) {
-    display: none;
-  }
-}
-@media (min-width: 721px) and (max-height: 800px) {
-  .world:not(.flat) .around li:nth-child(n + 3) {
-    display: none;
-  }
-}
-@media (min-width: 721px) and (max-height: 740px) {
-  .world:not(.flat) .around:has(.hint) li:nth-child(n + 2) {
-    display: none;
-  }
-}
-@media (min-width: 721px) and (max-height: 600px) {
-  .world:not(.flat) .around li:nth-child(n + 2) {
-    display: none;
+/* Words above the globe instead of beside it. src/world/seat.ts draws the same line. */
+@media (max-aspect-ratio: 19/20),
+  (max-width: 559px),
+  (max-width: 720px) and (min-height: 561px) {
+  :root {
+    --river: 138px;
   }
 }
 @media (max-height: 560px) and (min-width: 560px) {
   :root {
-    --river: 86px;
+    --river: 78px;
     --top: 60px;
-  }
-  .around h2,
-  .around .hint,
-  .around li:nth-child(n + 2) {
-    display: none;
   }
   .numeral {
     font-size: 32vh;
   }
   .panel .art {
     max-height: 30vh;
-  }
-  /* No room to stack the dots. The list names the events instead. */
-  .stop i {
-    display: none;
-  }
-  .lead h1 {
-    font-size: min(40px, 4.6vw);
-  }
-  .lead > p {
-    margin: 8px 0 10px;
-    font-size: 15px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1622,11 +1038,6 @@ svg.icon {
   }
 }
 @media (forced-colors: active) {
-  .stop i,
-  .stop::after {
-    forced-color-adjust: none;
-    background-color: CanvasText;
-  }
   .top nav a[aria-current] {
     text-decoration: underline;
   }

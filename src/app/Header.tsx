@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Icon } from './Icon'
-import { door, useRoute } from './route'
+import { door, lastMap, useRoute } from './route'
 import { surprise } from './surprise'
 
 // Three words hold the whole atlas, so they fit on every screen and nothing
@@ -49,7 +49,7 @@ export function Header({ search }: { search: () => void }) {
           {doors.map(([name, href]) => (
             <a
               key={name}
-              href={href}
+              href={name === 'Map' ? (lastMap ?? href) : href}
               aria-current={name === here ? 'page' : undefined}
             >
               {name}

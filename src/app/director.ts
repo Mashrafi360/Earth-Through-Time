@@ -11,6 +11,7 @@ import { nameOf } from '../data/names'
 import type { Territory } from '../data/political'
 import { read, stops, yearOf } from './route'
 import { MODERN } from '../dates'
+import { scenes } from '../world/scenes'
 
 // One planet serves every page. Scenes direct it from here.
 export type State = {
@@ -24,6 +25,8 @@ export type State = {
   // The ground fills the frame, so controls need solid paper behind them.
   close: boolean
   flat: boolean
+  // The page before the map, where the Earth is seen from close by.
+  opening: boolean
 }
 export const still = matchMedia('(prefers-reduced-motion: reduce)')
 // An upright phone. On its side it is laid out like a small, low window.
@@ -34,7 +37,7 @@ export const phone = () =>
 // beside but none under.
 export const stacked = () =>
   innerWidth < 560 || (innerWidth <= 960 && innerHeight > 560)
-const opening = () => yearOf(read().parts[0]) ?? stops[0]
+const opening = () => yearOf(read().parts[0]) ?? scenes[0].year
 let state: State = {
   year: opening(),
   loading: true,
@@ -43,6 +46,7 @@ let state: State = {
   broken: false,
   close: false,
   flat: false,
+  opening: false,
 }
 const listeners = new Set<() => void>()
 function set(change: Partial<State>) {
@@ -52,6 +56,9 @@ function set(change: Partial<State>) {
 const subscribe = (f: () => void) => {
   listeners.add(f)
   return () => void listeners.delete(f)
+}
+export const curtain = (opening: boolean) => {
+  if (state.opening !== opening) set({ opening })
 }
 export const useDirector = () => useSyncExternalStore(subscribe, () => state)
 export const current = () => state

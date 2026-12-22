@@ -47,7 +47,7 @@ export default function App() {
   }, [])
   // History waits while someone searches.
   useEffect(() => {
-    if (searching) bridge.touch?.()
+    if (searching) bridge.wait?.()
   }, [searching])
   const world = route.scene === 'world',
     duel = route.scene === 'compare' && mapping(route.query),
@@ -71,8 +71,8 @@ export default function App() {
       </a>
       <Stage
         live={world || duel || game || route.scene === 'measure'}
-        behind={world ? <Numeral year={year} /> : duel && <Versus />}
-        description={`The world${game ? '' : ', ' + say(year)}. Arrow keys turn the planet, plus and minus zoom, 0 resets. ${game ? '' : route.scene === 'measure' ? 'The All figures button lists every value.' : 'A list of every mapped polity is below.'}`}
+        behind={world ? <Numeral year={year} world /> : duel && <Versus />}
+        description={`The world${game ? '' : ', ' + say(year)}. Arrow keys turn the planet, plus and minus zoom, 0 resets. ${game ? '' : route.scene === 'measure' ? 'The All figures button lists every value.' : 'Map tools has a list of every place.'}`}
         onPick={(p, pin, at) => bridge.pick?.(p, pin, at)}
         onTouch={() => bridge.touch?.()}
         onHover={(p) => bridge.over?.(p)}

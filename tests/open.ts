@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test'
 
 export const scenes = [
+  ['Opening', '', /^Earth Through Time$/],
   ['Map', '#/at/1200', /^1200 CE/],
   ['Event', '#/at/1500?event=columbus&tour=big', /^1500 CE/],
   ['Explore', '#/explore', /^Explore/],
@@ -43,7 +44,20 @@ export async function open(page: Page, hash = '') {
 }
 // The map for a date has arrived and can be picked from.
 export async function mapped(page: Page) {
-  await expect(page.locator('.survey button').first()).toHaveText(
-    /on this map$/,
+  await expect(page.locator('main [role=status]').first()).toHaveText(
+    /, \d+ mapped areas$/,
   )
+}
+// The Earth has turned to its first age and the thing stands on it.
+export async function risen(page: Page) {
+  await expect(page.locator('.horizon.here')).toBeAttached()
+}
+// Everything about the map waits behind one button.
+export async function tools(page: Page, name: string | RegExp) {
+  await page.getByRole('button', { name: 'Map tools' }).click()
+  const group = page.getByRole('group', { name: 'Map tools' })
+  await group
+    .getByRole('button', { name })
+    .or(group.getByRole('link', { name }))
+    .click()
 }

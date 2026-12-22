@@ -1,4 +1,11 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react'
+import { still } from '../app/director'
 import { Icon } from '../app/Icon'
 import { stops } from '../app/route'
 import { mark } from '../app/opened'
@@ -6,126 +13,141 @@ import { entity, span } from '../library/records'
 import { say } from '../time/words'
 import { src, srcset, useWorks } from './art'
 import { Fact, Panel } from './Plate'
+import { rest, tall } from './seat'
 import { findsAt, fit, picture } from './things'
 
-// Where the globe rests, in pixels, and the room for things on its right.
-export type Rest = { x: number; y: number; r: number }
+// What the opening hands over to the map: the thing in sight and where it was.
+export const carried: { id?: string; from?: DOMRect } = {}
 type Spot = { left: number; top: number; width: number; box: number }
-const TOP = 78,
-  // Two lines of name and one of date, or one and two.
-  WORDS = 60
-// How near the edge of the globe comes to a stretch beside its middle.
-const curve = (r: number, middle: number, a: number, b: number) => {
-  const off =
-    a < middle && b > middle
-      ? 0
-      : Math.min(Math.abs(a - middle), Math.abs(b - middle))
-  return Math.sqrt(Math.max(0, r ** 2 - off ** 2))
-}
-// The things follow the edge of the globe: down its right side on a wide window,
-// over its top on a tall one. Without room for either they stand in a small row.
-function ring({ x, y, r }: Rest, n: number, words: number): Spot[] | undefined {
+// Below the picture stand a name, a date and the row of dots.
+const WORDS = 92
+// One thing at a time. It stands at the middle of the right side, or as far up
+// in the corner as the curve of the globe asks for.
+function spot(flat: boolean): Spot {
   const w = innerWidth,
-    foot = innerHeight - 172,
-    side = Math.min(n, Math.floor((foot - TOP) / 142)),
-    tall = (foot - TOP) / side
-  if (side > 2 && w - x - r > 218) {
-    const box = Math.min(120, tall - WORDS)
-    return Array.from({ length: side }, (_, i) => {
-      const top = TOP + i * tall
-      return {
-        left: x + curve(r + 12, y, top, top + tall),
-        top,
-        width: 134,
-        box,
-      }
-    })
+    h = innerHeight,
+    gap = Math.min(40, Math.max(16, w * 0.028)),
+    head = w < 560 || h < 560 || (w <= 720 && h > 560) ? 60 : 72,
+    { x, y, r } = rest()
+  if (tall()) {
+    const box = w <= 720 ? Math.min(104, Math.max(60, h * 0.115)) : 128,
+      width = Math.max(124, box + 24)
+    return { left: w - gap - width, top: head + 8, width, box }
   }
-  const from = words + 60,
-    over = Math.min(n, Math.floor((w - 24 - from) / 100)),
-    wide = Math.min(150, (w - 24 - from) / over),
-    room = y - r - TOP - 12
-  if (over < 3 || room < 130) return
-  const box = Math.min(112, wide - 12, room - WORDS)
-  return Array.from({ length: over }, (_, i) => {
-    const left = w - 24 - (over - i) * wide,
-      edge = y - curve(r + 12, x, left, left + wide)
-    return {
-      left,
-      top: Math.min(edge - box - WORDS, TOP + 24 + i * 18),
-      width: wide,
-      box,
-    }
-  })
+  if (flat) return { left: w - gap - 230, top: head + 6, width: 230, box: 66 }
+  const width = 168,
+    left = w - gap - width
+  for (let box = Math.min(200, h * 0.26); ; box -= 6) {
+    const tallness = box + WORDS,
+      near = Math.sqrt(Math.max(0, (r + 14) ** 2 - (left - x) ** 2)),
+      top = Math.min(y - tallness / 2, near ? y - near - tallness : Infinity)
+    if (top >= head + 8 || box < 72)
+      return { left, top: Math.max(top, head + 8), width, box }
+  }
 }
 export function Finds({
   year,
-  rest,
-  words,
-  open,
+  flat,
   pick,
 }: {
   year: number
-  // Not given while the map is close, flat or beside a panel.
-  rest?: Rest
-  // The width of the text on the left.
-  words: number
-  open?: string
+  flat: boolean
   pick: (id: string) => void
 }) {
   const now = findsAt(year),
-    spots = rest && ring(rest, now.length, words),
-    list = spots ? now.slice(0, spots.length) : now
-  // Have the next date ready, so nothing pops in while history plays.
+    [seen, see] = useState(() => ({
+      year,
+      i: Math.max(
+        0,
+        now.findIndex((f) => f.id === carried.id),
+      ),
+    })),
+    // Every date starts with its best known thing.
+    i = seen.year === year ? seen.i : 0,
+    f = now[i],
+    { left, top, width, box } = spot(flat),
+    // Wide things stay within their column.
+    size = f && fit(f.ratio, box),
+    scale = size ? Math.min(1, width / size.width) : 1,
+    img = useRef<HTMLImageElement>(null),
+    down = useRef<number>(undefined),
+    swiped = useRef(false),
+    turn = (to: number) => see({ year, i: (to + now.length) % now.length })
+  // Have the neighbours ready, so nothing pops in.
   useEffect(() => {
-    const next = stops[stops.indexOf(year) + 1],
+    const later = stops[stops.indexOf(year) + 1],
       wait = setTimeout(() => {
-        for (const f of next === undefined ? [] : findsAt(next))
+        for (const f of [
+          ...now,
+          ...(later === undefined ? [] : findsAt(later).slice(0, 1)),
+        ])
           new Image().src = picture(f.id)
       }, 600)
     return () => clearTimeout(wait)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [year])
+  // The thing from the opening flies to its place beside the globe.
+  useLayoutEffect(() => {
+    const { from } = carried,
+      e = img.current
+    carried.from = carried.id = undefined
+    if (!from || !e || still.matches) return
+    const to = e.getBoundingClientRect()
+    e.animate(
+      [
+        {
+          transform: `translate(${from.x + from.width / 2 - to.x - to.width / 2}px, ${from.y + from.height / 2 - to.y - to.height / 2}px) scale(${from.height / to.height})`,
+        },
+        { transform: 'none' },
+      ],
+      { duration: 1100, easing: 'cubic-bezier(0.2, 0.75, 0.2, 1)' },
+    )
+  }, [])
+  if (!f) return null
   return (
-    <section className={'relics' + (spots ? ' ring' : '')}>
-      <h2 className="hidden">Things made around this time</h2>
-      <ul>
-        {list.map((f, i) => {
-          const spot = spots?.[i]
-          return (
-            <li
-              key={f.id}
-              style={
-                {
-                  '--i': i,
-                  ...(spot && {
-                    left: spot.left,
-                    top: spot.top,
-                    width: spot.width,
-                  }),
-                } as CSSProperties
-              }
-            >
-              <button
-                // The words are there to read, except in the small row.
-                aria-label={spot ? undefined : f.name + ' ' + f.date}
-                title={spot ? undefined : f.name + ' ' + f.date}
-                aria-pressed={f.id === open}
-                onClick={() => pick(f.id)}
-              >
-                <span className="thing" style={spot && { height: spot.box }}>
-                  <img
-                    src={picture(f.id)}
-                    alt=""
-                    draggable={false}
-                    style={fit(f.ratio, spot?.box ?? 40)}
-                  />
-                </span>
-                <b>{f.name}</b> <small>{f.date}</small>
-              </button>
-            </li>
-          )
-        })}
-      </ul>
+    <section
+      className={'relic' + (flat && !tall() ? ' row' : '')}
+      aria-label="Things made around this time"
+      style={{ left, top, width, '--box': box + 'px' } as CSSProperties}
+      onPointerDown={(e) => {
+        down.current = e.clientX
+        swiped.current = false
+      }}
+      onPointerUp={(e) => {
+        const by = e.clientX - (down.current ?? e.clientX)
+        if (Math.abs(by) < 30) return
+        swiped.current = true
+        turn(i + (by < 0 ? 1 : -1))
+      }}
+    >
+      <button
+        key={f.id}
+        className="one"
+        onClick={() => !swiped.current && pick(f.id)}
+      >
+        <span className="thing">
+          <img
+            ref={img}
+            src={picture(f.id)}
+            alt=""
+            draggable={false}
+            style={{ width: size.width * scale, height: size.height * scale }}
+          />
+        </span>
+        <span className="said">
+          <b>{f.name}</b> <small>{f.date}</small>
+        </span>
+      </button>
+      <div className="beads">
+        {now.map((g, k) => (
+          <button
+            key={g.id}
+            aria-label={'Show ' + g.name}
+            aria-pressed={k === i}
+            onClick={() => turn(k)}
+          />
+        ))}
+      </div>
     </section>
   )
 }

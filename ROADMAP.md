@@ -2,6 +2,23 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## A calmer front page · December 2026
+
+**Done**
+
+- The site opens close to the Earth. The year rises behind the horizon and one famous object stands where it was made. Every few seconds the Earth turns to another age, with its own colours. There are fourteen scenes, two for each age.
+- One sentence, one button and the seven ages are all there is to choose from. Before, the first page had 28 controls on a desktop.
+- Start pulls back until the whole globe is in sight. The year and the object travel to their places beside it.
+- On the map the year stands small in the corner, so nothing covers the globe. One event is named and the rest are a click away. One object is shown at a time, with a dot for each of the others.
+- The timeline shows seven ages. The one in view opens up and its dates get room. The others fold away, so nothing scrolls sideways on a phone any more.
+- Zoom, flat map, layers, the list of places and the comparison are behind one button, Map tools. Zoom buttons come out by themselves when the map is close.
+- Map in the menu returns to the date last looked at. The name in the corner leads to the opening.
+- The flat map for browsers without 3D graphics now shows the land around the mapped areas.
+
+**Open**
+
+- The checks use a browser that draws without a graphics card. Look at the opening on real phones and in Safari and Firefox.
+
 ## Three doors and four games · December 2026
 
 **Done**

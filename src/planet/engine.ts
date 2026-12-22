@@ -456,6 +456,10 @@ export class Planet {
     for (const s of this.sides) if (s.tint) this.colour(s)
     this.wake()
   }
+  // Fast enough to stay sharp while it moves.
+  get swift() {
+    return this.quality > 0.9
+  }
   rotate(speed: number) {
     this.spin = this.options.reduced ? 0 : speed
     this.wake()

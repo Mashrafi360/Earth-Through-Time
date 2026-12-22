@@ -65,8 +65,38 @@ England -1 52|Europe 10 50`
     .split('\n')
     .filter((l) => l && l[0] !== '#'),
   items = new Map(),
-  dates = {}
+  dates = {},
+  opening = []
 for (const l of lines) {
+  if (l.startsWith('Opening: ')) {
+    const [y, name, place, spot, side, air] = l
+        .slice(9)
+        .split('|')
+        .map((s) => s.trim()),
+      f = items.get(name),
+      [lon, lat] = spot.split(' ').map(Number)
+    if (!f || !dates[y]?.includes(f.id))
+      throw Error(`${name} does not stand at ${y}`)
+    if (!f.place.toLowerCase().includes(place.toLowerCase()))
+      throw Error(`The archive does not say ${place} for ${name}`)
+    if (
+      Math.abs(lat) > 80 ||
+      Math.abs(lon) > 180 ||
+      !/^(left|right)$/.test(side)
+    )
+      throw Error('Check where the opening shows ' + name)
+    f.large = true
+    opening.push([
+      +y,
+      f.id,
+      place,
+      lon,
+      lat,
+      side === 'left' ? -1 : 1,
+      air ? 1 : 0,
+    ])
+    continue
+  }
   const row = /^(-?\d+|Today): (.+)$/.exec(l)
   if (!row) {
     const [id, name, to] = l.split('|').map((s) => s.trim()),
@@ -94,6 +124,7 @@ for (const l of lines) {
       name,
       date: date[0].toUpperCase() + date.slice(1),
       face: face.slice(1).map(Number),
+      place,
       a,
       b,
     })
@@ -117,11 +148,25 @@ for (const l of lines) {
 for (const y of [...timeline, MODERN])
   if (!dates[y]) throw Error('No objects for ' + y)
 for (const f of items.values()) if (!f.used) throw Error('Unused: ' + f.name)
-const list = [...items.values()]
+const list = [...items.values()],
+  big = dir + 'large/',
+  // Files that no object on the list asks for.
+  stray = (at, wanted) => {
+    const keep = new Set(wanted.map((f) => f.id + '.webp'))
+    return readdirSync(at, { withFileTypes: true })
+      .filter((f) => f.isFile() && !keep.has(f.name))
+      .map((f) => at + f.name)
+  },
+  strays = () => [
+    ...stray(dir, list),
+    ...stray(
+      big,
+      list.filter((f) => f.large),
+    ),
+  ]
 if (from) {
-  mkdirSync(dir, { recursive: true })
-  const keep = new Set(list.map((f) => f.id + '.webp'))
-  for (const f of readdirSync(dir)) if (!keep.has(f)) rmSync(dir + f)
+  mkdirSync(big, { recursive: true })
+  for (const f of strays()) rmSync(f)
   for (const f of list) {
     if (!existsSync(from + '/' + f.id + '.png')) continue
     // Faint leftovers of the background go, and the object fills its frame.
@@ -147,11 +192,17 @@ if (from) {
         y1 = Math.max(y1, y)
       }
     }
-    await sharp(data, { raw: { width: w, height: h, channels: 4 } })
-      .extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 })
-      .resize({ width: 300, height: 300, fit: 'inside' })
-      .webp({ quality: 80, alphaQuality: 85, effort: 6 })
-      .toFile(dir + f.id + '.webp')
+    for (const [to, size] of [[dir, 420], ...(f.large ? [[big, 860]] : [])])
+      await sharp(data, { raw: { width: w, height: h, channels: 4 } })
+        .extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 })
+        .resize({
+          width: size,
+          height: size,
+          fit: 'inside',
+          withoutEnlargement: true,
+        })
+        .webp({ quality: 80, alphaQuality: 85, effort: 6 })
+        .toFile(to + f.id + '.webp')
   }
 }
 let bytes = 0
@@ -163,10 +214,12 @@ for (const f of list) {
   if (!hasAlpha) throw Error('Not cut out: ' + f.id)
   bytes += statSync(path).size
   things[f.id] = [f.name, f.date, width, height, ...f.face]
+  if (f.large && !existsSync(big + f.id + '.webp'))
+    throw Error('No large cut-out for ' + f.id)
 }
-const extra = readdirSync(dir).filter((f) => !things[f.slice(0, -5)])
+const extra = strays()
 if (extra.length) throw Error('Not on the list: ' + extra)
-const text = JSON.stringify({ things, dates }) + '\n'
+const text = JSON.stringify({ things, dates, opening }) + '\n'
 if (check) {
   if (readFileSync(file, 'utf8') !== text)
     throw Error('Run node scripts/finds.mjs')

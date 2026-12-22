@@ -1,29 +1,87 @@
 import { expect, test } from '@playwright/test'
 import moments from '../src/time/moments.json' with { type: 'json' }
-import { mapped, open, watch } from './open.ts'
+import { mapped, open, risen, tools, watch } from './open.ts'
 
-test('history plays on arrival and waits once someone starts exploring', async ({
+test('the Earth turns from age to age until someone starts', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await open(page)
-  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible()
-  const year = page.getByRole('slider', { name: 'Year' }),
-    before = await year.getAttribute('aria-valuetext')
-  await expect(year).not.toHaveAttribute('aria-valuetext', before!, {
-    timeout: 40_000,
+  await risen(page)
+  const thing = page.locator('.hero'),
+    first = await thing.getAttribute('aria-label')
+  await expect(thing).not.toHaveAttribute('aria-label', first!, {
+    timeout: 30_000,
   })
-  await page.getByRole('button', { name: 'Open the map' }).click()
+  await page.getByRole('button', { name: 'Start exploring' }).click()
+  await expect(page).toHaveURL(/#\/at\/-?\d+$/)
   await expect(page.getByRole('button', { name: 'Play history' })).toBeVisible()
-  await expect(page).toHaveURL(/#\/at\//)
+  await expect(page.locator('.horizon')).toHaveCount(0)
 })
 test('nothing moves on its own when motion is reduced', async ({ page }) => {
   await open(page)
-  await expect(page.getByRole('button', { name: 'Play history' })).toBeVisible()
-  const year = page.getByRole('slider', { name: 'Year' }),
-    before = await year.getAttribute('aria-valuetext')
-  await page.waitForTimeout(6000)
-  await expect(year).toHaveAttribute('aria-valuetext', before!)
+  await risen(page)
+  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
+  const thing = page.locator('.hero'),
+    before = await thing.getAttribute('aria-label')
+  await page.waitForTimeout(6500)
+  await expect(thing).toHaveAttribute('aria-label', before!)
+})
+test('every age of the opening has two things, each where it was made', async ({
+  page,
+}) => {
+  const bad = watch(page)
+  await open(page)
+  await risen(page)
+  const ages = page.locator('.reel li button'),
+    seen = new Set<string>()
+  for (let i = 0; i < 7; i++)
+    for (const again of [false, true]) {
+      if (i || again) await ages.nth(i).click()
+      await expect
+        .poll(async () => {
+          await risen(page)
+          const label = await page.locator('.hero').getAttribute('aria-label')
+          return label && !seen.has(label)
+        })
+        .toBeTruthy()
+      seen.add((await page.locator('.hero').getAttribute('aria-label'))!)
+      await expect(ages.nth(i)).toHaveAttribute('aria-current', 'true')
+      const img = page.locator('.hero img')
+      await expect
+        .poll(() =>
+          img.evaluate((e: HTMLImageElement) =>
+            Math.max(e.naturalWidth, e.naturalHeight),
+          ),
+        )
+        .toBeGreaterThan(500)
+      const box = (await img.boundingBox())!
+      expect(box.x).toBeGreaterThan(-1)
+      expect(box.x + box.width).toBeLessThan(1281)
+    }
+  expect(seen.size).toBe(14)
+  expect(bad).toEqual([])
+})
+test('the thing of the opening leads to its page on the map', async ({
+  page,
+}) => {
+  await open(page)
+  await risen(page)
+  await page.getByRole('button', { name: /^Nefertiti/ }).click()
+  await expect(page).toHaveURL(/#\/at\/-1500\?thing=/)
+  await expect(page.locator('.panel h2')).toHaveText('Nefertiti')
+})
+test('a click anywhere on the Earth starts the map too', async ({ page }) => {
+  await open(page)
+  await risen(page)
+  await page.mouse.click(500, 420)
+  await expect(page).toHaveURL(/#\/at\/-1500$/)
+  // The door in the menu leads back to the map as it was left.
+  const doors = page.getByRole('navigation', { name: 'Main' })
+  await page.getByRole('slider', { name: 'Year' }).press('End')
+  await doors.getByRole('link', { name: 'Explore' }).click()
+  await doors.getByRole('link', { name: 'Map', exact: true }).click()
+  await expect(page).toHaveURL(/#\/at\/today$/)
 })
 test('the timeline works from the keyboard and says its date', async ({
   page,
@@ -53,7 +111,7 @@ test('a year without a survey opens the closest one and says so', async ({
 test('a polity can be found in the list, read and closed', async ({ page }) => {
   await open(page, '#/at/1400')
   await mapped(page)
-  await page.locator('.survey button').first().click()
+  await tools(page, /^List of \d+ places$/)
   const list = page.getByRole('complementary').or(page.locator('.panel'))
   await list.getByLabel('Filter by name').fill('mali')
   await list.getByRole('button', { name: /^Mali/ }).click()
@@ -65,15 +123,15 @@ test('a polity can be found in the list, read and closed', async ({ page }) => {
 test('the flat map and the globe replace each other', async ({ page }) => {
   await open(page, '#/at/1500')
   await mapped(page)
-  await page.getByRole('button', { name: 'Unroll into a flat map' }).click()
+  await tools(page, 'Flat map')
   await expect(page.locator('.world.flat')).toBeVisible()
-  await page.getByRole('button', { name: 'Show as globe' }).click()
+  await page.getByRole('button', { name: 'Globe', exact: true }).click()
   await expect(page.locator('.world.flat')).toHaveCount(0)
 })
 test('map layers appear only for dates that have them', async ({ page }) => {
   await open(page, '#/at/117')
   await mapped(page)
-  await page.getByRole('button', { name: 'Map layers' }).click()
+  await page.getByRole('button', { name: 'Map tools' }).click()
   const roads = page.waitForResponse(/\/layers\//)
   await page.getByLabel(/Roman roads/).check()
   expect((await roads).ok()).toBe(true)
@@ -126,7 +184,7 @@ test('the globe answers to the keyboard and picks what is under the pointer', as
   const box = (await globe.boundingBox())!
   await page.waitForTimeout(1500)
   // Central Africa sits near the middle of the opening view.
-  await page.mouse.click(box.x + box.width * 0.6, box.y + box.height * 0.56)
+  await page.mouse.click(box.x + box.width * 0.45, box.y + box.height * 0.6)
   await expect(page).toHaveURL(/#\/at\/today\/\d+$/)
 })
 
@@ -157,11 +215,12 @@ test('an event opens on its own map and the next one follows', async ({
   await page.getByRole('slider', { name: 'Year' }).press('ArrowRight')
   await expect(panel).toHaveCount(0)
 })
-test('the tour starts from the opening and says how far it is', async ({
-  page,
-}) => {
-  await open(page)
-  await page.getByRole('link', { name: 'Take the tour' }).click()
+test('the tour starts and says how far it is', async ({ page }) => {
+  await open(page, '#/tours')
+  await page
+    .getByRole('link', { name: /^Start/ })
+    .first()
+    .click()
   const panel = page.locator('.panel')
   await expect(panel).toContainText('Stop 1 of 15')
   await panel.getByRole('button', { name: /^Next/ }).click()
@@ -185,11 +244,14 @@ test('a period name leads to its first map', async ({ page }) => {
   await mapped(page)
   await page.getByRole('button', { name: 'World wars' }).click()
   await expect(page).toHaveURL(/#\/at\/1914$/)
+  // Its dates have room now, and the age before has folded away.
+  const lit = page.locator('.eras .lit')
+  await expect(lit).toHaveText('World wars')
 })
 test('every event can be listed from the map', async ({ page }) => {
   await open(page, '#/at/1500')
   await mapped(page)
-  await page.getByRole('button', { name: /all events/ }).click()
+  await page.getByRole('button', { name: /events/ }).click()
   const panel = page.locator('.panel')
   await expect(panel.locator('a[href*="event="]')).toHaveCount(moments.length)
   await panel.getByRole('link', { name: /Black Death/ }).click()

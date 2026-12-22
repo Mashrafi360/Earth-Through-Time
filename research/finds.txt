@@ -219,3 +219,21 @@ oi-39493b701ad9fbfc | Humanoid robot
 2010: First iPhone, Laptop, iPod, Self-driving car, ASIMO robot
 2019: AI graphics card, Smartphone, Face mask of 2020, Electric car, Drone
 Today: AI graphics card, Laptop, Smartphone, Humanoid robot, Self-driving car
+
+# The opening of the site shows one large object for each of the seven ages, then goes round once more with seven others.
+# Opening: map date | object | where it was made or found, in the words of the archive | longitude latitude | side of the page
+# "flies" lifts an aircraft off the ground.
+Opening: -1500 | Nefertiti | Egypt | 30.9 27.6 | right
+Opening: -210 | Terracotta warrior | China | 109.3 34.4 | right
+Opening: 800 | Viking ship | Norway | 10.4 59.3 | right
+Opening: 1500 | Queen Idia | Kingdom of Benin | 5.6 6.3 | left
+Opening: 1830 | Stephenson’s Rocket | England | -1.6 55 | right
+Opening: 1925 | Spirit of St. Louis | United States | -117.2 32.7 | left | flies
+Opening: 2000 | ASIMO robot | Japan | 139.6 35.8 | right
+Opening: -2500 | Gudea of Lagash | Iraq | 46.4 31.4 | right
+Opening: -1000 | Olmec head | Mexico | -94 18.1 | left
+Opening: 1100 | Dancing Shiva | South India | 79 11 | right
+Opening: 1700 | Stradivari violin | Italy | 10 45.1 | right
+Opening: 1900 | Wright Flyer | United States | -84.2 39.8 | right | flies
+Opening: 1939 | Spitfire | England | -1 52 | left | flies
+Opening: 1975 | Apollo 11 capsule | United States | -118.1 33.9 | left

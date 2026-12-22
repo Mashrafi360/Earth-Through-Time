@@ -1,45 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { mapped, open, watch } from './open.ts'
 
-// The space a piece of text really takes, not the box around it.
-const ink = (page: Page, selector: string) =>
-  page
-    .locator(selector)
-    .first()
-    .evaluate((e) => {
-      const range = document.createRange()
-      range.selectNodeContents(e)
-      const { left, right, top, bottom } = range.getBoundingClientRect()
-      return { left, right, top, bottom }
-    })
-for (const [width, height] of [
-  [320, 568],
-  [390, 844],
-  [844, 390],
-  [1366, 620],
-]) {
-  test(`the year keeps clear of the words at ${width} by ${height}`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height })
-    await open(page)
-    const lead = await ink(page, '.lead h1'),
-      year = await ink(page, '.numeral'),
-      seen = await page
-        .locator('.numeral')
-        .evaluate((e) => getComputedStyle(e).opacity !== '0')
-    if (seen)
-      expect(year.top > lead.bottom || year.left > lead.right).toBe(true)
-    // The widest year in the atlas, with its era.
-    await open(page, '#/at/-3000')
-    await mapped(page)
-    expect((await ink(page, '.numeral')).right).toBeLessThanOrEqual(width)
-    // The headline sits on the row of links without touching it.
-    const news = await ink(page, '.around li span'),
-      row = await ink(page, '.survey')
-    expect(news.bottom <= row.top || news.top >= row.bottom).toBe(true)
-  })
-}
 test('a turned phone keeps every control inside the window', async ({
   page,
 }) => {
@@ -49,11 +10,8 @@ test('a turned phone keeps every control inside the window', async ({
     await page.setViewportSize({ width: 844, height: 390 })
     for (const b of await page.locator('#main button:visible').all()) {
       const r = (await b.boundingBox())!
-      // The strip of dates scrolls sideways, and its period names with it.
-      if (!(await b.evaluate((e) => !!e.closest('.flow')))) {
-        expect(r.x).toBeGreaterThanOrEqual(-1)
-        expect(r.x + r.width).toBeLessThanOrEqual(845)
-      }
+      expect(r.x).toBeGreaterThanOrEqual(-1)
+      expect(r.x + r.width).toBeLessThanOrEqual(845)
       expect(r.y + r.height).toBeLessThanOrEqual(391)
     }
     await page.setViewportSize({ width: 390, height: 844 })
@@ -103,7 +61,9 @@ test('the name in the corner leads back to the opening', async ({ page }) => {
   await mapped(page)
   await expect(page.locator('h1')).toContainText('1500')
   await page.getByRole('link', { name: /home/ }).click()
-  await expect(page.getByRole('button', { name: 'Open the map' })).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Start exploring' }),
+  ).toBeVisible()
   await expect(page).toHaveTitle('Earth Through Time')
   await page.goBack()
   await expect(page.locator('h1')).toContainText('1500')

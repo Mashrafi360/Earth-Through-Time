@@ -1,28 +1,14 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type MouseEvent,
-} from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { stops } from '../app/route'
-import { still } from '../app/director'
-import { onMap } from './moments'
-import { periodOf, periods } from './periods'
+import { periodOf, periods, type Period } from './periods'
 import { say } from './words'
 
-const columns = stops.map((year) => ({
-  year,
-  period: periodOf(year),
-  events: onMap(year).length,
+const ages = periods.map((p) => ({
+  p,
+  years: stops.filter((y) => periodOf(y) === p),
 }))
-const spans = periods.map((p) => {
-  const own = columns.filter((c) => c.period === p)
-  return { p, first: own[0].year, size: own.length }
-})
-const firsts = new Set(spans.map((s) => s.first))
-// Every map date gets the same room, so each one is easy to hit. The dots count
-// the turning points that belong to it.
+// Seven ages in a row. The one in view opens up, so each of its dates has room,
+// and the others fold away until someone goes there.
 export function River({
   year,
   go,
@@ -30,19 +16,19 @@ export function River({
   year: number
   go: (y: number, x?: number) => void
 }) {
-  const flow = useRef<HTMLDivElement>(null),
-    bed = useRef<HTMLDivElement>(null),
+  const bed = useRef<HTMLDivElement>(null),
     [over, setOver] = useState<number>(),
+    // The row holds still under a moving finger and opens the new age after it.
+    [held, hold] = useState<Period>(),
     i = stops.indexOf(year),
-    now = periodOf(year)
-  // Narrow screens scroll the dates sideways, so there a drag moves the strip.
-  const loose = () => flow.current!.scrollWidth > flow.current!.clientWidth + 2
+    now = periodOf(year),
+    wide = held ?? now
   const read = (e: { clientX: number }) => {
-    const x = e.clientX - bed.current!.getBoundingClientRect().left
     let best = 0,
       near = Infinity
-    ;([...bed.current!.children] as HTMLElement[]).forEach((c, n) => {
-      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - x)
+    bed.current!.querySelectorAll('.stop').forEach((c, n) => {
+      const r = c.getBoundingClientRect(),
+        d = Math.abs(r.left + r.width / 2 - e.clientX)
       if (d < near) {
         near = d
         best = n
@@ -50,17 +36,8 @@ export function River({
     })
     return stops[best]
   }
-  useEffect(() => {
-    const f = flow.current!,
-      c = bed.current!.children[i] as HTMLElement
-    if (f.scrollWidth > f.clientWidth + 2)
-      f.scrollTo({
-        left: c.offsetLeft + c.offsetWidth / 2 - f.clientWidth / 2,
-        behavior: still.matches ? 'auto' : 'smooth',
-      })
-  }, [i])
   return (
-    <div className="flow" ref={flow}>
+    <div className={'flow' + (held ? ' held' : '')}>
       <div
         ref={bed}
         className="bed"
@@ -87,9 +64,11 @@ export function River({
           go(stops[Math.min(stops.length - 1, Math.max(0, to[e.key]))])
         }}
         onPointerDown={(e) => {
-          if (e.button || loose()) return
+          if (e.button) return
           e.currentTarget.setPointerCapture(e.pointerId)
-          go(read(e), e.clientX)
+          hold(now)
+          const y = read(e)
+          if (y !== year) go(y, e.clientX)
         }}
         onPointerMove={(e) => {
           const y = read(e)
@@ -97,35 +76,41 @@ export function River({
           if (e.currentTarget.hasPointerCapture(e.pointerId) && y !== year)
             go(y, e.clientX)
         }}
+        onLostPointerCapture={() => hold(undefined)}
         onPointerLeave={() => setOver(undefined)}
-        onClick={(e: MouseEvent) => loose() && go(read(e), e.clientX)}
       >
-        {columns.map((c) => (
+        {ages.map(({ p, years }) => (
           <span
-            key={c.year}
-            className={
-              'stop' +
-              (c.year === year ? ' now' : '') +
-              (c.year === over ? ' near' : '') +
-              (c.period === now ? ' lit' : '') +
-              (firsts.has(c.year) ? ' first' : '')
-            }
+            key={p.id}
+            className={'age' + (p === wide ? ' lit' : '')}
+            style={{ '--n': years.length } as CSSProperties}
             aria-hidden="true"
           >
-            <i style={{ '--n': c.events } as CSSProperties} />
-            <b>{say(c.year).replace(' CE', '')}</b>
+            {years.map((y) => (
+              <span
+                key={y}
+                className={
+                  'stop' +
+                  (y === year ? ' now' : '') +
+                  (y === over ? ' near' : '')
+                }
+              >
+                <b>{say(y).replace(' CE', '')}</b>
+              </span>
+            ))}
           </span>
         ))}
       </div>
       <div className="eras">
-        {spans.map(({ p, first, size }) => (
+        {ages.map(({ p, years }) => (
           <button
             key={p.id}
-            style={{ '--n': size } as CSSProperties}
+            className={p === wide ? 'lit' : ''}
+            aria-label={p.name}
             aria-current={p === now || undefined}
-            onClick={() => p !== now && go(first)}
+            onClick={() => p !== now && go(years[0])}
           >
-            {p.name}
+            <span>{p.name}</span>
           </button>
         ))}
       </div>

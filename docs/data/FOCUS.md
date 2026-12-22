@@ -36,7 +36,7 @@ The full list of what was cut, with a reason for each society, is [research/focu
 
 ## The maps before 1886
 
-Cliopatria lists up to 133 polities for one date. A map with all of them is hard to read. Each map now keeps the largest polities, those with a page here and those a reader is likely to know, never more than 47 on a date. The panel "places on this map" says how many the source lists in full.
+Cliopatria lists up to 133 polities for one date. A map with all of them is hard to read. Each map now keeps the largest polities, those with a page here and those a reader is likely to know, never more than 47 on a date. The list of places in Map tools says how many the source lists in full.
 
 Nothing was redrawn. Every outline that stays is the source's own, on the source's own date.
 

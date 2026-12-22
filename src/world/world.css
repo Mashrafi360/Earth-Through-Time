@@ -1,0 +1,1031 @@
+/* The opening and the map. */
+.world {
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+  min-height: 100dvh;
+  /* A thing on its way in must not widen the page on phones. */
+  overflow-x: clip;
+}
+.world > * {
+  pointer-events: auto;
+}
+
+/* The opening: the Earth from close by, with the year behind it. */
+.numeral.dawn {
+  left: 0;
+  right: 0;
+  bottom: calc(52.5% - 0.2em);
+  text-align: center;
+  font-size: min(33vw, 60vh);
+}
+.numeral.dawn > span {
+  position: relative;
+  display: inline-block;
+}
+/* Above the last figure, where nothing stands before it. */
+.numeral.dawn small {
+  position: absolute;
+  right: 0.42em;
+  bottom: calc(100% - 0.02em);
+  font-size: 0.12em;
+  line-height: 1;
+  letter-spacing: 0;
+}
+/* The figures move aside for the thing. */
+@media (min-aspect-ratio: 19/20) and (min-width: 721px) {
+  .numeral.dawn {
+    translate: -6vw;
+  }
+  :root:has(.horizon.left) .numeral.dawn {
+    translate: 6vw;
+  }
+}
+.numeral.dawn .digit {
+  animation: dawn 1500ms cubic-bezier(0.18, 0.9, 0.24, 1) backwards;
+  animation-delay: calc(var(--i) * 90ms);
+}
+@keyframes dawn {
+  from {
+    transform: translateY(1.05em);
+  }
+}
+/* It waits for the Earth, so that there is something to rise behind. */
+.stage.waiting .numeral.dawn .digit {
+  opacity: 0;
+  animation: late 400ms 5s forwards reverse;
+}
+:root:has(.horizon.leaving) .numeral.dawn .digit {
+  transform: translateY(1.05em);
+  transition: transform 340ms calc(var(--i) * 20ms)
+    cubic-bezier(0.5, 0, 0.9, 0.4);
+}
+.sky {
+  position: fixed;
+  inset: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+/* Dusk over the near side of the Earth, so white words can be read on any land. */
+.dusk {
+  position: fixed;
+  inset: auto 0 0;
+  height: min(44vh, 400px);
+  pointer-events: none;
+  background: linear-gradient(
+    transparent,
+    rgb(4 8 14 / 0.56) 42%,
+    rgb(4 8 14 / 0.8)
+  );
+}
+.footing {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+.hero {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  margin-left: -50vw;
+  transform: translateX(calc(50vw - 50%));
+  opacity: 0;
+  pointer-events: none;
+}
+.hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.35))
+    drop-shadow(0 10px 9px rgb(0 0 0 / 0.36));
+}
+/* A shadow on the ground under it. */
+.hero::before {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -11px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+}
+.here .hero {
+  opacity: 1;
+  pointer-events: auto;
+}
+.here .hero img {
+  animation: plant 900ms cubic-bezier(0.2, 1.25, 0.36, 1);
+}
+.here .hero::before {
+  animation: shade 700ms ease-out;
+}
+@keyframes plant {
+  from {
+    transform: translateY(-46vh) rotate(-7deg);
+  }
+  62% {
+    transform: none;
+  }
+  76% {
+    transform: translateY(-2.5%) rotate(0.8deg);
+  }
+}
+@keyframes shade {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+.leaving .hero {
+  opacity: 0;
+  transform: translateX(calc(50vw - 50%)) translateY(24px) scale(0.86);
+  transition:
+    opacity 260ms,
+    transform 340ms cubic-bezier(0.5, 0, 0.9, 0.4);
+}
+/* Aircraft stay above the ground and come in from the side. */
+.hero.flies {
+  bottom: 6vh;
+}
+.hero.flies::before {
+  left: 18%;
+  right: 18%;
+  bottom: calc(-6vh - 8px);
+  height: 18px;
+  opacity: 0.6;
+}
+.here .hero.flies img {
+  animation:
+    arrive 1500ms cubic-bezier(0.16, 1, 0.3, 1),
+    hover 5s 1500ms ease-in-out infinite alternate;
+}
+@keyframes arrive {
+  from {
+    transform: translate(60vw, -14vh) rotate(9deg) scale(0.7);
+  }
+}
+@keyframes hover {
+  to {
+    transform: translateY(-9px) rotate(-1.4deg);
+  }
+}
+.hero:hover img {
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.35))
+    drop-shadow(0 18px 14px rgb(0 0 0 / 0.42));
+}
+.nameplate {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  transform: translateX(-50%);
+  padding: 6px 12px 7px;
+  border-radius: 3px;
+  font-size: 13.5px;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.nameplate b {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+}
+.here .nameplate {
+  opacity: 1;
+  transition: opacity 400ms 620ms;
+}
+.lead {
+  position: fixed;
+  left: var(--gap);
+  right: var(--gap);
+  bottom: 98px;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+  color: #fff;
+  pointer-events: none;
+}
+.lead h1 {
+  font-size: clamp(22px, 2.1vw, 34px);
+  font-weight: 640;
+  font-variation-settings:
+    'FLAR' 40,
+    'VOLM' 20;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.7);
+}
+/* Wide windows have the name in the corner already. */
+.lead .display {
+  display: none;
+}
+.lead .solid {
+  min-height: 54px;
+  padding: 10px 30px;
+  font-size: 18px;
+  pointer-events: auto;
+}
+/* The accent of this age is as dark as the ground here. */
+:root[data-age='terracotta'] .lead .solid {
+  color: var(--accent);
+  background: var(--on);
+}
+/* The seven ages. The line under the one in view fills up as it passes. */
+.reel {
+  position: fixed;
+  left: calc(var(--gap) - 14px);
+  right: var(--gap);
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  pointer-events: none;
+}
+.reel > * {
+  pointer-events: auto;
+}
+.reel ul {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+}
+.reel li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.reel li button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 48px;
+  overflow: hidden;
+  padding-top: 13px;
+  font-size: clamp(12.5px, 1.3vw, 14.5px);
+  font-weight: 580;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.reel li button::before,
+.reel i {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 3px;
+  background: rgb(255 255 255 / 0.36);
+}
+.reel li button:hover::before {
+  background: rgb(255 255 255 / 0.8);
+}
+.reel i {
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.reel i.full {
+  transform: none;
+}
+.reel i.fills {
+  animation: fill linear forwards;
+}
+@keyframes fill {
+  to {
+    transform: none;
+  }
+}
+.reel [aria-current] {
+  font-weight: 740;
+}
+.horizon :focus-visible {
+  outline-color: #fff;
+}
+
+/* The map: a year, one headline and one thing around the globe. */
+.sill {
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--river);
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity 400ms;
+  pointer-events: none;
+}
+.sill::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--top);
+  background: var(--paper);
+}
+.world.close .sill {
+  opacity: 1;
+}
+.numeral.corner {
+  left: calc(var(--gap) - 0.03em);
+  top: calc(var(--top) + 18px);
+  bottom: auto;
+  font-size: min(9.2vw, 17vh);
+  transform-origin: 0 0;
+  transition:
+    opacity 300ms,
+    transform 600ms var(--ease);
+}
+.numeral.corner.word {
+  font-size: min(6.6vw, 13vh);
+}
+:root:has(.world.open) .numeral.corner {
+  transform: scale(0.62);
+}
+.around {
+  position: absolute;
+  left: var(--gap);
+  top: calc(var(--top) + 18px + min(6.7vw, 12.4vh) + 20px);
+  width: 262px;
+  transition:
+    opacity 300ms,
+    visibility 300ms;
+}
+.around a {
+  display: block;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.around b {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.around a:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+.around a span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14.5px;
+  color: var(--soft);
+}
+.around .text {
+  margin-top: 4px;
+  font-size: 15px;
+}
+.world.close .around,
+.world.open .around {
+  visibility: hidden;
+  opacity: 0;
+}
+/* Shown until someone has turned the globe or opened a place. */
+.hint {
+  position: absolute;
+  bottom: calc(var(--river) + 18px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(300px, 74vw);
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 560;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--on);
+  background: var(--accent);
+  border-radius: 3px;
+  pointer-events: none;
+  animation: land 620ms 1500ms var(--ease) backwards;
+}
+
+/* One thing people made around this date. */
+.relic {
+  position: absolute;
+  text-align: center;
+  touch-action: pan-y;
+  user-select: none;
+}
+.relic .one {
+  display: block;
+  width: 100%;
+  text-align: center;
+  line-height: 1.25;
+}
+.relic .thing {
+  display: grid;
+  place-items: end center;
+  height: var(--box);
+  animation: land 620ms var(--ease) backwards;
+}
+.relic img {
+  max-width: none;
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink) 60%, transparent))
+    drop-shadow(0 12px 9px rgb(0 0 0 / 0.28));
+  transition: transform 420ms var(--ease);
+}
+.relic .one:hover img {
+  transform: translateY(-5px) scale(1.04);
+}
+.relic .said {
+  display: block;
+  margin-top: 10px;
+}
+.relic b {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.relic small {
+  font-size: 13.5px;
+  color: var(--soft);
+}
+.relic .one:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.beads {
+  display: flex;
+  justify-content: center;
+}
+.beads button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 28px;
+}
+.beads button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.38;
+  transition: transform 300ms var(--ease);
+}
+.beads button:hover::before {
+  opacity: 0.8;
+}
+.beads [aria-pressed='true']::before {
+  opacity: 1;
+  transform: scale(1.35);
+}
+
+/* Everything else about the map waits behind one button. */
+.tools {
+  position: absolute;
+  right: calc(var(--gap) - 12px);
+  bottom: calc(var(--river) + 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.tools .square[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--ground);
+}
+.world .tools {
+  right: var(--gap);
+  bottom: calc(var(--river) + 6px);
+}
+.tools .open {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 620;
+}
+.tools .open:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.world.close .tools .square,
+.world.close .tools .open {
+  background: var(--ground);
+}
+.world.close .tools .open {
+  padding: 0 13px;
+}
+.popover {
+  position: absolute;
+  right: 0;
+  bottom: 52px;
+  width: 316px;
+  max-height: calc(100dvh - var(--river) - var(--top) - 70px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px 20px;
+  border-radius: 4px;
+}
+.popover > .text {
+  display: flex;
+  width: max-content;
+  font-size: 15.5px;
+}
+.views {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.views .key {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 9px 4px 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--pen) 9%, transparent);
+}
+.views .key:hover {
+  background: var(--pen);
+  color: var(--plate);
+}
+
+/* The timeline. The age in view opens up and the others fold away. */
+.river {
+  position: fixed;
+  z-index: 12;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--river);
+  display: flex;
+  align-items: flex-end;
+}
+.world.open .river {
+  right: var(--side);
+}
+.river .keys {
+  display: flex;
+  align-items: center;
+  padding: 0 14px 22px calc(var(--gap) - 14px);
+}
+.flow {
+  container: strip / inline-size;
+  flex: 1;
+  min-width: 0;
+  margin-right: var(--gap);
+  padding-bottom: 10px;
+}
+.bed,
+.eras {
+  --fold: 26px;
+  display: flex;
+}
+.bed {
+  position: relative;
+  z-index: 1;
+  height: 46px;
+  cursor: pointer;
+  touch-action: none;
+  outline-offset: 2px;
+}
+.age,
+.eras button {
+  flex: 0 0 var(--fold);
+  min-width: 0;
+  transition: flex 520ms var(--ease);
+}
+.age.lit,
+.eras .lit {
+  flex: 1 1 0;
+}
+.held .age,
+.held .eras button {
+  transition: none;
+}
+.age {
+  display: flex;
+}
+.stop {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.stop::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 2px;
+  height: 7px;
+  margin-left: -1px;
+  background: var(--ink);
+  opacity: 0;
+}
+.lit .stop::after {
+  opacity: 0.62;
+}
+.stop.near::after {
+  height: 13px;
+  opacity: 1;
+}
+.stop.now::after {
+  bottom: -10px;
+  width: 17px;
+  height: 17px;
+  margin-left: -8.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 1;
+}
+.stop b {
+  position: absolute;
+  left: 50%;
+  bottom: 15px;
+  transform: translateX(-50%);
+  padding: 4px 9px;
+  font-size: 14px;
+  font-weight: 720;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--ground);
+  background: var(--ink);
+  border-radius: 3px;
+  visibility: hidden;
+}
+.stop.now b,
+.stop.near b {
+  visibility: visible;
+  z-index: 2;
+}
+.stop.near b {
+  z-index: 3;
+}
+.stop.now b {
+  color: var(--on);
+  background: var(--accent);
+}
+/* Labels at the ends stay inside the window. */
+.age:first-child:not(.lit) .stop b {
+  left: 0;
+  transform: none;
+}
+.age:last-child .stop:last-child b,
+.age:last-child:not(.lit) .stop b {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.eras button {
+  position: relative;
+  height: 40px;
+  padding: 10px 8px 0 0;
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 1.12;
+  text-align: left;
+  vertical-align: top;
+}
+.eras button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 3px;
+  top: 0;
+  height: 3px;
+  background: color-mix(in srgb, currentColor 38%, transparent);
+}
+.eras button:last-child::before {
+  right: 0;
+}
+.eras button:hover::before,
+.eras .lit::before {
+  background: currentColor;
+}
+.eras button span {
+  display: block;
+  position: absolute;
+  top: 11px;
+  left: 0;
+  right: 6px;
+}
+.eras [aria-current] {
+  font-weight: 740;
+}
+/* A folded age has no room for its name here. Its button still says it. */
+@container strip (max-width: 699px) {
+  .eras button:not(.lit) span {
+    visibility: hidden;
+  }
+  .eras .lit span {
+    white-space: nowrap;
+  }
+}
+@container strip (min-width: 700px) {
+  .bed,
+  .eras {
+    --fold: 82px;
+  }
+  .eras button {
+    font-size: 13.5px;
+  }
+}
+@container strip (min-width: 960px) {
+  .bed,
+  .eras {
+    --fold: 124px;
+  }
+  .eras button {
+    font-size: 14.5px;
+  }
+  .eras button span {
+    white-space: nowrap;
+  }
+}
+/* Each date is wide enough to hit here, so the arrows can go. */
+@media (min-aspect-ratio: 19/20) and (min-width: 721px) {
+  .world .step {
+    display: none;
+  }
+}
+
+/* A flat map leaves one row above it. */
+@media (min-aspect-ratio: 19/20) and (min-width: 721px) {
+  .world.flat .around {
+    left: calc(var(--gap) + 210px);
+    top: calc(var(--top) + 14px);
+    width: 420px;
+  }
+  :root:has(.world.flat:not(.open)) .numeral.corner {
+    transform: scale(calc(70 / 132));
+  }
+  .world.flat .around .text {
+    margin-top: 0;
+  }
+  .relic.row .one {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    text-align: right;
+  }
+  .relic.row .thing {
+    order: 1;
+  }
+  .relic.row .said {
+    margin: 0;
+  }
+  .relic.row .beads {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-aspect-ratio: 19/20),
+  (max-width: 559px),
+  (max-width: 720px) and (min-height: 561px) {
+  .numeral.dawn {
+    bottom: auto;
+    top: 23.5%;
+    margin-top: -0.36em;
+    /* Four figures fill the width, and three take what is left. */
+    font-size: min(calc(130vw / var(--long)), 25vh);
+  }
+  .numeral.dawn:has(small:empty) {
+    font-size: min(calc(150vw / var(--long)), 25vh);
+  }
+  .numeral.dawn small {
+    position: static;
+  }
+  .numeral.dawn .digit {
+    animation-name: rise-far;
+  }
+  @keyframes rise-far {
+    from {
+      transform: translateY(2.6em);
+    }
+  }
+  :root:has(.horizon.leaving) .numeral.dawn .digit {
+    transform: translateY(2.6em);
+  }
+  .lead {
+    bottom: 84px;
+    gap: 14px;
+  }
+  .lead h1 {
+    font-size: 19px;
+    max-width: 24ch;
+  }
+  .lead .display {
+    display: block;
+    margin-bottom: -8px;
+    font-size: 25px;
+    font-weight: 740;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.7);
+  }
+  .reel {
+    left: 6px;
+    bottom: 12px;
+  }
+  .numeral.corner {
+    top: calc(var(--top) + 14px);
+    font-size: clamp(48px, 15.4vw, 132px);
+  }
+  .numeral.corner.word {
+    font-size: clamp(40px, 12vw, 100px);
+  }
+  .around {
+    top: calc(var(--top) + 14px + clamp(35px, 11.1vw, 95px) + 16px);
+    width: calc(100vw - 2 * var(--gap) - 152px);
+    max-width: 420px;
+  }
+  .around b {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    font-size: 17px;
+  }
+  .around a span {
+    display: none;
+  }
+  .around .text {
+    margin-top: 0;
+    font-size: 14.5px;
+  }
+  .hint {
+    max-width: 262px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .relic b {
+    font-size: 14px;
+  }
+  .relic small {
+    font-size: 12.5px;
+  }
+  .relic .said {
+    margin-top: 7px;
+  }
+  .river {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+  }
+  .river .keys {
+    padding: 0 0 0 calc(var(--gap) - 14px);
+  }
+  .flow {
+    flex: none;
+    margin: 0 var(--gap);
+    padding-bottom: 4px;
+  }
+  /* The tools share the row of the play button. */
+  .world .tools {
+    z-index: 13;
+    bottom: calc(var(--river) - 46px);
+  }
+  .world.close .tools .open {
+    padding: 0;
+    background: none;
+  }
+  .popover {
+    width: min(316px, calc(100vw - 2 * var(--gap)));
+  }
+}
+@media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
+  /* It fits beside the small globe above the panel. */
+  :root:has(.world.open) .numeral.corner {
+    transform: scale(0.5);
+  }
+  .world.open .river {
+    right: 0;
+  }
+  .world.open .sill {
+    height: 0;
+    opacity: 1;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 19/20) {
+  .lead h1 {
+    font-size: 26px;
+    max-width: none;
+  }
+  .lead .display {
+    display: none;
+  }
+  .around b {
+    font-size: 21px;
+  }
+}
+/* Room for the name of the age in view alone. */
+@media (max-width: 799px), (max-aspect-ratio: 19/20) {
+  .reel li:not(:has([aria-current])) span {
+    visibility: hidden;
+  }
+  .reel li:has([aria-current]) {
+    flex: 0 0 124px;
+  }
+}
+/* Too low for a stack. The words stand side by side, away from the thing. */
+@media (min-aspect-ratio: 19/20) and (max-height: 760px) and (min-width: 560px) {
+  .lead {
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+    gap: 24px;
+    bottom: 84px;
+    text-align: left;
+  }
+  .left .lead {
+    justify-content: end;
+  }
+  .lead h1 {
+    max-width: 15.6ch;
+  }
+}
+@media (max-height: 560px) and (min-width: 560px) {
+  .numeral.dawn {
+    font-size: min(30vw, 50vh);
+  }
+  .dusk {
+    height: 54vh;
+  }
+  .lead {
+    bottom: 62px;
+  }
+  .lead h1 {
+    font-size: 19px;
+  }
+  .lead .solid {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .reel {
+    bottom: 6px;
+  }
+  .nameplate {
+    top: 8px;
+    padding: 3px 9px 4px;
+    font-size: 12.5px;
+  }
+  .nameplate b {
+    font-size: 13.5px;
+  }
+  .around b {
+    font-size: 16px;
+  }
+  .around a span {
+    display: none;
+  }
+  .around .text {
+    margin-top: 0;
+    font-size: 14px;
+  }
+  .numeral.corner {
+    top: calc(var(--top) + 8px);
+  }
+  .around {
+    top: calc(var(--top) + 8px + 12.4vh + 10px);
+    width: 220px;
+  }
+  .hint {
+    display: none;
+  }
+}
+@media (max-height: 639px) and (max-width: 559px) {
+  .lead .display {
+    display: none;
+  }
+  .lead {
+    bottom: 70px;
+    gap: 10px;
+  }
+  .lead h1 {
+    font-size: 17px;
+  }
+  .lead .solid {
+    min-height: 48px;
+  }
+  .nameplate {
+    top: 9px;
+  }
+  .around .text {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .stop::after,
+  .eras button::before,
+  .reel li button::before,
+  .reel i,
+  .beads button::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .stop.now::after,
+  .reel i {
+    background: Highlight;
+  }
+}
