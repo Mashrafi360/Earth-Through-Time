@@ -14,7 +14,7 @@ test("map cameras, independent dates, swap, missing data, layers and state", asy
   page: p,
 }) => {
   await p.goto("/");
-  await p.getByTitle("Compare", { exact: true }).click();
+  await p.getByRole("link", { name: "Compare", exact: true }).click();
   await expect(p.locator(".cpPane canvas")).toHaveCount(2);
   const positions = () =>
     p
@@ -98,7 +98,7 @@ test("societies, transformations, place history and imperial playback", async ({
   await expect(p.locator(".cpHistory h2").last()).toHaveText("Byzantium");
   await p.getByText("1914 CE", { exact: true }).click();
   await expect(p.locator(".cpHistory")).toContainText("Ottoman Empire");
-  await p.locator(".cpNav").getByText("Empires").click();
+  await p.locator(".pageTabs").getByText("Empires").click();
   await p.locator(".cpRail").getByText("1886",{exact:true}).click();
   await p.getByTitle("Play empire").click();
   await expect(p.getByTitle("Play empire")).toBeVisible({ timeout: 8500 });
@@ -125,7 +125,7 @@ for (const width of [360, 820, 1440])
         "Empires",
         "Societies",
       ]) {
-        await p.locator(".cpNav").getByText(tab, { exact: true }).click();
+        await p.locator(".pageTabs").getByText(tab, { exact: true }).click();
         await p.waitForTimeout(420);
         expect(
           await p

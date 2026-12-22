@@ -51,7 +51,8 @@ try {
       )
     }
     await p.goto('http://localhost:4186')
-    await p.getByTitle('Visual archive').click()
+    await p.getByRole('link', { name: 'Library', exact: true }).click()
+    await p.getByRole('link', { name: 'Visual archive', exact: true }).click()
     await p.locator('.plates img').first().waitFor()
     await shot('archive')
     if (width === 360 || width === 1280) {

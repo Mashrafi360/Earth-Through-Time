@@ -12,7 +12,7 @@ test('filtered surprises, session memory and empty choices', async ({
   page: p,
 }) => {
   await p.goto('/')
-  await p.getByTitle('Discover', { exact: true }).press('Enter')
+  await p.getByRole('link', { name: 'Stories', exact: true }).press('Enter')
   await p.getByLabel('Region', { exact: true }).selectOption('Africa')
   await p.getByLabel('Era', { exact: true }).selectOption('Ancient')
   await p.getByLabel('Subject', { exact: true }).selectOption('Food & farming')

@@ -37,7 +37,7 @@ try {
       )
         continue
       await p.evaluate((t) => (location.hash = '/compare?tab=' + t), route)
-      await p.locator('.cpNav').waitFor()
+      await p.locator('.pageTabs').waitFor()
       await p.waitForTimeout(260)
       await p.waitForLoadState('networkidle')
       await p.evaluate(async () => {

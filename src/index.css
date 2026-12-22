@@ -56,9 +56,6 @@ svg.lucide {
   stroke-width: 1.7;
   flex-shrink: 0;
 }
-header svg.lucide {
-  width: 19px;
-}
 h1,
 h2,
 em {
@@ -78,9 +75,8 @@ p {
   height: 100dvh;
   overflow: hidden;
   display: grid;
-  grid-template-rows: 76px minmax(0, 1fr) 96px;
+  grid-template-rows: minmax(0, 1fr) 96px;
 }
-header,
 footer {
   position: relative;
   z-index: 4;
@@ -91,7 +87,6 @@ footer {
   background-color: var(--paper);
   box-shadow: 0 0 10px #382f2029;
 }
-header:after,
 footer:after,
 main:after,
 aside:after {
@@ -103,29 +98,6 @@ aside:after {
   opacity: 0.035;
   mix-blend-mode: multiply;
 }
-header {
-  border-bottom: 1px solid #ac9a76;
-}
-.brand {
-  font: 24px var(--serif);
-  letter-spacing: -1.15px;
-  white-space: nowrap;
-  gap: 11px;
-}
-.brand img {
-  width: 50px;
-}
-nav {
-  display: flex;
-  align-self: stretch;
-  gap: 2.6vw;
-}
-nav button {
-  position: relative;
-}
-nav button.active {
-  color: var(--rust);
-}
 .active:after {
   content: '';
   position: absolute;
@@ -133,17 +105,6 @@ nav button.active {
   bottom: 0;
   background: #ab5c35;
   width: 100%;
-}
-.search {
-  width: clamp(196px, 21vw, 350px);
-  height: 40px;
-  background: #eee9dc;
-  border: 1px solid #d4cbb7;
-  border-radius: 7px;
-  color: #605f54;
-  padding: 0 12px;
-  font-weight: 400;
-  margin-left: auto;
 }
 kbd {
   margin-left: auto;
@@ -492,7 +453,6 @@ footer button svg:first-child {
 .focus {
   grid-template-rows: 1fr;
 }
-.focus header,
 .focus footer {
   display: none;
 }
@@ -529,7 +489,7 @@ article em {
 }
 @media (max-height: 820px) {
   .atlas:not(.focus) {
-    grid-template-rows: 66px minmax(0, 1fr) 80px;
+    grid-template-rows: minmax(0, 1fr) 80px;
   }
   .art {
     height: 12vh;
@@ -547,36 +507,7 @@ article em {
     min-height: max(39px, 5.6vh);
   }
 }
-@media (max-width: 1050px) {
-  .brand {
-    font-size: 20px;
-    gap: 6px;
-  }
-  .brand img {
-    width: 42px;
-  }
-  header {
-    gap: 3vw;
-  }
-  nav {
-    gap: 2vw;
-  }
-  .search {
-    width: auto;
-    min-width: 44px;
-  }
-  .search kbd,
-  .search span {
-    display: none;
-  }
-}
 @media (max-width: 920px) {
-  nav span {
-    display: none;
-  }
-  nav button {
-    min-width: 42px;
-  }
   footer {
     padding-right: 7vw;
     gap: 7vw;
@@ -587,32 +518,7 @@ article em {
 }
 @media (max-width: 760px) {
   .atlas:not(.focus) {
-    grid-template-rows: 64px minmax(0, 1fr) 76px;
-  }
-  header {
-    padding: 0 10px;
-    gap: 0;
-  }
-  .brand {
-    font-size: clamp(15px, 4.6vw, 21px);
-    gap: 3px;
-    letter-spacing: -0.7px;
-  }
-  .brand img {
-    width: 36px;
-  }
-  nav {
-    margin-left: auto;
-    gap: 0;
-  }
-  nav .active {
-    display: none;
-  }
-  .search {
-    margin-left: 0;
-    padding: 0;
-    background: none;
-    border: none;
+    grid-template-rows: minmax(0, 1fr) 76px;
   }
   .viewport.narrow {
     right: 0;
@@ -685,13 +591,6 @@ article em {
   }
 }
 @media (max-width: 365px) {
-  nav button,
-  .search {
-    min-width: 36px;
-  }
-  .brand img {
-    width: 30px;
-  }
   .reference {
     font-size: 12px;
   }
@@ -714,7 +613,7 @@ article em {
     padding: 10px;
   }
   .atlas:not(.focus) {
-    grid-template-rows: 48px minmax(0, 1fr) 60px;
+    grid-template-rows: minmax(0, 1fr) 60px;
   }
   .art {
     display: none;
@@ -959,7 +858,7 @@ article {
 }
 @media (max-width: 1080px) {
   .atlas:not(.focus) {
-    grid-template-rows: 64px minmax(0, 1fr) 122px;
+    grid-template-rows: minmax(0, 1fr) 122px;
   }
   .time {
     display: grid;
@@ -1047,7 +946,7 @@ article {
 }
 @media (max-height: 510px) {
   .atlas:not(.focus) {
-    grid-template-rows: 46px minmax(0, 1fr) 70px;
+    grid-template-rows: minmax(0, 1fr) 70px;
   }
   .time {
     display: flex;
@@ -1214,12 +1113,6 @@ article {
   }
 }
 /* Companion volume */
-header {
-  gap: 3vw;
-}
-nav {
-  gap: 2vw;
-}
 .atlas .ruler {
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -1311,9 +1204,6 @@ nav {
   align-items: center;
   gap: 6px;
 }
-.directory {
-  width: min(720px, 94vw);
-}
 .filters {
   display: flex;
   gap: 6px;
@@ -1373,24 +1263,6 @@ nav {
 .reader > p {
   margin: 3em auto;
   text-align: center;
-}
-.folio {
-  position: sticky;
-  top: 0;
-  padding: 10px 4%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
-  z-index: 1;
-  font: 18px var(--serif);
-}
-.folio button {
-  font: 600 16px 'Source Sans 3';
-}
-.folio img {
-  width: 40px;
 }
 .spread {
   max-width: 1120px;
@@ -1503,16 +1375,6 @@ nav {
   text-align: left;
   color: var(--rust);
 }
-@media (max-width: 1190px) {
-  .search {
-    min-width: 44px;
-    width: auto;
-  }
-  .search span,
-  .search kbd {
-    display: none;
-  }
-}
 @media (max-width: 1080px) and (min-height: 690px) {
   .tools .layers {
     left: 50%;
@@ -1520,12 +1382,6 @@ nav {
   }
 }
 @media (max-width: 760px) {
-  header {
-    gap: 0;
-  }
-  nav {
-    gap: 0;
-  }
   .spread {
     display: block;
     padding: 30px 6%;
@@ -1542,9 +1398,6 @@ nav {
   }
   .lead p {
     font-size: 17px;
-  }
-  .folio span {
-    font-size: 14px;
   }
   .switchMap {
     font-size: 13px;
@@ -1626,21 +1479,6 @@ nav {
     padding: 22px;
   }
 }
-@media (max-width: 395px) {
-  .brand {
-    font-size: 15px;
-  }
-  .brand img {
-    width: 31px;
-  }
-  nav button,
-  .search {
-    min-width: 38px;
-  }
-  .folio span {
-    display: none;
-  }
-}
 @media (min-width: 761px) {
   .switchMap {
     left: calc(var(--edge) + clamp(85px, 7.5vw, 126px) + 10px);
@@ -1688,92 +1526,8 @@ nav {
     bottom: 50%;
   }
 }
-@media (max-width: 1180px) {
-  nav span {
-    display: none;
-  }
-  nav button {
-    min-width: 40px;
-  }
-}
-@media (max-width: 430px) {
-  .brand {
-    font-size: 15px;
-  }
-  .brand img {
-    width: 29px;
-  }
-  nav button,
-  .search {
-    min-width: 37px;
-  }
-  header {
-    padding-inline: 5px;
-  }
-}
-@media (max-width: 350px) {
-  .brand {
-    font-size: 0;
-  }
-  .brand img {
-    width: 35px;
-  }
-}
 .atlas {
   grid-template-columns: minmax(0, 1fr);
-}
-@media (max-width: 385px) {
-  header .brand {
-    font-size: 14px;
-    gap: 4px;
-  }
-  header .brand img {
-    width: 28px;
-  }
-}
-@media (max-width: 339px) {
-  header .brand {
-    font-size: 0;
-  }
-}
-header nav {
-  gap: clamp(10px, 1.25vw, 26px);
-}
-@media (max-width: 1270px) {
-  header nav span {
-    display: none;
-  }
-}
-@media (max-width: 850px) {
-  header nav {
-    gap: 0;
-  }
-  header nav button {
-    min-width: 38px;
-  }
-}
-@media (max-width: 440px) {
-  header .brand {
-    font-size: 0;
-    gap: 0;
-  }
-  header .brand img {
-    width: 38px;
-  }
-  header nav {
-    margin: auto;
-  }
-  header nav button {
-    min-width: 41px;
-  }
-  header button.search {
-    margin: 0;
-  }
-}
-@media (max-width: 354px) {
-  header nav button {
-    min-width: 36px;
-  }
 }
 @media (max-width: 760px) {
   main .featurePanel {
@@ -1823,53 +1577,6 @@ a.studyLink {
   color: var(--rust);
   padding-block: 12px;
 }
-@media (max-width: 1420px) {
-  header nav span {
-    display: none;
-  }
-}
-@media (max-width: 545px) {
-  header .brand {
-    font-size: 0;
-    gap: 0;
-  }
-}
-@media (max-width: 370px) {
-  header nav button {
-    min-width: 34px;
-  }
-  header .brand img {
-    width: 30px;
-  }
-  header button.search {
-    min-width: 34px;
-  }
-}
-@media (max-width: 1560px) {
-  header nav span {
-    display: none;
-  }
-}
-@media (max-width: 620px) {
-  header .brand {
-    font-size: 0;
-    gap: 0;
-  }
-}
-@media (max-width: 460px) {
-  header nav button,
-  header button.search {
-    min-width: 0;
-    width: 10vw;
-    padding-inline: 0;
-  }
-  header .brand img {
-    width: 8vw;
-  }
-  header {
-    padding-inline: 1vw;
-  }
-}
 .margin details summary {
   cursor: pointer;
   color: var(--rust);
@@ -1878,145 +1585,9 @@ a.studyLink {
 }
 
 /* Keep destinations readable even on intermediate-width displays. */
-@media (min-width: 1120px) {
-  header {
-    gap: 1.6vw;
-    padding-inline: 1.7vw;
-  }
-  header nav {
-    flex: 1;
-    justify-content: space-evenly;
-    gap: 0.45vw;
-  }
-  header nav button {
-    gap: 0.32vw;
-    min-width: 0;
-    font-size: clamp(14px, 1.1vw, 18px);
-  }
-  header nav span {
-    display: inline;
-  }
-  header .search {
-    width: clamp(164px, 17vw, 295px);
-    font-size: 14px;
-    gap: 6px;
-    margin: 0;
-  }
-}
-@media (min-width: 1120px) and (max-width: 1320px) {
-  header .search kbd,
-  header nav [title='Atlas guide'] span,
-  header nav [title='Saved places'] span {
-    display: none;
-  }
-}
-@media (max-width: 1119px) and (min-height: 560px) {
-  header {
-    gap: 0;
-    justify-content: space-between;
-    padding-inline: 1.5vw;
-  }
-  header nav {
-    justify-content: space-evenly;
-    flex: 1;
-    gap: 0;
-  }
-  header nav button {
-    font-size: 13px;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
-  header nav span {
-    display: block;
-  }
-}
-@media (max-width: 885px) and (min-height: 560px) {
-  header .brand {
-    font-size: 0;
-    gap: 0;
-  }
-  header .search {
-    width: 44px;
-    min-width: 40px;
-    padding: 0;
-    margin: 0;
-  }
-  header .search span,
-  header .search kbd {
-    display: none;
-  }
-}
 @media (max-width: 620px) and (min-height: 560px) {
   .atlas:not(.focus) {
-    grid-template-rows: 96px minmax(0, 1fr) 122px;
-  }
-  header {
-    display: grid;
-    grid-template-columns: 1fr repeat(3, 42px);
-    grid-template-rows: 44px 51px;
-    padding: 0 2vw;
-  }
-  header nav {
-    display: contents;
-  }
-  header .brand {
-    font-size: clamp(15px, 4.4vw, 20px);
-    gap: 6px;
-    justify-self: start;
-  }
-  header .brand img {
-    width: 31px;
-  }
-  header button.search,
-  header nav button {
-    height: 100%;
-    width: 100%;
-    min-width: 0;
-    padding: 0;
-  }
-  header button.search {
-    grid-area: 1/4;
-  }
-  header nav [title='Saved places'] {
-    grid-area: 1/2;
-  }
-  header nav [title='Atlas guide'] {
-    grid-area: 1/3;
-  }
-  header nav [title='Saved places'] span,
-  header nav [title='Atlas guide'] span,
-  header nav button.active {
-    display: none;
-  }
-  header nav button:nth-child(2) {
-    grid-area: 2/1/3/5;
-    width: 20%;
-    margin-left: 0;
-  }
-  header nav button:nth-child(3) {
-    grid-area: 2/1/3/5;
-    width: 20%;
-    margin-left: 20%;
-  }
-  header nav button:nth-child(4) {
-    grid-area: 2/1/3/5;
-    width: 20%;
-    margin-left: 40%;
-  }
-  header nav button:nth-child(5) {
-    grid-area: 2/1/3/5;
-    width: 20%;
-    margin-left: 60%;
-  }
-  header nav button:last-child {
-    grid-area: 2/1/3/5;
-    width: 20%;
-    margin-left: 80%;
-  }
-  header nav button {
-    font-size: clamp(12px, 3.4vw, 14px);
-    gap: 0;
+    grid-template-rows: minmax(0, 1fr) 122px;
   }
 }
 .mapLegend {
@@ -2188,7 +1759,7 @@ aside:not(:has(.art)) .politicalBody > small:first-child {
 }
 @media (max-width: 760px) and (min-height: 560px) {
   .atlas:not(.focus) {
-    grid-template-rows: 64px minmax(0, 1fr) 100px;
+    grid-template-rows: minmax(0, 1fr) 100px;
   }
   .time {
     grid-template-rows: 46px 52px;
@@ -2211,20 +1782,7 @@ aside:not(:has(.art)) .politicalBody > small:first-child {
 }
 @media (max-width: 620px) and (min-height: 560px) {
   .atlas:not(.focus) {
-    grid-template-rows: 84px minmax(0, 1fr) 100px;
-  }
-  header {
-    grid-template-rows: 41px 42px;
-  }
-  header nav button svg {
-    width: 18px;
-    height: 18px;
-  }
-  header nav button {
-    line-height: 1.2;
-  }
-  header .brand img {
-    width: 28px;
+    grid-template-rows: minmax(0, 1fr) 100px;
   }
 }
 

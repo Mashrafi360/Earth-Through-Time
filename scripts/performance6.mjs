@@ -71,7 +71,8 @@ try {
       await p.waitForLoadState('networkidle')
       await p.reload({ waitUntil: 'networkidle' })
       await time('galleryMs', async () => {
-        await click(p.getByTitle('Visual archive'))
+        await click(p.getByRole('link', { name: 'Library', exact: true }))
+        await click(p.getByRole('link', { name: 'Visual archive', exact: true }))
         await decoded('.plates img')
       })
       await p.waitForLoadState('networkidle')

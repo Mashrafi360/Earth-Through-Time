@@ -45,7 +45,7 @@ try {
       const start = performance.now()
       if (name === 'discover')
         await p
-          .getByTitle('Discover', { exact: true })
+          .getByRole('link', { name: 'Stories', exact: true })
           .evaluate((el) => el.click())
       else if (name === 'random')
         await p.getByText('Surprise me', { exact: true }).click()

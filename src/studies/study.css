@@ -171,10 +171,6 @@
     padding: 25px 0;
     border-left: none;
   }
-  .study .folio,
-  .study .folio button {
-    font-size: 14px;
-  }
   .study form {
     gap: 7px;
     font-size: 15px;
@@ -185,15 +181,6 @@
 }
 .indexedHit ~ .placeMiss {
   display: none;
-}
-.study .folio a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.study .folio a img {
-  width: 31px;
-  height: 31px;
 }
 .topics .plot input {
   width: 100%;
@@ -212,16 +199,6 @@
   padding: 4px 12px;
 }
 @media (max-width: 440px) {
-  .study .folio a img {
-    display: none;
-  }
-  .study .folio {
-    gap: 6px;
-  }
-  .study .folio a,
-  .study .folio button {
-    min-height: 40px;
-  }
   .study table {
     font-size: 15px;
   }

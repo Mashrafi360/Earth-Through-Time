@@ -53,7 +53,7 @@ try {
   const map = page.getByLabel('Map divider')
   await drag(map, [0.5], [0.75])
   assert.ok(+(await map.inputValue()) > 64)
-  await page.locator('.cpNav').getByText('Then & now').tap()
+  await page.locator('.pageTabs').getByText('Then & now').tap()
   const image = page.getByLabel('Image divider')
   await drag(image, [0.5], [0.24])
   assert.ok(+(await image.inputValue()) < 35)

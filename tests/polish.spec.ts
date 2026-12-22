@@ -78,7 +78,7 @@ test('valid swipe state and modern selection survive Compare navigation', async 
   await page.goto('/')
   await page.locator('.switchMap').click()
   await expect(page.locator('.reference')).toContainText('5.1.1')
-  await page.getByTitle('Compare', { exact: true }).click()
+  await page.getByRole('link', { name: 'Compare', exact: true }).click()
   await expect(page.getByLabel('Left year')).toHaveValue('Modern')
   await page.goto('/#/compare?tab=maps&view=swipe&split=1000')
   const split = page.getByLabel('Map divider')

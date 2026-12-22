@@ -8,6 +8,8 @@ Start on the modern physical map. Choose **Political map** for Natural Earth 5.1
 
 **Rights** — Both CShapes series and derived data require attribution, noncommercial use and share-alike distribution under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Keep the notices in public/history, public/maps and public/library. Natural Earth is public domain, Pleiades is CC BY 3.0 and the Cleveland images used here carry CC0 designations. Read SOURCES.md before sharing.
 
+**Finding your way** — The menu has five sections: Map, Library, Stories, Compare and Data. In the older walkthroughs below, Explore is now Map, Directory and Archive are in Library, Discover is Stories, and World and Indicators are in Data. Direct links are unchanged.
+
 ## Current release · Phase 10
 
 Use the full archive. Install Node 24, open the directory with package.json, run `npm ci`, then `npm run dev -- --port 3000`. Open http://localhost:3000/. For a production preview run `npm run build` then `npm run preview` and use the address printed by Vite.

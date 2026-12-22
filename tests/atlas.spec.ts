@@ -88,7 +88,7 @@ test('keyboard search, saved places, navigation and dialogs', async ({
   await page.getByTitle('Saved places').click()
   await page.locator('dialog').getByText('Asia').click()
   await page.getByText('Remove from saved').click()
-  await page.getByText('Explore', { exact: true }).click()
+  await page.getByRole('button', { name: 'Map', exact: true }).click()
   await page.getByText('Oceans', { exact: true }).click()
   await page.locator('aside').getByText('Indian Ocean').click()
   await page.getByTitle('Atlas guide').click()

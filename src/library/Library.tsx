@@ -1,3 +1,5 @@
+import { PageBar } from '../shell/PageBar'
+import { libraryTabs } from './tabs'
 import { Excerpt } from '../Excerpt'
 import { Collection } from '../visual'
 import { lazy, Suspense } from 'react'
@@ -7,7 +9,6 @@ const Topics = lazy(() =>
 import { useRecord } from './useRecord'
 import { useState, useRef, useLayoutEffect } from 'react'
 import {
-  ArrowLeft,
   ArrowUpRight,
   MapPin,
   Map as MapIcon,
@@ -155,16 +156,16 @@ export function Reader({
         if (e.key === 'Escape') close()
       }}
     >
-      <div className="folio">
-        <button onClick={close}>
-          <ArrowLeft size={18} /> Return to map
-        </button>
-        <span>Earth Through Time</span>
-        <img src="/favicon.svg" alt="" />
-      </div>
+      <PageBar
+        section="Library"
+        close={close}
+        tabs={libraryTabs}
+        current="Directory"
+      />
       {!found ? (
         <p role="alert">
-          No profile at this address. Use Directory to browse available entries.
+          No profile at this address. Use the Directory tab to browse available
+          entries.
         </p>
       ) : failed ? (
         <button className="primary" onClick={retry}>

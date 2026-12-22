@@ -37,9 +37,9 @@ try {
       result[key] = Math.round(performance.now() - t)
     }
     const click = (l) => l.evaluate((el) => el.click())
-    const tab = (t) => click(p.locator('.cpNav').getByText(t, { exact: true }))
+    const tab = (t) => click(p.locator('.pageTabs').getByText(t, { exact: true }))
     await time('pairMs', async () => {
-      await click(p.getByTitle('Compare', { exact: true }))
+      await click(p.getByRole('link', { name: 'Compare', exact: true }))
       await p.locator('.cpPane canvas').nth(1).waitFor()
     })
     result.packs = await p.evaluate(

@@ -44,12 +44,23 @@ export default function Lookup({
   return (
     <>
       <input
-        aria-label="Search places, political units or years"
-        placeholder="Place, historical unit or year"
+        aria-label={
+          modal === 'search'
+            ? 'Search places, political units or years'
+            : 'Filter the directory'
+        }
+        placeholder={
+          modal === 'search'
+            ? 'Place, historical unit or year'
+            : 'Empire, civilization, city or year'
+        }
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={(e) => {
           if (e.key !== 'Enter') return
+          // Focus returns to the opener on close. Keep this key press from
+          // clicking it and opening the dialog again.
+          e.preventDefault()
           if (results.length && modal !== 'directory') {
             select(results[0])
             return
@@ -60,7 +71,7 @@ export default function Lookup({
           else if (hit) go(hit.years[0], hit.code)
           else
             e.currentTarget
-              .closest('dialog')
+              .closest('dialog, .directoryPage')
               ?.querySelector<HTMLElement>('.result, .indexedHit')
               ?.click()
         }}

@@ -51,7 +51,7 @@ try {
     )
     await time('comparison', async () => {
       await p
-        .getByTitle('Compare', { exact: true })
+        .getByRole('link', { name: 'Compare', exact: true })
         .evaluate((el) => el.click())
       await p.locator('.cpPane canvas').nth(1).waitFor()
     })

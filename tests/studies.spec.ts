@@ -13,7 +13,7 @@ test('requested year, premodern estimates, zero rejection and map return', async
 }) => {
   await page.goto('/')
   await page.getByLabel('Show 1914').click()
-  await page.getByTitle('World overview and indicators').click()
+  await page.getByRole('link', { name: 'Data', exact: true }).click()
   await expect(page.locator('.study h1')).toHaveText('1914 CE')
   await expect(page.locator('.study')).toContainText('No population estimate')
   const date = page.getByLabel('Study year')

@@ -91,3 +91,9 @@ Before wider distribution, verify Firefox in a compatible sandbox, real touch de
 ## Final polish checkpoint
 
 Focused refinements after the Phase 10 handoff preserve the ten-phase scope. The reader and atlas sheets use shorter initial explanations. Mobile atlas framing, early polygon contrast, search isolation and linked comparison loading were revised. Compare keeps explicit modern selections, clamps incoming divider values and follows history. The runtime data remains identical to the Phase 10 package. See POLISH.md for checks and the outstanding verification limits. The historical and licensing gates above remain open. No deployment.
+
+## Navigation reorganization
+
+**Round 1 delivered.** Replaced eight mixed menu entries with five sections and a shared page bar. The directory is now a page at `#/library`. The atlas year survives moves between sections. Corrected the featured journey description on the Stories page, and Enter in Search no longer reopens the dialog. Datasets and existing addresses are unchanged. `tests/shell.spec.ts` covers the menu, section marking, map return, focus, sizes and accessibility.
+
+**Next, subject to approval.** Map screen controls and opening view, then the Library, Stories, Compare and Data pages. Continue splitting `src/App.tsx` and `src/index.css` along the way.

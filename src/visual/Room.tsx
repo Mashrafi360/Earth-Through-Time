@@ -1,6 +1,7 @@
+import { PageBar } from '../shell/PageBar'
+import { libraryTabs } from '../library/tabs'
 import { useState, useEffect, useRef, useLayoutEffect } from 'react'
 import {
-  ArrowLeft,
   ChevronLeft,
   ChevronRight,
   Expand,
@@ -270,13 +271,12 @@ function Archive({ all, close }: { all: Work[]; close?: () => void }) {
         if (e.key === 'Escape') close?.()
       }}
     >
-      <div className="folio">
-        <button onClick={close}>
-          <ArrowLeft size={18} /> Return to map
-        </button>
-        <span>Earth Through Time</span>
-        <img alt="" src="/favicon.svg" />
-      </div>
+      <PageBar
+        section="Library"
+        close={close}
+        tabs={libraryTabs}
+        current="Visual archive"
+      />
       <div className="collection">
         <div className="galleryHead">
           <div>

@@ -410,9 +410,6 @@ dialog.lightbox {
   .collectionCount {
     font-size: 14px;
   }
-  .archive .folio span {
-    display: none;
-  }
 }
 .worldShelf {
   position: absolute;

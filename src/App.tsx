@@ -1,20 +1,20 @@
 import { useMemo, lazy, Suspense } from 'react'
 import { Collection } from './visual'
-import { Images, ChartNoAxesCombined } from 'lucide-react'
 import { mapped } from './library/records'
-import { Columns2, Sparkles } from 'lucide-react'
 const Discover = lazy(() => import('./discover/Discover'))
 const loadCompare = () => import('./compare/Compare')
 const Compare = lazy(loadCompare)
 const Study = lazy(() => import('./studies/Study'))
 import Lookup from './Lookup'
+import { Shell } from './shell/Shell'
+import { sectionOf } from './shell/sections'
+import { Directory } from './library/Directory'
 import { useRecord } from './library/useRecord'
 import { Reader } from './library/Library'
 import { CityPanel, ExtraSources } from './library/Panels'
 import { type Cities } from './library/records'
 import { MODERN, timeline, settlementYears } from './dates'
 import { extra, caption } from './library/extra'
-import { LibraryBig } from 'lucide-react'
 import { useAtlas, loadMap } from './useAtlas'
 import { shared } from './compare/load'
 import { resolve } from './dates'
@@ -40,13 +40,12 @@ import {
   Component,
   type ReactNode,
 } from 'react'
-import { Bookmark, BookOpen, Compass, Search, X, Info } from 'lucide-react'
+import { X, Info } from 'lucide-react'
 import MapView from './Map'
 import Index, { PlaceList } from './Index'
 import Timeline from './Timeline'
 import { places, type Place } from './places'
 const titles = {
-  directory: 'Directory',
   guide: 'Atlas guide',
   saved: 'Saved places',
   source: 'Map source & legend',
@@ -104,6 +103,7 @@ function Atlas() {
   const discover = destination === '#/discover'
   const compare = destination === '#/compare'
   const archive = destination === '#/archive'
+  const directory = destination === '#/library'
   const study = route.startsWith('#/study/') ? route.slice(8) : undefined
   const requested = atlas.requested === MODERN ? undefined : atlas.requested
   const profile = route.startsWith('#/profile/')
@@ -111,21 +111,39 @@ function Atlas() {
     : undefined
   const topic = Number(route.split('/')[3])
   const prior = useRef<HTMLElement | null>(null)
+  const onMap = useRef(!location.hash)
+  const away = useRef(false)
+  const section = sectionOf(route)
+  const onPage =
+    discover ||
+    compare ||
+    archive ||
+    directory ||
+    profile !== undefined ||
+    study !== undefined
+  // Leave a page so a map choice made in Search, Saved or Directory is visible.
+  function reveal() {
+    if (!location.hash) return
+    prior.current = null
+    location.hash = ''
+  }
   function back() {
     location.hash = ''
-    requestAnimationFrame(() => prior.current?.focus({ preventScroll: true }))
   }
   useLayoutEffect(() => {
     const change = () => {
       if (location.hash) {
-        prior.current =
-          document.querySelector<HTMLElement>('.atlas :focus') ?? prior.current
+        if (onMap.current)
+          prior.current =
+            document.querySelector<HTMLElement>(
+              '.atlas :focus, .shell :focus',
+            ) ?? prior.current
+        onMap.current = false
         play(false)
         showDialog(undefined)
-      } else
-        requestAnimationFrame(() =>
-          prior.current?.focus({ preventScroll: true }),
-        )
+      } else {
+        onMap.current = true
+      }
       routeTo(location.hash)
     }
     window.addEventListener('hashchange', change)
@@ -191,10 +209,9 @@ function Atlas() {
   const [ocean, setOcean] = useState(false)
   const [focus, setFocus] = useState(false)
   function setModal(value?: Dialog) {
-    if (value === 'search' || value === 'directory') {
+    if (value === 'search') {
       void import('./Catalogue').catch(() => undefined)
-      if (value === 'search')
-        void import('./studies/Topics').catch(() => undefined)
+      void import('./studies/Topics').catch(() => undefined)
     }
     if (value) play(false)
     showDialog(value)
@@ -223,13 +240,19 @@ function Atlas() {
   }
   useLayoutEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (/^#\/(profile|study|archive|compare|discover)\b/.test(location.hash))
-        return
-      if (!e.ctrlKey && !e.metaKey && e.key === '/' && !dialog.current?.open) {
+      const typing = (e.target as Element).closest?.('input, select, textarea')
+      if (
+        !e.ctrlKey &&
+        !e.metaKey &&
+        e.key === '/' &&
+        !typing &&
+        !document.querySelector('dialog[open]')
+      ) {
         e.preventDefault()
         setModal('search')
       }
-      if (e.key === 'Escape' && !dialog.current?.open) setFocus(false)
+      if (e.key === 'Escape' && !location.hash && !dialog.current?.open)
+        setFocus(false)
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
@@ -240,6 +263,19 @@ function Atlas() {
       dialog.current?.querySelector('input')?.focus()
     } else dialog.current?.close()
   }, [modal])
+  // Restore focus once the atlas is no longer inert and any dialog has closed.
+  useLayoutEffect(() => {
+    if (route) {
+      away.current = true
+      return
+    }
+    if (!away.current) return
+    away.current = false
+    const target = prior.current?.isConnected
+      ? prior.current
+      : document.querySelector<HTMLElement>('.viewport')
+    target?.focus({ preventScroll: true })
+  }, [route])
   function go(n?: number, id?: number) {
     play(false)
     if (n && settlementYears.includes(n) && !theme) layer(true)
@@ -285,13 +321,60 @@ function Atlas() {
     setOpen(!open || focus)
     setFocus(false)
   }
+  // Begin only the requested political pair alongside the code.
+  // Pane uses the same pending promises and handles failure/retry.
+  function preloadCompare() {
+    void loadCompare().catch(() => undefined)
+    for (const y of new Set([resolve(atlas.requested ?? 1914), 1925])) {
+      if (y)
+        void shared('map' + y, () =>
+          loadMap(y, new AbortController().signal),
+        ).catch(() => undefined)
+    }
+  }
+  const lookup = {
+    requested,
+    date,
+    go: (n?: number, id?: number) => {
+      reveal()
+      go(n, id)
+    },
+    select: (p: Place) => {
+      reveal()
+      select(p)
+    },
+    visit: (id: string, n: number) => {
+      reveal()
+      setModal(undefined)
+      visit(id, n)
+    },
+    open: (id: string) => {
+      setModal(undefined)
+      location.hash = '/profile/' + id
+    },
+  }
   return (
     <>
+      {(!focus || onPage) && (
+        <Shell
+          section={section}
+          year={atlas.requested}
+          home={() => {
+            reveal()
+            setOcean(false)
+            select()
+          }}
+          map={() => (onPage ? back() : select())}
+          compare={preloadCompare}
+          open={setModal}
+        />
+      )}
+      {directory && <Directory close={back} {...lookup} />}
       {discover && (
         <Suspense
           fallback={
             <div className="reader" role="status">
-              Opening Discover…
+              Opening Stories…
             </div>
           }
         >
@@ -361,106 +444,7 @@ function Atlas() {
           }}
         />
       )}
-      <div
-        inert={
-          discover ||
-          compare ||
-          archive ||
-          profile !== undefined ||
-          study !== undefined
-        }
-        className={'atlas ' + (focus ? 'focus' : '')}
-      >
-        <header>
-          <button
-            className="brand"
-            onClick={() => {
-              setOcean(false)
-              select()
-            }}
-          >
-            <img alt="" src="/favicon.svg" />
-            Earth Through Time
-          </button>
-          <nav>
-            <button
-              className="active"
-              aria-current="page"
-              onClick={() => select()}
-            >
-              <Compass />
-              Explore
-            </button>
-            <button
-              title="Historical directory"
-              onClick={() => {
-                setModal('directory')
-              }}
-            >
-              <LibraryBig />
-              <span>Directory</span>
-            </button>
-            <button
-              title="Visual archive"
-              onClick={() => (location.hash = '/archive')}
-            >
-              <Images />
-              <span>Archive</span>
-            </button>
-            <button
-              title="Compare"
-              onClick={() => {
-                // Begin only the requested political pair alongside the code.
-                // Pane uses the same pending promises and handles failure/retry.
-                void loadCompare().catch(() => undefined)
-                const left = atlas.requested ?? 1914
-                for (const y of new Set([resolve(left), 1925])) {
-                  if (y)
-                    void shared('map' + y, () =>
-                      loadMap(y, new AbortController().signal),
-                    ).catch(() => undefined)
-                }
-                location.hash = '/compare?tab=maps&x=' + left
-              }}
-            >
-              <Columns2 />
-              <span>Compare</span>
-            </button>
-            <button
-              title="Discover"
-              onClick={() => (location.hash = '/discover')}
-            >
-              <Sparkles />
-              <span>Discover</span>
-            </button>
-            <button title="Saved places" onClick={() => setModal('saved')}>
-              <Bookmark />
-              <span>Saved</span>
-            </button>
-            <button title="Atlas guide" onClick={() => setModal('guide')}>
-              <BookOpen />
-              <span>Atlas guide</span>
-            </button>
-            <button
-              title="World overview and indicators"
-              onClick={() => {
-                location.hash = '/study/world/WLD/' + (requested ?? '')
-              }}
-            >
-              <ChartNoAxesCombined />
-              <span>World</span>
-            </button>
-          </nav>
-          <button
-            className="search"
-            title="Search places"
-            onClick={() => setModal('search')}
-          >
-            <Search />
-            <span>Search places or years…</span>
-            <kbd>/</kbd>
-          </button>
-        </header>
+      <div inert={onPage} className={'atlas ' + (focus ? 'focus' : '')}>
         <main>
           <MapView
             theme={theme}
@@ -572,159 +556,144 @@ function Atlas() {
           go={go}
           explain={() => setModal('timeline')}
         />
-        <dialog
-          className={modal === 'directory' ? 'directory' : ''}
-          ref={dialog}
-          aria-labelledby="title"
-          onCancel={() => setModal(undefined)}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setModal(undefined)
-            // Native hash links can be followed by Back before hashchange runs.
-            const hit = (e.target as Element).closest<HTMLAnchorElement>(
-              'a.indexedHit',
-            )
-            if (hit && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-              e.preventDefault()
-              setModal(undefined)
-              location.hash = hit.hash
-            }
-          }}
-        >
-          <article>
-            <button
-              className="close"
-              title="Close dialog"
-              onClick={() => setModal(undefined)}
-            >
-              <X />
-            </button>
-            <h2 id="title">{modal && titles[modal]}</h2>
-            {(modal === 'search' || modal === 'directory') && (
-              <Lookup
-                modal={modal}
-                requested={requested}
-                date={date}
-                go={go}
-                select={select}
-                visit={visit}
-                open={(id) => {
-                  setModal(undefined)
-                  location.hash = '/profile/' + id
-                }}
-              />
-            )}
-            {modal === 'saved' && (
-              <>
-                {temporary && (
-                  <p>Storage unavailable. Saves last until reload.</p>
-                )}
-                {saved.length ? (
-                  <PlaceList
-                    items={places.filter((p) => saved.includes(p.name))}
-                    select={select}
-                  />
-                ) : (
-                  <p>
-                    Select a continent or ocean and choose “Save place” in its
-                    overview. Saved places stay in this browser.
-                  </p>
-                )}
-              </>
-            )}
-            {modal === 'guide' && (
-              <>
-                <em>One Planet. Thousands of Years. Endless Stories.</em>
-                <p>
-                  Select a year or play the timeline to explore political maps
-                  on modern relief. The ruler spaces snapshots equally,
-                  regardless of elapsed years. Choose a playback speed or pause
-                  at any time. Jump to year opens the full range. Use Directory
-                  for profiles and Map layers for dated city markers and modern
-                  borders. Earlier maps show selected reconstructions from
-                  Cliopatria and AWMC. The six maps from 1816 to 1885 show
-                  selected European units. Present restores physical geography.
-                  Choose a name on the map or in the index to visit a region.
-                </p>
-                <p>
-                  Drag to pan. Pinch or scroll to zoom. On a keyboard, focus the
-                  map and use the arrow keys, + and −. Home resets the view.
-                  Press / to search and Escape to exit focus mode.
-                </p>
-                <p>
-                  On small screens, tap the index below the map to read about it
-                  or save it.
-                </p>
-                <button className="link" onClick={() => setModal('source')}>
-                  <Info size={16} />
-                  Map source & legend
-                </button>
-                <p className="credit">
-                  The valley illustration is AI-generated decorative artwork.
-                </p>
-              </>
-            )}
-            {modal === 'source' && (
-              <>
-                <p>
-                  Earliest map · 3000 BCE, selected regional estimates. Latest
-                  historical map · 2019. Present offers the 2022 edition of
-                  Natural Earth and modern relief.
-                </p>
-                <p>
-                  ★ Capital observation · ● Other settlement. Only selected
-                  dates and locations are researched. Choose a marker for
-                  attribution.
-                </p>
-                {atlas.year && extra(atlas.year) ? (
-                  <ExtraSources
-                    roman={extra(atlas.year)?.source === 'awmc'}
-                    clio={extra(atlas.year)?.source === 'clio'}
-                    modern={atlas.year === MODERN}
-                  />
-                ) : (
-                  atlas.requested && (
-                    <>
-                      <p>
-                        {atlas.snapshot
-                          ? '1 January ' +
-                            atlas.year +
-                            ' CE · Partial global coverage'
-                          : 'No political map displayed'}
-                      </p>
-                      <Attribution />
-                    </>
-                  )
-                )}
-                <p>
-                  The modern physical background is independent of historical
-                  boundaries. Its colors suggest elevation and climate. Green
-                  often marks wetter lowlands, ochre drier terrain and pale
-                  tones high ground or ice. Shading shows relief. Grid lines are
-                  30° apart.
-                </p>
-                <p>
-                  North is up. The cylindrical projection stretches polar
-                  regions. Labels mark reading positions, not exact centers or
-                  territorial claims.
-                </p>
-                <p>
-                  Adapted from{' '}
-                  <a href="https://www.naturalearthdata.com/downloads/10m-raster-data/10m-cross-blend-hypso/">
-                    Natural Earth shaded relief
-                  </a>{' '}
-                  (1:10m, v2.0.0) and{' '}
-                  <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/">
-                    land outlines
-                  </a>{' '}
-                  (1:50m, v4.1.0). Public domain. Generalized geography from
-                  multiple dates, with custom colors and texture.
-                </p>
-              </>
-            )}
-            {modal === 'timeline' && <YearJump atlas={atlas} go={go} />}
-          </article>
-        </dialog>
       </div>
+      <dialog
+        ref={dialog}
+        aria-labelledby="title"
+        onCancel={() => setModal(undefined)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setModal(undefined)
+          // Native hash links can be followed by Back before hashchange runs.
+          const hit = (e.target as Element).closest<HTMLAnchorElement>(
+            'a.indexedHit',
+          )
+          if (hit && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+            e.preventDefault()
+            setModal(undefined)
+            location.hash = hit.hash
+          }
+        }}
+      >
+        <article>
+          <button
+            className="close"
+            title="Close dialog"
+            onClick={() => setModal(undefined)}
+          >
+            <X />
+          </button>
+          <h2 id="title">{modal && titles[modal]}</h2>
+          {modal === 'search' && <Lookup modal="search" {...lookup} />}
+          {modal === 'saved' && (
+            <>
+              {temporary && (
+                <p>Storage unavailable. Saves last until reload.</p>
+              )}
+              {saved.length ? (
+                <PlaceList
+                  items={places.filter((p) => saved.includes(p.name))}
+                  select={lookup.select}
+                />
+              ) : (
+                <p>
+                  Select a continent or ocean and choose “Save place” in its
+                  overview. Saved places stay in this browser.
+                </p>
+              )}
+            </>
+          )}
+          {modal === 'guide' && (
+            <>
+              <em>One Planet. Thousands of Years. Endless Stories.</em>
+              <p>
+                Select a year or play the timeline to explore political maps on
+                modern relief. The ruler spaces snapshots equally, regardless of
+                elapsed years. Choose a playback speed or pause at any time.
+                Jump to year opens the full range. Use Library for profiles and
+                Map layers for dated city markers and modern borders. Earlier
+                maps show selected reconstructions from Cliopatria and AWMC. The
+                six maps from 1816 to 1885 show selected European units. Present
+                restores physical geography. Choose a name on the map or in the
+                index to visit a region.
+              </p>
+              <p>
+                Drag to pan. Pinch or scroll to zoom. On a keyboard, focus the
+                map and use the arrow keys, + and −. Home resets the view. Press
+                / to search and Escape to exit focus mode.
+              </p>
+              <p>
+                On small screens, tap the index below the map to read about it
+                or save it.
+              </p>
+              <button className="link" onClick={() => setModal('source')}>
+                <Info size={16} />
+                Map source & legend
+              </button>
+              <p className="credit">
+                The valley illustration is AI-generated decorative artwork.
+              </p>
+            </>
+          )}
+          {modal === 'source' && (
+            <>
+              <p>
+                Earliest map · 3000 BCE, selected regional estimates. Latest
+                historical map · 2019. Present offers the 2022 edition of
+                Natural Earth and modern relief.
+              </p>
+              <p>
+                ★ Capital observation · ● Other settlement. Only selected dates
+                and locations are researched. Choose a marker for attribution.
+              </p>
+              {atlas.year && extra(atlas.year) ? (
+                <ExtraSources
+                  roman={extra(atlas.year)?.source === 'awmc'}
+                  clio={extra(atlas.year)?.source === 'clio'}
+                  modern={atlas.year === MODERN}
+                />
+              ) : (
+                atlas.requested && (
+                  <>
+                    <p>
+                      {atlas.snapshot
+                        ? '1 January ' +
+                          atlas.year +
+                          ' CE · Partial global coverage'
+                        : 'No political map displayed'}
+                    </p>
+                    <Attribution />
+                  </>
+                )
+              )}
+              <p>
+                The modern physical background is independent of historical
+                boundaries. Its colors suggest elevation and climate. Green
+                often marks wetter lowlands, ochre drier terrain and pale tones
+                high ground or ice. Shading shows relief. Grid lines are 30°
+                apart.
+              </p>
+              <p>
+                North is up. The cylindrical projection stretches polar regions.
+                Labels mark reading positions, not exact centers or territorial
+                claims.
+              </p>
+              <p>
+                Adapted from{' '}
+                <a href="https://www.naturalearthdata.com/downloads/10m-raster-data/10m-cross-blend-hypso/">
+                  Natural Earth shaded relief
+                </a>{' '}
+                (1:10m, v2.0.0) and{' '}
+                <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/">
+                  land outlines
+                </a>{' '}
+                (1:50m, v4.1.0). Public domain. Generalized geography from
+                multiple dates, with custom colors and texture.
+              </p>
+            </>
+          )}
+          {modal === 'timeline' && <YearJump atlas={atlas} go={go} />}
+        </article>
+      </dialog>
     </>
   )
 }

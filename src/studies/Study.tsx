@@ -1,3 +1,4 @@
+import { PageBar } from '../shell/PageBar'
 import { Collection } from '../visual'
 import { kindOf } from './evidence'
 import { useEffect, useRef, useState } from 'react'
@@ -477,13 +478,15 @@ export default function Study({
         if (e.key === 'Escape') close()
       }}
     >
-      <div className="folio">
-        <button onClick={close}>← Return to map</button>
-        <a href={path('world', 'WLD', year)}>
-          <img src="/favicon.svg" alt="" /> World
-        </a>
-        <a href={path('index', 'WLD', year)}>Indicators</a>
-      </div>
+      <PageBar
+        section="Data"
+        close={close}
+        tabs={[
+          { name: 'World', href: path('world', 'WLD', year) },
+          { name: 'Indicators', href: path('index', 'WLD', year) },
+        ]}
+        current={id === 'world' ? 'World' : 'Indicators'}
+      />
       <form
         onSubmit={(e) => {
           e.preventDefault()

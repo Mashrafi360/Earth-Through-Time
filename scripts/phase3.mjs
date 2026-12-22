@@ -38,7 +38,7 @@ try {
       await snap('cities')
     }
     if (width === 1440) {
-      await p.getByTitle('Historical directory').click()
+      await p.getByRole('link', { name: 'Library', exact: true }).click()
       await snap('directory')
       await p.keyboard.press('Escape')
       await p.getByTitle('Search places').click()

@@ -13,7 +13,8 @@ test('archive filters combine, clear and persist across a profile visit', async 
   page,
 }) => {
   await page.goto('/')
-  await page.getByTitle('Visual archive').click()
+  await page.getByRole('link', { name: 'Library', exact: true }).click()
+  await page.getByRole('link', { name: 'Visual archive', exact: true }).click()
   await expect(page.locator('.plates button')).toHaveCount(18)
   await page.getByText('Show more works').click()
   await expect(page.locator('.plates button')).toHaveCount(36)

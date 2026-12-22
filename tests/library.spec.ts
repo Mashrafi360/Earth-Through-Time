@@ -118,7 +118,7 @@ test('search, profile-only directory, direct URLs, sources and accessibility', a
   await expect(page.locator('.reader h1')).toHaveText('Ancient Egypt')
   await axe(page)
   await page.keyboard.press('Escape')
-  await page.getByTitle('Historical directory').click()
+  await page.getByRole('link', { name: 'Library', exact: true }).click()
   await page
     .getByLabel('availability', { exact: true })
     .selectOption('Profile only')

@@ -20,7 +20,7 @@ try {
     await p.goto('http://localhost:4176', { waitUntil: 'networkidle' })
     const now = () => Date.now()
     let t = now()
-    await p.getByTitle('World overview and indicators').click()
+    await p.getByRole('link', { name: 'Data', exact: true }).click()
     await p.locator('.study .plot').waitFor()
     const world = now() - t
     await p.getByText('Indicators', { exact: true }).click()

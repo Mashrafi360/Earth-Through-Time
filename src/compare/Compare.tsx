@@ -1,6 +1,6 @@
+import { PageBar } from '../shell/PageBar'
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft,
   Undo2,
   Copy,
   Map,
@@ -83,12 +83,36 @@ export default function Compare({
         if (e.key === 'Escape') close()
       }}
     >
-      <div className="folio">
-        <button onClick={close}>
-          <ArrowLeft size={17} />
-          Return to map
+      <PageBar
+        section="Compare"
+        heading
+        close={close}
+        tabs={tabs.map((t, i) => ({
+          name: titles[i],
+          href: href(t),
+          Icon: icons[i],
+        }))}
+        current={titles[tabs.indexOf(tab)]}
+      >
+        <button
+          onClick={() => {
+            const s = ref.current?.querySelector<HTMLElement>('.cpStories')
+            s?.focus()
+            s?.scrollIntoView()
+          }}
+        >
+          Explore a change ↓
         </button>
-        <span>Earth Through Time</span>
+        <button
+          title="Reset comparison"
+          onClick={() => {
+            refresh(reset + 1)
+            location.hash = href(tab)
+            ref.current?.scrollTo(0, 0)
+          }}
+        >
+          <Undo2 size={16} /> <span className="compact">Reset</span>
+        </button>
         <button
           title="Copy comparison link"
           onClick={async () => {
@@ -102,47 +126,12 @@ export default function Compare({
           }}
         >
           <Copy size={17} />
-          {copied || 'Share'}
+          <span className={copied ? undefined : 'compact'}>
+            {copied || 'Share'}
+          </span>
         </button>
-      </div>
+      </PageBar>
       <div className="cpBody">
-        <div className="cpTop">
-          <h1>Compare</h1>
-          <button
-            className="cpDiscover"
-            onClick={() => {
-              const s = ref.current?.querySelector<HTMLElement>('.cpStories')
-              s?.focus()
-              s?.scrollIntoView()
-            }}
-          >
-            Explore a change ↓
-          </button>
-          <button
-            onClick={() => {
-              refresh(reset + 1)
-              location.hash = href(tab)
-              ref.current?.scrollTo(0, 0)
-            }}
-          >
-            <Undo2 size={16} /> Reset
-          </button>
-        </div>
-        <div className="cpNav">
-          {tabs.map((t, i) => {
-            const Icon = icons[i]
-            return (
-              <a
-                key={t}
-                aria-current={t === tab ? 'page' : undefined}
-                href={href(t)}
-              >
-                <Icon />
-                {titles[i]}
-              </a>
-            )
-          })}
-        </div>
         {story && (
           <p className="cpLead">
             <b>{story[1]}</b> · {story[3]}

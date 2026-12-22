@@ -66,7 +66,7 @@ try {
       await capture("selection", "aside img");
       await open("");
     }
-    await page.getByTitle("Historical directory").click();
+    await page.getByRole('link', { name: 'Library', exact: true }).click();
     await page.getByLabel("region", { exact: true }).selectOption("Africa");
     await capture("directory");
     await open("#/archive");

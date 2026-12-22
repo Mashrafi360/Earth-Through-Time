@@ -1,7 +1,7 @@
+import { PageBar } from '../shell/PageBar'
 import { Excerpt } from '../Excerpt'
 import { useLayoutEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   Shuffle,
   Route,
@@ -23,6 +23,7 @@ import './discover.css'
 
 const url = (args: Record<string, string> = {}) =>
   '#/discover?' + new URLSearchParams(Object.entries(args).filter(([, v]) => v))
+const landJourney = journeys.find((j) => j.id === 'land')!
 const pairOf = (s: Stop) => pairs.find((p) => p.id === s.pair)
 const picture = (s: Stop) => pairOf(s)?.images.find((i) => i.id === s.art)
 const tabs = ['Highlights', 'Journeys', 'Connections', 'Megaprojects']
@@ -220,32 +221,17 @@ export default function Discover({
         if (e.key === 'Escape') close()
       }}
     >
-      <div className="folio">
-        <button onClick={close}>
-          <ArrowLeft size={16} /> Return to map
-        </button>
-        <span>Earth Through Time</span>
-        <a href="#/archive">Visual archive →</a>
-      </div>
+      <PageBar
+        section="Stories"
+        close={close}
+        tabs={tabs.map((name, i) => ({
+          name,
+          href: url({ tab: name }),
+          Icon: icons[i],
+        }))}
+        current={tabs[tab]}
+      />
       <div className="dsPage">
-        <div className="dsTop">
-          <a href="#/discover">Discover</a>
-          <div>
-            {tabs.map((t, i) => {
-              const Icon = icons[i]
-              return (
-                <a
-                  href={url({ tab: t })}
-                  key={t}
-                  aria-current={tab === i ? 'page' : undefined}
-                >
-                  <Icon size={17} />
-                  {t}
-                </a>
-              )
-            })}
-          </div>
-        </div>
         {error ? (
           <button onClick={retry}>Collection unavailable · Retry</button>
         ) : !data ? (
@@ -512,15 +498,15 @@ export default function Discover({
                     <small>
                       {tab
                         ? 'Engineering through time'
-                        : 'Featured journey · 4 stops'}
+                        : `Featured journey · ${landJourney.ids.length} stops`}
                     </small>
                     <h1>
-                      {tab ? 'A bridge across the Padma' : 'Reshaping the land'}
+                      {tab ? 'A bridge across the Padma' : landJourney.title}
                     </h1>
                     <p>
                       {tab
                         ? 'A road above a railway. Follow two decks across one of Bangladesh’s great rivers.'
-                        : journeys[9].description}
+                        : landJourney.description}
                     </p>
                     <a
                       className="dsAction"
