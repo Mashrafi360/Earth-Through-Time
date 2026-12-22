@@ -5,6 +5,7 @@ import { profiles, span, type Summary } from '../library/records'
 import { ageOf } from '../time/ages'
 import { place, range, yearAt } from '../time/scale'
 import { all, type Moment } from '../world/annals'
+import { Crowd } from './Crowd'
 import { Sizes } from './Sizes'
 import { Foot } from '../app/Foot'
 import './loom.css'
@@ -278,6 +279,7 @@ export default function Loom() {
           </div>
         </div>
       </section>
+      <Crowd />
       <Sizes />
       <Foot />
     </main>
