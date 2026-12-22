@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { Planet } from '../planet/engine'
 import { Sheet, type Globe } from '../planet/flat'
 import { Overlay, empty } from '../planet/overlay'
+import { covers } from './covers'
 import type { Geometry, Place } from '../planet/geometry'
 import { geometry } from '../planet/geometry'
 import type { View } from '../planet/camera'
@@ -83,6 +84,7 @@ export function mount(
   globe.fade(shown)
   overlay = new Overlay(letters, globe as Planet)
   overlay.name = label
+  overlay.cover = covers
   dress(state.year)
   const watch = globe.on(() => {
     if (globe.ready && !state.ready) {

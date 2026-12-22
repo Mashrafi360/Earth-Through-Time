@@ -1204,13 +1204,22 @@ svg.icon {
     transform: translateY(100%);
   }
 }
-@media (max-width: 359px) {
+/* The survey stays on one line, on the paper and off the map. */
+@media (max-width: 401px) {
   .survey,
   .survey .text {
     font-size: 13px;
   }
   .survey {
     gap: 0 10px;
+  }
+}
+@media (max-width: 359px) {
+  .survey {
+    gap: 0 8px;
+  }
+  .survey .swatches {
+    display: none;
   }
 }
 /* The year grows with the window faster than the headlines above it. */

@@ -23,6 +23,8 @@ A pass over every page at nine window sizes, with lost connections, broken links
 - Back closes a picture. The name in the corner, Gallery and Ages start afresh. Forward leaves the opening.
 - Search reads names without accents, takes Enter at once and no longer matches catalogue numbers.
 - Maps, extents and pictures that are still loading are no longer described as missing.
+- Close in, every area that fills a fair part of the map keeps its name. The name moves to the land in sight, folds onto two or three lines when it has to, keeps out from under bars and buttons, and never stands on the land of another. In 66 sampled views the old lettering missed 63 of 138 such areas and the new one misses none.
+- Measures: the menu and the zoom buttons stay readable over a map that fills the page.
 
 **Kept as it was**
 

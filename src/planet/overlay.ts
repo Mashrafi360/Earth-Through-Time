@@ -1,8 +1,19 @@
 // Lettering, pins and routes, drawn on a flat canvas above the planet.
 import type { Frame, Planet } from './engine'
-import type { Place } from './geometry'
+import type { Geometry, Place } from './geometry'
 import { between, distance, wrap } from './camera'
 import { css, rgb, type RGB } from './color'
+import {
+  apart,
+  cuts,
+  parts,
+  way,
+  within,
+  type Part,
+  type Point,
+  type Room,
+  type Way,
+} from './spots'
 
 export type Pin = {
   id: string
@@ -28,6 +39,49 @@ export const empty: Layer = {
 const FACE = '"Commissioner Variable", system-ui, sans-serif'
 type Box = [number, number, number, number]
 type Letter = { c: string; x: number; y: number; r: number; half: number }
+// A place where a name fits. It can still slide along when a city needs the room.
+type Spot = {
+  id: string
+  // From 0 to 1, how well the name sits here.
+  ease: number
+  // The name may run past the edge of its own land.
+  outside?: boolean
+  // It has to stand right next to that land.
+  near?: boolean
+  set: (shift: number) => { size: number; lines: Letter[][] }
+}
+const RAD = Math.PI / 180,
+  SHIFTS = [0, 0.45, -0.45, 0.9, -0.9]
+// A piece of an area, with the part of it that is in sight.
+type Piece = { part: Part; lon: number; view: Room; whole: Point; size: number }
+type Strip = {
+  part: Part
+  lat: number
+  seg: [number, number]
+  road: Way
+  score: number
+}
+// A name on two or three lines of about the same length.
+const folded = new Map<string, string[] | undefined>()
+function fold(text: string, n: number): string[] | undefined {
+  const key = n + text
+  if (folded.has(key)) return folded.get(key)
+  const words = text.split(' '),
+    longest = (t: string[]) => Math.max(...t.map((l) => l.length))
+  let best: string[] | undefined = n === 1 ? [text] : undefined
+  for (let i = 1; n > 1 && i <= words.length - n + 1; i++) {
+    const rest = fold(words.slice(i).join(' '), n - 1)
+    if (!rest) continue
+    const t = [words.slice(0, i).join(' '), ...rest]
+    if (!best || longest(t) < longest(best)) best = t
+  }
+  folded.set(key, best)
+  return best
+}
+const folds = (text: string) =>
+  [text.length > 7 && fold(text, 2), text.length > 20 && fold(text, 3)].filter(
+    (t) => !!t,
+  ) as string[][]
 
 // Dark paint takes light lettering.
 const dark = (c?: RGB | null) =>
@@ -41,7 +95,20 @@ export class Overlay {
   private ratio = 1
   private widths = new Map<string, number[]>()
   private alpha = new Map<string, number>()
-  private seats = new Map<string, number>()
+  private seats = new Map<string, { id: string; shift: number }>()
+  private answers = new Map<string, { ok: boolean; until: number }>()
+  // What stands over the map: bars along its edges, and loose buttons.
+  cover: () => { room: Room; loose: Box[] } = () => ({
+    room: [0, 0, this.last!.stage.w, this.last!.stage.h],
+    loose: [],
+  })
+  private covers: { room: Room; loose: Box[] } = {
+    room: [0, 0, 0, 0],
+    loose: [],
+  }
+  private again = 0
+  private looked = -1e4
+  private wide = 0
   private stop: () => void
   private last?: Frame
   constructor(canvas: HTMLCanvasElement, planet: Planet) {
@@ -59,6 +126,7 @@ export class Overlay {
     this.planet.wake()
   }
   destroy() {
+    clearTimeout(this.again)
     this.stop()
   }
   redraw() {
@@ -111,109 +179,450 @@ export class Overlay {
         ctx.beginPath()
         ctx.rect(i ? f.split : 0, 0, i ? w - f.split : f.split, h)
         ctx.clip()
-        this.paint({ ...f, side })
+        this.paint({ ...f, side }, i ? [f.split + 4, w] : [0, f.split - 4])
         ctx.restore()
       })
-    } else this.paint(f)
+    } else this.paint(f, [0, w])
   }
-  private paint(f: Frame) {
+  private paint(f: Frame, side: [number, number]) {
     const boxes: Box[] = []
     this.lines(f)
     this.chain(f)
     this.pins(f, boxes)
-    if (this.layer.names) this.names(f, boxes)
+    if (this.layer.names) this.names(f, boxes, side)
   }
   private free(boxes: Box[], b: Box) {
     return boxes.every(
       (o) => b[0] > o[2] || b[2] < o[0] || b[1] > o[3] || b[3] < o[1],
     )
   }
-  private names(f: Frame, boxes: Box[]) {
+  // The page without the bars and panels that stand over it.
+  private room(f: Frame): Room {
+    const now = performance.now()
+    if (now - this.looked > 200 || this.wide !== f.stage.w) {
+      this.looked = now
+      this.wide = f.stage.w
+      this.covers = this.cover()
+    }
+    const [l, t, r, b] = this.covers.room
+    return [l + 6, t + 12, r - 6, b - 12]
+  }
+  // A line of lettering starts or ends where a button stands in the way.
+  private clear(room: Room, y: number): Room {
+    let [l, , r] = room
+    const middle = (l + r) / 2
+    for (const [x0, y0, x1, y1] of this.covers.loose) {
+      if (y < y0 - 10 || y > y1 + 10) continue
+      if (x0 > middle) r = Math.min(r, x0 - 4)
+      else if (x1 < middle) l = Math.max(l, x1 + 4)
+    }
+    return [l, room[1], r, room[3]]
+  }
+  private names(f: Frame, boxes: Box[], [from, to]: [number, number]) {
     const g = f.side.geometry
     if (!g) return
-    const age = f.side.age,
-      seen = new Set<string>()
-    for (const p of g.places.toSorted((a, b) => b.area - a.area)) {
+    const all = this.room(f),
+      room: Room = [
+        Math.max(all[0], from),
+        all[1],
+        Math.min(all[2], to),
+        all[3],
+      ],
+      { zoom } = f.view,
+      a = f.project(f.view.lon, f.view.lat - 0.25),
+      b = f.project(f.view.lon, f.view.lat + 0.25),
+      // Pixels to a degree, and lines of latitude about 36 pixels apart.
+      scale = apart(a, b) * 2,
+      step = 2 ** Math.round(Math.log2(36 / scale)),
+      far = Math.min(room[2] - room[0], room[3] - room[1]) * 0.45,
+      said = new Map<string, Point[]>(),
+      live = new Set<string>()
+    boxes.push(...this.covers.loose)
+    for (const p of g.places.toSorted((x, y) => y.area - x.area)) {
       const text = this.name(p, f.side.year),
-        key = f.side.year + '/' + p.gwcode,
-        way = this.way(f, p)
-      if (!way) {
-        this.alpha.delete(key)
-        continue
+        others = said.get(text) ?? [],
+        mine: Point[] = [],
+        key = f.side.year + '/' + p.gwcode
+      let list: Piece[] | undefined
+      const pieces = () => (list ??= this.sight(f, g, p, room, scale))
+      const put = (spots: Spot[]) => {
+        const k = key + '/' + mine.length,
+          seat = this.seats.get(k)
+        // The last seat first, so names hold still, unless another is far better.
+        if (seat) {
+          const i = spots.findIndex((s) => s.id === seat.id)
+          if (i > 0 && spots[i].ease > spots[0].ease - 0.35)
+            spots.unshift(...spots.splice(i, 1))
+        }
+        for (const s of spots)
+          for (const shift of s.outside
+            ? [0]
+            : seat?.id === s.id
+              ? [seat.shift, ...SHIFTS]
+              : SHIFTS) {
+            const { size, lines } = s.set(shift),
+              taken = lines.flatMap((l) => this.around(l, size))
+            if (!taken.every((o) => this.free(boxes, o))) continue
+            if (s.outside && !this.allowed(p, k + s.id, lines, taken, s.near))
+              continue
+            const mid = lines[0][lines[0].length >> 1]
+            if (others.some((o) => apart(o, mid) < 90)) return false
+            if (mine.some((o) => apart(o, mid) < far)) continue
+            boxes.push(...taken)
+            this.seats.set(k, { id: s.id, shift })
+            mine.push(mid)
+            live.add(k)
+            const old =
+                seat && seat.id !== s.id ? 0.2 : (this.alpha.get(k) ?? 0),
+              now = Math.min(1, old + 0.12)
+            this.alpha.set(k, now)
+            if (now < 1) this.planet.wake()
+            const ink = dark(f.ink?.get(p.gwcode))
+            this.letter(
+              lines.flat(),
+              size,
+              ink
+                ? [f.side.age.land, f.side.age.line]
+                : [f.side.age.line, f.side.age.land],
+              now,
+              s.outside,
+            )
+            return true
+          }
+        return false
       }
-      const span = way.long,
-        mid = way.at(span / 2)
-      if (
-        mid.x < -60 ||
-        mid.x > f.stage.w + 60 ||
-        mid.y < -20 ||
-        mid.y > f.stage.h + 20
-      )
-        continue
-      const letters = [...text],
-        widths = this.measure(text),
-        natural = widths.reduce((n, v) => n + v, 0),
-        size = Math.min(
-          21,
-          Math.max(10.5, (span * 0.8) / (natural + letters.length * 0.12)),
-        )
-      if (
-        size * natural > span * 1.02 ||
-        span < 26 ||
-        seen.has(text + Math.round(mid.x / 90))
-      ) {
-        this.alpha.delete(key)
-        continue
-      }
-      const track = Math.min(
-          size * 0.75,
-          Math.max(
-            0,
-            (span * 0.72 - size * natural) / Math.max(1, letters.length - 1),
-          ),
+      const main = way(
+          f,
+          p.run,
+          p.center[1],
+          this.clear(room, f.project(...p.center).y),
         ),
-        total = size * natural + track * (letters.length - 1)
-      // A name keeps its seat while it can, and slides along when a city needs
-      // the room.
-      const slack = Math.max(0, span - total) / 2,
-        seat = this.seats.get(key) ?? 0
-      let set: Letter[] | undefined
-      for (const shift of [seat, 0, 0.45, -0.45, 0.9, -0.9]) {
-        const row = this.row(
-            way,
-            letters,
-            widths,
-            size,
-            track,
-            slack * (1 + shift),
-          ),
-          taken = this.around(row, size)
-        if (!taken.every((b) => this.free(boxes, b))) continue
-        boxes.push(...taken)
-        this.seats.set(key, shift)
-        set = row
-        break
+        first = main && this.line(text, main, 'main')
+      if (zoom < 1.5) {
+        if (first) put([first])
+      } else if (!(first && first.ease >= 0.95 && put([first]))) {
+        // Closer in, the usual line can be out of sight or too short here.
+        for (const piece of pieces().slice(0, 2)) {
+          const strips = this.strips(f, g, piece, room, step),
+            rows = this.rows(strips, text)
+          if (first)
+            rows.splice(rows[0]?.ease > first.ease + 0.15 ? 1 : 0, 0, first)
+          if (
+            put(rows) ||
+            put(this.stack(f, g, strips, room, text)) ||
+            (zoom > 1.7 && put(this.beside(piece, strips, room, text)))
+          )
+            break
+        }
       }
-      if (!set) {
-        this.alpha.delete(key)
-        continue
+      // A second piece far from the first name gets the name again.
+      if (zoom >= 1.5 && mine.length)
+        for (const piece of pieces().slice(0, 4)) {
+          const [x0, y0, x1, y1] = piece.view
+          if (
+            x1 - x0 < 60 ||
+            mine.some(
+              (m) =>
+                within(piece.view, m) ||
+                apart(m, { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }) < far,
+            )
+          )
+            continue
+          put(
+            this.rows(this.strips(f, g, piece, room, step), text).filter(
+              (r) => r.ease > 0.5,
+            ),
+          )
+        }
+      if (mine.length) said.set(text, [...others, ...mine])
+    }
+    for (const k of this.alpha.keys())
+      if (k.startsWith(f.side.year + '/') && !live.has(k)) this.alpha.delete(k)
+    if (this.seats.size > 900) this.seats.clear()
+    if (this.answers.size > 900) this.answers.clear()
+  }
+  // The pieces of an area that are in sight, the largest first.
+  private sight(f: Frame, g: Geometry, p: Place, room: Room, scale: number) {
+    return parts(g, p)
+      .flatMap((part): Piece[] => {
+        const [w, s, e, n] = part.box
+        if ((e - w) * scale * Math.cos(((s + n) / 2) * RAD) < 8) return []
+        const m = (w + e) / 2,
+          lon = Math.min(e, Math.max(w, m + wrap(f.view.lon - m))),
+          lat = Math.min(n, Math.max(s, f.view.lat)),
+          view: Room = [Infinity, Infinity, -Infinity, -Infinity]
+        for (const x of [w, lon, e])
+          for (const y of [s, lat, n]) {
+            const q = f.project(x, y)
+            if (!q.front) {
+              // It runs on around the globe, so it reaches the edge of the page.
+              if (x < lon) view[0] = room[0]
+              if (x > lon) view[2] = room[2]
+              if (y < lat) view[3] = room[3]
+              if (y > lat) view[1] = room[1]
+              continue
+            }
+            view[0] = Math.min(view[0], q.x)
+            view[1] = Math.min(view[1], q.y)
+            view[2] = Math.max(view[2], q.x)
+            view[3] = Math.max(view[3], q.y)
+          }
+        const whole = { x: (view[0] + view[2]) / 2, y: (view[1] + view[3]) / 2 }
+        view[0] = Math.max(view[0], room[0])
+        view[1] = Math.max(view[1], room[1])
+        view[2] = Math.min(view[2], room[2])
+        view[3] = Math.min(view[3], room[3])
+        const size = (view[2] - view[0]) * (view[3] - view[1])
+        return view[2] - view[0] < 8 || view[3] - view[1] < 6
+          ? []
+          : [{ part, lon, view, whole, size }]
+      })
+      .sort((x, y) => y.size - x.size)
+  }
+  // Lines of latitude across a piece, the best ones first: long, and near the
+  // middle of the land in sight.
+  private strips(
+    f: Frame,
+    g: Geometry,
+    { part, lon, view }: Piece,
+    room: Room,
+    step: number,
+  ) {
+    if (view[3] - view[1] < 160) step /= 2
+    const [, s, , n] = part.box,
+      lats = [(s + n) / 2],
+      out: (Strip & { y: number })[] = []
+    for (let y = Math.ceil(s / step) * step; y < n; y += step) lats.push(y)
+    let sum = 0,
+      all = 0,
+      longest = 1
+    for (const lat of lats) {
+      const { y, front } = f.project(lon, lat)
+      if (!front || y < room[1] - 40 || y > room[3] + 40) continue
+      for (const seg of cuts(g, part, lat)) {
+        const road = way(f, seg, lat, this.clear(room, y))
+        if (!road || road.long < 20) continue
+        const at = road.at(road.long / 2).y
+        out.push({ part, lat, seg, road, y: at, score: 0 })
+        sum += at * road.long
+        all += road.long
+        longest = Math.max(longest, road.long)
       }
-      seen.add(text + Math.round(mid.x / 90))
-      const old = this.alpha.get(key) ?? 0,
-        now = Math.min(1, old + 0.12)
-      this.alpha.set(key, now)
-      if (now < 1) this.planet.wake()
-      this.letter(
-        set,
-        size,
-        dark(f.ink?.get(p.gwcode))
-          ? [age.land, age.line]
-          : [age.line, age.land],
-        now,
+    }
+    const middle = sum / all,
+      half = Math.max(30, ...out.map(({ y }) => Math.abs(y - middle)))
+    for (const o of out)
+      o.score = o.road.long / longest - (0.6 * Math.abs(o.y - middle)) / half
+    return out.sort((a, b) => b.score - a.score).slice(0, 8) as Strip[]
+  }
+  private rows(strips: Strip[], text: string) {
+    return strips
+      .flatMap(({ lat, seg, road, score }) => {
+        const spot = this.line(text, road, lat + '/' + seg[0])
+        return spot ? [{ ...spot, score: spot.ease + score }] : []
+      })
+      .sort((a, b) => b.score - a.score) as Spot[]
+  }
+  // A longer name on two lines, or three.
+  private stack(
+    f: Frame,
+    g: Geometry,
+    strips: Strip[],
+    room: Room,
+    text: string,
+  ): Spot[] {
+    return folds(text).flatMap((words) => {
+      const n = words.length,
+        widths = words.map((t) => this.measure(t)),
+        natural = widths.map((w) => w.reduce((n, v) => n + v, 0)),
+        broad = Math.max(...natural)
+      return strips.slice(0, 5).flatMap(({ part, lat, seg, road }): Spot[] => {
+        const open = this.clear(room, road.at(road.long / 2).y),
+          // The ground leans away near the edge of the globe.
+          m = Math.min(seg[1], Math.max(seg[0], f.view.lon)),
+          scale = apart(f.project(m, lat - 0.25), f.project(m, lat + 0.25)) * 2
+        for (const size of [16, 13, 10.5]) {
+          const roads = words.map((_, k) => {
+            const y = lat + (((n - 1) / 2 - k) * size * 1.16) / scale,
+              over = (c: [number, number]) =>
+                Math.min(c[1], seg[1]) - Math.max(c[0], seg[0]),
+              best = cuts(g, part, y, false).toSorted(
+                (a, b) => over(b) - over(a),
+              )[0]
+            return best && over(best) > 0 ? way(f, best, y, open) : undefined
+          })
+          if (!roads.every((r) => !!r)) continue
+          const ends = roads.map((r) => [r.at(0).x, r.at(r.long).x]),
+            left = Math.max(...ends.map((e) => e[0])),
+            right = Math.min(...ends.map((e) => e[1])),
+            slack = right - left - broad * size
+          if (slack < 0) continue
+          return [
+            {
+              id: n + '/' + lat + '/' + seg[0],
+              ease: 0.4,
+              set: (shift) => ({
+                size,
+                lines: roads.map((r, i) => {
+                  const x = (left + right) / 2 + (slack / 2) * shift,
+                    [a, b] = ends[i],
+                    along = ((x - a) / (b - a || 1)) * r.long
+                  return this.row(
+                    r,
+                    [...words[i]],
+                    widths[i],
+                    size,
+                    0,
+                    along - (natural[i] * size) / 2,
+                  )
+                }),
+              }),
+            },
+          ]
+        }
+        return []
+      })
+    })
+  }
+  // A small area cannot hold its name, so the name sits over it or next to it.
+  private beside(
+    { view, whole }: Piece,
+    strips: Strip[],
+    room: Room,
+    text: string,
+  ): Spot[] {
+    const lines = (text.length > 13 && folds(text).at(-1)) || [text],
+      size = 11,
+      high = size * 1.16,
+      tall = (lines.length * high) / 2,
+      widths = lines.map((t) => this.measure(t)),
+      wide = widths.map((w) => w.reduce((n, v) => n + v, 0) * size),
+      broad = Math.max(...wide) / 2,
+      [w, h] = [(view[2] - view[0]) / 2, (view[3] - view[1]) / 2],
+      seats: Point[] = strips.slice(0, 3).map(({ road }) => {
+        const m = road.at(road.long / 2)
+        // Pushed in from the edge of the page.
+        return {
+          x: Math.min(room[2] - broad, Math.max(room[0] + broad, m.x)),
+          y: Math.min(room[3] - tall, Math.max(room[1] + tall, m.y)),
+        }
+      })
+    if (w < broad * 0.3) return []
+    // Around a small piece that is in sight from end to end.
+    if (w < 60 && h < 40 && within(room, whole)) {
+      const { x, y } = whole
+      seats.push(
+        whole,
+        { x, y: y + h + tall },
+        { x, y: y - h - tall },
+        { x: x + w + broad + 4, y },
+        { x: x - w - broad - 4, y },
       )
     }
-    if (this.alpha.size > 900) this.alpha.clear()
-    if (this.seats.size > 900) this.seats.clear()
+    return seats
+      .filter(
+        ({ x, y }) =>
+          within(room, { x: x - broad, y }) &&
+          within(room, { x: x + broad, y }),
+      )
+      .map(({ x, y }, i) => ({
+        id: 'by/' + i,
+        ease: 0.3,
+        outside: true,
+        near: w > 14 || h > 14,
+        set: () => ({
+          size,
+          lines: lines.map((t, k) => {
+            let at = x - wide[k] / 2
+            return [...t].map((c, n) => {
+              const half = (widths[k][n] * size) / 2
+              at += half * 2
+              return {
+                c,
+                half,
+                x: at - half,
+                y: y + (k - (lines.length - 1) / 2) * high,
+                r: 0,
+              }
+            })
+          }),
+        }),
+      }))
+  }
+  // A name may stand over its own land or none, never over the land of another.
+  private allowed(
+    p: Place,
+    key: string,
+    lines: Letter[][],
+    taken: Box[],
+    near?: boolean,
+  ) {
+    // The last answer holds for a moment, so a moving map stays quick. One more
+    // look follows when it has come to rest.
+    const now = performance.now(),
+      last = this.answers.get(key)
+    if (last && last.until > now) {
+      this.again ||= window.setTimeout(() => {
+        this.again = 0
+        this.planet.wake()
+      }, 260)
+      return last.ok
+    }
+    const ok =
+      lines.flat().every(({ x, y }, i) => {
+        const under = i % 2 ? undefined : this.planet.pick(x, y)
+        return !under || under.gwcode === p.gwcode
+      }) &&
+      (!near || this.touches(p, taken))
+    this.answers.set(key, { ok, until: now + 120 + Math.random() * 120 })
+    return ok
+  }
+  // Whether a name stands right beside its own land, and not closer to another.
+  private touches(p: Place, boxes: Box[]) {
+    const x0 = Math.min(...boxes.map((b) => b[0])) - 6,
+      y0 = Math.min(...boxes.map((b) => b[1])) - 6,
+      x1 = Math.max(...boxes.map((b) => b[2])) + 6,
+      y1 = Math.max(...boxes.map((b) => b[3])) + 6
+    let own = 0,
+      other = 0
+    for (const x of [0, 0.25, 0.5, 0.75, 1])
+      for (const y of [0.5, 0, 1]) {
+        const q = this.planet.pick(x0 + (x1 - x0) * x, y0 + (y1 - y0) * y)
+        if (q?.gwcode === p.gwcode) own++
+        else if (q) other++
+      }
+    return own > 0 && own >= other
+  }
+  // One line of lettering, if the way is long enough for it.
+  private line(text: string, road: Way, id: string): Spot | undefined {
+    const letters = [...text],
+      widths = this.measure(text),
+      natural = widths.reduce((n, v) => n + v, 0),
+      span = road.long,
+      size = Math.min(
+        21,
+        Math.max(10.5, (span * 0.8) / (natural + letters.length * 0.12)),
+      )
+    if (size * natural > span * 1.02 || span < 26) return
+    const track = Math.min(
+        size * 0.75,
+        Math.max(
+          0,
+          (span * 0.72 - size * natural) / Math.max(1, letters.length - 1),
+        ),
+      ),
+      slack =
+        Math.max(0, span - size * natural - track * (letters.length - 1)) / 2
+    return {
+      id,
+      ease: Math.min(1, span / (natural * 19)),
+      set: (shift) => ({
+        size,
+        lines: [
+          this.row(road, letters, widths, size, track, slack * (1 + shift)),
+        ],
+      }),
+    }
   }
   // Each letter gets its own spot, so words follow the land.
   private row(
@@ -252,76 +661,12 @@ export class Overlay {
     }
     return boxes
   }
-  // The stretch of a place where its name can be read. It leaves out ground that
-  // turns away at the edge of the globe or runs too steeply near a pole.
-  private way(f: Frame, p: Place) {
-    const [w, e] = p.run,
-      lat = p.center[1],
-      n = Math.min(60, Math.max(4, Math.ceil((e - w) / 3))),
-      spots = Array.from({ length: n + 1 }, (_, i) =>
-        f.project(w + ((e - w) * i) / n, lat),
-      ),
-      gap = (i: number) =>
-        Math.hypot(spots[i + 1].x - spots[i].x, spots[i + 1].y - spots[i].y),
-      // Anything above 1 reads well.
-      clear = spots.map((s, i) => {
-        const a = Math.max(0, i - 1),
-          b = Math.min(n, i + 1)
-        if (!s.front) return 0
-        // The flat map is cut at its edges.
-        for (let k = a; k < b; k++) if (gap(k) > f.stage.w * 0.4) return 0
-        const x = spots[b].x - spots[a].x,
-          y = spots[b].y - spots[a].y
-        return Math.min(s.face / 0.34, x / (Math.hypot(x, y) || 1) / 0.3)
-      })
-    let best: [number, number] | undefined,
-      long = 0
-    for (let i = 0; i <= n; i++) {
-      if (clear[i] < 1) continue
-      const from = i
-      let sum = 0
-      while (i < n && clear[i + 1] >= 1) sum += gap(i++)
-      if (sum > long) {
-        long = sum
-        best = [from, i]
-      }
-    }
-    if (!best) return
-    const [from, to] = best,
-      line: { x: number; y: number }[] = spots.slice(from, to + 1),
-      // Reach part of the way to the next point, so names glide as it turns.
-      reach = (i: number, k: number) => {
-        const t = (clear[i] - 1) / (clear[i] - clear[k])
-        return {
-          x: spots[i].x + (spots[k].x - spots[i].x) * t,
-          y: spots[i].y + (spots[k].y - spots[i].y) * t,
-        }
-      }
-    if (from > 0 && spots[from - 1].front) line.unshift(reach(from, from - 1))
-    if (to < n && spots[to + 1].front) line.push(reach(to, to + 1))
-    const sums = [0]
-    for (let i = 1; i < line.length; i++)
-      sums.push(
-        sums[i - 1] +
-          Math.hypot(line[i].x - line[i - 1].x, line[i].y - line[i - 1].y),
-      )
-    return {
-      long: sums.at(-1)!,
-      at: (d: number) => {
-        let i = 1
-        while (i < line.length - 1 && sums[i] < d) i++
-        const a = line[i - 1],
-          b = line[i],
-          t = (d - sums[i - 1]) / (sums[i] - sums[i - 1] || 1)
-        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }
-      },
-    }
-  }
   private letter(
     set: Letter[],
     size: number,
     [ink, halo]: string[],
     alpha: number,
+    strong = false,
   ) {
     const { ctx } = this
     ctx.font = `640 ${size.toFixed(1)}px ${FACE}`
@@ -340,8 +685,8 @@ export class Overlay {
         )
         ctx.rotate(r)
         if (stroke) {
-          ctx.strokeStyle = css(rgb(halo), 0.5 * alpha)
-          ctx.lineWidth = 2.6
+          ctx.strokeStyle = css(rgb(halo), (strong ? 0.86 : 0.5) * alpha)
+          ctx.lineWidth = strong ? 3.4 : 2.6
           ctx.strokeText(c, 0, 0)
         } else {
           ctx.fillStyle = css(rgb(ink), 0.94 * alpha)

@@ -4,7 +4,7 @@
 
 vite v8.4.2 building client environment for production...
 transforming...
-✓ 110 modules transformed.
+✓ 116 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                                                     0.86 kB │ gzip:   0.49 kB
@@ -15,29 +15,31 @@ dist/assets/commissioner-latin-ext-full-normal-ChWFxV1n.woff2      76.02 kB
 dist/assets/commissioner-cyrillic-ext-full-normal-DznQwXcj.woff2   79.06 kB
 dist/assets/geometry.worker-GWuMwbt2.js                            91.60 kB
 dist/assets/commissioner-latin-full-normal-BTDCN_hK.woff2          95.14 kB
-dist/assets/Story-DU6G0BFl.css                                      3.96 kB │ gzip:   1.47 kB
+dist/assets/Story-B4jM9vWy.css                                      4.03 kB │ gzip:   1.49 kB
 dist/assets/gallery-C0w1Y7OX.css                                    4.49 kB │ gzip:   1.64 kB
 dist/assets/About-BWQeDlSl.css                                      5.66 kB │ gzip:   1.80 kB
-dist/assets/Measure-uaidfCIV.css                                    5.88 kB │ gzip:   1.86 kB
 dist/assets/Journeys-BczkIPHO.css                                   6.64 kB │ gzip:   2.20 kB
-dist/assets/Loom-CzdTx72m.css                                       7.94 kB │ gzip:   2.41 kB
-dist/assets/Compare-CeAwKccI.css                                   11.74 kB │ gzip:   3.45 kB
-dist/assets/index-Cd6kzA18.css                                     18.96 kB │ gzip:   5.32 kB
+dist/assets/Measure-DOJx6iB8.css                                    7.04 kB │ gzip:   2.13 kB
+dist/assets/Loom-BXfSw_Sv.css                                       9.69 kB │ gzip:   2.79 kB
+dist/assets/Compare-CSHSC1ly.css                                   11.91 kB │ gzip:   3.48 kB
+dist/assets/index-BsRHDCCQ.css                                     19.60 kB │ gzip:   5.41 kB
+dist/assets/norm-D9z2rEvb.js                                        0.11 kB │ gzip:   0.12 kB
 dist/assets/subjects-cXdZwPNl.js                                    0.28 kB │ gzip:   0.23 kB
-dist/assets/useSizes-BIBUn41S.js                                    0.32 kB │ gzip:   0.24 kB
-dist/assets/Foot-DcRSh4lX.js                                        0.52 kB │ gzip:   0.32 kB
-dist/assets/Wall-CRQB7lsz.js                                        0.70 kB │ gzip:   0.44 kB
-dist/assets/gallery-BUnXqblR.js                                     2.43 kB │ gzip:   1.03 kB
-dist/assets/About-CCUUDcJG.js                                       9.35 kB │ gzip:   4.03 kB
-dist/assets/Loom-B3BQOhaE.js                                       10.28 kB │ gzip:   4.38 kB
-dist/assets/Journeys-Cy0MUSe4.js                                   10.76 kB │ gzip:   4.16 kB
-dist/assets/Story-D0pktdvn.js                                      11.95 kB │ gzip:   4.69 kB
-dist/assets/Gallery-Cm4ryBMd.js                                    22.32 kB │ gzip:   8.62 kB
+dist/assets/size-DX8dISfC.js                                        0.40 kB │ gzip:   0.28 kB
+dist/assets/useSizes-CE6mCASm.js                                    0.41 kB │ gzip:   0.29 kB
+dist/assets/Foot-CZZZlrwo.js                                        0.52 kB │ gzip:   0.32 kB
+dist/assets/Wall-CjHTZ4xu.js                                        0.70 kB │ gzip:   0.44 kB
+dist/assets/gallery-C9cYPiS9.js                                     2.88 kB │ gzip:   1.20 kB
+dist/assets/About-zXz3bNcX.js                                       9.42 kB │ gzip:   4.06 kB
+dist/assets/Loom-CenI8u8-.js                                       10.83 kB │ gzip:   4.61 kB
+dist/assets/Journeys-rGVjWZt8.js                                   10.86 kB │ gzip:   4.21 kB
+dist/assets/Story-CxR9qz6m.js                                      12.24 kB │ gzip:   4.81 kB
+dist/assets/Gallery-CBosMWoA.js                                    22.43 kB │ gzip:   8.67 kB
 dist/assets/notes-CZIP3Tio.js                                      47.96 kB │ gzip:  13.88 kB
 dist/assets/routes-lI08DrMM.js                                     51.29 kB │ gzip:  16.94 kB
-dist/assets/Compare-D8PLFfqA.js                                    55.05 kB │ gzip:  16.59 kB
-dist/assets/Measure-CpZi1-DC.js                                   103.19 kB │ gzip:  15.30 kB
-dist/assets/Search-DcJMLGeC.js                                    108.78 kB │ gzip:  15.98 kB
-dist/assets/index-BkGkFeDt.js                                     406.74 kB │ gzip: 131.41 kB
+dist/assets/Compare-ByZG4lIF.js                                    55.86 kB │ gzip:  16.80 kB
+dist/assets/Measure-Bi97tccD.js                                   103.38 kB │ gzip:  15.42 kB
+dist/assets/Search-ByDtSylt.js                                    109.10 kB │ gzip:  16.18 kB
+dist/assets/index-aM-cUkOy.js                                     419.95 kB │ gzip: 136.54 kB
 
-✓ built in 436ms
+✓ built in 547ms

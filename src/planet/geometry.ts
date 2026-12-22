@@ -1,4 +1,5 @@
 import type { Geometry, Place } from './geometry.worker'
+import { parts } from './spots'
 export type { Geometry, Place }
 let worker: Worker | undefined,
   busy = false
@@ -75,7 +76,9 @@ export function inside(g: Geometry, p: Place, lon: number, lat: number) {
   const [w, s, e, n] = p.bounds
   if (lon < w || lon > e || lat < s || lat > n) return false
   const v = g.points
-  return p.rings.some((offsets) => {
+  return parts(g, p).some(({ rings: offsets, box }) => {
+    if (lon < box[0] || lon > box[2] || lat < box[1] || lat > box[3])
+      return false
     let odd = false
     for (let r = 0; r + 1 < offsets.length; r++)
       for (let i = offsets[r] + 1; i < offsets[r + 1]; i++) {
