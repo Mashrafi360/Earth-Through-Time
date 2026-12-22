@@ -16,6 +16,8 @@ export type Work = {
   source: string
   terms: string
   credit?: string
+  // Where the facts about the object were checked, if not in its own record.
+  facts?: [name: string, link: string]
   creator: string
   provider: string
   license: string

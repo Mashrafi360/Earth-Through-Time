@@ -19,7 +19,7 @@ Open the address Vite prints. For the finished build run `npm run build` and the
 
 | Place | Address | What it does |
 |---|---|---|
-| Map | `#/` | One globe and 48 dates, with real objects made around each date beside it. Choose a date, a country, an event or an object, take a guided tour, or unroll the globe into a flat map. |
+| Map | `#/` | One globe and 48 dates, with the famous and important objects of each time beside it. Choose a date, a country, an event or an object, take a guided tour, or unroll the globe into a flat map. |
 | Timeline | `#/ages` | 108 turning points and 74 civilizations in seven periods, then everyone alive as dots and every polity drawn at one scale. |
 | Stories | `#/discover` | 17 guided tours of the map and 13 picture journeys. |
 | Gallery | `#/archive` | Pictures arranged by time, place or colour. |

@@ -63,6 +63,8 @@ One family, Commissioner, with three axes: weight, flare and volume. Each age se
 
 The front page shows what the atlas holds instead of naming its sources. Up to five real objects made around the date stand along the edge of the globe (`src/world/Finds.tsx`).
 
+- They are the things people know a time by, or should: what it invented, wrote, built and believed. The best known comes first, because small windows show fewer. Fame alone is not enough. Each date mixes parts of the world where free pictures allow it.
+- A model or type that was made for years says so in its date (“2011 model”). A copy, a test unit or a later portrait says so in its text.
 - On a wide window they run down the right side, on a tall one over the top, and on a phone they are a small row. They leave when the map is close, flat or beside a panel, and the row stays.
 - Each has a plain short name and its own date. It never takes the date of the map.
 - Opening one turns the globe to the part of the world it comes from. Nothing is marked there, because the museums often name only a country.

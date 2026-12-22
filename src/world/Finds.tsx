@@ -7,7 +7,8 @@ import { src, srcset, useWorks } from './art'
 import data from './finds.json'
 import { Fact, Panel } from './Plate'
 
-// Real things people made around each date, cut out of their museum pictures.
+// The famous and important things people made around each date, cut out of their
+// pictures.
 // research/finds.txt says which stand where and scripts/finds.mjs checks it.
 export type Find = {
   id: string
@@ -146,7 +147,7 @@ export function Finds({
                     src={picture(f.id)}
                     alt=""
                     draggable={false}
-                    style={fit(f.ratio, spot?.box ?? 42)}
+                    style={fit(f.ratio, spot?.box ?? 40)}
                   />
                 </span>
                 <b>{f.name}</b> <small>{f.date}</small>
@@ -159,7 +160,7 @@ export function Finds({
   )
 }
 
-// One thing up close: the museum's own picture, what it is and whose it was.
+// One thing up close: the whole picture, what it is and whose it was.
 export function Thing({
   id,
   year,
@@ -223,7 +224,17 @@ export function Thing({
             )}
             <p className="credit">
               {w.title !== f.name && w.title + '. '}
-              {w.creator || 'Maker not recorded'}. {w.provider}, {w.license}.
+              {w.creator || 'Maker not recorded'}.{' '}
+              <a href={w.source}>{w.provider}</a>,{' '}
+              <a href={w.terms}>{w.license}</a>.
+              {w.license !== 'CC0' &&
+                ' The background was removed for the picture beside the globe.'}
+              {w.facts && (
+                <>
+                  {' '}
+                  Facts: <a href={w.facts[1]}>{w.facts[0]}</a>.
+                </>
+              )}
             </p>
           </>
         ) : failed ? (

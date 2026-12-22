@@ -7,14 +7,17 @@ Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) w
 **Done**
 
 - Source names, the link to GitHub, the paint names and their colour squares are off the front page. The credits stay on the Sources page, one click away.
-- 115 real objects take their place, up to five for each of the 48 dates: a bull of 3250 BCE, a llama from Peru, a radio of 1948, a twin of the Mars rovers. They change as history moves. Opening one turns the globe to where it comes from.
-- 23 new objects from the Smithsonian fill dates that had none, above all the last hundred years.
+- 166 real objects take their place, up to five for each of the 48 dates. They change as history moves. Opening one turns the globe to where it comes from.
+- They are the famous and important things of each time, the best known first: the Rosetta Stone, Nefertiti, the terracotta army, the Lewis chessmen, the Gutenberg Bible, Queen Idia, the first telephone, the Wright Flyer, Apollo 11, the first iPhone, and for our own time a laptop, a smartphone, robots, a car that drives itself and the kind of chip that set off today's AI.
+- 92 of them are new to the archive, each with its maker or photographer, its own date and the place its facts were checked.
 - Headlines keep clear of the year on low windows. Names on the map stay out from under an open panel.
 - Works dated to a century BCE sat among the works of the same century CE in the Gallery. They are in the right place now.
 
 **Open**
 
-- The objects of the last hundred years are mostly American, because the open collections used here are. Look for free pictures from other places.
+- The objects of the last hundred years are mostly American, because the open collections used here are. Look for free pictures from other places. South America, Oceania and South and Southeast Asia are still thin at every date.
+- The newest machines shown are from 2011 to 2014, because free pictures of later ones were not found. Replace them when better ones turn up.
+- Some of the most famous things are missing, because no picture was found that is free to change and could be reached from this workspace. The mask of Tutankhamun is one.
 
 ## Focus and finding your way · December 2026
 

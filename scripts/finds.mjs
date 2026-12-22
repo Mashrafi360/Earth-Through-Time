@@ -1,9 +1,10 @@
 // The objects beside the globe: which stand at which date, and their cut-outs.
 // The list is written by hand in research/finds.txt.
 // Usage: node scripts/finds.mjs [--check]
-//        node scripts/finds.mjs <folder of cut-outs named by archive id, .png>
+//        node scripts/finds.mjs <folder of new cut-outs named by archive id, .png>
 // The cut-outs were made from the archive's own pictures with the open
-// background remover rembg (model isnet-general-use) and looked at one by one.
+// background remover rembg (model isnet-general-use). Where it left something
+// out or in, the outline was corrected by hand. Each was compared with its picture.
 import {
   existsSync,
   mkdirSync,
@@ -23,23 +24,25 @@ const file = 'src/world/finds.json',
   from = process.argv.slice(2).find((a) => !a.startsWith('--')),
   // How far from a date an object may have been made and still stand there.
   reach = (y) =>
-    y < -1400
-      ? 500
-      : y < -900
-        ? 250
-        : y < 1000
-          ? 125
-          : y < 1700
-            ? 75
-            : y < 1900
-              ? 35
-              : 25,
+    y === 2026
+      ? 16
+      : y < -1400
+        ? 500
+        : y < -900
+          ? 250
+          : y < 1000
+            ? 125
+            : y < 1700
+              ? 75
+              : y < 1900
+                ? 35
+                : 25,
   // Which way the globe turns when an object is opened. It faces the country or
   // region the museum names. Nothing is marked there, so no spot is claimed.
   facing = `
 Mossuril 40 -15|Senegal -15 14|Rio de Janeiro -43 -23|Los Angeles -118 34
-California -118 34|New York -74 41|Washington -77 39|Menlo Park -74 41
-Pittsburgh -80 40|Indiana -86 40|United States -92 39|Haiti -72 19|Paris 2 48
+California -120 36|New York -74 41|Washington -77 39|Menlo Park -74 41
+Pittsburgh -80 40|Ohio -84 40|Michigan -84 42|Massachusetts -71 42|Indiana -86 40|United States -92 39|Haiti -72 19|Paris 2 48
 Berlin 13 52|France 2 47|Cologne 7 51|Austria 15 48|St. Petersburg 30 58
 Constantinople 29 40|Iznik 30 40|Aegean 25 37|Greece 23 38|Italy 12 42
 Syria 38 35|Egypt 31 27|Iraq 44 33|Parthian 50 34|Iran 52 33|Pakistan 67 30
@@ -47,7 +50,9 @@ South India 79 11|India 80 25|Cambodia 105 13|Borobudur 110 -7|Java 111 -7
 Korea 127 37|Japan 138 36|China 110 34|Chichén Itzá -89 20|Mesoamerica -90 20
 Campeche -90 19|Maya -90 18|Mexico -99 19|Peru -75 -13|Rapa Nui -109 -27
 New Zealand 174 -40|Austral -148 -24|Papua New Guinea 143 -5
-Congo 27 3|Nigeria 6 7|Ghana -1 7|Mali -7 13|West Africa 0 9`
+Tunisia 10 36|Yemen 44 15|Congo 27 3|Nigeria 6 7|Ghana -1 7|Mali -7 13|West Africa 0 9
+Germany 10 51|Netherlands 5 52|Hungary 19 47|Norway 10 60|Scotland -5 57
+England -1 52|Europe 10 50`
     .trim()
     .split(/[\n|]/)
     .map((l) => /^(.+?) (-?\d+) (-?\d+)$/.exec(l).slice(1)),
@@ -67,18 +72,22 @@ for (const l of lines) {
     const [id, name, to] = l.split('|').map((s) => s.trim()),
       w = works.get(id)
     if (!w) throw Error('Not in the archive: ' + id)
-    if (!/^(CC0|Public domain)/i.test(w.license))
+    // Never a licence that forbids changes or asks for the same licence on the result.
+    if (!/^(CC0|Public domain.*|CC BY [234]\.0)$/i.test(w.license))
       throw Error('May not be cut out: ' + id + ', ' + w.license)
     const a = when(w.date),
       b = to ? Number(to) : a
     if (a === undefined || !(b >= a)) throw Error('Check the years of ' + id)
     if (items.has(name)) throw Error('Two objects are called ' + name)
-    // Later additions to an object are told in the gallery.
+    // Later additions to an object, and the year of its photograph, are told in
+    // the gallery.
     const date = w.date
-        .split(';')[0]
+        .split(/;|, photographed /)[0]
         .replace('– ', '–')
         .replace(/^c\. /, 'about '),
-      face = facing.find(([name]) => w.location.includes(name))
+      // Where it was made or found, not where it is kept now.
+      place = w.location.split(/\. (?:Now|Shown|Photographed) /)[0],
+      face = facing.find(([name]) => place.includes(name))
     if (!face) throw Error('Where is ' + w.location + '?')
     items.set(name, {
       id,
@@ -114,6 +123,7 @@ if (from) {
   const keep = new Set(list.map((f) => f.id + '.webp'))
   for (const f of readdirSync(dir)) if (!keep.has(f)) rmSync(dir + f)
   for (const f of list) {
+    if (!existsSync(from + '/' + f.id + '.png')) continue
     // Faint leftovers of the background go, and the object fills its frame.
     const { data, info } = await sharp(from + '/' + f.id + '.png')
         .ensureAlpha()

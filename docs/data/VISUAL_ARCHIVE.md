@@ -2,7 +2,7 @@
 
 ## Since December 2026
 
-Counts below describe earlier editions. The archive now has 335 works: 200 from Cleveland, 83 from Wikimedia Commons and 52 from the Smithsonian. Smithsonian records are matched by the museum’s own title, date and place, and only items marked CC0 are used. The atlas was made smaller on purpose. See [FOCUS.md](FOCUS.md) for the rule, today's counts and the full list of cuts.
+Counts below describe earlier editions. The archive now has 427 works: 200 from Cleveland, 83 from Wikimedia Commons, 66 from the Smithsonian, 43 from the Metropolitan Museum of Art and 35 photographs from Flickr found through Open Images. A record with a `facts` link says where the facts about its object were checked. Smithsonian records are matched by the museum’s own title, date and place, and only items marked CC0 are used. The atlas was made smaller on purpose. See [FOCUS.md](FOCUS.md) for the rule, today's counts and the full list of cuts.
 
 ### Objects beside the globe
 

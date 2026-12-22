@@ -13,7 +13,7 @@ const stats = {
   bySize: [],
   profiles: {},
   events: [],
-  sourcesVerified: '2026-12-12 – 2026-12-13',
+  sourcesVerified: '2026-12-12 – 2026-12-22',
 }
 const keys = ['kind', 'region', 'era', 'category', 'provider', 'license']
 for (const k of keys) stats[k] = {}
@@ -39,7 +39,7 @@ for (const k of ['id', 'source', 'hash'])
 for (const [i, { variants, width, height, ...a }] of list.entries()) {
   assert.deepEqual(a, pinned[i])
   assert.match(a.hash, /^[a-f0-9]{64}$/)
-  assert.match(a.id, /^((wm|si)-[a-f0-9]+|cma-\d+)$/)
+  assert.match(a.id, /^((wm|si|oi)-[a-f0-9]+|(cma|met)-\d+)$/)
   for (const k of [
     'title',
     'caption',
@@ -58,9 +58,22 @@ for (const [i, { variants, width, height, ...a }] of list.entries()) {
     assert.ok(a[k]?.trim() && a[k] !== '[]', a.id + ' ' + k)
   for (const k of ['source', 'terms', 'download'])
     assert.equal(new URL(a[k]).protocol, 'https:')
-  if (['Cleveland Museum of Art', 'Smithsonian'].includes(a.provider))
+  if (
+    [
+      'Cleveland Museum of Art',
+      'Smithsonian',
+      'Metropolitan Museum of Art',
+    ].includes(a.provider)
+  )
     assert.equal(a.license, 'CC0')
-  else {
+  else if (a.provider === 'Flickr') {
+    // The record says who took the photograph and where its facts were checked.
+    assert.ok(a.original)
+    assert.equal(a.license, 'CC BY 2.0')
+    assert.match(a.creator, / by /)
+    assert.ok(a.facts[0].trim())
+    assert.equal(new URL(a.facts[1]).protocol, 'https:')
+  } else {
     assert.equal(a.provider, 'Wikimedia Commons')
     assert.ok(a.original)
     assert.match(a.license, /^(Public domain|CC0|CC BY(-SA)? [234]\.0)$/)

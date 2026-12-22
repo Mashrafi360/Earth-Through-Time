@@ -55,6 +55,27 @@ test('a thing opens with its own date, turns to the next and closes', async ({
     /BCE$/,
   )
 })
+test('our own time shows its machines, and names who photographed them', async ({
+  page,
+}) => {
+  await open(page, '#/at/today')
+  await mapped(page)
+  const names = page.locator('.relics button')
+  await expect(names.filter({ hasText: 'AI graphics card' })).toBeVisible()
+  await names.filter({ hasText: 'Laptop' }).click()
+  const credit = page.locator('.panel .credit')
+  await expect(credit).toContainText('Photograph by Jason Flores')
+  await expect(credit.getByRole('link', { name: 'CC BY 2.0' })).toHaveAttribute(
+    'href',
+    'https://creativecommons.org/licenses/by/2.0/',
+  )
+  await expect(credit.getByRole('link', { name: 'Flickr' })).toHaveAttribute(
+    'href',
+    /^https:\/\/www\.flickr\.com\/photos\//,
+  )
+  await expect(credit).toContainText('The background was removed')
+  await expect(credit.getByRole('link', { name: 'Apple' })).toBeVisible()
+})
 test('a picture that fails still leaves the name and the date', async ({
   page,
 }) => {
@@ -63,8 +84,8 @@ test('a picture that fails still leaves the name and the date', async ({
   await mapped(page)
   await page.locator('.relics button').first().click()
   const panel = page.locator('.panel')
-  await expect(panel.locator('h2')).toHaveText('Table radio')
-  await expect(panel.locator('.happened')).toHaveText('1948')
+  await expect(panel.locator('h2')).toHaveText('Enigma machine')
+  await expect(panel.locator('.happened')).toHaveText('1930s–1945')
   await expect(panel.getByRole('alert')).toContainText('did not load')
 })
 for (const [width, height] of [
@@ -82,7 +103,7 @@ for (const [width, height] of [
   }) => {
     await page.setViewportSize({ width, height })
     // The opening, and the dates with the longest names.
-    for (const hash of ['', '#/at/-500', '#/at/1500', '#/at/1600']) {
+    for (const hash of ['', '#/at/650', '#/at/1550', '#/at/1600']) {
       await open(page, hash)
       await mapped(page)
       const hits = await page.evaluate(() => {

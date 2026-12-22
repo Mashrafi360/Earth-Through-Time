@@ -1,169 +1,221 @@
 # Objects that stand beside the globe on the front page. scripts/finds.mjs checks and packs them.
+# They are the famous and important things of each time, from every part of the world that has a free picture.
 #
 # archive id | short name | last year it may have been made, if later than the first
 # The first year is read from the date in the archive.
-cma-150515 | Stone bull
-cma-151962 | Striding goat | -3000
+met-329081 | Early writing | -2900
 cma-150548 | Cup with bulls | -2900
+met-254587 | Harp player | -2700
+met-323735 | Temple worshipper | -2600
 cma-161747 | Jar with ibex | -2500
-cma-145396 | Bull calf
-cma-138765 | Gudea of Lagash | -2124
-cma-154651 | Bronze lioness
-cma-94551 | Silver necklace
-cma-151352 | Bronze mirror | -1296
-cma-156830 | Gazelle ring | -1353
-cma-94136 | Paint box | -1401
+met-543882 | King Sahure | -2446
+met-324062 | Unicorn seal | -1900
+met-329072 | Gudea of Lagash
+oi-a2e34048ebfb8377 | Nefertiti
+wm-9b7b1f8dee28 | Laws of Hammurabi | -1701
+met-544442 | Hatshepsut’s sphinx | -1458
+met-544227 | Blue hippo | -1878
 cma-130493 | Jade bird | -1100
-cma-94032 | Statue of Osiris | -1069
-cma-155596 | Olmec bowl | -900
-cma-144842 | Hand drummer | -700
+oi-5fd4bffa1a87dcb2 | Olmec head | -600
+met-322608 | Assyrian winged bull | -859
+met-548344 | Book of the Dead
+met-76974 | Bronze altar set | -1000
+met-310279 | Olmec jade face | -400
+met-322585 | Lion of Babylon | -562
+met-247020 | Etruscan chariot | -550
 si-a3af9a805f16 | Bronze for offerings | -701
 cma-102378 | Jackal jar lid | -525
-si-561438ee4966 | Bronze bird | -401
-cma-137336 | Lion’s head | -500
-cma-136657 | Bronze ibex | -450
-si-6b565741b021 | Jade cup | -221
+oi-82e5466c8d3dcf4c | Parthenon sculpture | -438
+met-248902 | Prize jar
 si-545da89c6a97 | Bronze bell | -221
-cma-98355 | Silver coin | -374
+cma-137336 | Lion’s head | -500
+oi-e89ec5ad8bdf2421 | Alexander the Great | -1
 si-059b50d03f4b | Dragon belt hook | -301
-si-a69a698dd4ee | Crouching figure | -201
+cma-98355 | Silver coin | -374
 cma-149103 | Carved ringstone | -200
-cma-161980 | Bronze cup | -185
+oi-2d0e2d7d0d993306 | Terracotta warrior | -208
+oi-5ba49d50ee05a85c | Winged Victory
+oi-efba6d8f0e0e7662 | Rosetta Stone
+oi-ab25400f22132992 | Venus de Milo | -110
 si-6bf6a93b1f25 | Bronze jar | -206
 si-31e4ae33cf31 | Shell turtle | 220
-si-ca917b0e09fc | Tiger pitcher | 220
-si-f934d357f003 | Clay horse | 230
-cma-152257 | Roman girl | 30
-cma-141164 | Glass mask | 199
-cma-111432 | Clay mask | 100
 cma-113899 | Parthian jar | 200
-cma-156290 | Hunt vase | 160
+oi-f8d03dba00206630 | Emperor Augustus | 14
+oi-4f4f743e9a5868ff | Portland Vase | 25
+cma-111432 | Clay mask | 100
+si-ca917b0e09fc | Tiger pitcher | 220
+met-547951 | Portrait of Eutyches | 150
+si-f934d357f003 | Clay horse | 230
 cma-155511 | Bowl from Teotihuacán | 550
-cma-157184 | Jade from a crown | 900
+cma-156290 | Hunt vase | 160
+met-252884 | Emperor Constantine | 370
+met-310647 | Teotihuacan mask | 600
+met-325717 | Persian king | 400
 cma-100122 | Nasca vase | 500
-cma-112277 | Glass bracelet | 500
-cma-149134 | Gold coins
-cma-147481 | Seated Buddha | 430
-cma-123945 | Persian jar | 650
-cma-127718 | Silver chalice | 700
-cma-131719 | Gold necklace | 599
+cma-157184 | Jade from a crown | 900
+met-38198 | Gupta Buddha | 500
+met-468346 | Antioch chalice | 550
+met-464377 | David and Goliath plate | 630
 cma-111799 | Tang jar | 660
-cma-124124 | Jade head | 900
+oi-534692a1c2219db8 | Lindisfarne Gospels | 720
 cma-170115 | Maya lord | 800
+cma-123945 | Persian jar | 650
 si-ac0002fd3506 | Buddha of Borobudur | 800
+oi-c68b4c77032b08c9 | Viking ship
+met-454662 | Blue Qur’an | 950
 cma-155446 | Carved Maya bowl | 1000
-cma-143463 | Carved lintel | 925
-cma-126726 | Alms bowl | 999
-cma-124985 | Enamel pendant | 1100
+cma-124124 | Jade head | 900
 cma-111811 | Dancing Shiva | 1099
+cma-124985 | Enamel pendant | 1100
 cma-95120 | Lustre bowl | 1099
-cma-136608 | Song jade cup | 1279
+cma-126726 | Alms bowl | 999
+oi-d772adb7f35fcb34 | Lewis chessman | 1200
 cma-154790 | Khmer vase | 1199
-cma-679641 | Conch shell stand | 1299
-cma-152011 | Khmer earrings | 1299
+met-452204 | Early chess set | 1200
+cma-136608 | Song jade cup | 1279
+oi-26114700c478694c | Moai
+met-314362 | Seated figure | 1300
 cma-125997 | Plum blossom cup | 1399
+met-39624 | Mongol pass | 1300
+cma-152011 | Khmer earrings | 1299
+met-444408 | Astrolabe
+met-22506 | Samurai armour | 1350
+met-447000 | Mosque lamp | 1290
+met-449537 | Prayer niche | 1355
 cma-125990 | Dragon jar | 1368
-cma-151386 | Wine flask
-cma-142279 | The fasting Buddha | 1330
-cma-136395 | Stone feline | 1519
-cma-126803 | Goddess in jade | 1519
-cma-135580 | Stone monkey | 1519
-cma-126143 | Head in a snake’s mouth | 1519
-cma-149924 | Piggy bank | 1499
 cma-149330 | Terracotta woman | 1478
-cma-126795 | Inca hat | 1532
+met-39666 | Ming dragon jar | 1435
+cma-119617 | Inca khipu | 1532
+cma-149924 | Piggy bank | 1499
+cma-126803 | Goddess in jade | 1519
+oi-86d94119892b6350 | Gutenberg Bible
+met-467642 | Unicorn tapestry | 1505
+cma-126143 | Head in a snake’s mouth | 1519
+met-318622 | Queen Idia | 1600
+met-23936 | Henry VIII’s armour
+met-449533 | Süleyman’s signature | 1560
+met-356497 | Dürer’s rhinoceros
 cma-128191 | Llama with packs | 1532
-cma-97532 | Ming jar | 1566
-cma-163512 | Iznik tile | 1575
+oi-966354ea93339431 | Shakespeare’s First Folio
+met-193606 | Clockwork globe
 cma-117905 | Head from Benin | 1630
-cma-95039 | Persian bowl | 1630
-cma-155499 | Memorial head | 1730
+cma-163512 | Iznik tile | 1575
+cma-97532 | Ming jar | 1566
+met-437881 | Vermeer’s painting
 cma-148158 | Akan head | 1700
+cma-95039 | Persian bowl | 1630
 cma-130076 | Court necklace | 1799
-cma-144926 | A poet in amber | 1799
+met-503045 | Stradivari violin
+met-501788 | Oldest piano
 cma-151444 | Round white jar | 1799
 si-992fbedd1cf8 | Shackles for captives | 1850
+cma-144926 | A poet in amber | 1799
+met-208578 | Benjamin Franklin
+si-57bf382f7969 | Olaudah Equiano
 si-221bf1205688 | Haitian flag | 1830
 cma-95619 | Silk robe | 1830
-cma-99311 | Blue and white jar | 1860
+oi-5d2877fbd6840887 | Stephenson’s Rocket
+met-45434 | The Great Wave | 1832
 cma-123778 | Gold disc | 1871
+si-82363c213b11 | Douglass’s life story
 cma-136918 | Fish gold weight | 1899
-cma-136929 | Rei miro | 1899
-cma-131369 | Hei-tiki | 1899
-cma-118876 | Carved paddle | 1899
-cma-98647 | Tanbur | 1899
+si-66148efefe9c | Bell’s telephone
+si-541102795517 | Edison’s phonograph
 si-44bbfdb1fcb1 | Edison lamp
-cma-142725 | Fabergé crown | 1890
-cma-680793 | Glass vase | 1903
-cma-151885 | Vienna armchair
+met-436535 | Van Gogh’s wheat field
+cma-98647 | Tanbur | 1899
+si-524a14695bce | Wright Flyer
+si-484eb21ef18b | Harriet Tubman’s shawl
 cma-138379 | Antelope headdress | 1930
-cma-142772 | Pink stone clock | 1915
-cma-160750 | Yam mask | 1999
-cma-98657 | Mangbetu harp | 1999
-cma-159011 | Beaded crown | 1999
+cma-142725 | Fabergé crown | 1890
+oi-ad5a08863ace44fe | War tank
+si-affa4ebaf8eb | Ford Model T
 si-c5807d478100 | Soldier’s helmet
+si-8b484dc3363c | Spirit of St. Louis
+si-311a834c5424 | Goddard’s rocket
 si-aab4f5ab265e | Folding camera
+cma-98657 | Mangbetu harp | 1999
+oi-cd65eb0e8f372c8e | Enigma machine | 1945
+oi-01f9d5f71c35c05d | Spitfire | 1948
 si-627c7547a5a8 | Typewriter
-si-307efe3497e8 | Armstrong’s trumpet
+cma-160750 | Yam mask | 1999
+si-6b744ea3df1b | Bell X-1
 si-ec97a0b41415 | Table radio
+si-307efe3497e8 | Armstrong’s trumpet
+si-0d60b17c5459 | Apollo 11 capsule
 si-bafcb54eb59a | Polio vaccine
+si-a88096f16e11 | Chuck Berry’s guitar
 si-e1a3f98ce057 | March pennant
+cma-159011 | Beaded crown | 1999
+oi-814d5dce6d2ebe9a | Apple II computer
+oi-a8805a358f9b6949 | Rubik’s Cube
+si-3f12e80dba9e | Moon rover | 1972
 si-5b7fc860cf8f | Ali’s gloves | 1979
+oi-2fcaa8339158eb3e | Macintosh | 1990
+oi-6e99df18006a75f7 | Game Boy
 si-24dc316b3cf7 | Berlin Wall piece
 si-665d91835ec3 | Boombox
-si-5c876fbf162c | Fire engine door
-si-afc535a8d350 | Synthesizer | 2005
+oi-8f6c6e51b3e33eb8 | ASIMO robot | 2006
+oi-788fd140144ccae8 | Euro coin | 2002
 si-f2152c03e91b | Mars rover twin | 2003
-si-6fab0b01752f | Rice basket
-si-4b87bac64354 | Cowrie basket
-si-b73398d4bfa6 | Olympic swim cap
+si-5c876fbf162c | Fire engine door
+oi-51ee300dd4810f51 | First iPhone
+oi-68aa771e468e165e | Laptop
+oi-96f41478c50bee38 | iPod
+oi-aaf080da78e7c7f2 | Self-driving car | 2010
+oi-92b3856b2111e3de | AI graphics card
+oi-be5beee146b4d2e4 | Smartphone
+si-54b3e9ddf5de | Face mask of 2020
+oi-722d9e65d8546fb8 | Electric car | 2013
+oi-399ddc9f30fa58be | Drone | 2014
+oi-39493b701ad9fbfc | Humanoid robot
 
-# date on the timeline: up to five objects made around it, the best ones first
--3000: Cup with bulls, Stone bull, Striding goat, Jar with ibex
--2500: Jar with ibex, Bull calf, Gudea of Lagash, Bronze lioness
--1500: Silver necklace, Gazelle ring, Jade bird, Bronze mirror, Paint box
--1000: Olmec bowl, Statue of Osiris, Jade bird, Hand drummer, Bronze for offerings
--660: Bronze for offerings, Jackal jar lid, Hand drummer, Bronze bird, Lion’s head
--500: Bronze bird, Lion’s head, Bronze ibex, Bronze bell, Jackal jar lid
--323: Silver coin, Jade cup, Dragon belt hook, Carved ringstone, Bronze bell
--250: Carved ringstone, Crouching figure, Bronze cup, Jade cup, Dragon belt hook
--210: Bronze jar, Crouching figure, Bronze cup, Shell turtle, Carved ringstone
--100: Shell turtle, Parthian jar, Tiger pitcher, Bronze cup
-1: Roman girl, Shell turtle, Clay mask, Tiger pitcher, Parthian jar
-117: Clay horse, Hunt vase, Bowl from Teotihuacán, Glass mask, Parthian jar
-300: Nasca vase, Persian jar, Jade from a crown, Glass bracelet, Bowl from Teotihuacán
-450: Seated Buddha, Glass bracelet, Nasca vase, Gold coins, Jade from a crown
-650: Tang jar, Silver chalice, Maya lord, Persian jar, Gold necklace
-720: Buddha of Borobudur, Maya lord, Tang jar, Jade head, Silver chalice
-800: Jade head, Buddha of Borobudur, Carved Maya bowl, Carved lintel, Alms bowl
-1000: Dancing Shiva, Lustre bowl, Enamel pendant, Alms bowl, Carved Maya bowl
-1100: Khmer vase, Dancing Shiva, Enamel pendant, Lustre bowl, Song jade cup
-1200: Plum blossom cup, Conch shell stand, Stone feline, Khmer vase, Song jade cup
-1227: Khmer earrings, Song jade cup, Stone feline, Plum blossom cup, Conch shell stand
-1280: Dragon jar, Goddess in jade, Wine flask, Khmer earrings, Plum blossom cup
-1350: The fasting Buddha, Dragon jar, Terracotta woman, Stone monkey, Wine flask
-1400: Piggy bank, Inca hat, Stone monkey, Terracotta woman, Goddess in jade
-1450: Inca hat, Head in a snake’s mouth, Piggy bank, Terracotta woman, Stone monkey
-1500: Ming jar, Llama with packs, Head in a snake’s mouth, Inca hat, Head from Benin
-1550: Head from Benin, Ming jar, Llama with packs, Iznik tile
-1600: Iznik tile, Head from Benin, Persian bowl, Ming jar
-1650: Persian bowl, Akan head, Court necklace, Memorial head
-1700: Court necklace, Memorial head, Round white jar, Akan head, A poet in amber
-1750: Round white jar, Shackles for captives, A poet in amber, Court necklace, Memorial head
-1783: Silk robe, Shackles for captives, Round white jar, A poet in amber, Haitian flag
-1812: Haitian flag, Silk robe, Gold disc, Rei miro, Shackles for captives
-1830: Hei-tiki, Haitian flag, Blue and white jar, Fish gold weight, Carved paddle
-1860: Blue and white jar, Gold disc, Tanbur, Hei-tiki, Edison lamp
-1886: Fabergé crown, Edison lamp, Tanbur, Fish gold weight, Rei miro
-1900: Glass vase, Antelope headdress, Vienna armchair, Fabergé crown, Tanbur
-1914: Soldier’s helmet, Pink stone clock, Antelope headdress, Vienna armchair, Yam mask
-1925: Folding camera, Antelope headdress, Mangbetu harp, Soldier’s helmet, Yam mask
-1939: Typewriter, Yam mask, Armstrong’s trumpet, Mangbetu harp, Folding camera
-1945: Table radio, Armstrong’s trumpet, Beaded crown, Typewriter, Yam mask
-1960: Polio vaccine, March pennant, Beaded crown, Table radio, Armstrong’s trumpet
-1975: Ali’s gloves, Yam mask, March pennant, Beaded crown, Boombox
-1990: Boombox, Berlin Wall piece, Mangbetu harp, Ali’s gloves
-2000: Mars rover twin, Fire engine door, Synthesizer, Berlin Wall piece
-2010: Rice basket, Synthesizer, Cowrie basket, Mars rover twin, Olympic swim cap
-2019: Olympic swim cap, Cowrie basket, Rice basket, Synthesizer
-Today: Cowrie basket, Olympic swim cap, Rice basket, Synthesizer
+# date on the timeline: up to five objects made around it, the most famous first
+-3000: Early writing, Cup with bulls, Harp player, Temple worshipper, Jar with ibex
+-2500: King Sahure, Unicorn seal, Harp player, Temple worshipper, Gudea of Lagash
+-1500: Nefertiti, Laws of Hammurabi, Hatshepsut’s sphinx, Blue hippo, Jade bird
+-1000: Olmec head, Assyrian winged bull, Book of the Dead, Bronze altar set, Olmec jade face
+-660: Lion of Babylon, Olmec head, Etruscan chariot, Bronze for offerings, Jackal jar lid
+-500: Parthenon sculpture, Lion of Babylon, Prize jar, Bronze bell, Lion’s head
+-323: Alexander the Great, Parthenon sculpture, Dragon belt hook, Silver coin, Carved ringstone
+-250: Terracotta warrior, Winged Victory, Rosetta Stone, Alexander the Great, Carved ringstone
+-210: Terracotta warrior, Rosetta Stone, Winged Victory, Venus de Milo, Bronze jar
+-100: Venus de Milo, Rosetta Stone, Shell turtle, Winged Victory, Parthian jar
+1: Emperor Augustus, Portland Vase, Shell turtle, Clay mask, Tiger pitcher
+117: Portrait of Eutyches, Clay horse, Portland Vase, Bowl from Teotihuacán, Hunt vase
+300: Emperor Constantine, Teotihuacan mask, Persian king, Nasca vase, Jade from a crown
+450: Gupta Buddha, Teotihuacan mask, Antioch chalice, Jade from a crown, Nasca vase
+650: David and Goliath plate, Tang jar, Lindisfarne Gospels, Maya lord, Persian jar
+720: Lindisfarne Gospels, Buddha of Borobudur, Maya lord, Tang jar, David and Goliath plate
+800: Viking ship, Blue Qur’an, Buddha of Borobudur, Carved Maya bowl, Jade head
+1000: Dancing Shiva, Blue Qur’an, Enamel pendant, Lustre bowl, Alms bowl
+1100: Lewis chessman, Dancing Shiva, Khmer vase, Early chess set, Song jade cup
+1200: Moai, Lewis chessman, Seated figure, Early chess set, Plum blossom cup
+1227: Mongol pass, Moai, Seated figure, Lewis chessman, Khmer earrings
+1280: Mongol pass, Astrolabe, Samurai armour, Mosque lamp, Seated figure
+1350: Samurai armour, Prayer niche, Dragon jar, Mosque lamp, Terracotta woman
+1400: Ming dragon jar, Inca khipu, Prayer niche, Piggy bank, Goddess in jade
+1450: Gutenberg Bible, Ming dragon jar, Inca khipu, Unicorn tapestry, Head in a snake’s mouth
+1500: Unicorn tapestry, Queen Idia, Gutenberg Bible, Inca khipu, Head in a snake’s mouth
+1550: Queen Idia, Henry VIII’s armour, Süleyman’s signature, Dürer’s rhinoceros, Llama with packs
+1600: Shakespeare’s First Folio, Clockwork globe, Head from Benin, Iznik tile, Ming jar
+1650: Vermeer’s painting, Shakespeare’s First Folio, Akan head, Persian bowl, Court necklace
+1700: Stradivari violin, Oldest piano, Akan head, Court necklace, Round white jar
+1750: Oldest piano, Shackles for captives, Round white jar, Court necklace, A poet in amber
+1783: Benjamin Franklin, Olaudah Equiano, Haitian flag, Shackles for captives, Silk robe
+1812: Stephenson’s Rocket, Haitian flag, Olaudah Equiano, The Great Wave, Gold disc
+1830: The Great Wave, Stephenson’s Rocket, Douglass’s life story, Haitian flag, Fish gold weight
+1860: Bell’s telephone, Douglass’s life story, The Great Wave, Edison’s phonograph, Gold disc
+1886: Edison lamp, Bell’s telephone, Van Gogh’s wheat field, Edison’s phonograph, Tanbur
+1900: Wright Flyer, Van Gogh’s wheat field, Harriet Tubman’s shawl, Antelope headdress, Fabergé crown
+1914: Wright Flyer, War tank, Ford Model T, Soldier’s helmet, Antelope headdress
+1925: Ford Model T, Spirit of St. Louis, Goddard’s rocket, Folding camera, Mangbetu harp
+1939: Enigma machine, Spitfire, Spirit of St. Louis, Typewriter, Yam mask
+1945: Enigma machine, Spitfire, Bell X-1, Table radio, Armstrong’s trumpet
+1960: Apollo 11 capsule, Polio vaccine, Chuck Berry’s guitar, March pennant, Beaded crown
+1975: Apollo 11 capsule, Apple II computer, Rubik’s Cube, Moon rover, Ali’s gloves
+1990: Macintosh, Game Boy, Berlin Wall piece, Rubik’s Cube, Boombox
+2000: ASIMO robot, Euro coin, Mars rover twin, Game Boy, Fire engine door
+2010: First iPhone, Laptop, iPod, Self-driving car, ASIMO robot
+2019: AI graphics card, Smartphone, Face mask of 2020, Electric car, Drone
+Today: AI graphics card, Laptop, Smartphone, Humanoid robot, Self-driving car

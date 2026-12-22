@@ -133,8 +133,14 @@ const sources: [string, Source[]][] = [
       [
         'The Metropolitan Museum of Art',
         'https://www.metmuseum.org/about-the-met/policies-and-documents/open-access',
-        'Five objects in the stories.',
+        'Famous works of every age, beside the globe, in the gallery and in the stories.',
         'CC0',
+      ],
+      [
+        'Photographers on Flickr',
+        'https://storage.googleapis.com/openimages/web/index.html',
+        'Famous objects in other museums and the machines of our own time, found through Open Images. Each picture names its photographer.',
+        'CC BY 2.0',
       ],
       [
         'NASA Earth Observatory',

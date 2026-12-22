@@ -117,6 +117,14 @@ export function Lightbox({
               <a href={w.source}>{w.provider}</a>
               {w.credit ? '. ' + w.credit : ''}
             </dd>
+            {w.facts && (
+              <>
+                <dt>Facts</dt>
+                <dd>
+                  <a href={w.facts[1]}>{w.facts[0]}</a>
+                </dd>
+              </>
+            )}
           </dl>
           <p className="fine">{w.note}</p>
           {p && (
