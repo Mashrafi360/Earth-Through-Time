@@ -1,0 +1,381 @@
+import { useEffect } from 'react'
+import { clear, dress, go, pose, wear } from '../app/director'
+import { Foot } from '../app/Foot'
+import { at } from '../app/route'
+import { ages, until, ageOf } from '../time/ages'
+import { say, survey } from '../time/words'
+import cover from './cover.json'
+import './about.css'
+
+const HERE = 1200
+type Source = [name: string, url: string, gives: string, terms: string]
+const sources: [string, Source[]][] = [
+  [
+    'Borders',
+    [
+      [
+        'Cliopatria',
+        'https://github.com/Seshat-Global-History-Databank/cliopatria',
+        '3000 BCE to 1800. Estimated extents of selected polities, gathered by the Seshat databank. Bennett and others, 2025.',
+        'CC BY 4.0',
+      ],
+      [
+        'Ancient World Mapping Center',
+        'https://github.com/AWMC/geodata',
+        'The Roman Empire in 60 BCE, 117 and 200, after the Barrington Atlas. Horne, Moss and contributors, © OpenStreetMap contributors.',
+        'ODbL 1.0',
+      ],
+      [
+        'CShapes 2.0 and CShapes Europe',
+        'https://icr.ethz.ch/data/cshapes/',
+        '1816 to 2019. States and dependencies on 1 January of each mapped year. Schvitz, Rüegger, Girardin, Cederman, Weidmann and Gleditsch, 2022.',
+        'CC BY-NC-SA 4.0',
+      ],
+      [
+        'Natural Earth 5.1.1',
+        'https://www.naturalearthdata.com/',
+        'Today’s countries and territories, coasts, rivers, lakes and glaciers.',
+        'Public domain',
+      ],
+    ],
+  ],
+  [
+    'Relief',
+    [
+      [
+        'Terrain Tiles',
+        'https://github.com/tilezen/joerd/blob/master/docs/attribution.md',
+        'Mountains and sea floor, from NOAA, USGS and national surveys. The heights are exaggerated so they show at this scale.',
+        'Open, credits linked',
+      ],
+    ],
+  ],
+  [
+    'Measures',
+    [
+      [
+        'World Development Indicators',
+        'https://datatopics.worldbank.org/world-development-indicators/',
+        '48 series from 1960, World Bank, edition of 11 November 2026.',
+        'CC BY 4.0',
+      ],
+      [
+        'Maddison Project Database 2023',
+        'https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database',
+        'Income per person from the year 1. Bolt and van Zanden, prepared by Our World in Data.',
+        'CC BY 4.0',
+      ],
+      [
+        'HYDE 3.3 and Gapminder',
+        'https://ourworldindata.org/grapher/population',
+        'Population before 1950, prepared by Our World in Data.',
+        'CC BY 4.0',
+      ],
+      [
+        'Global Carbon Budget',
+        'https://ourworldindata.org/grapher/co-emissions-per-capita',
+        'Carbon dioxide per person, prepared by Our World in Data.',
+        'CC BY 4.0',
+      ],
+    ],
+  ],
+  [
+    'Map layers',
+    [
+      [
+        'Pleiades',
+        'https://pleiades.stoa.org/',
+        'Ancient settlements, each linked to its own record and authors.',
+        'CC BY 3.0',
+      ],
+      [
+        'Global Power Plant Database 1.3',
+        'https://datasets.wri.org/datasets/global-power-plant-database',
+        'Power stations, World Resources Institute.',
+        'CC BY 4.0',
+      ],
+      [
+        'Population density',
+        'https://ourworldindata.org/grapher/population-density',
+        'HYDE, Gapminder, United Nations and FAO, prepared by Our World in Data.',
+        'CC BY-NC-SA 3.0 IGO',
+      ],
+    ],
+  ],
+  [
+    'Pictures',
+    [
+      [
+        'Cleveland Museum of Art',
+        'https://www.clevelandart.org/open-access',
+        '509 objects from the open collection.',
+        'CC0',
+      ],
+      [
+        'Wikimedia Commons',
+        'https://commons.wikimedia.org/',
+        '86 photographs and scans. Every picture shows its author and terms when you open it.',
+        'Per picture',
+      ],
+      [
+        'The Metropolitan Museum of Art',
+        'https://www.metmuseum.org/about-the-met/policies-and-documents/open-access',
+        'Five objects in the stories.',
+        'CC0',
+      ],
+      [
+        'NASA Earth Observatory',
+        'https://earthobservatory.nasa.gov/',
+        'Satellite pairs in Compare, used for teaching.',
+        'Editorial use',
+      ],
+    ],
+  ],
+  [
+    'Type and code',
+    [
+      [
+        'Commissioner',
+        'https://github.com/kosbarts/Commissioner',
+        'One variable typeface by Kostas Bartsokas. Its weight, flare and volume change with every age.',
+        'OFL 1.1',
+      ],
+      [
+        'React and Earcut',
+        './runtime-licenses.txt',
+        'The planet itself is drawn by code written for this atlas.',
+        'MIT and ISC',
+      ],
+    ],
+  ],
+]
+const limits = [
+  [
+    'Bare land was lived on',
+    'Where a map has no outline, its source drew none. People, languages and governments were there all the same.',
+  ],
+  [
+    'A line is a guess at an edge',
+    'Before 1886 most outlines are estimates by modern researchers. Power often faded with distance and did not stop at a line.',
+  ],
+  [
+    'Nothing is drawn between two dates',
+    'The planet jumps from one survey to the next. It never invents a border for the years in between.',
+  ],
+  [
+    'The land is modern',
+    'Coasts, rivers and mountains are today’s. Some have moved, dried up or been dammed since.',
+  ],
+  [
+    'Colour is paint',
+    'Colours on historical maps only tell neighbours apart. In Measures they show a number.',
+  ],
+  [
+    'Pictures have two dates',
+    'A photograph of a temple shows the day it was taken. The age it is filed under is the temple’s.',
+  ],
+]
+function Coverage() {
+  return (
+    <section className="cover plate" aria-labelledby="cover">
+      <header>
+        <h2 id="cover">How much land has a border on each map</h2>
+        <p>
+          A full column would be all the world’s land except Antarctica. Pick
+          one to open that map.
+        </p>
+      </header>
+      <ol className="columns">
+        {(cover as [number, number, number][]).map(([y, n, share], i) => (
+          <li
+            key={y}
+            style={
+              {
+                '--share': share / 100,
+                '--fill': ageOf(y).ground,
+                '--i': i,
+              } as React.CSSProperties
+            }
+          >
+            <a
+              href={at(y)}
+              aria-label={`${say(y)}: ${share}% of land, ${n} ${n === 1 ? 'area' : 'areas'}, ${survey(y).source}`}
+            >
+              <span className="fill" />
+              <span className="read">
+                <b>{say(y)}</b>
+                {share}% of land, {n} {n === 1 ? 'area' : 'areas'}
+                <small>{survey(y).source}</small>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div className="marks" aria-hidden="true">
+        {(cover as [number, number, number][]).map(([y], i) =>
+          [0, 8, 16, 23, 32, 38, 43].includes(i) || i === cover.length - 1 ? (
+            <span key={y} style={{ '--n': i } as React.CSSProperties}>
+              {say(y)}
+            </span>
+          ) : null,
+        )}
+      </div>
+      <p className="gloss">
+        The maps for 60 BCE, 117 and 200 show Rome alone. Those from 1816 to
+        1885 cover part of Europe. From 1886 a survey of the whole world takes
+        over.
+      </p>
+    </section>
+  )
+}
+export default function About() {
+  useEffect(() => {
+    document.title = 'Sources and methods · Earth Through Time'
+    clear()
+    dress(HERE)
+    void go(HERE)
+    void pose(
+      innerWidth > 720
+        ? {
+            lon: 62,
+            lat: 26,
+            zoom: 1,
+            tilt: 0,
+            flat: 0,
+            x: 0.24,
+            y: 0.03,
+            fit: 1.08,
+          }
+        : {
+            lon: 62,
+            lat: 26,
+            zoom: 1,
+            tilt: 0,
+            flat: 0,
+            x: 0.18,
+            y: 0.15,
+            fit: 0.94,
+          },
+      1500,
+    )
+    return clear
+  }, [])
+  return (
+    <main id="main" tabIndex={-1} className="about">
+      <header className="opening">
+        <h1>
+          Where it
+          <br />
+          all comes
+          <br />
+          from
+        </h1>
+        <p>
+          Every outline, number and picture here has a source you can open. This
+          page lists them, and what they leave out.
+        </p>
+        <p className="fine">
+          The planet shows {HERE}, from Cliopatria, over modern relief.
+        </p>
+      </header>
+      <Coverage />
+      <section className="limits leaf" aria-label="What to keep in mind">
+        <ul>
+          {limits.map(([t, d]) => (
+            <li key={t}>
+              <h2>{t}</h2>
+              <p>{d}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="paints" aria-labelledby="paints">
+        <header className="leaf">
+          <h2 id="paints">Painted with what people had</h2>
+          <p>
+            Ten ages, each in colours that were made or prized at the time. The
+            lettering shifts with them. Shades on a screen are a likeness,
+            picked by eye.
+          </p>
+        </header>
+        {ages.map((a) => (
+          <article key={a.id} style={wear(a.from)}>
+            <h3>
+              {a.name}
+              <small>
+                {a.from <= -3000 ? 'Until' : say(a.from)}
+                {until(a) === undefined
+                  ? ' to now'
+                  : a.from <= -3000
+                    ? ' ' + say(until(a)!)
+                    : ' to ' + say(until(a)!)}
+              </small>
+            </h3>
+            <ul>
+              {a.pigments.map((p) => (
+                <li key={p.name}>
+                  <i style={{ background: p.hex }} />
+                  <h4>
+                    <a href={p.ref}>{p.name}</a>
+                  </h4>
+                  <p className="date">{p.date}</p>
+                  <p>{p.text}</p>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+      <section className="origins leaf" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        {sources.map(([t, list]) => (
+          <div key={t}>
+            <h3>{t}</h3>
+            <ul>
+              {list.map(([n, u, d, l]) => (
+                <li key={n}>
+                  <a href={u}>{n}</a>
+                  <p>{d}</p>
+                  <span>{l}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div>
+          <h3>Words</h3>
+          <p>
+            The stories are short summaries written for this atlas. Each one
+            links the pages it was written from, often UNESCO, Britannica or
+            World History Encyclopedia.
+          </p>
+        </div>
+        <div>
+          <h3>Sharing</h3>
+          <p>
+            Some of the maps may not be used to make money, and copies must keep
+            the same terms. That covers this atlas as a whole. The full notices
+            travel with the files:{' '}
+            {[
+              'history',
+              'maps',
+              'layers',
+              'series',
+              'visual',
+              'pairs',
+              'library',
+              'planet',
+            ].map((n, i) => (
+              <span key={n}>
+                {i ? ', ' : ''}
+                <a href={`./${n}/NOTICE.txt`}>{n}</a>
+              </span>
+            ))}
+            .
+          </p>
+        </div>
+      </section>
+      <Foot />
+    </main>
+  )
+}

@@ -14,6 +14,7 @@ const Gallery = lazy(() => import('../gallery/Gallery'))
 const Journeys = lazy(() => import('../journeys/Journeys'))
 const Compare = lazy(() => import('../compare/Compare'))
 const Measure = lazy(() => import('../measure/Measure'))
+const About = lazy(() => import('../about/About'))
 const Story = lazy(() => import('../story/Story'))
 
 function Numeral({ year }: { year: number }) {
@@ -79,7 +80,7 @@ export default function App() {
       <Stage
         live={world || duel || route.scene === 'measure'}
         behind={world ? <Numeral year={year} /> : duel && <Versus />}
-        description={`The world, ${say(year)}. Arrow keys turn the planet, plus and minus zoom, 0 resets. A list of every mapped polity is below.`}
+        description={`The world, ${say(year)}. Arrow keys turn the planet, plus and minus zoom, 0 resets. ${route.scene === 'measure' ? 'The All figures button lists every value.' : 'A list of every mapped polity is below.'}`}
         onPick={(p, pin) => bridge.pick?.(p, pin)}
         onTouch={() => bridge.touch?.()}
         onHover={(p) => bridge.over?.(p)}
@@ -100,6 +101,7 @@ export default function App() {
         {route.scene === 'compare' && <Compare />}
         {route.scene === 'measure' && <Measure />}
         {route.scene === 'gallery' && <Gallery />}
+        {route.scene === 'about' && <About />}
       </Suspense>
       {searching && (
         <Search
