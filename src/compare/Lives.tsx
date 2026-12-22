@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { clear, go, mapOf, veil, wear } from '../app/director'
 import { Foot } from '../app/Foot'
 import { note, useRoute } from '../app/route'
@@ -54,15 +54,18 @@ function Half({
   side,
   size,
   scale,
+  sizing,
 }: {
   p: Summary
   other: Summary
   side: 'a' | 'b'
   size?: Size
   scale: number
+  // What to say while the outlines are on their way, or if they never come.
+  sizing?: ReactNode
 }) {
   const { value: r, failed, retry } = useRecord<Profile>(p.id),
-    { works } = useWorks(),
+    { works, failed: noArt, retry: moreArt } = useWorks(),
     art = useMemo(() => pictures(works, p.id).slice(0, 5), [works, p.id]),
     [open, setOpen] = useState<string>(),
     q = notes.find((n) => n.entity === p.id)
@@ -127,7 +130,9 @@ function Half({
             </p>
           </>
         ) : (
-          <p>The map sources used here have no extent for {p.name}.</p>
+          (sizing ?? (
+            <p>The map sources used here have no extent for {p.name}.</p>
+          ))
         )}
       </div>
       <div className="lede">
@@ -170,8 +175,15 @@ function Half({
         <h3>What survives</h3>
         {art.length ? (
           <Wall works={art} open={setOpen} height={150} />
+        ) : noArt ? (
+          <p role="alert">
+            The pictures did not load.{' '}
+            <button className="text" onClick={moreArt}>
+              Try again
+            </button>
+          </p>
         ) : (
-          <p>No pictures in this atlas yet.</p>
+          <p>{works ? 'No pictures in this atlas yet.' : 'Loading'}</p>
         )}
       </div>
       <a className="solid" href={'#/profile/' + p.id}>
@@ -193,7 +205,17 @@ export function Lives() {
     a = entity(query.get('a') ?? '') ?? entity('mali')!,
     want = entity(query.get('b') ?? '') ?? entity('khmer')!,
     b = want === a ? entity(a.id === 'khmer' ? 'mali' : 'khmer')! : want,
-    sizes = useSizes(),
+    { rows: sizes, failed, retry } = useSizes(),
+    sizing = failed ? (
+      <p role="alert">
+        The outlines did not load.{' '}
+        <button className="text" onClick={retry}>
+          Try again
+        </button>
+      </p>
+    ) : sizes ? undefined : (
+      <p>Loading</p>
+    ),
     [A, B] = [a, b].map((p) => sizes?.find((s) => s[0] === p.id)),
     // One scale for both outlines, so the wider or taller one fits its half.
     scale = Math.max(
@@ -249,8 +271,8 @@ export function Lives() {
         </p>
       </section>
       <div className="lives" key={a.id + b.id}>
-        <Half p={a} other={b} side="a" size={A} scale={scale} />
-        <Half p={b} other={a} side="b" size={B} scale={scale} />
+        <Half p={a} other={b} side="a" size={A} scale={scale} sizing={sizing} />
+        <Half p={b} other={a} side="b" size={B} scale={scale} sizing={sizing} />
       </div>
       <Foot />
     </>

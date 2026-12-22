@@ -3,11 +3,12 @@ import pairs from '../../research/pairs.json'
 import { clear, go, overlay, pose, useDirector } from '../app/director'
 import { Foot } from '../app/Foot'
 import { note, useRoute } from '../app/route'
+import { useSize } from '../app/size'
 import { cities, entity, type Cities } from '../library/records'
 import { useRecord } from '../library/useRecord'
 import { MODERN, timeline } from '../dates'
 import { say, survey } from '../time/words'
-import { nearest } from '../app/director'
+import { nearest, stacked } from '../app/director'
 
 // Every recorded name of a place, so any of them finds it.
 const names = [
@@ -32,7 +33,8 @@ const chosen = [
 ].filter((id) => names.some(([k]) => k === id))
 export function City() {
   const { query } = useRoute(),
-    { ready, year } = useDirector(),
+    { ready, year, geometry } = useDirector(),
+    size = useSize(),
     { value: all, failed, retry } = useRecord<Cities>('cities'),
     id = names.some(([k]) => k === query.get('place'))
       ? query.get('place')!
@@ -63,7 +65,7 @@ export function City() {
   const [lon, lat] = row?.point ?? []
   useEffect(() => {
     if (!ready || lon === undefined || !row) return
-    const slim = innerWidth <= 960
+    const slim = stacked()
     void pose(
       {
         lon,
@@ -72,7 +74,8 @@ export function City() {
         tilt: 26,
         flat: 0,
         x: slim ? 0 : 0.24,
-        y: slim ? -0.22 : 0.02,
+        // The middle of the strip between the tabs and the words.
+        y: slim ? 0.28 + 81 / innerHeight - 0.5 : 0.02,
         fit: 1,
       },
       1700,
@@ -80,7 +83,7 @@ export function City() {
     overlay?.set({
       pins: [{ id, at: [lon, lat], label: row.name, kind: 'here' }],
     })
-  }, [ready, id, lon, lat, row])
+  }, [ready, id, lon, lat, row, size])
   const choose = (place: string) => note('#/compare?tab=places&place=' + place)
   const p = entity(row?.entity)
   return (
@@ -160,8 +163,10 @@ export function City() {
               )}
             </p>
             <p className="globe on">
-              Map of {say(year)}, {survey(year).source}
-              {map !== at && `, the closest survey to ${say(at)}`}
+              {geometry?.year === map && year === map
+                ? `Map of ${say(map)}, ${survey(map).source}` +
+                  (map === at ? '' : `, the closest survey to ${say(at)}`)
+                : 'Loading the map of ' + say(map)}
             </p>
           </>
         ) : failed ? (

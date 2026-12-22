@@ -42,7 +42,7 @@ export function read(): Route {
       }
     })
   route = {
-    scene: names[head] ?? 'world',
+    scene: Object.hasOwn(names, head) ? names[head] : 'world',
     parts,
     query: new URLSearchParams(query),
   }

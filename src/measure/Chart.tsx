@@ -29,10 +29,12 @@ export function Chart({
       hi = Math.max(...values, 0) || 1,
       lo = Math.min(0, ...values),
       // Percent and index lines that never come near zero keep their detail.
-      min =
+      least =
         lo === 0 && Math.min(...values) > hi * 0.55
           ? Math.min(...values) - (hi - Math.min(...values)) * 0.15
           : lo,
+      // A single figure still needs an axis to stand on.
+      min = least === hi ? (hi > 0 ? 0 : hi - 1) : least,
       wide = years.at(-1)! - years[0] > 300,
       t = wide ? place : (y: number) => y,
       [a, b] = [t(years[0]), t(years.at(-1)!)]

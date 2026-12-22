@@ -646,6 +646,8 @@
   z-index: 4;
   right: var(--gap);
   bottom: 22px;
+  max-width: calc(54vw - var(--gap) * 2);
+  box-sizing: border-box;
   padding: 10px 14px;
   background: var(--card);
   color: var(--pen);
@@ -730,6 +732,8 @@
   .spans .years span:nth-child(even) {
     display: none;
   }
+}
+@media (max-width: 559px), (max-width: 960px) and (min-height: 561px) {
   .city {
     width: auto;
     background: none;
@@ -770,12 +774,13 @@
     right: 0;
     bottom: auto;
     top: calc(var(--top) + var(--bar));
+    max-width: none;
     font-size: 13px;
     padding: 6px var(--gap);
     border-radius: 0;
   }
 }
-@media (max-width: 720px) {
+@media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
   .versus span {
     bottom: 142px;
     font-size: 21vw;

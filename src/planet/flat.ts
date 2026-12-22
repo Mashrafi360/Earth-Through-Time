@@ -172,8 +172,13 @@ export class Sheet {
     })
   }
   move(change: Partial<View>) {
-    this.trip?.done()
-    this.trip = undefined
+    if (this.trip) {
+      // The map still goes to its place on the page.
+      const { x, y, fit } = { ...this.view, ...this.trip.goal }
+      this.view = { ...this.view, x, y, fit }
+      this.trip.done()
+      this.trip = undefined
+    }
     const v = { ...this.view, ...change, flat: 1, tilt: 0 }
     this.view = {
       ...v,
@@ -181,6 +186,10 @@ export class Sheet {
       lat: clamp(v.lat, -80, 85),
     }
     this.wake()
+  }
+  seat(to: Partial<View>) {
+    if (this.trip) void this.fly(to)
+    else this.move(to)
   }
   wake() {
     this.frame ||= requestAnimationFrame(this.tick)

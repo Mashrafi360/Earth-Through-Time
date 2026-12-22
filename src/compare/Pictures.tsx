@@ -36,9 +36,11 @@ function Slide({ pair }: { pair: Pair }) {
     const stop = () => cancelAnimationFrame(raf)
     const el = input.current
     el?.addEventListener('pointerdown', stop)
+    el?.addEventListener('keydown', stop)
     return () => {
       stop()
       el?.removeEventListener('pointerdown', stop)
+      el?.removeEventListener('keydown', stop)
     }
   }, [])
   return (
@@ -72,19 +74,24 @@ function Slide({ pair }: { pair: Pair }) {
     </div>
   )
 }
-const Both = ({ pair }: { pair: Pair }) => (
-  <div className="both">
-    {(pair.images as Shot[]).map((i) => (
-      <figure key={i.id}>
-        <b aria-hidden="true">{date(i)}</b>
-        <img
-          src={`/pairs/${i.id}.webp`}
-          alt={`${pair.title}, ${date(i)}. ${i.description}`}
-        />
-      </figure>
-    ))}
-  </div>
-)
+function Both({ pair }: { pair: Pair }) {
+  const [bad, fail] = useState(false)
+  return (
+    <div className="both">
+      {(pair.images as Shot[]).map((i) => (
+        <figure key={i.id}>
+          <b aria-hidden="true">{date(i)}</b>
+          <img
+            src={`/pairs/${i.id}.webp`}
+            alt={`${pair.title}, ${date(i)}. ${i.description}`}
+            onError={() => fail(true)}
+          />
+        </figure>
+      ))}
+      {bad && <p role="alert">One of these pictures did not load.</p>}
+    </div>
+  )
+}
 export function Pictures() {
   const { query } = useRoute(),
     pair = pairs.find((p) => p.id === query.get('pair')) ?? pairs[0],

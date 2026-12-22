@@ -1,11 +1,28 @@
 import type { Geometry, Place } from './geometry.worker'
 export type { Geometry, Place }
-let worker: Worker | undefined
+let worker: Worker | undefined,
+  busy = false
 const cache = new Map<number, Promise<Geometry>>(),
+  // In the order they were asked for. The last one is the one being looked at.
   waiting = new Map<
     number,
     { resolve: (g: Geometry) => void; reject: (e: Error) => void }
   >()
+// Someone dragging along the timeline passes dozens of dates. The newest goes
+// first, and the ones left far behind are dropped.
+function next() {
+  if (busy) return
+  const queue = [...waiting.keys()]
+  for (const year of queue.slice(0, -6)) {
+    waiting.get(year)!.reject(Error('Passed by'))
+    waiting.delete(year)
+    cache.delete(year)
+  }
+  const year = queue.at(-1)
+  if (year === undefined) return
+  busy = true
+  ;(worker ??= start()).postMessage(year)
+}
 function start() {
   const w = new Worker(new URL('./geometry.worker.ts', import.meta.url), {
     type: 'module',
@@ -17,6 +34,8 @@ function start() {
       cache.delete(data.year)
       job?.reject(Error('Map unavailable'))
     } else job?.resolve(data)
+    busy = false
+    next()
   }
   w.onerror = () => {
     for (const [year, job] of waiting) {
@@ -24,6 +43,7 @@ function start() {
       job.reject(Error('Map unavailable'))
     }
     waiting.clear()
+    busy = false
     worker = undefined
   }
   return w
@@ -33,15 +53,22 @@ export function geometry(year: number) {
   if (hit) {
     cache.delete(year)
     cache.set(year, hit)
+    const job = waiting.get(year)
+    if (job) {
+      waiting.delete(year)
+      waiting.set(year, job)
+    }
     return hit
   }
   const job = new Promise<Geometry>((resolve, reject) => {
     waiting.set(year, { resolve, reject })
-    ;(worker ??= start()).postMessage(year)
   })
   job.catch(() => {})
   cache.set(year, job)
-  if (cache.size > 14) cache.delete(cache.keys().next().value!)
+  if (cache.size > 14)
+    cache.delete([...cache.keys()].find((y) => !waiting.has(y))!)
+  // Wait for the requests made in the same breath, then take the newest.
+  queueMicrotask(next)
   return job
 }
 export function inside(g: Geometry, p: Place, lon: number, lat: number) {

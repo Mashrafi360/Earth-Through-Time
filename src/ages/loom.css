@@ -286,7 +286,75 @@
     font-size: 96px;
   }
 }
-@media (max-width: 720px) {
+/* Thirty rows need most of a low window, so the year moves to the side. */
+@media (min-width: 721px) and (max-height: 760px),
+  (min-width: 560px) and (max-height: 560px) {
+  .loom {
+    --column: clamp(176px, 20vw, 290px);
+    --side: calc(var(--column) + 118px);
+    --needle: calc(
+      var(--gap) + var(--side) + (100vw - 2 * var(--gap) - var(--side)) * 0.36
+    );
+    --split: clamp(1px, calc((100vh - 390px) / 24), 9px);
+    --shuttle: 0px;
+    --lane: clamp(
+      10px,
+      calc((100vh - var(--top) - 16px - 10 * var(--split)) / var(--rows)),
+      26px
+    );
+  }
+  .loom .regions {
+    left: calc(var(--gap) + var(--column));
+    width: 118px;
+  }
+  .loom .regions li {
+    font-size: clamp(10.5px, calc(var(--lane) * 0.86), 13px);
+    line-height: var(--lane);
+    height: var(--lane);
+    top: calc(var(--row) * var(--lane) + var(--group) * var(--split));
+  }
+  .loom .strand {
+    top: calc(var(--row) * var(--lane) + var(--group) * var(--split));
+  }
+  .loom .strand .name {
+    font-size: clamp(10.5px, calc(var(--lane) * 0.82), 14.5px);
+    height: 100%;
+    margin-top: 0;
+    line-height: var(--lane);
+  }
+  .loom .strand .cloth {
+    inset: 0.5px 0;
+  }
+  .loom .needle {
+    bottom: 0;
+  }
+  .loom .shuttle {
+    left: var(--gap);
+    right: auto;
+    top: calc(var(--top) + 12px);
+    width: calc(var(--column) - 24px);
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: clamp(14px, 4vh, 30px);
+    padding: 0;
+  }
+  .loom .shuttle .when {
+    font-size: calc((var(--column) - 24px) / 3.1);
+    min-width: 0;
+    left: 0;
+    order: 0;
+  }
+  .loom .news {
+    max-width: none;
+    font-size: 13.5px;
+  }
+  .loom .news b {
+    font-size: 17px;
+  }
+}
+@media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
   .sizes ul:not(.names) {
     --km: calc((100vw - 2 * var(--gap)) / 8100);
     gap: 36px 22px;
@@ -423,7 +491,7 @@
   background: #fff;
   transition: width 200ms linear;
 }
-@media (max-width: 720px) {
+@media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
   .crowd canvas {
     top: auto;
     bottom: 150px;
@@ -454,5 +522,35 @@
   .crowd .key small {
     font-size: 13px;
     margin-top: 5px;
+  }
+}
+@media (max-height: 560px) and (min-width: 560px) {
+  .crowd .count {
+    top: calc(var(--top) + 4px);
+  }
+  .crowd h2 {
+    font-size: 20px;
+  }
+  .crowd .display {
+    font-size: 25vh;
+    margin-top: 2vh;
+  }
+  .crowd .many {
+    font-size: 21px;
+    margin-top: 8px;
+  }
+  .crowd .key {
+    bottom: 16px;
+    width: 44vw;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .crowd .key small {
+    font-size: 12.5px;
+    margin-top: 4px;
+  }
+  .crowd canvas {
+    right: 0;
+    width: min(50vw, calc(100svh - var(--top) - 26px));
   }
 }

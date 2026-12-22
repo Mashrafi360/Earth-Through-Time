@@ -2,13 +2,8 @@ import unitsIndex from './units.json' with { type: 'json' }
 import groups from '../data/catalog.json' with { type: 'json' }
 import { profiles, cities, mapped, type Summary } from './records.ts'
 import { MODERN, format } from '../dates.ts'
+import { norm } from './norm.ts'
 import { span } from './records.ts'
-const norm = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .replace(/[^\p{L}\d]+/gu, ' ')
 export type Item = {
   name: string
   detail: string
@@ -33,7 +28,10 @@ function makeIndex() {
     })),
     ...cities.map(([id, name, dates, cap]) => ({
       name,
-      detail: dates.map((y) => (y < 0 ? format(y) : y || 'Modern')).join(' · '),
+      detail: dates
+        .toSorted((a, b) => (a || MODERN) - (b || MODERN))
+        .map((y) => (y < 0 ? format(y) : y || 'Modern'))
+        .join(' · '),
       type: cap ? 'Capital' : 'Settlement',
       region: '',
       era:
@@ -82,7 +80,10 @@ function makeIndex() {
   ]
   // Normalize the searchable keys once and keep one record per result.
   for (const item of items)
-    item.tokens = norm([item.name, item.tokens, item.type].join(' '))
+    // Codes and ids carry catalogue numbers, which nobody searches for.
+    item.tokens = norm(
+      [item.name, item.tokens.replace(/\d+/g, ' '), item.type].join(' '),
+    )
   return items
 }
 let index: Item[] | undefined
@@ -91,6 +92,7 @@ const recent = new Map<string, Item[]>()
 export function libraryMatches(query: string) {
   const terms = norm(query.trim()).trim().split(/\s+/)
   const key = terms.join(' ')
+  if (!key) return []
   const hit = recent.get(key)
   if (hit) return hit
   const matches = searchIndex().filter((x) =>

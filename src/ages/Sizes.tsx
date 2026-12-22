@@ -9,7 +9,7 @@ const compact = new Intl.NumberFormat('en', {
 })
 // Every polity at its largest mapped extent, all drawn at the same scale.
 export function Sizes() {
-  const rows = useSizes()
+  const { rows, failed, retry } = useSizes()
   const have = new Set(rows?.map((r) => r[0])),
     rest = profiles.filter((p) => !have.has(p.id))
   return (
@@ -20,7 +20,16 @@ export function Sizes() {
         equal-area paper so the sizes compare. Older borders are modern
         estimates.
       </p>
-      {rows && rows.length > 0 && (
+      {failed ? (
+        <p role="alert">
+          The outlines did not load.{' '}
+          <button className="text" onClick={retry}>
+            Try again
+          </button>
+        </p>
+      ) : !rows ? (
+        <p role="status">Loading outlines</p>
+      ) : (
         <>
           <ul>
             {rows.map(([id, y, w, h, km, d]) => (
@@ -49,18 +58,18 @@ export function Sizes() {
             The map sources used here have no extent for these places and
             peoples.
           </p>
+          <ul className="names">
+            {rest.map((p) => (
+              <li key={p.id}>
+                <a href={'#/profile/' + p.id}>
+                  <b>{p.name}</b>
+                  <small>{span(p)}</small>
+                </a>
+              </li>
+            ))}
+          </ul>
         </>
       )}
-      <ul className="names">
-        {rest.map((p) => (
-          <li key={p.id}>
-            <a href={'#/profile/' + p.id}>
-              <b>{p.name}</b>
-              <small>{span(p)}</small>
-            </a>
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }

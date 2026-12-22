@@ -81,9 +81,11 @@ function pack(id: keyof typeof keys.packs) {
 export async function trading(year: number) {
   return (await pack('markets')).filter((f) => f.year === year)
 }
+// Layers that do not load are named, and never hold back the ones that do.
 export async function collect(on: Set<Extra>, year: number, cities?: Cities) {
   const pins: Pin[] = [],
-    lines: { points: [number, number][] }[] = []
+    lines: { points: [number, number][] }[] = [],
+    missing: string[] = []
   for (const x of extras) {
     if (!on.has(x.id) || !x.when(year)) continue
     if (x.id === 'cities') {
@@ -99,15 +101,21 @@ export async function collect(on: Set<Extra>, year: number, cities?: Cities) {
       }
       continue
     }
-    const rows =
-      x.id === 'roman'
-        ? [
-            ...(await pack('ancientRoads' as never)),
-            ...(await pack('waterways' as never)),
-          ]
-        : x.id === 'markets'
-          ? await trading(year)
-          : await pack(x.id as never)
+    let rows: Feature[]
+    try {
+      rows =
+        x.id === 'roman'
+          ? [
+              ...(await pack('ancientRoads' as never)),
+              ...(await pack('waterways' as never)),
+            ]
+          : x.id === 'markets'
+            ? await trading(year)
+            : await pack(x.id as never)
+    } catch {
+      missing.push(x.name)
+      continue
+    }
     for (const f of rows)
       // A place can be both a city on record and a trading place.
       if (pins.some((p) => p.label === f.title)) continue
@@ -120,5 +128,5 @@ export async function collect(on: Set<Extra>, year: number, cities?: Cities) {
           kind: 'city',
         })
   }
-  return { pins, lines }
+  return { pins, lines, missing }
 }

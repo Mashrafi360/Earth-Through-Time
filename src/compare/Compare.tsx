@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useRoute } from '../app/route'
+import { useSize } from '../app/size'
 import { City } from './City'
 import { Dates } from './Dates'
 import { Lives } from './Lives'
@@ -23,6 +24,8 @@ function moved(q: URLSearchParams) {
     return '#/profile/' + (q.get('a') || 'ottoman')
 }
 export default function Compare() {
+  // The strip of tabs is put right again when the window changes.
+  useSize()
   const { query } = useRoute(),
     to = moved(query),
     tab = tabs.some(([k]) => k === query.get('tab'))

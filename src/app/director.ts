@@ -25,6 +25,14 @@ export type State = {
   flat: boolean
 }
 export const still = matchMedia('(prefers-reduced-motion: reduce)')
+// An upright phone. On its side it is laid out like a small, low window.
+// The media queries in app.css draw the same line.
+export const phone = () =>
+  innerWidth < 560 || (innerWidth <= 720 && innerHeight > 560)
+// Text goes under the planet instead of beside it. A phone on its side has room
+// beside but none under.
+export const stacked = () =>
+  innerWidth < 560 || (innerWidth <= 960 && innerHeight > 560)
 const opening = () => yearOf(read().parts[0]) ?? stops[0]
 let state: State = {
   year: opening(),
@@ -58,8 +66,12 @@ export function mount(
   letters: HTMLCanvasElement,
 ) {
   const options = {
-    reduced: still.matches,
+    // Read each time, so a change of the setting counts at once.
+    get reduced() {
+      return still.matches
+    },
     onError: () => set({ broken: true }),
+    onLost: () => set({ ready: false }),
   }
   try {
     planet = new Planet(canvas, page, options, state.year)
@@ -74,7 +86,7 @@ export function mount(
   dress(state.year)
   const watch = globe.on(() => {
     if (globe.ready && !state.ready) {
-      set({ ready: true })
+      set({ ready: true, broken: false })
       globe.fade(
         Number(
           getComputedStyle(document.documentElement).getPropertyValue(

@@ -11,16 +11,27 @@ export class Backdrop {
   private canvas: HTMLCanvasElement
   private ground?: Program
   private image?: WebGLTexture
+  private source?: ImageBitmap
   private last = ''
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas
     // With an opaque buffer, Chromium crops the wrong edge when solid paper
     // covers part of the canvas. See --paper in app.css.
     this.gl = canvas.getContext('webgl2', { alpha: true, antialias: false })
-    if (this.gl) this.ground = program(this.gl, quad, groundFragment)
+    this.setup()
+    canvas.addEventListener('webglcontextlost', this.lost)
+    canvas.addEventListener('webglcontextrestored', this.setup)
   }
+  private lost = (e: Event) => e.preventDefault()
+  private setup = () => {
+    this.last = ''
+    if (this.gl) this.ground = program(this.gl, quad, groundFragment)
+    if (this.source) this.grain(this.source)
+  }
+  // Kept, so the page can be painted again after the graphics card resets.
   grain(source: ImageBitmap) {
     if (!this.gl) return
+    this.source = source
     this.image = texture(this.gl, { source, mip: true, repeat: 'xy' })
     this.last = ''
   }
@@ -60,5 +71,8 @@ export class Backdrop {
     gl.uniform1f(ground.at.uSplit, wave.split)
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
   }
-  destroy() {}
+  destroy() {
+    this.canvas.removeEventListener('webglcontextlost', this.lost)
+    this.canvas.removeEventListener('webglcontextrestored', this.setup)
+  }
 }

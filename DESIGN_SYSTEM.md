@@ -41,6 +41,8 @@ One family, Commissioner, with three axes: weight, flare and volume. Each age se
 ## Layout
 
 - The planet sits right of the year on wide screens and under it on phones.
+- A phone on its side is a small, low window, not a phone: words beside the planet, never under it. `phone()` and `stacked()` in `src/app/director.ts` draw the same line as the media queries.
+- Words never run over the planet or the year. Where the room depends on the text, the planet measures what the words leave.
 - Panels slide over the stage. The planet moves aside and stays in view.
 - Full-width sections use `--plate` or `--ground` at 99.5% opacity. Fully opaque sections over the canvas can crop it in Chromium.
 - Class names are global. Check for an existing one before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate` or `.tools`.

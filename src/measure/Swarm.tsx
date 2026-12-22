@@ -32,8 +32,11 @@ export function Swarm({
     o.observe(box.current!)
     return () => o.disconnect()
   }, [])
-  const r = size.w < 700 ? 3 : 4.1,
-    base = size.h - 34,
+  const r = size.w < 700 || size.h < 100 ? 3 : 4.1,
+    // Room for the axis below and, where there is height, a label above.
+    foot = size.h < 100 ? 28 : 34,
+    head = size.h < 100 ? 18 : 26,
+    base = size.h - foot,
     x = (v: number) => r + s.at(v) * (size.w - 2 * r)
   const placed = useMemo(() => {
     if (!size.w) return []
@@ -49,9 +52,9 @@ export function Swarm({
           return { ...o, x: Math.max(r, Math.min(size.w - r, col * d)), n }
         }),
       tall = Math.max(1, ...stacks.values()),
-      pitch = Math.min(d, (size.h - 34 - 26) / tall)
-    return list.map((o) => ({ ...o, y: size.h - 34 - r - 3 - o.n * pitch }))
-  }, [dots, size, s, r])
+      pitch = Math.min(d, (size.h - foot - head) / tall)
+    return list.map((o) => ({ ...o, y: size.h - foot - r - 3 - o.n * pitch }))
+  }, [dots, size, s, r, foot, head])
   const near = (e: React.PointerEvent | React.MouseEvent) => {
     const b = box.current!.getBoundingClientRect(),
       [px, py] = [e.clientX - b.left, e.clientY - b.top]
@@ -132,7 +135,7 @@ export function Swarm({
               <text
                 key={c}
                 x={px}
-                y={size.h - 8}
+                y={size.h - (foot > 30 ? 8 : 5)}
                 textAnchor={i === 0 ? 'start' : end ? 'end' : 'middle'}
               >
                 {show(m, c)}

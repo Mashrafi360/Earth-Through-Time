@@ -91,7 +91,8 @@
 }
 .numeral.data {
   bottom: 222px;
-  font-size: clamp(90px, min(15vw, 30vh), 290px);
+  /* Never taller than the space the title leaves. */
+  font-size: clamp(60px, min(15vw, 30vh, calc((100vh - 592px) / 0.76)), 290px);
   font-variant-numeric: tabular-nums;
 }
 .measure .tools {
@@ -368,7 +369,7 @@
   margin-right: 9px;
   border: 1px solid var(--dim);
 }
-@media (max-width: 720px) {
+@media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
   .measure {
     --floor: 214px;
   }
@@ -418,5 +419,79 @@
     max-width: none;
     padding-left: 12px;
     font-size: 13px;
+  }
+}
+@media (max-width: 559px) and (max-height: 619px) {
+  .measure {
+    --floor: 180px;
+  }
+  .swarm {
+    height: 94px;
+  }
+  .numeral.data {
+    font-size: 21vw !important;
+    bottom: 190px;
+  }
+}
+@media (min-width: 721px) and (max-height: 680px) {
+  .measure .ends {
+    display: none;
+  }
+  .numeral.data {
+    font-size: clamp(60px, min(15vw, calc((100vh - 522px) / 0.76)), 290px);
+  }
+}
+/* A phone on its side. The figures keep the full width of the floor. */
+@media (max-height: 560px) and (min-width: 560px) {
+  .measure {
+    --floor: 140px;
+  }
+  .measure > header {
+    top: calc(var(--top) - 2px);
+    width: 31vw;
+    right: auto;
+  }
+  .measure h1 {
+    font-size: 25px;
+  }
+  .measure .unit {
+    font-size: 14px;
+    margin: 5px 0 2px;
+  }
+  .measure .ends {
+    display: none;
+  }
+  .measure .links {
+    gap: 0 18px;
+    font-size: 15px;
+  }
+  .numeral.data {
+    top: auto;
+    bottom: 148px;
+    font-size: 19vh !important;
+  }
+  .measure .tools {
+    display: grid;
+    bottom: 144px;
+  }
+  .swarm {
+    height: 94px;
+  }
+  .run {
+    flex-wrap: nowrap;
+    height: 46px;
+    gap: 12px;
+  }
+  .run p {
+    flex: none;
+    font-size: 12.5px;
+    max-width: 34ch;
+    padding: 0;
+  }
+  .measure.open .floor {
+    right: min(440px, 34vw);
+  }
+  .measure.open .run p {
+    display: none;
   }
 }

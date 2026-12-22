@@ -13,6 +13,17 @@ Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) w
 - The old interface, its fonts, icons and unused images are gone.
 - New checks for colours, outlines, dates and headlines, and a new browser test suite.
 
+**Checked and repaired after release**
+
+A pass over every page at nine window sizes, with lost connections, broken links, fast input, turned phones and graphics resets.
+
+- Phones: the year no longer prints over the opening title, and long years such as 3000 BCE keep their era. Phones on their side and low laptop windows have their own layout.
+- Borders are sharp at every zoom. Dragging and scrubbing are faster on slow graphics, and the newest date loads first.
+- A bad link, a page that fails to download, a lost connection or a graphics reset now ends in a message with a way out, not an empty screen.
+- Back closes a picture. The name in the corner, Gallery and Ages start afresh. Forward leaves the opening.
+- Search reads names without accents, takes Enter at once and no longer matches catalogue numbers.
+- Maps, extents and pictures that are still loading are no longer described as missing.
+
 **Kept as it was**
 
 The records from phases 1 to 10: maps, series, societies, events, pictures and credits. The rebuild changed how they are shown. Map layers still cover cities, trading places, Roman roads, railways, roads, ports and power plants, each only for the dates it belongs to.

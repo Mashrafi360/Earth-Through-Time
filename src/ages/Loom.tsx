@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { clear, dress, go, veil } from '../app/director'
-import { note, read, stops } from '../app/route'
+import { note, read, stops, useRoute } from '../app/route'
 import { profiles, span, type Summary } from '../library/records'
 import { ageOf } from '../time/ages'
 import { place, range, yearAt } from '../time/scale'
@@ -66,7 +66,10 @@ export default function Loom() {
     track = useRef<HTMLDivElement>(null),
     { strands, heads, rows } = useMemo(() => warp(), []),
     [year, setYear] = useState(range[0]),
-    [over, setOver] = useState<Summary>()
+    [over, setOver] = useState<Summary>(),
+    asked = useRoute().query.get('y'),
+    under = useRef(NaN),
+    noted = useRef<string>(undefined)
   const age = ageOf(year)
   useEffect(() => {
     document.title = 'Ages · Earth Through Time'
@@ -89,16 +92,15 @@ export default function Loom() {
       track.current?.style.setProperty('--at', at + 'px')
       const now = Math.round(yearAt(at / LENGTH)) || 1
       if (now !== shown) {
-        shown = now
+        shown = under.current = now
         setYear(now)
       }
       clearTimeout(timer)
-      timer = window.setTimeout(
-        () =>
-          read().scene === 'ages' &&
-          note('#/ages' + (at > 40 ? '?y=' + now : '')),
-        300,
-      )
+      timer = window.setTimeout(() => {
+        if (read().scene !== 'ages') return
+        noted.current = at > 40 ? String(now) : ''
+        note('#/ages' + (at > 40 ? '?y=' + now : ''))
+      }, 300)
     }
     const scroll = () => {
       frame ||= requestAnimationFrame(step)
@@ -113,6 +115,16 @@ export default function Loom() {
       removeEventListener('resize', scroll)
     }
   }, [])
+  // Follow a link to another year, or back to the start.
+  useEffect(() => {
+    const y = asked ? Number(asked) : range[0],
+      top = box.current!.offsetTop
+    // The page wrote this one itself, and may have scrolled on since.
+    if ((asked ?? '') === noted.current) return
+    if (!Number.isFinite(y) || y === under.current) return
+    if (!asked && scrollY - top <= 40) return
+    scrollTo({ top: asked ? top + place(y) * LENGTH : 0, behavior: 'instant' })
+  }, [asked])
   // Repaint the page when the needle enters another age.
   useEffect(() => {
     dress(year)
@@ -134,6 +146,8 @@ export default function Loom() {
       total = 0
     }
     const move = (e: PointerEvent) => {
+      // A release outside the window never arrives here.
+      if (!e.buttons) held = false
       if (!held) return
       scrollBy({ top: x - e.clientX, behavior: 'instant' })
       total += Math.abs(x - e.clientX)

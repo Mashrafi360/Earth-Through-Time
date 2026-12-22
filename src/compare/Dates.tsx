@@ -4,6 +4,7 @@ import {
   face,
   frame,
   label,
+  phone,
   planet,
   pose,
   still,
@@ -12,6 +13,7 @@ import {
 } from '../app/director'
 import { Icon } from '../app/Icon'
 import { note, stops, useRoute } from '../app/route'
+import { clamp, wrap } from '../planet/camera'
 import { geometry, type Geometry, type Place } from '../planet/geometry'
 import { bridge } from '../world/World'
 import { say, survey } from '../time/words'
@@ -26,11 +28,10 @@ const looks: [string, number, number, number, number, number][] = [
 ]
 const seat = () => ({
   x: 0,
-  y: innerWidth <= 720 ? -0.03 : 0.035,
-  fit:
-    innerWidth <= 720
-      ? 0.98
-      : Math.min(0.94, (innerHeight - 190) / (0.82 * innerHeight)),
+  y: phone() ? -0.03 : 0.035,
+  fit: phone()
+    ? 0.98
+    : Math.min(0.94, (innerHeight - 190) / (0.82 * innerHeight)),
 })
 // Names found on one survey and not on the other, largest first.
 function missing(a: Geometry, ya: number, b: Geometry, yb: number) {
@@ -83,14 +84,21 @@ export function Dates() {
       s = Number(query.get('s'))
     const start =
       c?.length === 3 && c.every(Number.isFinite)
-        ? { lon: c[0], lat: c[1], zoom: Math.max(1, c[2]) }
+        ? {
+            lon: wrap(c[0]),
+            lat: clamp(c[1], -80, 80),
+            zoom: clamp(c[2], 1, 12),
+          }
         : { lon: looks[0][3], lat: looks[0][4], zoom: looks[0][5] }
     void pose({ ...start, tilt: 0, flat: 0, ...seat() }, 1600)
     cut.current = s > 0 && s < 100 ? s / 100 : 0.5
     bridge.pick = (p) => {
       if (p) void planet?.fly({ ...frame(p, seat(), 6), tilt: 0 })
     }
-    const size = () => divide(cut.current)
+    const size = () => {
+      divide(cut.current)
+      planet?.seat(seat())
+    }
     addEventListener('resize', size)
     return () => {
       bridge.pick = undefined
@@ -117,6 +125,8 @@ export function Dates() {
       const end = cut.current,
         from = performance.now(),
         step = (now: number) => {
+          // A hand on the divider takes over.
+          if (opened.current) return
           const t = Math.min(1, (now - from) / 1700),
             e = 1 - (1 - t) ** 4
           divide(0.98 + (end - 0.98) * e)
@@ -207,6 +217,7 @@ export function Dates() {
           ]
           if (!d) return
           e.preventDefault()
+          opened.current = true
           divide(cut.current + d)
         }}
         onKeyUp={save}
@@ -218,8 +229,8 @@ export function Dates() {
       </div>
       {(
         [
-          ['x', a, sa, 'Earlier'],
-          ['y', b, sb, 'Later'],
+          ['x', a, sa, 'Left'],
+          ['y', b, sb, 'Right'],
         ] as const
       ).map(([k, y, s, word]) => {
         const i = stops.indexOf(y)

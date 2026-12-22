@@ -1,12 +1,14 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from './Icon'
 import { Outline } from './Outline'
+import { norm } from '../library/norm'
 import { libraryMatches, type Item } from '../library/search'
 import { entity } from '../library/records'
 import { findHistory } from '../searchHistory'
 import { regions, type Region } from './regions'
+import { nearest } from './director'
 import { at, visit } from './route'
-import { MODERN, format } from '../dates'
+import { format } from '../dates'
 import { say } from '../time/words'
 
 type Hit = {
@@ -15,6 +17,9 @@ type Hit = {
   detail: string
   href: string
   shape?: string
+  also?: string[]
+  year?: number
+  region?: Region
 }
 const starters = [
   'egypt',
@@ -44,7 +49,7 @@ function hits(q: string): Hit[] {
       out.push(h)
     }
   }
-  const year = /^\s*(\d{1,4})\s*(bce|bc|ce|ad)?\s*$/i.exec(q)
+  const year = /^\s*(?:ad\s*)?(\d{1,5})\s*(bce|bc|ce|ad)?\s*$/i.exec(q)
   if (year && +year[1]) {
     const y = +year[1] * (/^b/i.test(year[2] ?? '') ? -1 : 1)
     if (y <= new Date().getFullYear() && y >= -10000)
@@ -52,15 +57,16 @@ function hits(q: string): Hit[] {
         key: 'year',
         name: 'Go to ' + format(y),
         detail: 'The nearest surveyed date opens',
-        href: '#year/' + y,
+        href: at(nearest(y)),
+        year: y,
       })
   }
-  const words = q.trim().toLowerCase().split(/\s+/)
+  const words = norm(q).trim().split(' ')
   for (const r of regions)
     if (
+      words[0] &&
       words.every((w) =>
-        r.name
-          .toLowerCase()
+        norm(r.name)
           .split(' ')
           .some((n) => n.startsWith(w)),
       )
@@ -71,7 +77,8 @@ function hits(q: string): Hit[] {
         detail: r.ocean
           ? 'Turn the globe to this ocean'
           : 'Turn the globe here',
-        href: '#region/' + r.name,
+        href: '#/',
+        region: r,
       })
   for (const i of libraryMatches(q)) {
     if (i.profile && !i.target && !i.city) add(profile(i))
@@ -103,15 +110,24 @@ function hits(q: string): Hit[] {
             : g.years[0]),
         href: at(g.years.at(-1)!, g.code),
       })
-  return out.sort((a, b) => rank(a, q) - rank(b, q)).slice(0, 60)
+  const t = norm(q).trim(),
+    order = new Map(out.map((h) => [h, rank(h, t)]))
+  return out.sort((a, b) => order.get(a)! - order.get(b)!).slice(0, 60)
 }
-const rank = (h: Hit, q: string) => {
-  const n = h.name.toLowerCase(),
-    t = q.trim().toLowerCase()
-  return h.key === 'year'
+// Whole names first, then names that start the same way, then the rest.
+const rank = (h: Hit, t: string) => {
+  const n = norm(h.name).trim()
+  return h.year
     ? -1
-    : (n === t ? 0 : n.startsWith(t) ? 1 : n.includes(t) ? 2 : 3) +
-        (h.shape ? 0 : 0.5)
+    : (n === t
+        ? 0
+        : h.also?.some((a) => norm(a).trim() === t)
+          ? 0.6
+          : n.startsWith(t)
+            ? 1
+            : (' ' + n).includes(' ' + t)
+              ? 2
+              : 3) + (h.shape ? 0 : 0.5)
 }
 function profile(i: Item): Hit {
   const p = i.profile!
@@ -121,6 +137,7 @@ function profile(i: Item): Hit {
     detail: `${p.region} · ${say(p.start.year)} to ${p.end ? say(p.end.year) : 'today'}`,
     href: '#/profile/' + p.id,
     shape: p.maps.length ? p.id : undefined,
+    also: p.aliases,
   }
 }
 export function Search({
@@ -133,9 +150,11 @@ export function Search({
   turn: (to: Region) => void
 }) {
   const ref = useRef<HTMLDialogElement>(null),
+    input = useRef<HTMLInputElement>(null),
     [q, set] = useState(''),
     slow = useDeferredValue(q)
-  const list = useMemo(() => hits(slow), [slow])
+  const list = useMemo(() => hits(slow), [slow]),
+    results = useRef<HTMLUListElement>(null)
   useEffect(() => {
     const d = ref.current!
     if (!d.open) d.showModal()
@@ -144,9 +163,8 @@ export function Search({
   const shut = () => ref.current?.close()
   const open = (h: Hit) => {
     shut()
-    if (h.href.startsWith('#year/')) jump(+h.href.slice(6))
-    else if (h.href.startsWith('#region/'))
-      turn(regions.find((r) => r.name === h.href.slice(8))!)
+    if (h.year) jump(h.year)
+    else if (h.region) turn(h.region)
     else visit(h.href)
   }
   return (
@@ -156,15 +174,27 @@ export function Search({
       aria-label="Search"
       onClose={close}
       onClick={(e) => e.target === e.currentTarget && shut()}
+      onKeyDown={(e) => {
+        const way = { ArrowDown: 1, ArrowUp: -1 }[e.key]
+        if (!way) return
+        e.preventDefault()
+        const all = [...(results.current?.querySelectorAll('a') ?? [])],
+          to = all.indexOf(document.activeElement as HTMLAnchorElement) + way
+        if (to < 0) input.current?.focus()
+        else all[Math.min(to, all.length - 1)]?.focus()
+      }}
     >
       <form
         role="search"
         onSubmit={(e) => {
           e.preventDefault()
-          if (list[0] && q.trim()) open(list[0])
+          // The list below can be a moment behind fast typing.
+          const [first] = q.trim() ? hits(q) : []
+          if (first) open(first)
         }}
       >
         <input
+          ref={input}
           autoFocus
           value={q}
           onChange={(e) => set(e.target.value)}
@@ -186,7 +216,7 @@ export function Search({
         {q.trim() ? list.length + ' results' : ''}
       </p>
       {list.length ? (
-        <ul>
+        <ul ref={results}>
           {list.map((h) => (
             <li key={h.key}>
               <a
@@ -218,4 +248,3 @@ export function Search({
     </dialog>
   )
 }
-export { MODERN }

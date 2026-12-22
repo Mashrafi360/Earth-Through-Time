@@ -16,6 +16,8 @@ for (const [from, to] of [
   ['#/compare?tab=photos&pair=nonsense', /tab=photos/],
   ['#/profile/nobody', /nobody/],
   ['#/nowhere', /nowhere|#\//],
+  ['#/constructor', /constructor|#\//],
+  ['#/archive?work=nonsense', /#\/archive/],
 ] as const)
   test(`${from} still leads somewhere`, async ({ page }) => {
     const errors: string[] = []

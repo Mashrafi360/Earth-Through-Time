@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Icon } from '../app/Icon'
+import { visit } from '../app/route'
 import { entity } from '../library/records'
 import type { Work } from '../visual/catalog'
 import { srcset } from '../world/art'
@@ -18,12 +19,31 @@ export function Lightbox({
   close: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null),
+    entered = useRef(false),
+    next = useRef<string>(undefined),
+    done = useRef(close),
     i = list.findIndex((w) => w.id === id),
     w = list[i]
   useEffect(() => {
-    const d = ref.current!
+    done.current = close
+  })
+  useEffect(() => {
+    const d = ref.current
+    // A link to a work that is not here opens the page without it.
+    if (!d) return done.current()
     if (!d.open) d.showModal()
-    return () => d.close()
+    // Back closes the picture instead of leaving the page.
+    if (!entered.current) history.pushState({ picture: true }, '')
+    entered.current = true
+    const back = () => {
+      done.current()
+      if (next.current) visit(next.current)
+    }
+    addEventListener('popstate', back)
+    return () => {
+      removeEventListener('popstate', back)
+      d.close()
+    }
   }, [])
   useEffect(() => {
     // Have the neighbours ready.
@@ -37,7 +57,8 @@ export function Lightbox({
   if (!w) return null
   const big = w.variants.at(-1)!,
     p = entity(w.entity)
-  const step = (n: number) => list[i + n] && show(list[i + n].id)
+  const step = (n: number) => list[i + n] && show(list[i + n].id),
+    leave = () => history.back()
   return (
     <dialog
       ref={ref}
@@ -45,9 +66,10 @@ export function Lightbox({
       aria-label={w.title}
       onCancel={(e) => {
         e.preventDefault()
-        close()
+        leave()
       }}
       onKeyDown={(e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return
         if (e.key === 'ArrowRight') step(1)
         if (e.key === 'ArrowLeft') step(-1)
       }}
@@ -98,7 +120,16 @@ export function Lightbox({
           </dl>
           <p className="fine">{w.note}</p>
           {p && (
-            <a className="text" href={'#/profile/' + p.id} onClick={close}>
+            <a
+              className="text"
+              href={'#/profile/' + p.id}
+              onClick={(e) => {
+                if (e.ctrlKey || e.metaKey || e.shiftKey) return
+                e.preventDefault()
+                next.current = '#/profile/' + p.id
+                leave()
+              }}
+            >
               More from {p.name}
             </a>
           )}
@@ -124,7 +155,7 @@ export function Lightbox({
         >
           <Icon name="right" />
         </button>
-        <button className="square" onClick={close} aria-label="Close work">
+        <button className="square" onClick={leave} aria-label="Close work">
           <Icon name="close" />
         </button>
       </div>

@@ -1,8 +1,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { clear, go, planet, pose, still, useDirector } from '../app/director'
+import {
+  clear,
+  go,
+  phone,
+  planet,
+  pose,
+  still,
+  useDirector,
+} from '../app/director'
 import { Icon } from '../app/Icon'
 import { note, useRoute } from '../app/route'
+import { useSize } from '../app/size'
 import { zoomAt } from '../app/Stage'
 import { MODERN } from '../dates'
 import { country, subject } from '../studies/model'
@@ -31,14 +40,14 @@ import {
 import './measure.css'
 
 const FIRST = 'SP.DYN.LE00.IN'
-const slim = () => innerWidth <= 720
 function seat(open: boolean): Partial<View> {
   const w = innerWidth,
     h = innerHeight
-  if (slim()) {
+  if (phone()) {
+    // The shortest phones have a lower floor, as in measure.css.
     const top = open ? 118 : 208,
-      foot = open ? h * 0.38 - 10 : h - 290,
-      r = Math.max(70, Math.min((foot - top) / 2, w * 0.46))
+      foot = open ? h * 0.38 - 10 : h - (h < 620 ? 250 : 290),
+      r = Math.max(54, Math.min((foot - top) / 2, w * 0.46))
     return {
       x: 0,
       y: (top + foot) / 2 / h - 0.5,
@@ -46,8 +55,10 @@ function seat(open: boolean): Partial<View> {
     }
   }
   const plate = open ? Math.min(440, w * 0.34) : 0,
-    top = 70,
-    foot = h - 226,
+    // Matches the lower floor in measure.css for phones on their side.
+    low = h <= 560,
+    top = low ? 56 : 70,
+    foot = h - (low ? 150 : 226),
     left = w * (open ? 0.3 : 0.27),
     right = w - plate - 20,
     r = Math.max(80, Math.min((foot - top) / 2, (right - left) / 2))
@@ -134,6 +145,12 @@ export default function Measure() {
       ),
     )
   }, [ready, places, rows, s, year])
+  // Keep the reader's own zoom when the window changes size.
+  const size = useSize()
+  useEffect(() => {
+    planet?.seat(seat(open))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [size])
   const mine = places?.find((p) => keyOf(p) === own)
   useEffect(() => {
     if (!ready) return

@@ -56,8 +56,9 @@ export function Stage({
     page = useRef<HTMLCanvasElement>(null),
     letters = useRef<HTMLCanvasElement>(null),
     tip = useRef<HTMLDivElement>(null)
-  const { ready, sheet } = useDirector()
+  const { ready, sheet, year } = useDirector()
   const [name, setName] = useState('')
+  useEffect(() => () => setName(''), [year])
   useEffect(() => {
     const stop = mount(sphere.current!, page.current!, letters.current!)
     const size = new ResizeObserver(([e]) =>
@@ -82,7 +83,8 @@ export function Stage({
       gap = 0,
       speed = { x: 0, y: 0 },
       glide = 0,
-      last = 0
+      last = 0,
+      tap = { x: 0, y: 0, t: -1e3 }
     const local = (e: PointerEvent | WheelEvent | MouseEvent) => {
       const r = el.getBoundingClientRect()
       return { x: e.clientX - r.left, y: e.clientY - r.top }
@@ -101,6 +103,12 @@ export function Stage({
           (dx * per) / Math.max(0.35, Math.cos((p.view.lat * Math.PI) / 180)),
         lat: clamp(p.view.lat + dy * per, -84, 84),
       })
+    }
+    const say = (text: string, at: { x: number; y: number }) => {
+      setName(text)
+      if (!tip.current) return
+      const flip = at.x > el.clientWidth - 220
+      tip.current.style.transform = `translate(${at.x + (flip ? -14 : 16)}px, ${at.y + 18}px) translateX(${flip ? '-100%' : '0'})`
     }
     const down = (e: PointerEvent) => {
       if (e.button) return
@@ -124,21 +132,19 @@ export function Stage({
         planet?.hover(place?.gwcode)
         handlers.current.onHover?.(place)
         frame.classList.toggle('over', !!(pin || place))
-        setName(
+        say(
           pin?.label ??
             (place
               ? (handlers.current.tell?.(place) ??
                 label(place, planet?.under(at.x).year ?? current().year))
               : ''),
+          at,
         )
-        if (tip.current) {
-          const flip = at.x > el.clientWidth - 220
-          tip.current.style.transform = `translate(${at.x + (flip ? -14 : 16)}px, ${at.y + 18}px) translateX(${flip ? '-100%' : '0'})`
-        }
         return
       }
       points.set(e.pointerId, at)
       if (points.size === 2) {
+        handlers.current.onTouch?.()
         const [a, b] = [...points.values()],
           d = Math.hypot(a.x - b.x, a.y - b.y)
         if (gap) zoomAt(d / gap, (a.x + b.x) / 2, (a.y + b.y) / 2)
@@ -165,11 +171,19 @@ export function Stage({
       gap = 0
       if (moved < 6 && e.type === 'pointerup') {
         const at = local(e),
-          pin = overlay?.pin(at.x, at.y, e.pointerType === 'touch' ? 26 : 16)
+          t = performance.now(),
+          again = t - tap.t < 350 && Math.hypot(at.x - tap.x, at.y - tap.y) < 12
+        tap = { ...at, t }
+        // The planet is already on its way, so a second click would miss.
+        if (again) return
+        const touch = e.pointerType === 'touch',
+          pin = overlay?.pin(at.x, at.y, touch ? 26 : 16)
         handlers.current.onPick?.(
           pin ? undefined : planet?.pick(at.x, at.y),
           pin?.id,
         )
+        // Fingers cannot hover, so a tap reads out the pin.
+        if (touch && pin?.label) say(pin.label, at)
         return
       }
       if (still.matches || performance.now() - last > 60 || points.size) return
@@ -201,22 +215,24 @@ export function Stage({
         y,
       )
     }
-    const leave = () => {
+    const leave = (e?: PointerEvent) => {
       planet?.hover()
       handlers.current.onHover?.()
-      setName('')
+      // A lifted finger leaves too, but its label should stay readable.
+      if (e?.pointerType !== 'touch') setName('')
       frame.classList.remove('over')
     }
     const twice = (e: MouseEvent) => {
       const { x, y } = local(e),
-        at = planet?.locate(x, y)
+        // A territory opens on the first click, which already moves closer.
+        at = planet?.pick(tap.x, tap.y) ? undefined : planet?.locate(x, y)
       if (at)
         void planet?.fly(
           {
             lon: at[0],
             lat: at[1],
             zoom: Math.min(MAX, planet.view.zoom * 2),
-            tilt: lean(planet.view.zoom * 2),
+            tilt: planet.view.flat > 0.5 ? 0 : lean(planet.view.zoom * 2),
           },
           700,
         )

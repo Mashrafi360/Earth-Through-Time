@@ -42,3 +42,19 @@ test('says when nothing matches, and Escape gives focus back', async ({
     page.getByRole('button', { name: 'Search', exact: true }),
   ).toBeFocused()
 })
+test('takes what was typed even when Enter comes at once', async ({ page }) => {
+  await page.getByLabel(box).pressSequentially('songhai')
+  await page.getByLabel(box).press('Enter')
+  await expect(page).toHaveURL(/#\/profile\/songhai$/)
+})
+test('reads names without their accents, and years with AD', async ({
+  page,
+}) => {
+  const first = page.getByRole('dialog').getByRole('listitem').first()
+  await page.getByLabel(box).fill('chavin')
+  await expect(first).toContainText('Chavín')
+  await page.getByLabel(box).fill('AD 100')
+  await expect(first).toContainText('100 CE')
+  await page.getByLabel(box).fill('?')
+  await expect(page.getByText('Nothing here matches')).toBeVisible()
+})

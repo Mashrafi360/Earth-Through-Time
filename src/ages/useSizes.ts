@@ -20,15 +20,24 @@ const load = () =>
     }))
 // Largest mapped outlines, all at one scale of four kilometres to the unit.
 export function useSizes() {
-  const [rows, set] = useState<Size[]>()
+  const [rows, set] = useState<Size[]>(),
+    [failed, fail] = useState(false),
+    [n, again] = useState(0)
   useEffect(() => {
     let on = true
     load()
       .then((r) => on && set(r))
-      .catch(() => on && set([]))
+      .catch(() => on && fail(true))
     return () => {
       on = false
     }
-  }, [])
-  return rows
+  }, [n])
+  return {
+    rows,
+    failed,
+    retry: () => {
+      fail(false)
+      again(n + 1)
+    },
+  }
 }

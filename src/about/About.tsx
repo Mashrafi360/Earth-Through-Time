@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { clear, dress, go, pose, wear } from '../app/director'
 import { Foot } from '../app/Foot'
+import { useSize } from '../app/size'
 import { at } from '../app/route'
 import { ages, until, ageOf } from '../time/ages'
 import { say, survey } from '../time/words'
@@ -244,6 +245,10 @@ export default function About() {
     clear()
     dress(HERE)
     void go(HERE)
+    return clear
+  }, [])
+  const size = useSize()
+  useEffect(() => {
     void pose(
       innerWidth > 720
         ? {
@@ -268,8 +273,7 @@ export default function About() {
           },
       1500,
     )
-    return clear
-  }, [])
+  }, [size])
   return (
     <main id="main" tabIndex={-1} className="about">
       <header className="opening">

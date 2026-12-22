@@ -66,7 +66,12 @@ export type Frame = {
   project: ReturnType<typeof projector>
   moving: boolean
 }
-export type Options = { reduced: boolean; onError: (e: unknown) => void }
+export type Options = {
+  reduced: boolean
+  onError: (e: unknown) => void
+  // The graphics card can drop its contents at any time.
+  onLost?: () => void
+}
 const start: View = {
   lon: 38,
   lat: 26,
@@ -145,6 +150,9 @@ export class Planet {
   private covered = false
   private ratio = 1
   private slow = 0
+  private touched = -1e4
+  // Where the globe should still come to rest on the page.
+  private due?: Pick<View, 'x' | 'y' | 'fit'>
   private frame = 0
   private last = 0
   private trip?: {
@@ -173,6 +181,7 @@ export class Planet {
   private glow = new Map<number, [number, number]>()
   private request = 0
   private dead = false
+  private late?: ReturnType<typeof setTimeout>
   private atlas = 4096
 
   constructor(
@@ -206,8 +215,15 @@ export class Planet {
     cancelAnimationFrame(this.frame)
     this.frame = 0
     this.dead = true
+    this.options.onLost?.()
+    // Browsers give it back within moments. If not, say so.
+    this.late = setTimeout(
+      () => this.options.onError(Error('Graphics lost')),
+      9000,
+    )
   }
   private restored = () => {
+    clearTimeout(this.late)
     this.dead = false
     this.images.clear()
     this.wanted.clear()
@@ -215,6 +231,7 @@ export class Planet {
     this.size = [0, 0]
     for (const s of this.sides)
       s.mesh = s.owner = s.edge = s.tint = s.drawn = undefined
+    this.stale = true
     this.setup()
     this.wake()
   }
@@ -287,7 +304,7 @@ export class Planet {
               : 'x',
       })
       if (name === 'grain') this.page.grain(bitmap)
-      bitmap.close()
+      else bitmap.close()
       this.images.set(name, t)
       if (/-s$/.test(name)) this.sharpen()
       if (/-m$/.test(name)) this.drop(name.replace('-m', '-s'))
@@ -349,6 +366,7 @@ export class Planet {
   under(x: number) {
     return this.split >= 0 && x < this.split ? this.sides[0] : this.side
   }
+  // Only the borders are new. The land and sea below them stay as painted.
   async show(year: number, origin?: { x: number; y: number }) {
     const ticket = ++this.request
     const g = await geometry(year)
@@ -359,7 +377,6 @@ export class Planet {
     if (!current.geometry || this.options.reduced) {
       this.release(current)
       this.sides[0] = next
-      this.stale = true
     } else if (current.year !== year) {
       this.release(this.sides[1])
       this.sides[1] = next
@@ -371,7 +388,6 @@ export class Planet {
         x: origin?.x ?? this.stage.w / 2,
         y: origin?.y ?? this.stage.h,
       }
-      this.stale = true
     }
     this.wake()
     return true
@@ -399,7 +415,6 @@ export class Planet {
       this.sides[1] = { year: b, age: ageOf(b), geometry: B }
     }
     if (this.split < 0) this.split = this.stage.w / 2
-    this.stale = true
     this.wake()
     return true
   }
@@ -455,11 +470,13 @@ export class Planet {
     const under = !!this.trip
     // Anything this move leaves out keeps heading where it was already going.
     const goal = {
+        ...this.due,
         ...this.trip?.goal,
         ...to,
         ...(to.lon !== undefined && { lon: wrap(to.lon) }),
       },
       f = flight(this.view, goal)
+    this.due = undefined
     this.trip?.done()
     return new Promise<void>((done) => {
       if (this.options.reduced || time === 0) {
@@ -480,12 +497,24 @@ export class Planet {
     })
   }
   move(change: Partial<View>) {
-    this.trip?.done()
-    this.trip = undefined
+    // A hand takes over where the globe looks, but it still goes to its place.
+    if (this.trip) {
+      const { x, y, fit } = { ...this.view, ...this.trip.goal }
+      this.due = { x, y, fit }
+      this.trip.done()
+      this.trip = undefined
+    }
+    if (change.x !== undefined || change.fit !== undefined) this.due = undefined
     this.view = { ...this.view, ...change }
     this.view.lon = wrap(this.view.lon)
     this.view.lat = clamp(this.view.lat, -88, 88)
+    this.touched = performance.now()
     this.wake()
+  }
+  // Take a new place on a resized stage without cutting a flight short.
+  seat(to: Partial<View>) {
+    if (this.trip) void this.fly(to)
+    else this.move(to)
   }
   locate(x: number, y: number) {
     return locate(this.view, this.stage, x, y)
@@ -500,6 +529,7 @@ export class Planet {
   }
   destroy() {
     cancelAnimationFrame(this.frame)
+    clearTimeout(this.late)
     this.dead = true
     this.canvas.removeEventListener('webglcontextlost', this.lost)
     this.canvas.removeEventListener('webglcontextrestored', this.restored)
@@ -536,6 +566,8 @@ export class Planet {
       } else active = true
     }
     if (this.ease(dt)) active = true
+    // A drag counts as motion until the hand has paused.
+    if (now - this.touched < 140) active = true
     this.busy = active
     // Trade resolution for smoothness on slow hardware, then sharpen at rest.
     if (active && this.last && now - this.last < 1000) {
@@ -548,7 +580,7 @@ export class Planet {
         this.quality = Math.min(1, this.quality * 1.03)
     }
     this.last = now
-    this.measure(!active)
+    if (!this.covered) this.measure(!active)
     try {
       this.draw(wave)
     } catch (e) {
@@ -582,6 +614,21 @@ export class Planet {
       if (Math.abs(n - to) < 0.01) return to
       active = true
       return n
+    }
+    if (this.due) {
+      const { due, view } = this,
+        near = (k: 'x' | 'y' | 'fit') => {
+          const n = view[k] + (due[k] - view[k]) * step
+          return Math.abs(n - due[k]) < 5e-4 ? due[k] : n
+        }
+      this.view = { ...view, x: near('x'), y: near('y'), fit: near('fit') }
+      active = true
+      if (
+        this.view.x === due.x &&
+        this.view.y === due.y &&
+        this.view.fit === due.fit
+      )
+        this.due = undefined
     }
     this.focus[0] = go(this.focus[0], this.chosen === undefined ? 0 : 1)
     const codes = new Set(this.glow.keys())
@@ -699,27 +746,55 @@ export class Planet {
       e = 0,
       s = 90,
       n = -90,
-      missed = false
-    for (let y = 0; y <= 16; y++)
-      for (let x = 0; x <= 16; x++) {
-        const at = this.locate((x / 16) * stage.w, (y / 16) * stage.h)
-        if (!at) {
-          missed = true
-          continue
-        }
+      limb = false
+    const add = (at: [number, number]) => {
         const d = wrap(at[0] - view.lon)
         w = Math.min(w, d)
         e = Math.max(e, d)
         s = Math.min(s, at[1])
         n = Math.max(n, at[1])
+      },
+      N = 16,
+      row: boolean[][] = [],
+      point = (x: number, y: number) =>
+        this.locate((x / N) * stage.w, (y / N) * stage.h),
+      // Close in on the edge of the globe between a hit and a miss.
+      edge = (x: number, y: number, dx: number, dy: number) => {
+        limb = true
+        let a = 0,
+          b = 1
+        for (let i = 0; i < 9; i++) {
+          const t = (a + b) / 2,
+            at = point(x + dx * t, y + dy * t)
+          if (at) {
+            add(at)
+            a = t
+          } else b = t
+        }
       }
-    return {
-      w,
-      e,
-      s,
-      n,
-      all: missed || s > n || e - w > 200 || n > 84 || s < -84,
+    for (let y = 0; y <= N; y++) {
+      row[y] = []
+      for (let x = 0; x <= N; x++) {
+        const at = point(x, y)
+        row[y][x] = !!at
+        if (at) add(at)
+        if (x && row[y][x - 1] !== row[y][x])
+          if (at) edge(x, y, -1, 0)
+          else edge(x - 1, y, 1, 0)
+        if (y && row[y - 1][x] !== row[y][x])
+          if (at) edge(x, y, 0, -1)
+          else edge(x, y - 1, 0, 1)
+      }
     }
+    // The edge bulges a little between the points tried.
+    if (limb) {
+      const [a, b] = [(e - w) * 0.05, (n - s) * 0.05]
+      w -= a
+      e += a
+      s -= b
+      n += b
+    }
+    return { w, e, s, n, all: s > n || e - w > 170 || n > 84 || s < -84 }
   }
   private plan(): Window {
     const l = lens(this.view, this.stage),
@@ -858,27 +933,32 @@ export class Planet {
       if (a.west < s + 180 && a.west + a.w > s - 180)
         place(base, s - 180, -90, 360, 180)
     const dense = this.size[0] / a.w > (this.images.has(kind + '-m') ? 13 : 7)
-    if (!a.world && dense)
+    if (!a.world && dense) {
+      const tiles: [string, number, number][] = []
       for (let y = 0; y < 4; y++)
         for (let x = 0; x < 8; x++)
           for (const s of [-360, 0, 360]) {
             const west = s - 180 + x * 45,
               south = 45 - y * 45
             if (
-              west > a.west + a.w ||
-              west + 45 < a.west ||
-              south > a.south + a.h ||
-              south + 45 < a.south
+              west < a.west + a.w &&
+              west + 45 > a.west &&
+              south < a.south + a.h &&
+              south + 45 > a.south
             )
-              continue
-            const name = `${kind}-${x}-${y}`,
-              t = this.images.get(name)
-            if (t) {
-              this.images.delete(name)
-              this.images.set(name, t)
-              place(t, west, south, 45, 45)
-            } else void this.image(name)
+              tiles.push([`${kind}-${x}-${y}`, west, south])
           }
+      // A wide view would need more tiles than are kept, so it does without.
+      if (tiles.length <= 8)
+        for (const [name, west, south] of tiles) {
+          const t = this.images.get(name)
+          if (t) {
+            this.images.delete(name)
+            this.images.set(name, t)
+            place(t, west, south, 45, 45)
+          } else void this.image(name)
+        }
+    }
     gl.bindTexture(gl.TEXTURE_2D, to)
     gl.generateMipmap(gl.TEXTURE_2D)
   }
@@ -954,7 +1034,7 @@ export class Planet {
       l = lens(view, stage),
       grain = this.images.get('grain'),
       surface = this.images.get('ground')
-    this.bake()
+    if (!this.covered) this.bake()
     const mode = this.wave?.mode ?? 0
     this.page.draw(stage, this.sides[0].age, this.sides[1].age, {
       x: this.wave?.x ?? 0,
@@ -962,6 +1042,8 @@ export class Planet {
       t: mode === 1 ? wave : 0,
       split: this.split,
     })
+    // Behind a full page the last picture of the planet stays as it was.
+    if (this.covered) return
     gl.bindFramebuffer(gl.FRAMEBUFFER, null)
     gl.viewport(0, 0, this.canvas.width, this.canvas.height)
     gl.disable(gl.DEPTH_TEST)

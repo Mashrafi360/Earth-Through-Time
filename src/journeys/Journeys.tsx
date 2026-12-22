@@ -13,6 +13,7 @@ import {
 import { Foot } from '../app/Foot'
 import { Icon } from '../app/Icon'
 import { note, useRoute, visit } from '../app/route'
+import { useSize } from '../app/size'
 import {
   draw,
   get,
@@ -296,7 +297,8 @@ function Reader({
   at: number
   works: Works
 }) {
-  const { ready, year } = useDirector(),
+  const { ready, year, geometry } = useDirector(),
+    size = useSize(),
     s = list[at],
     [open, setOpen] = useState<string>(),
     title = useRef<HTMLHeadingElement>(null),
@@ -369,10 +371,13 @@ function Reader({
       from = last.current < at ? Math.max(0, to - (reach >= 0 ? 1 : 0)) : to
     last.current = at
     return trace(from, to, 1500)
-  }, [s, at, ready, placed, list, here])
+  }, [s, at, ready, placed, list, here, size])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (
+        e.altKey ||
+        e.ctrlKey ||
+        e.metaKey ||
         document.querySelector('dialog[open]') ||
         /^(INPUT|SELECT|TEXTAREA)$/.test((e.target as HTMLElement).tagName)
       )
@@ -396,6 +401,7 @@ function Reader({
         <Words s={s} works={works} />
         <p className="fine map">
           {year === mapOf(s.year) &&
+            geometry?.year === year &&
             `The globe shows ${say(year)}, ${survey(year).source}. `}
           {!here && 'This stop has no single place on it. '}
           {placed.length > 1 &&

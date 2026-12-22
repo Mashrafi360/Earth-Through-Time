@@ -12,7 +12,9 @@ import {
 import { Foot } from '../app/Foot'
 import { Outline } from '../app/Outline'
 import { useShapes } from '../app/shapes'
+import { Lost } from '../app/Lost'
 import { at, useRoute } from '../app/route'
+import { useSize } from '../app/size'
 import {
   entity,
   profiles,
@@ -22,6 +24,7 @@ import {
 } from '../library/records'
 import { useRecord } from '../library/useRecord'
 import { MODERN } from '../dates'
+import type { View } from '../planet/camera'
 import { journeys } from '../discover/routes'
 import stopsData from '../discover/stops.json'
 import notes from '../studies/notes.json'
@@ -30,7 +33,7 @@ import { digits, era, say, survey } from '../time/words'
 import { all } from '../world/annals'
 import { pictures, useWorks } from '../world/art'
 import { Outlines } from '../world/Plate'
-import { nearest } from '../app/director'
+import { nearest, stacked } from '../app/director'
 import { Wall } from '../gallery/Wall'
 import { Lightbox } from '../gallery/Lightbox'
 import '../gallery/gallery.css'
@@ -82,18 +85,31 @@ function lines(name: string) {
   return count
 }
 
+// On phones the planet fills the space the title and the summary leave.
+function between(title: HTMLElement): Partial<View> {
+  const [name, words] = [...title.children].map((e) =>
+      e.getBoundingClientRect(),
+    ),
+    top = name.bottom + scrollY,
+    foot = Math.min(innerHeight - 20, words.top + scrollY + 6),
+    r = Math.max(80, Math.min(innerWidth * 0.56, (foot - top) / 2))
+  return {
+    x: 0,
+    y: (top + foot) / 2 / innerHeight - 0.5,
+    fit: r / (0.41 * Math.min(innerWidth, innerHeight)),
+  }
+}
 export default function Story() {
   const id = useRoute().parts[0],
     p = entity(id ?? '')
   if (!p)
     return (
-      <main id="main" tabIndex={-1} className="lost">
-        <h1>No such story</h1>
+      <Lost title="No such story">
         <p>This atlas has no page under that name.</p>
         <a className="solid" href="#/ages">
           See all ages
         </a>
-      </main>
+      </Lost>
     )
   return <Told key={p.id} p={p} />
 }
@@ -102,10 +118,12 @@ function Told({ p }: { p: Summary }) {
     { geometry, year, ready } = useDirector(),
     { works, failed: noArt, retry: moreArt } = useWorks(),
     shapes = useShapes(),
+    size = useSize(),
     art = useMemo(() => pictures(works, p.id), [works, p.id]),
     [active, setActive] = useState(0),
     [chosen, choose] = useState<number>(),
     [open, setOpen] = useState<string>(),
+    head = useRef<HTMLElement>(null),
     box = useRef<HTMLDivElement>(null)
   const steps = useMemo<Step[]>(() => {
     if (!record) return []
@@ -178,18 +196,13 @@ function Told({ p }: { p: Summary }) {
       : undefined
   useEffect(() => {
     if (!ready || year !== wanted) return
-    const slim = innerWidth <= 960,
+    const slim = stacked(),
       reading = active > 0,
       least = Math.min(innerWidth, innerHeight),
       seat = slim
-        ? {
-            x: 0,
-            y: reading ? -0.12 : 0.015,
-            fit: reading
-              ? 1
-              : Math.min(innerWidth * 0.56, innerHeight * 0.24) /
-                (0.41 * least),
-          }
+        ? reading
+          ? { x: 0, y: -0.12, fit: 1 }
+          : between(head.current!)
         : reading
           ? { x: 0.24, y: 0.02, fit: 1 }
           : // Whole and inside the window. The title is sized to match.
@@ -223,7 +236,7 @@ function Told({ p }: { p: Summary }) {
         : [],
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [place?.gwcode, wanted, year, ready, active > 0])
+  }, [place?.gwcode, wanted, year, ready, active > 0, size, !record])
   useEffect(() => {
     const items = box.current?.querySelectorAll<HTMLElement>('[data-step]')
     if (!items?.length) return
@@ -272,7 +285,7 @@ function Told({ p }: { p: Summary }) {
     )
   return (
     <main id="main" tabIndex={-1} className="story">
-      <header className="title">
+      <header className="title" ref={head}>
         <h1
           style={
             {
@@ -341,6 +354,8 @@ function Told({ p }: { p: Summary }) {
                 {label(place, wanted)} in {say(wanted)}, {survey(wanted).source}
                 . <a href={at(wanted, place.gwcode)}>Open this map</a>
               </>
+            ) : geometry?.year !== wanted ? (
+              'Loading the map of ' + say(wanted)
             ) : (
               spot && (
                 <>

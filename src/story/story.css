@@ -15,6 +15,8 @@
   z-index: 5;
 }
 .story .title {
+  /* The room left beside the planet. */
+  --beside: calc(100vw - 75.5vmin - var(--gap) - 52px);
   min-height: 100svh;
   padding: calc(var(--top) + 20px) var(--gap) 6vh;
   display: flex;
@@ -24,7 +26,6 @@
 }
 /* Long words set the size, so no name is ever broken. */
 .story h1 {
-  --beside: calc(100vw - 75.5vmin - var(--gap) - 52px);
   font-size: clamp(
     44px,
     min(
@@ -40,7 +41,7 @@
   margin-left: -0.04em;
 }
 .story .title > div {
-  width: min(430px, 100%);
+  width: min(430px, var(--beside));
 }
 .story .kind {
   font-weight: 560;
@@ -223,12 +224,13 @@
   font-size: 14px;
   color: var(--soft);
 }
-@media (max-width: 960px) {
+@media (max-width: 559px), (max-width: 960px) and (min-height: 561px) {
   .story .title {
     justify-content: flex-start;
     padding-bottom: 24px;
   }
   .story .title > div {
+    width: min(430px, 100%);
     margin-top: auto;
   }
   .story h1 {

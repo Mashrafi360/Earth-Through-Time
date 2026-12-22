@@ -4,6 +4,7 @@ import { clear, current, dress, go, still, veil } from '../app/director'
 import { Foot } from '../app/Foot'
 import { note, stops, useRoute } from '../app/route'
 import { entity } from '../library/records'
+import { norm } from '../library/norm'
 import { ageOf, ages, until } from '../time/ages'
 import { say } from '../time/words'
 import { useWorks } from '../world/art'
@@ -91,7 +92,13 @@ export default function Gallery() {
     { works, failed, retry } = useWorks(),
     slow = useDeferredValue(q),
     page = useRef<HTMLDivElement>(null),
-    [text, type] = useState(q)
+    [text, type] = useState(q),
+    [held, hold] = useState(q)
+  // The box follows the address when a link changes it.
+  if (held !== q) {
+    hold(q)
+    if (text.trim() !== q.trim()) type(q)
+  }
   const change = (o: Record<string, string | undefined>) => {
     const n = new URLSearchParams(query)
     for (const [k, v] of Object.entries(o))
@@ -101,21 +108,22 @@ export default function Gallery() {
     note('#/archive' + (s ? '?' + s : ''))
   }
   const groups = useMemo(() => {
-      const t = slow.trim().toLowerCase().split(/\s+/).filter(Boolean),
+      const t = norm(slow).trim().split(' ').filter(Boolean),
         found = (works ?? []).filter((w) => {
           if (subject && w.category !== subject) return false
-          const all = [
-            w.title,
-            w.caption,
-            w.location,
-            w.creator,
-            w.date,
-            w.kind,
-            w.region,
-            entity(w.entity)?.name,
-          ]
-            .join(' ')
-            .toLowerCase()
+          if (!t.length) return true
+          const all = norm(
+            [
+              w.title,
+              w.caption,
+              w.location,
+              w.creator,
+              w.date,
+              w.kind,
+              w.region,
+              entity(w.entity)?.name,
+            ].join(' '),
+          )
           return t.every((x) => all.includes(x))
         })
       return arrange(found, by)
