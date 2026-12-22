@@ -27,41 +27,47 @@ test('nothing moves on its own when motion is reduced', async ({ page }) => {
   await page.waitForTimeout(6500)
   await expect(thing).toHaveAttribute('aria-label', before!)
 })
-test('every age of the opening has two things, each where it was made', async ({
-  page,
-}) => {
-  const bad = watch(page)
-  await open(page)
-  await risen(page)
-  const ages = page.locator('.reel li button'),
-    seen = new Set<string>()
-  for (let i = 0; i < 7; i++)
-    for (const again of [false, true]) {
-      if (i || again) await ages.nth(i).click()
-      await expect
-        .poll(async () => {
-          await risen(page)
-          const label = await page.locator('.hero').getAttribute('aria-label')
-          return label && !seen.has(label)
-        })
-        .toBeTruthy()
-      seen.add((await page.locator('.hero').getAttribute('aria-label'))!)
-      await expect(ages.nth(i)).toHaveAttribute('aria-current', 'true')
-      const img = page.locator('.hero img')
-      await expect
-        .poll(() =>
-          img.evaluate((e: HTMLImageElement) =>
-            Math.max(e.naturalWidth, e.naturalHeight),
-          ),
-        )
-        .toBeGreaterThan(500)
-      const box = (await img.boundingBox())!
-      expect(box.x).toBeGreaterThan(-1)
-      expect(box.x + box.width).toBeLessThan(1281)
-    }
-  expect(seen.size).toBe(14)
-  expect(bad).toEqual([])
-})
+// Fourteen turns of the globe are a lot for a machine without a graphics card.
+for (const part of [
+  [0, 1],
+  [2, 3],
+  [4, 5, 6],
+])
+  test(`the ages ${part} of the opening have two things each`, async ({
+    page,
+  }) => {
+    const bad = watch(page)
+    await open(page)
+    await risen(page)
+    const ages = page.locator('.reel li button'),
+      seen = new Set<string>()
+    for (const i of part)
+      for (const again of [false, true]) {
+        if (i || again) await ages.nth(i).click()
+        await expect
+          .poll(async () => {
+            await risen(page)
+            const label = await page.locator('.hero').getAttribute('aria-label')
+            return label && !seen.has(label)
+          })
+          .toBeTruthy()
+        seen.add((await page.locator('.hero').getAttribute('aria-label'))!)
+        await expect(ages.nth(i)).toHaveAttribute('aria-current', 'true')
+        const img = page.locator('.hero img')
+        await expect
+          .poll(() =>
+            img.evaluate((e: HTMLImageElement) =>
+              Math.max(e.naturalWidth, e.naturalHeight),
+            ),
+          )
+          .toBeGreaterThan(500)
+        const box = (await img.boundingBox())!
+        expect(box.x).toBeGreaterThan(-1)
+        expect(box.x + box.width).toBeLessThan(1281)
+      }
+    expect(seen.size).toBe(part.length * 2)
+    expect(bad).toEqual([])
+  })
 test('the thing of the opening leads to its page on the map', async ({
   page,
 }) => {
@@ -138,6 +144,24 @@ test('map layers appear only for dates that have them', async ({ page }) => {
   await page.getByRole('slider', { name: 'Year' }).press('End')
   await expect(page.getByLabel(/Railways today/)).toBeVisible()
   await expect(page.getByLabel(/Roman roads/)).toHaveCount(0)
+})
+test('the opening says what did not load and can still be left', async ({
+  page,
+}) => {
+  let block = true
+  await page.route(/\/(maps|history)\//, (r) =>
+    block ? r.abort() : r.continue(),
+  )
+  await open(page)
+  const alert = page.getByRole('alert')
+  await expect(alert).toContainText('did not load')
+  await page
+    .getByRole('button', { name: 'Start exploring' })
+    .click({ trial: true })
+  block = false
+  await alert.getByRole('button').click()
+  await risen(page)
+  await expect(alert).toBeHidden()
 })
 test('a map that fails to load can be tried again', async ({ page }) => {
   let block = true
