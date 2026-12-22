@@ -1,8 +1,28 @@
 # Evidence, space and time
 
+## Current code
+
+The rebuild of December 2026 changed the interface and kept every record. These are the parts that touch data now. Sections further down that mention `src/Map.tsx`, `src/Political.tsx`, `src/paths.ts` or `src/visual/Room.tsx` describe the earlier interface.
+
+| Part | Reads | Notes |
+|---|---|---|
+| `src/planet/geometry.worker.ts` | `public/history`, `public/maps` | Triangulates one survey at a time off the main thread. Nothing is drawn between two dates. |
+| `src/planet/tints.json` | built by `scripts/tints.mjs` | A paint slot for each polity, so neighbours differ. No meaning beyond that. |
+| `src/library/*` | `public/library` | Societies, events, cities and search. |
+| `src/studies/model.ts` | `public/series` | Published strings are kept. A missing value is a gap and never zero. |
+| `src/about/cover.json` | built by `scripts/cover.mjs` | Share of land outlined on each survey, without Antarctica. |
+| `src/ages/crowd.json` | built by `scripts/crowd.mjs` | World population at published dates only, with the lowest and highest estimates. |
+| `public/library/shapes.json`, `sizes.json` | built by `scripts/shapes.mjs` | Outlines on an equal-area projection. |
+| `src/gallery/tones.json` | built by `scripts/tones.mjs` | Dominant colour of each picture, for the colour arrangement. |
+| `src/story/sites.json` | by hand | One representative site for 16 societies that have no mapped extent. A point, never a border. |
+| `src/time/headlines.json` | by hand | A short headline for each of 168 recorded events. Wording only. |
+| `public/planet` | built by `scripts/terrain.py`, `terrain.mjs` | Modern relief and sea floor. Heights are exaggerated. |
+
+The globe is seen through a long lens from a distance. The flat map uses Equal Earth, so areas compare fairly. Older notes about a cylindrical map apply to the previous interface. `src/dates.ts` still decides which survey answers a year.
+
 ## Phase 10 · current scope
 
-The live inventory supersedes earlier phase counts. See [Phase 10 rebuilding and source assessment](PHASE10.md), research/clio.json, research/clio-links.json and research/audit10.json. The shared canvas accepts 29 additional compressed, versioned Cliopatria selections. The catalogue holds local map handles. Keep these separate from original source labels and stable profile IDs. A grouping can cross cities and profiles. An outside interval, name resemblance or shared position is insufficient to join identities. Rebuild indexes alongside the catalogue.
+The live inventory supersedes earlier phase counts. See [Phase 10 rebuilding and source assessment](docs/history/PHASE10.md), research/clio.json, research/clio-links.json and research/audit10.json. The shared canvas accepts 29 additional compressed, versioned Cliopatria selections. The catalogue holds local map handles. Keep these separate from original source labels and stable profile IDs. A grouping can cross cities and profiles. An outside interval, name resemblance or shared position is insufficient to join identities. Rebuild indexes alongside the catalogue.
 
 Use signed civil dates and ordinal distances across the BCE transition. Before 1886 the resolver accepts only exact atlas dates. The January series uses nearest observations inside 1886–2019 with earlier ties. Present has its own physical and political layers. Independent settlement years and thematic observations can exist without a political selection. Neither browsing nor playback interpolates geography. The archive and statistical measurement dates are separate again.
 
@@ -10,11 +30,11 @@ Use signed civil dates and ordinal distances across the BCE transition. Before 1
 
 ## Phase 4 information layer
 
-See [STATISTICS.md](STATISTICS.md) for import, registries, selection, geography, licenses, caveats and validation. src/studies/model.ts connects signed study dates, compact series metadata, geo codes, profile links and on-demand compressed files. evidence.ts defines extensible evidence classes. Qualitative records in notes.json link the existing profile, original sources and category numbers. people.json and events.json connect source-backed names and perspectives. research/study-coverage.json supplements the Phase 3 baseline. scripts/studies.mjs verifies the join. src/studies/Study.tsx supplies overview and discovery. Topics.tsx and Chart.tsx share the profile and search evidence. The study module includes only aggregate trends. Detailed series are fetched per indicator with a four-entry cache. Camera state stays on the mounted map.
+See [STATISTICS.md](docs/data/STATISTICS.md) for import, registries, selection, geography, licenses, caveats and validation. src/studies/model.ts connects signed study dates, compact series metadata, geo codes, profile links and on-demand compressed files. evidence.ts defines extensible evidence classes. Qualitative records in notes.json link the existing profile, original sources and category numbers. people.json and events.json connect source-backed names and perspectives. research/study-coverage.json supplements the Phase 3 baseline. scripts/studies.mjs verifies the join. src/studies/Study.tsx supplies overview and discovery. Topics.tsx and Chart.tsx share the profile and search evidence. The study module includes only aggregate trends. Detailed series are fetched per indicator with a four-entry cache. Camera state stays on the mounted map.
 
 ## Phase 3 scope
 
-The Phase 3 additions below supersede earlier statements about dates, visuals, the Present view and data availability. Preserve earlier import decisions for reproducibility. Read [model, review and rebuild](LIBRARY.md) and [licensing and dataset research](SOURCES.md) before adding data.
+The Phase 3 additions below supersede earlier statements about dates, visuals, the Present view and data availability. Preserve earlier import decisions for reproducibility. Read [model, review and rebuild](docs/data/LIBRARY.md) and [licensing and dataset research](SOURCES.md) before adding data.
 
 ## Physical background manifest
 
@@ -120,17 +140,17 @@ The historical series gains exact-year regional samples for 1816, 1835, 1850, 18
 scripts/expand.py builds regional and modern gzip JSON packs. It checks original input hashes, repairs invalid geometry and checks for unsplit dateline edges, rounds coordinates, derives anchors and retains selected original fields. scripts/library.py compiles dated links, settlement observations and references. scripts/library-audit.mjs supplements the existing coverage checks. Review research/coverage.json for field-level evidence, basic records, separate date types and unresearched categories. Never merge the observational counts into an identity count. No automated test certifies the validity of an interpretation.
 
 ## Thematic geography
-[Layer architecture and evidence](LAYERS.md) extends the statistical packs without duplicating the original series. The importer pins source editions, normalizes rounded points and simplified lines, creates explicit identifiers local to each edition and generates the grouping, legend and time indexes. The logical record and data adapter live in src/layers/data.ts. Layer feature IDs are local selection keys, never canonical historical identity. Events reference profile IDs and source URLs. src/layers/draw.ts uses the shared projection, src/Political.tsx reuses paths, and src/layers/Layer.tsx owns the keyed loading and accessible inspection lifecycle. src/layers/stops.json samples supported dates from the import. Gaps retain the chosen date. Exact observations on modern geography never create a contemporary political map for an earlier year.
+[Layer architecture and evidence](docs/data/LAYERS.md) extends the statistical packs without duplicating the original series. The importer pins source editions, normalizes rounded points and simplified lines, creates explicit identifiers local to each edition and generates the grouping, legend and time indexes. The logical record and data adapter live in src/layers/data.ts. Layer feature IDs are local selection keys, never canonical historical identity. Events reference profile IDs and source URLs. src/layers/draw.ts uses the shared projection, src/Political.tsx reuses paths, and src/layers/Layer.tsx owns the keyed loading and accessible inspection lifecycle. src/layers/stops.json samples supported dates from the import. Gaps retain the chosen date. Exact observations on modern geography never create a contemporary political map for an earlier year.
 
 ## Visual records
-See [VISUAL_ARCHIVE.md](VISUAL_ARCHIVE.md). The selected source registry is research/visuals.json. The generated public/visual/index.json adds variant metadata and public/visual/index.bin carries its exact gzip equivalent. The shared lazy reader in src/visual/Room.tsx uses one promise per successful session and resets after a failed fetch. The underlying map remains mounted. Link by profile ID and exact dated event context. Region and era group related material, separate from creation and depicted dates. The audit reconciles pins, associations, licenses, file hashes and dimensions. It cannot adjudicate rights or historical interpretation. Use research/visual-coverage.json for the separate inventory.
+See [VISUAL_ARCHIVE.md](docs/data/VISUAL_ARCHIVE.md). The selected source registry is research/visuals.json. The generated public/visual/index.json adds variant metadata and public/visual/index.bin carries its exact gzip equivalent. The shared lazy reader in src/visual/Room.tsx uses one promise per successful session and resets after a failed fetch. The underlying map remains mounted. Link by profile ID and exact dated event context. Region and era group related material, separate from creation and depicted dates. The audit reconciles pins, associations, licenses, file hashes and dimensions. It cannot adjudicate rights or historical interpretation. Use research/visual-coverage.json for the separate inventory.
 
 ## Phase 7 · shared comparison records
-See [Comparison rules](COMPARISON.md) for the URL contract, links and date selection. The workspace reuses the existing camera transform, polygons, layer packs, subject crosswalk, series loaders, profile readers and visual components. The shared promise registry only holds pending reads. A stable image pair ID indexes two dated, rights-bearing views in research/pairs.json. New pair images live under public/pairs. The audit generates research/comparison-coverage.json. Trace source units through the selected edition. Never derive a historical identity from a present reporting code or a settlement coordinate.
+See [Comparison rules](docs/data/COMPARISON.md) for the URL contract, links and date selection. The workspace reuses the existing camera transform, polygons, layer packs, subject crosswalk, series loaders, profile readers and visual components. The shared promise registry only holds pending reads. A stable image pair ID indexes two dated, rights-bearing views in research/pairs.json. New pair images live under public/pairs. The audit generates research/comparison-coverage.json. Trace source units through the selected edition. Never derive a historical identity from a present reporting code or a settlement coordinate.
 
 ## Discovery
 
-See [DISCOVERY.md](DISCOVERY.md) for the lazy stop registry, evidence links, period conventions, context and session state. Regenerate research/discovery.json with Node 24 and scripts/audit8.mjs after changing a stop, route or referenced asset. Keep canonical profile, metric, source and artwork identities in their respective stores.
+See [DISCOVERY.md](docs/data/DISCOVERY.md) for the lazy stop registry, evidence links, period conventions, context and session state. Regenerate research/discovery.json with Node 24 and scripts/audit8.mjs after changing a stop, route or referenced asset. Keep canonical profile, metric, source and artwork identities in their respective stores.
 
 ## Phase 9 extensions
 

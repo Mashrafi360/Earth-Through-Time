@@ -36,8 +36,8 @@ function seat(open: boolean): Partial<View> {
   const w = innerWidth,
     h = innerHeight
   if (slim()) {
-    const top = open ? 118 : 186,
-      foot = open ? h * 0.38 - 10 : h - 236,
+    const top = open ? 118 : 208,
+      foot = open ? h * 0.38 - 10 : h - 290,
       r = Math.max(70, Math.min((foot - top) / 2, w * 0.46))
     return {
       x: 0,

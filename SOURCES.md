@@ -1,16 +1,83 @@
 # Source and licensing registry
 
+## Added in the rebuild · December 2026
+
+The rebuild reuses the maps, series, records and pictures described further down. It adds the sources here. Reference pages were checked through search results, because this workspace could not open them directly. Check a page itself before quoting it.
+
+- **Relief and sea floor.** [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), with the credits it asks for in [public/planet/NOTICE.txt](public/planet/NOTICE.txt).
+- **World population to 1950.** [Historical Estimates of World Population](https://www.census.gov/data/tables/time-series/demo/international-programs/historical-est-worldpop.html), US Census Bureau. Lowest and highest of several published estimates. From 1960 the World Bank series SP.POP.TOTL.
+- **Typeface.** [Commissioner](https://github.com/kosbarts/Commissioner), OFL 1.1. The licence travels in [public/runtime-licenses.txt](public/runtime-licenses.txt) with those of React, Earcut, Vite and Rolldown. Run `python3 scripts/notices.py` after changing a dependency.
+
+### Pigments
+
+Hex values are chosen by eye to suggest the material. They are not measurements.
+
+| Age | Material | Date shown | Reference |
+|---|---|---|---|
+| Egyptian blue | Egyptian blue | from about 3100 BCE | [source](https://edu.rsc.org/resources/egyptian-blue/1625.article) |
+| Egyptian blue | Red ochre | far older | [source](https://www.webexhibits.org/pigments/intro/antiquity.html) |
+| Egyptian blue | Malachite | Predynastic onward | [source](https://www.webexhibits.org/pigments/indiv/overview/malachite.html) |
+| Egyptian blue | Orpiment | ancient Egypt | [source](https://www.webexhibits.org/pigments/indiv/overview/orpiment.html) |
+| Fired iron | Attic black gloss | 7th to 4th centuries BCE | [source](https://www.metmuseum.org/essays/athenian-vase-painting-black-and-red-figure-techniques) |
+| Fired iron | Tyrian purple | dye works from about 1100 BCE | [source](https://doi.org/10.1371/journal.pone.0321082) |
+| Fired iron | Terracotta | fired clay | [source](https://www.worldhistory.org/article/241/firing-athenian-black-and-red-figure-vases/) |
+| Cinnabar and Han purple | Cinnabar | Roman and Han walls | [source](https://edu.rsc.org/resources/roman-commerce-in-pigments/1959.article) |
+| Cinnabar and Han purple | Han purple | Zhou to Han China | [source](https://collections.asianart.org/han-purple/) |
+| Cinnabar and Han purple | Verdigris | classical onward | [source](https://www.webexhibits.org/pigments/indiv/overview/verdigris.html) |
+| Lapis and gold | Ultramarine | Bamiyan murals, 5th to 10th centuries | [source](https://journals.ub.uni-heidelberg.de/index.php/monsites/article/view/22986/16753) |
+| Lapis and gold | Gold tesserae | Ravenna, 6th century | [source](https://conservation-science.unibo.it/article/download/4186/3665) |
+| Lapis and gold | Maya blue | peak use around the 8th century | [source](https://en.wikipedia.org/wiki/Maya_blue) |
+| Celadon | Celadon glaze | Longquan, about 950 to 1550 | [source](https://en.wikipedia.org/wiki/Longquan_celadon) |
+| Celadon | Goryeo celadon | Korea, 918 to 1392 | [source](https://www.worldhistory.org/article/945/korean-celadon-pottery/) |
+| Blue and white | Underglaze cobalt | Jingdezhen, 14th century | [source](https://www.vam.ac.uk/articles/chinese-blue-and-white-ceramics) |
+| Blue and white | Lead-tin yellow | about 1300 to 1750 | [source](https://colourlex.com/project/lead-tin-yellow) |
+| Blue and white | Vermilion | medieval workshops | [source](https://www.webexhibits.org/pigments/indiv/overview/vermilion.html) |
+| Cochineal | Cochineal | Mexico, then the world after 1521 | [source](https://www.getty.edu/news/the-bug-that-had-the-world-seeing-red/) |
+| Cochineal | Smalt | 16th to 18th centuries | [source](https://colourlex.com/project/smalt/) |
+| Cochineal | Lead-tin yellow | fades out by 1750 | [source](https://colourlex.com/project/vermeer-the-milkmaid/) |
+| Prussian blue | Prussian blue | Berlin, about 1704 to 1706 | [source](https://www.webexhibits.org/pigments/indiv/history/prussblue.html) |
+| Prussian blue | Scheele’s green | 1775 | [source](https://epe.lac-bac.gc.ca/100/201/300/arts_and_opinion/2015/v14_n3/2013_v12_n1/ball.htm) |
+| Prussian blue | Cobalt blue | 1802 | [source](https://www.webexhibits.org/pigments/indiv/history/coblue.html) |
+| Mauveine | Mauveine | 1856 | [source](https://www.sciencehistory.org/education/scientific-biographies/william-henry-perkin/) |
+| Mauveine | Viridian | patented 1859 | [source](https://colourlex.com/project/viridian) |
+| Mauveine | Cadmium yellow | on sale from the 1840s | [source](https://www.nationalgallery.org.uk/upload/pdf/roy2007.pdf) |
+| Titanium white | Phthalo blue | 1935 | [source](https://cameo.mfa.org/wiki/Phthalocyanine_blue) |
+| Titanium white | YInMn blue | 2009 | [source](https://chemistry.oregonstate.edu/chemistry-news-events/yinmn-blue) |
+
+### Representative sites
+
+One point for a society that has no mapped extent. Positions are approximate and mark a well-known site, never a territory.
+
+| Site | Society | Longitude, latitude | Reference |
+|---|---|---|---|
+| Great Zimbabwe | zim | 30.933, -20.267 | [source](https://whc.unesco.org/en/list/364/) |
+| Heijō Palace site | nara | 135.7947, 34.6911 | [source](https://en.wikipedia.org/wiki/Heij%C5%8D_Palace) |
+| Babylon | babylon | 44.455, 32.5188 | [source](https://whc.unesco.org/en/list/278/) |
+| Nineveh | assyria | 43.1599, 36.3608 | [source](https://pleiades.stoa.org/places/874621) |
+| Huari | wari | -74.199, -13.061 | [source](https://en.wikipedia.org/wiki/Huari_(archaeological_site)) |
+| Huaca del Sol | moche | -78.9947, -8.1322 | [source](https://en.wikipedia.org/wiki/Huaca_del_Sol) |
+| Cahuachi | nazca | -75.1167, -14.8186 | [source](https://en.wikipedia.org/wiki/Cahuachi) |
+| Chavín de Huántar | acha | -77.1783, -9.5928 | [source](https://whc.unesco.org/en/list/330/) |
+| Lake Guatavita | muisca | -73.775, 4.9775 | [source](https://en.wikipedia.org/wiki/Lake_Guatavita) |
+| Lalibela | ethiopia | 39.04333, 12.0325 | [source](https://whc.unesco.org/en/list/18/) |
+| Rano Raraku | rapa | -109.2886, -27.1247 | [source](https://www.eisp.org/756/) |
+| Petra | petra | 35.44194, 30.32861 | [source](https://whc.unesco.org/en/list/326/) |
+| Persepolis | persepolis | 52.89, 29.935 | [source](https://whc.unesco.org/en/list/114/) |
+| Nan Madol | nan | 158.33222, 6.84194 | [source](https://whc.unesco.org/en/list/1503/) |
+| Hampi | hampi | 76.46222, 15.33444 | [source](https://whc.unesco.org/en/list/241/) |
+| Khalifatabad | bagerhat | 89.74194, 22.67444 | [source](https://whc.unesco.org/en/list/321/) |
+
 ## Phase 10 · current scope
 
-Consulted 13 December 2026. [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria/tree/04b4e06bb4cce4f4834a057efbd23d4453619256) is a CC BY 4.0 source for 29 new selections. Retain [credit and changes](public/maps/NOTICE.txt), [methods](PHASE10.md) and [source record](research/clio.json). The older CShapes layers remain noncommercial share-alike. The ETH data license is separate from R software licensing. Cliopatria can support commercial adaptations of its own records. Its annual estimates are not interchangeable with January ETH records. AWMC derivatives require their own ODbL compliance. The density layer includes FAO terms in public/layers/NOTICE.txt.
+Consulted 13 December 2026. [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria/tree/04b4e06bb4cce4f4834a057efbd23d4453619256) is a CC BY 4.0 source for 29 new selections. Retain [credit and changes](public/maps/NOTICE.txt), [methods](docs/history/PHASE10.md) and [source record](research/clio.json). The older CShapes layers remain noncommercial share-alike. The ETH data license is separate from R software licensing. Cliopatria can support commercial adaptations of its own records. Its annual estimates are not interchangeable with January ETH records. AWMC derivatives require their own ODbL compliance. The density layer includes FAO terms in public/layers/NOTICE.txt.
 
 The new accounts use original summaries with World History Encyclopedia, UNESCO, Britannica and other references linked per entry. A citation is not permission to copy prose. The 509 Cleveland CC0 image records and 86 Commons files have per-work credits. The separate image pairs include 42 NASA editorial images. Keep the original terms with every copy. Do not treat a museum accession, an open website or a source's publication year as an image license or a depicted date. Preserve credit for the Paris pictures in public/pairs/NOTICE.txt.
 
-Run scripts/notices10.py after dependency installation to match the local font OFL texts and Lucide license and preserve React, React DOM, Scheduler, Vite and Rolldown credits. Reassess after any lockfile update. Current review is technical provenance work. It does not grant commercial rights, clear trademarks or establish legal status in every jurisdiction.
+Run scripts/notices.py after dependency installation to write the rights text for Commissioner, Earcut, React, React DOM, Scheduler, Vite and Rolldown. Reassess after any lockfile update. Current review is technical provenance work. It does not grant commercial rights, clear trademarks or establish legal status in every jurisdiction.
 
 ## Earlier implementation record
 
-For Phase 4 use [Statistical evidence and GIS decisions](STATISTICS.md), [machine-readable register](research/indicators.json), [series notice](public/series/NOTICE.txt) and [reading citations](src/studies/notes.json) alongside the retained resources below. All new statistical sources were reviewed 2026-12-12. See src/studies/early.json for the separate Census compilation.
+For Phase 4 use [Statistical evidence and GIS decisions](docs/data/STATISTICS.md), [machine-readable register](research/indicators.json), [series notice](public/series/NOTICE.txt) and [reading citations](src/studies/notes.json) alongside the retained resources below. All new statistical sources were reviewed 2026-12-12. See src/studies/early.json for the separate Census compilation.
 
 ## Phase 3 sources
 
@@ -38,13 +105,13 @@ Original summaries cite 71 article and document URLs in research/references.json
 The Metropolitan Museum of Art [open access policy](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) makes marked public-domain collection images available under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Verified isPublicDomain and primaryImageSmall in the collection API for objects 544478, 251476, 449533, 309944 and 453350. Retrieved 2026-12-12. Redistribution and adaptation including commercial use permitted. The five images are the museum's smaller renditions, served locally on demand. Retain creator, title, medium, credit, object date and link when supplied. Missing creator or camera date remains unknown. The Delhi work depicts a later furnished interior. The image is evidence of a representation, not a photograph of the early Mughal court. Existing valley artwork remains labeled as decorative AI artwork.
 
 ## Phase 5 registry
-Read [layer methods and research decisions](LAYERS.md), [source hashes, original URLs, editions, matching keys and licenses](research/layers.json), [candidate list](research/layer-urls.txt) and [distribution notice](public/layers/NOTICE.txt) together with the separate administrative, historical, library and statistical notices. Added public-domain Natural Earth roads, railroads and ports, WRI and contributors under CC BY 4.0, and a separate density extract retaining attribution and CC BY-NC-SA 3.0 IGO terms. The event references combine original narratives and Natural Earth city locations. No additional historical political source was cleared. Commercial redistribution of the whole bundle remains restricted.
+Read [layer methods and research decisions](docs/data/LAYERS.md), [source hashes, original URLs, editions, matching keys and licenses](research/layers.json), [candidate list](research/layer-urls.txt) and [distribution notice](public/layers/NOTICE.txt) together with the separate administrative, historical, library and statistical notices. Added public-domain Natural Earth roads, railroads and ports, WRI and contributors under CC BY 4.0, and a separate density extract retaining attribution and CC BY-NC-SA 3.0 IGO terms. The event references combine original narratives and Natural Earth city locations. No additional historical political source was cleared. Commercial redistribution of the whole bundle remains restricted.
 
 ## Phase 6 image rights
-See [visual register](research/visuals.json), [distribution manifest](public/visual/index.json), [rights notice](public/visual/NOTICE.txt) and [acquisition](VISUAL_ARCHIVE.md). Cleveland Museum of Art CC0 images and Wikimedia Commons works are separately licensed. Each work keeps its own author, URL, terms and credit. The new collection does not relicense the statistical or territorial layers. CShapes remains CC BY-NC-SA 4.0. Check the density source terms in LAYERS.md before redistribution.
+See [visual register](research/visuals.json), [distribution manifest](public/visual/index.json), [rights notice](public/visual/NOTICE.txt) and [acquisition](docs/data/VISUAL_ARCHIVE.md). Cleveland Museum of Art CC0 images and Wikimedia Commons works are separately licensed. Each work keeps its own author, URL, terms and credit. The new collection does not relicense the statistical or territorial layers. CShapes remains CC BY-NC-SA 4.0. Check the density source terms in LAYERS.md before redistribution.
 
 ## Phase 7 additions · 12 December 2026
-The [pair registry](research/pairs.json) and [credit guide](COMPARISON.md) cover 12 NASA Earth Observatory satellite views and six individually reviewed Wikimedia Commons photographs. Keep the [adaptation notice](public/pairs/NOTICE.txt), creator names, source and terms links with copies. Two images have share-alike licenses, the 2014 Tower Bridge and 2025 Grand Central photographs, each at its own license version. The 1985 MTA view requires attribution. Keep NASA credits and follow the agency guidelines. The comparison route adds no new statistical or territorial source. The limitations and noncommercial terms for the existing CShapes and density data remain in force.
+The [pair registry](research/pairs.json) and [credit guide](docs/data/COMPARISON.md) cover 12 NASA Earth Observatory satellite views and six individually reviewed Wikimedia Commons photographs. Keep the [adaptation notice](public/pairs/NOTICE.txt), creator names, source and terms links with copies. Two images have share-alike licenses, the 2014 Tower Bridge and 2025 Grand Central photographs, each at its own license version. The 1985 MTA view requires attribution. Keep NASA credits and follow the agency guidelines. The comparison route adds no new statistical or territorial source. The limitations and noncommercial terms for the existing CShapes and density data remain in force.
 
 ## Discovery · Phase 8
 

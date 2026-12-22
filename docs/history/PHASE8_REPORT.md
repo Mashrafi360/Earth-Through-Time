@@ -1,6 +1,6 @@
 # Earth Through Time · Phase 8 review
 
-**Discover and Journey Mode are implemented with selective coverage.** Open `/#/discover` from the running full project. Choose a region and try Surprise me, or follow **Across the water** from boats to bridges. The lightweight review ZIP contains source and samples only. For setup see [README](README.md). The previous review is [preserved separately](PHASE7_REPORT.md).
+**Discover and Journey Mode are implemented with selective coverage.** Open `/#/discover` from the running full project. Choose a region and try Surprise me, or follow **Across the water** from boats to bridges. The lightweight review ZIP contains source and samples only. For setup see [README](../../README.md). The previous review is [preserved separately](PHASE7_REPORT.md).
 
 ## Experience and scope
 
@@ -22,9 +22,9 @@
 
 ## Evidence and rights
 
-See [resolved inventory](research/discovery.json), [reader conventions](DISCOVERY.md) and [registry](SOURCES.md). All 40 illustrations are distinct existing assets, 37 archive objects and three comparison photographs. Preserve each original credit, modification note and license in public/visual/index.json and research/pairs.json. The collection has mixed rights. CShapes derivatives remain CC BY-NC-SA 4.0 with no commercial clearance. Keep the layer-specific density restrictions. Four city anchors use public-domain Natural Earth. World Bank urban share uses the existing series and attribution.
+See [resolved inventory](../../research/discovery.json), [reader conventions](../data/DISCOVERY.md) and [registry](../../SOURCES.md). All 40 illustrations are distinct existing assets, 37 archive objects and three comparison photographs. Preserve each original credit, modification note and license in public/visual/index.json and research/pairs.json. The collection has mixed rights. CShapes derivatives remain CC BY-NC-SA 4.0 with no commercial clearance. Keep the layer-specific density restrictions. Four city anchors use public-domain Natural Earth. World Bank urban share uses the existing series and attribution.
 
-Project facts and approximate anchors reference individual English Wikipedia pages. Ten project entries also link to UNESCO, Britannica, national museum or operator material. The Constantinople walls, Templo Mayor, Tarbela, Dhaka Assembly, telescope and Padma entries still lack a second institutional reference. Some corroboration is site-level. No claim of independent verification of every dimension. See [roadmap](ROADMAP.md) for source diversity and dated scene gaps.
+Project facts and approximate anchors reference individual English Wikipedia pages. Ten project entries also link to UNESCO, Britannica, national museum or operator material. The Constantinople walls, Templo Mayor, Tarbela, Dhaka Assembly, telescope and Padma entries still lack a second institutional reference. Some corroboration is site-level. No claim of independent verification of every dimension. See [roadmap](../../ROADMAP.md) for source diversity and dated scene gaps.
 
 ## Earlier issues and performance
 
@@ -41,4 +41,4 @@ Chromium desktop, tablet and phone reached the first Discover image in 789, 562 
 
 ## Handoff
 
-The review package contains code, build configuration, tests, evidence, manifests, source references and representative data and media samples. [Exclusions](EXCLUSIONS.md) lists omitted paths, sizes and purposes. The full project retains runtime assets. Phase 8 ends here. Phase 9 requires approval.
+The review package contains code, build configuration, tests, evidence, manifests, source references and representative data and media samples. [Exclusions](../data/EXCLUSIONS.md) lists omitted paths, sizes and purposes. The full project retains runtime assets. Phase 8 ends here. Phase 9 requires approval.

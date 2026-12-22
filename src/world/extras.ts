@@ -3,12 +3,15 @@ import { MODERN } from '../dates'
 import type { Pin } from '../planet/overlay'
 import keys from '../layers/keys.json'
 export type Extra =
-  'cities' | 'roman' | 'railroads' | 'roads' | 'ports' | 'plants'
+  'cities' | 'markets' | 'roman' | 'railroads' | 'roads' | 'ports' | 'plants'
 type Feature = {
   id: string
   title: string
   p: [number, number]
   line?: [number, number][]
+  year?: number
+  detail?: string
+  url?: string
 }
 export const extras: {
   id: Extra
@@ -21,6 +24,12 @@ export const extras: {
     name: 'Cities on record',
     text: 'Only places with evidence for this date',
     when: (y) => y !== MODERN,
+  },
+  {
+    id: 'markets',
+    name: 'Trading places',
+    text: 'A few examples, not the whole network',
+    when: (y) => [1000, 1200, 1500].includes(y),
   },
   {
     id: 'roman',
@@ -68,6 +77,10 @@ function pack(id: keyof typeof keys.packs) {
   }
   return job
 }
+// Trading places on record for a date, with what is known about each.
+export async function trading(year: number) {
+  return (await pack('markets')).filter((f) => f.year === year)
+}
 export async function collect(on: Set<Extra>, year: number, cities?: Cities) {
   const pins: Pin[] = [],
     lines: { points: [number, number][] }[] = []
@@ -92,9 +105,13 @@ export async function collect(on: Set<Extra>, year: number, cities?: Cities) {
             ...(await pack('ancientRoads' as never)),
             ...(await pack('waterways' as never)),
           ]
-        : await pack(x.id as never)
+        : x.id === 'markets'
+          ? await trading(year)
+          : await pack(x.id as never)
     for (const f of rows)
-      if (f.line) lines.push({ points: f.line })
+      // A place can be both a city on record and a trading place.
+      if (pins.some((p) => p.label === f.title)) continue
+      else if (f.line) lines.push({ points: f.line })
       else
         pins.push({
           id: x.id + '/' + f.id,

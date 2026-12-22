@@ -72,6 +72,12 @@ const sources: [string, Source[]][] = [
         'CC BY 4.0',
       ],
       [
+        'Historical Estimates of World Population',
+        'https://www.census.gov/data/tables/time-series/demo/international-programs/historical-est-worldpop.html',
+        'The lowest and highest published totals up to 1950, gathered by the US Census Bureau.',
+        'Public domain',
+      ],
+      [
         'Global Carbon Budget',
         'https://ourworldindata.org/grapher/co-emissions-per-capita',
         'Carbon dioxide per person, prepared by Our World in Data.',

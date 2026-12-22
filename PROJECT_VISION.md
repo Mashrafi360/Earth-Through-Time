@@ -2,7 +2,7 @@
 
 ## Phase 10 · current scope
 
-The ten-phase review is recorded in [FINAL_REPORT.md](FINAL_REPORT.md). The reader can now follow selected ancient, medieval and early modern societies across several dated maps. Keep the distinction between a civilization, a mapped association and political authority visible everywhere. The long-term horizon begins around 10,000 BCE. Geographic evidence is still selective even at the dates with maps. Detailed historical balance and gaps are recorded in [COVERAGE10.md](COVERAGE10.md).
+The ten-phase review is recorded in [FINAL_REPORT.md](docs/history/FINAL_REPORT.md). The reader can now follow selected ancient, medieval and early modern societies across several dated maps. Keep the distinction between a civilization, a mapped association and political authority visible everywhere. The long-term horizon begins around 10,000 BCE. Geographic evidence is still selective even at the dates with maps. Detailed historical balance and gaps are recorded in [COVERAGE10.md](docs/data/COVERAGE10.md).
 
 ## Earlier implementation record
 
@@ -60,7 +60,7 @@ Begin with curiosity. Let someone find a pattern, touch a place and see the huma
 Begin with a place, a curious object or a face. Offer a brief observation that invites a closer look, then a path to a society, period, category or related artifact. Keep the original record and reuse terms one disclosure away. Object dates, events and later photographs can tell different parts of the story. Let the map retain its camera and date when an image opens. The first collection spans every profile, with additional independent works from Africa, Oceania and Edo Japan. Broaden collections and underrepresented subjects as rights and context allow.
 
 ## Comparison and transformation · Phase 7
-Start with a visible change, then let the reader inspect the dates and evidence. Compare a river crossing in two photographs, a city name in different periods, or two societies through one subject. Keep the original map within reach. Side by side, a movable divider, a short chronological rail and clear statistical differences serve different kinds of evidence. Expose gaps before interpretation. See [Compare](COMPARISON.md).
+Start with a visible change, then let the reader inspect the dates and evidence. Compare a river crossing in two photographs, a city name in different periods, or two societies through one subject. Keep the original map within reach. Side by side, a movable divider, a short chronological rail and clear statistical differences serve different kinds of evidence. Expose gaps before interpretation. See [Compare](docs/data/COMPARISON.md).
 
 ## Discovery and Journey Mode · Phase 8
 

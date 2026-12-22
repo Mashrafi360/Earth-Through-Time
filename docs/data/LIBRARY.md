@@ -6,7 +6,7 @@ The library now holds 81 sourced accounts, 173 milestone entries and 84 topic no
 
 ## Earlier implementation record
 
-See [source register](SOURCES.md), [identity model](src/library/schema.ts), [runtime models](src/library/records.ts), [coverage inventory](research/coverage.json) and [editorial records](research/profiles.txt).
+See [source register](../../SOURCES.md), [identity model](../../src/library/schema.ts), [runtime models](../../src/library/records.ts), [coverage inventory](../../research/coverage.json) and [editorial records](../../research/profiles.txt).
 
 ## Identity and time
 
@@ -61,7 +61,7 @@ Phase 5 connects six reviewed event locations to profile records. Political and 
 Profiles reference the archive via the existing profile ID. The 30 linked galleries supplement the five older Met reproductions, which keep their original credits. The profile sidebar, timeline and city sheet all use the shared viewer. Namesake cities require a geographic check before adding works. The existing exact name joins apply only to this inventory. A photograph of a modern site carries its own date regardless of the selected map year.
 
 ## Phase 7 · contextual exploration
-The society spread uses the same 30 editorial IDs and topic records. Maps use edition-specific identifiers. Settlement timelines follow 79 city identities across 355 observations, with 40 multi-date series. The imperial timeline uses the fifteen Empire profiles and their explicit mapped dates where available. See [comparison coverage](research/comparison-coverage.json). The shortcuts in entity, city and territory panels preserve the subject without inferring continuity.
+The society spread uses the same 30 editorial IDs and topic records. Maps use edition-specific identifiers. Settlement timelines follow 79 city identities across 355 observations, with 40 multi-date series. The imperial timeline uses the fifteen Empire profiles and their explicit mapped dates where available. See [comparison coverage](../../research/comparison-coverage.json). The shortcuts in entity, city and territory panels preserve the subject without inferring continuity.
 
 ## Phase 9 collection
 

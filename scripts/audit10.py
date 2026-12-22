@@ -189,7 +189,7 @@ table(
         for k, v in after["byProfile"].items()
     ],
 )
-Path("COVERAGE10.md").write_text("\n".join(out))
+Path("docs/data/COVERAGE10.md").write_text("\n".join(out))
 Path("research/audit10.json").write_text(
     json.dumps(
         dict(before=before, after=after, classes=types, dates=dates, byLabel=features),

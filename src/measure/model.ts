@@ -38,8 +38,7 @@ const long = new Intl.NumberFormat('en', {
   }),
   short = new Intl.NumberFormat('en', { maximumSignificantDigits: 4 })
 export function show(m: Metric, v: number) {
-  const n =
-size(Math.abs(v))
+  const n = size(Math.abs(v))
   return (
     (v < 0 ? '−' : '') +
     (/US\$|international/.test(m.unit) ? '$' : '') +

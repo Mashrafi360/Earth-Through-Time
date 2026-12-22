@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { Fragment, useCallback, useEffect, useState } from 'react'
 import { Icon } from '../app/Icon'
 import {
   clear,
@@ -25,7 +25,7 @@ import { MODERN } from '../dates'
 import type { Place } from '../planet/geometry'
 import type { View } from '../planet/camera'
 import { around } from './annals'
-import { collect, extras, type Extra } from './extras'
+import { collect, extras, trading, type Extra } from './extras'
 import { Paints, Polity, Roster } from './Plate'
 
 const narrow = () => innerWidth <= 720
@@ -72,6 +72,35 @@ export type WorldEvents = {
   over?: (p?: Place) => void
 }
 export const bridge: WorldEvents = {}
+
+// What is known about each trading place shown for this date.
+function Trade({ year }: { year: number }) {
+  const [list, set] = useState<Awaited<ReturnType<typeof trading>>>([])
+  useEffect(() => {
+    let live = true
+    trading(year).then(
+      (l) => live && set(l),
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [year])
+  return (
+    <ul className="finds">
+      {list.map((f) => (
+        <li key={f.id}>
+          <b>{f.title}</b>
+          {f.detail!.replace(
+            / · (.)/,
+            (_, c: string) => '. ' + c.toUpperCase(),
+          )}{' '}
+          <a href={f.url}>Source</a>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export function World() {
   const route = useRoute(),
@@ -323,26 +352,31 @@ export function World() {
             <div className="popover plate" role="group" aria-label="Map layers">
               {options.length ? (
                 options.map((x) => (
-                  <label key={x.id}>
-                    <input
-                      type="checkbox"
-                      checked={on.has(x.id)}
-                      onChange={() => {
-                        // Roman roads need a closer look to be read.
-                        if (x.id === 'roman' && !on.has(x.id) && !flat)
-                          void pose({ lon: 17, lat: 40, zoom: 2.5 })
-                        setOn((s) => {
-                          const n = new Set(s)
-                          if (!n.delete(x.id)) n.add(x.id)
-                          return n
-                        })
-                      }}
-                    />
-                    <span>
-                      {x.name}
-                      <small>{x.text}</small>
-                    </span>
-                  </label>
+                  <Fragment key={x.id}>
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={on.has(x.id)}
+                        onChange={() => {
+                          // Roman roads need a closer look to be read.
+                          if (x.id === 'roman' && !on.has(x.id) && !flat)
+                            void pose({ lon: 17, lat: 40, zoom: 2.5 })
+                          setOn((s) => {
+                            const n = new Set(s)
+                            if (!n.delete(x.id)) n.add(x.id)
+                            return n
+                          })
+                        }}
+                      />
+                      <span>
+                        {x.name}
+                        <small>{x.text}</small>
+                      </span>
+                    </label>
+                    {x.id === 'markets' && on.has(x.id) && (
+                      <Trade year={year} />
+                    )}
+                  </Fragment>
                 ))
               ) : (
                 <p>No extra layers for this date.</p>

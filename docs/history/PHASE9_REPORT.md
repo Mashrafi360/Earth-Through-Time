@@ -4,7 +4,7 @@
 
 ## Try the atlas
 
-Select **117 CE** and open **Roman Empire**. In Compare, use **Empires** for the two dated outlines or **Places** for Rome and its regional comparison link. Switch the infrastructure layer to Roman roads and find Via Aurelia. At **1200 CE** select historic trading centers and explore Quanzhou. For an illustrated experience try **Builders without mortar** in Discover, the Great Zimbabwe profile, or Columbia Glacier in Then & now. See [setup and routes](README.md).
+Select **117 CE** and open **Roman Empire**. In Compare, use **Empires** for the two dated outlines or **Places** for Rome and its regional comparison link. Switch the infrastructure layer to Roman roads and find Via Aurelia. At **1200 CE** select historic trading centers and explore Quanzhou. For an illustrated experience try **Builders without mortar** in Discover, the Great Zimbabwe profile, or Columbia Glacier in Then & now. See [setup and routes](../../README.md).
 
 ## Inventory
 
@@ -32,7 +32,7 @@ These are inventory counts. Sites can have multiple observations and stories reu
 - **1816, 1835, 1850, 1863, 1875 and 1885** cover selected European units. **1886, 1900, 1914, 1925, 1939, 1945, 1960, 1975, 1990, 2000, 2010 and 2019** use January CShapes observations. The 21 dates have 2,024 historical feature records in total. Present retains Natural Earth 5.1.1.
 - **1,134 road and 49 aqueduct segments** provide a period overview. Both Roman Imperial dates show the same composite. It cannot establish exactly when a road opened. **Eight centers** at 1000, 1200 and 1500 CE illustrate Silk Road, maritime, Mediterranean and West African exchange. Points use modern geographic anchors. No straight lines were inferred between trading cities.
 - **107 of the 281 places** have historical evidence. The 174 others are modern references. The 557 observations include period examples. A confident Roman location attestation is displayed at the illustrative date 100 CE. It cannot establish occupation or the exact name in that year.
-- Sumer, Aksum, Great Zimbabwe, Songhai, Srivijaya, Majapahit, the Timurid dynasty and Chimú now have profiles. [Editorial inputs](research/phase9-profiles.txt) give sources and summaries. The 38 profiles include six each in Africa, South Asia and Europe, five Middle Eastern, four North American, three each in Southeast and East Asia, two each in Central Asia and South America, and one in Oceania. Twenty profiles have no linked political outline.
+- Sumer, Aksum, Great Zimbabwe, Songhai, Srivijaya, Majapahit, the Timurid dynasty and Chimú now have profiles. [Editorial inputs](../../research/phase9-profiles.txt) give sources and summaries. The 38 profiles include six each in Africa, South Asia and Europe, five Middle Eastern, four North American, three each in Southeast and East Asia, two each in Central Asia and South America, and one in Oceania. Twenty profiles have no linked political outline.
 - **Maddison Project 2023** adds 20,840 per-person GDP estimates across 165 reporting codes from 1 to 2022 CE, in international dollars at 2011 prices. **Historical population** adds 34,263 observations across 213 codes from 100 to 1949 CE. Dates and area availability vary. Inspect the gaps in India’s reconstruction around 1820. Source values remain distinct from World Bank measures. No new national estimates are attached to historical empires. The layers use the existing modern reference crosswalk.
 
 ### Visual and source improvements
@@ -45,16 +45,16 @@ Every engineering stop links an additional reference. SMEC documents the Padma c
 
 ## Rights and reproduction
 
-The [source registry](SOURCES.md), [import workflow](PHASE9.md), [raw pins](research/phase9.json), [Pleiades records](research/pleiades9.json), [indicator registry](research/indicators.json), [visual credits](research/visuals.json) and [pair metadata](research/pairs.json) are part of the handoff. Preserve the public notices and individual credits.
+The [source registry](../../SOURCES.md), [import workflow](PHASE9.md), [raw pins](../../research/phase9.json), [Pleiades records](../../research/pleiades9.json), [indicator registry](../../research/indicators.json), [visual credits](../../research/visuals.json) and [pair metadata](../../research/pairs.json) are part of the handoff. Preserve the public notices and individual credits.
 
 - Ancient World Mapping Center GeoJSON, after the Barrington Atlas and © OpenStreetMap contributors, is adapted under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Keep the machine-readable adapted databases available with attribution and share-alike terms. Pleiades attribution is per record under CC BY 3.0. Natural Earth is public domain.
-- Maddison, HYDE and Gapminder extracts via Our World in Data use CC BY 4.0. See [citations](public/series/NOTICE.txt). Country studies and reconstructed area definitions matter for interpretation.
+- Maddison, HYDE and Gapminder extracts via Our World in Data use CC BY 4.0. See [citations](../../public/series/NOTICE.txt). Country studies and reconstructed area definitions matter for interpretation.
 - New collection images include CC0 museum works, attributed CC BY and CC BY-SA photographs. NASA Earth Observatory sequences are used for factual editorial comparison with source-specific credits. Retain the original terms with derivatives.
 - Both ETH CShapes series still carry CC BY-NC-SA 4.0 obligations. No equivalent commercial substitute was established. Preserve earlier dataset conditions including FAO-related restrictions. The complete project has no blanket commercial clearance.
 
 ## Outstanding coverage
 
-The profile, image-pair and project totals remain short of the flexible targets. Profiles often have one primary synthesis and selective topics. Regional representation, especially Oceania and South America, remains uneven. Most new city records are modern. Modern photography and museum objects outnumber reconstructions. Roman evidence does not extend to global antiquity. Undated shading, unclear republication rights and insufficient provenance excluded other candidate borders. Earlier transcontinental route geometry, extended historical rail networks and most pre-1960 indicators beyond population and output remain open. See [research decisions](SOURCES.md) and [backlog](ROADMAP.md). Automated checks cannot establish historical truth.
+The profile, image-pair and project totals remain short of the flexible targets. Profiles often have one primary synthesis and selective topics. Regional representation, especially Oceania and South America, remains uneven. Most new city records are modern. Modern photography and museum objects outnumber reconstructions. Roman evidence does not extend to global antiquity. Undated shading, unclear republication rights and insufficient provenance excluded other candidate borders. Earlier transcontinental route geometry, extended historical rail networks and most pre-1960 indicators beyond population and output remain open. See [research decisions](../../SOURCES.md) and [backlog](../../ROADMAP.md). Automated checks cannot establish historical truth.
 
 ## Final verification
 
@@ -62,7 +62,7 @@ The profile, image-pair and project totals remain short of the flexible targets.
 - [Dependencies](evidence/dependencies.txt), [TypeScript](evidence/typecheck.txt), [lint](evidence/lint.txt), [production build](evidence/build.txt), [data audits](evidence/coverage.txt) and [Python lint](evidence/phase9-python.txt) passed. The [44 raw input pins](evidence/phase9-inputs.txt) matched locally available downloads. A [scratch reimport](evidence/phase9-reimport.txt) found no changed content for the new geography, study and place records. [Release counts](evidence/phase9-baseline.txt) were checked against the Phase 8 package.
 - [Touch sweep](evidence/phase9-touch.txt) decoded 84 images and traversed 37 sequences at 390 px with reduced motion. [Network selections](evidence/phase9-networks.txt) exercised Via Aurelia, Quanzhou and Timbuktu.
 - [Chromium](evidence/phase9-chromium.txt) and [WebKit](evidence/phase9-webkit.txt) exercised 1440×900, 820×1024, 390×844, 360×800 and 1280×720. The two extra widths covered the frontier map, search and Discover. WebKit needed a literal IPv4 local address after localhost timed out. [Firefox](evidence/phase9-firefox.txt) crashed during new-page creation. No Firefox result, physical-device or manual screen-reader verification. The tablet sheet can sit close to selected markers. Use its collapse control to inspect crowded labels.
-- The lightweight ZIP contains the source, notices, research files, data samples, tests and results. [Exclusions](EXCLUSIONS.md) records omitted paths, sizes and purposes. The complete offline source package retains the large assets. The separate screenshot archive contains 34 Chromium PNGs plus credits.
+- The lightweight ZIP contains the source, notices, research files, data samples, tests and results. [Exclusions](../data/EXCLUSIONS.md) records omitted paths, sizes and purposes. The complete offline source package retains the large assets. The separate screenshot archive contains 34 Chromium PNGs plus credits.
 
 
 ## Performance against Phase 8

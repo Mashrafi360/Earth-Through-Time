@@ -10,7 +10,7 @@ Start at `/#/discover`. Use `?path=water` for Across the water, `?path=capital` 
 
 ## Editorial model
 
-- src/discover/stops.json supplies stable IDs, display dates, representative signed years, places, regions, subjects, short original narratives, art references and optional project measurements, sources, pins and comparison keys. The resolved inventory is [research/discovery.json](research/discovery.json).
+- src/discover/stops.json supplies stable IDs, display dates, representative signed years, places, regions, subjects, short original narratives, art references and optional project measurements, sources, pins and comparison keys. The resolved inventory is [research/discovery.json](../../research/discovery.json).
 - src/discover/routes.ts orders the stop IDs. Ten journeys have 39 stop placements. Eight two-node stories reuse stops. Preserve explicit relationship labels and distinguish thematic parallels from documented changes. A shared subject does not establish transmission or causality.
 - Dates in prose take precedence over sorting years. Century and interval anchors support filters and comparison requests only. An image date can differ from the subject date. Inspect the caption and source for the difference. Broad era groups aid browsing and do not describe a universal chronology.
 - Pins are approximate longitude and latitude on modern terrain. Site references use the cited project pages. A city reference locates a place, never a line, perimeter or historical capital claim. No coordinates means text location only. Geographic comparisons inherit the snapshot policy. Infrastructure shortcuts show an inventory with its own date.

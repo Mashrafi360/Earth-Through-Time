@@ -302,7 +302,7 @@
   }
   .gallery h1 {
     font-size: 24vw;
-    margin-bottom: 26px;
+    margin-bottom: calc(5vw + 8px);
   }
 }
 @media (max-width: 720px) {

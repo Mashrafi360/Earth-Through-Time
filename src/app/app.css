@@ -846,6 +846,20 @@ svg.icon {
   font-size: 13.5px;
   margin-top: 2px;
 }
+.finds {
+  max-height: 34vh;
+  overflow: auto;
+  margin: 0 0 8px;
+  padding-left: 34px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.finds li {
+  padding: 5px 0;
+}
+.finds b {
+  display: block;
+}
 .popover input {
   width: 20px;
   height: 20px;
@@ -1133,6 +1147,10 @@ svg.icon {
   .tools {
     bottom: calc(var(--river) + 40px);
     right: 6px;
+  }
+  /* The planet reaches the edge here, so the buttons bring their own ground. */
+  .tools .square:not([aria-pressed='true']) {
+    background: var(--ground);
   }
   .popover {
     width: min(280px, calc(100vw - 80px));

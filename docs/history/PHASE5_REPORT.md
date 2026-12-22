@@ -26,7 +26,7 @@ World and indicator pages foreground recorded values and trend charts. Relevant 
 | Agriculture | Five measures covering land, cereal yields, crop production and economic contribution |
 | Events | Six approximate city locations in 330, 1204, 1324, 1453, 1521 and 1644 CE |
 
-The 49 earlier indicators contain 448,203 observations. Of those, 424,715 can be matched to the modern reference map. An additional 51,144 population density averages span 263 sampled years from 10,000 BCE to 2023 CE. Together these supply **475,859 mappable observations across 212 reporting codes**. This counts values, not unique countries per year. National series span 1960–2024 with different start and end years and substantial gaps. The [metric audit](evidence/layer-validation.txt) lists counts and bounds for every ID. See the [indicator registry](research/indicators.json) for definitions and [layer inventory](research/layers.json) for coverage, exact source links, digests and editions.
+The 49 earlier indicators contain 448,203 observations. Of those, 424,715 can be matched to the modern reference map. An additional 51,144 population density averages span 263 sampled years from 10,000 BCE to 2023 CE. Together these supply **475,859 mappable observations across 212 reporting codes**. This counts values, not unique countries per year. National series span 1960–2024 with different start and end years and substantial gaps. The [metric audit](evidence/layer-validation.txt) lists counts and bounds for every ID. See the [indicator registry](../../research/indicators.json) for definitions and [layer inventory](../../research/layers.json) for coverage, exact source links, digests and editions.
 
 European samples cover 1816, 1835, 1850, 1863, 1875 and 1885. The partial international series covers 1 January 1886, 1900, 1914, 1925, 1939, 1945, 1960, 1975, 1990, 2000, 2010 and 2019. Political snapshots keep the earlier date policy. Earlier settlement and event evidence does not extend political coverage. The modern administrative edition is Natural Earth 5.1.1 from May 2022. Modern reporting geography never implies political control at the observation date. Counts of road and rail parts are not counts of distinct routes.
 
@@ -36,7 +36,7 @@ European samples cover 1816, 1835, 1850, 1863, 1875 and 1885. The partial intern
 - WRI and contributors, Global Power Plant Database 1.3.0, CC BY 4.0. The map uses the positive 2019 generation column, not installed capacity. There is no inference about places outside the reporting sample.
 - OWID density, July 2024, draws on HYDE, Gapminder, UN and FAO. Retain CC BY 4.0 and CC BY 3.0 IGO credits and distribute this adaptation noncommercially under CC BY-NC-SA 3.0 IGO.
 - Existing WDI and carbon extracts retain CC BY 4.0 attribution. Both CShapes series and their derivatives retain CC BY-NC-SA 4.0. Keep separate notices. The whole collection is not cleared for commercial use.
-- See [license registry](SOURCES.md), [new attribution](public/layers/NOTICE.txt), [layer evidence and candidate decisions](LAYERS.md) and [statistical methods](STATISTICS.md). Events reuse the cited profile texts with city-scale Natural Earth anchors.
+- See [license registry](../../SOURCES.md), [new attribution](../../public/layers/NOTICE.txt), [layer evidence and candidate decisions](../data/LAYERS.md) and [statistical methods](../data/STATISTICS.md). Events reuse the cited profile texts with city-scale Natural Earth anchors.
 
 ## Engineering and verification
 
@@ -58,4 +58,4 @@ There is no accepted ancient or medieval political layer or verified commercial 
 
 Next priorities within the approved scope are broader dated source coverage, accounting-area audits, cold map and mobile profiling and Firefox verification. Phase 6 awaits explicit approval.
 
-The review ZIP is for inspection. It includes source, configuration, lockfile, tests, schemas, notices, coverage, manifests, import tools, representative samples and this report. See [exclusion inventory](EXCLUSIONS.md) for sizes and purposes. The separate full ZIP retains all runtime assets. The screenshot ZIP contains the captures and credits. Use Node 24, install with npm ci, then launch with npm run dev. See [README](README.md) for details.
+The review ZIP is for inspection. It includes source, configuration, lockfile, tests, schemas, notices, coverage, manifests, import tools, representative samples and this report. See [exclusion inventory](../data/EXCLUSIONS.md) for sizes and purposes. The separate full ZIP retains all runtime assets. The screenshot ZIP contains the captures and credits. Use Node 24, install with npm ci, then launch with npm run dev. See [README](../../README.md) for details.

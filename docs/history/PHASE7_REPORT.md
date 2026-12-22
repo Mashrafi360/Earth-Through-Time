@@ -2,7 +2,7 @@
 
 12 December 2026 · Comparison and transformation
 
-Open **Compare** from the navigation. Drag the divider across Europe in 1914 and 1925. Then choose **Explore a change** to trace the Aral Sea shoreline, examine the growth of Shanghai or compare the Mali and Khmer empires. [Setup](README.md) · [Evidence and controls](COMPARISON.md) · [Previous review](PHASE6_REPORT.md) · [Open issues](ROADMAP.md)
+Open **Compare** from the navigation. Drag the divider across Europe in 1914 and 1925. Then choose **Explore a change** to trace the Aral Sea shoreline, examine the growth of Shanghai or compare the Mali and Khmer empires. [Setup](../../README.md) · [Evidence and controls](../data/COMPARISON.md) · [Previous review](PHASE6_REPORT.md) · [Open issues](../../ROADMAP.md)
 
 ## Implemented scope
 
@@ -21,13 +21,13 @@ Ten curated comparisons link evidence across these views. The presets span ancie
 
 Use the dated European record at 1816, 1835, 1850, 1863, 1875 or 1885. Wider partial coverage begins on 1 January 1886 and continues at 1900, 1914, 1925, 1939, 1945, 1960, 1975, 1990, 2000, 2010 and 2019. Unlisted dates within this wider span select the nearest January, earlier on ties. Other numeric dates have no political fallback. Modern is Natural Earth 5.1.1, May 2022. Sparse early settlements can appear on modern relief. No inferred territorial expansion or ownership.
 
-Population, urban share, life expectancy, real GDP per person, Internet use and population density use modern geographic references in paired maps. Density can include reconstructed historical averages. Reporting boundaries and definitions vary. Read a share difference in percentage points. The relative difference uses the first value as base. Missing observations break the line. Exact input values remain in the table. See [arithmetic restrictions and historical caveats](COMPARISON.md) and the [indicator manifest](research/indicators.json).
+Population, urban share, life expectancy, real GDP per person, Internet use and population density use modern geographic references in paired maps. Density can include reconstructed historical averages. Reporting boundaries and definitions vary. Read a share difference in percentage points. The relative difference uses the first value as base. Missing observations break the line. Exact input values remain in the table. See [arithmetic restrictions and historical caveats](../data/COMPARISON.md) and the [indicator manifest](../../research/indicators.json).
 
 ## Source and license review
 
-- [18 new WebP images](research/pairs.json) total 2,360,300 bytes. The 259-work archive remains separate. Twelve NASA Earth Observatory Landsat and Terra MODIS views show Shanghai, the Aral Sea, the Padma River, Rondônia, Orlando and Lake Powell. Credit NASA under the [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). Seasons and sensors differ. A swipe is for visual inspection only.
-- Six Commons photographs show London’s Tower Bridge (1892 and 2014), Sydney Harbour Bridge (1933 and 2025) and New York’s Grand Central Terminal (1985 and 2025). Retain the public domain records, Fuzzypiggy’s CC BY-SA 3.0, Servite et contribuere’s CC0, the MTA Archive’s CC BY 2.0 and Mholanzi’s CC BY-SA 4.0 credits and applicable terms. [Adaptation notice](public/pairs/NOTICE.txt) · [Individual credits and acquisition workflow](COMPARISON.md)
-- Existing rights still govern distribution. [CShapes](https://icr.ethz.ch/data/cshapes/) adaptations require CC BY-NC-SA 4.0. Density includes noncommercial share-alike material. Natural Earth is public domain. World Bank and OWID series retain provider notices. Read [SOURCES.md](SOURCES.md) and the seven notices under public before reuse. These materials have no blanket commercial clearance.
+- [18 new WebP images](../../research/pairs.json) total 2,360,300 bytes. The 259-work archive remains separate. Twelve NASA Earth Observatory Landsat and Terra MODIS views show Shanghai, the Aral Sea, the Padma River, Rondônia, Orlando and Lake Powell. Credit NASA under the [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). Seasons and sensors differ. A swipe is for visual inspection only.
+- Six Commons photographs show London’s Tower Bridge (1892 and 2014), Sydney Harbour Bridge (1933 and 2025) and New York’s Grand Central Terminal (1985 and 2025). Retain the public domain records, Fuzzypiggy’s CC BY-SA 3.0, Servite et contribuere’s CC0, the MTA Archive’s CC BY 2.0 and Mholanzi’s CC BY-SA 4.0 credits and applicable terms. [Adaptation notice](../../public/pairs/NOTICE.txt) · [Individual credits and acquisition workflow](../data/COMPARISON.md)
+- Existing rights still govern distribution. [CShapes](https://icr.ethz.ch/data/cshapes/) adaptations require CC BY-NC-SA 4.0. Density includes noncommercial share-alike material. Natural Earth is public domain. World Bank and OWID series retain provider notices. Read [SOURCES.md](../../SOURCES.md) and the seven notices under public before reuse. These materials have no blanket commercial clearance.
 
 ## Prior issues and implementation
 
@@ -35,7 +35,7 @@ The new comparison bundle loads on demand. Shared keyed reads avoid duplicate si
 
 ## Actual verification
 
-- [Production build](evidence/build.txt), [TypeScript](evidence/typecheck.txt), [lint](evidence/lint.txt) and [data audits](evidence/coverage.txt) passed. The audit checks image hashes, dates, metadata, paired dimensions, linked records, empire years, preset IDs and selected observations. See the [generated inventory](research/comparison-coverage.json). Structural validation cannot establish the truth of every historical interpretation.
+- [Production build](evidence/build.txt), [TypeScript](evidence/typecheck.txt), [lint](evidence/lint.txt) and [data audits](evidence/coverage.txt) passed. The audit checks image hashes, dates, metadata, paired dimensions, linked records, empire years, preset IDs and selected observations. See the [generated inventory](../../research/comparison-coverage.json). Structural validation cannot establish the truth of every historical interpretation.
 - [Final Chromium suite](evidence/tests.txt) passed all 69 tests, including 11 Phase 7 checks. The initial run passed 67 of 68 before the link assertion correction and additional nine-pair phone test. Tests include stale dates, one fetch for identical editions, missing observations, unavailable imagery, restored territory selections, imperial playback, existing functionality and automated accessibility scans. Comparison scans covered all six default views at 820 and Maps at 360 and 1440.
 - [Touch emulation](evidence/phase7-gestures.txt) passed linked pan, pinch zoom, dragging both dividers and restoring the image split on reload with reduced motion. [29 initial views](evidence/phase7-captures.txt) and [five refreshed Places captures](evidence/phase7-places.txt) totaling 31 distinct Chromium screenshots cover desktop, tablet and phone. Measured horizontal overflow was zero. Representative views were inspected. These are emulated viewports. Physical devices and human assistive technology reviews remain outstanding.
 
@@ -49,6 +49,6 @@ The [measurement log and reproduction steps](PERFORMANCE.md) include six matched
 
 ## Distribution and open work
 
-The [README](README.md) covers local launch. The review archive contains source, configuration, lockfile, scripts, manifests, inventories, tests, logs, a complete Shanghai pair, eight archive thumbnails and representative geographic and indicator samples. Use the full project ZIP for a working local build. The screenshot ZIP includes attribution. [EXCLUSIONS.md](EXCLUSIONS.md) lists omitted files, sizes and purposes.
+The [README](../../README.md) covers local launch. The review archive contains source, configuration, lockfile, scripts, manifests, inventories, tests, logs, a complete Shanghai pair, eight archive thumbnails and representative geographic and indicator samples. Use the full project ZIP for a working local build. The screenshot ZIP includes attribution. [EXCLUSIONS.md](../data/EXCLUSIONS.md) lists omitted files, sizes and purposes.
 
-The [roadmap](ROADMAP.md) assigns regional evidence and photo gaps to Phase 9, and continued accessibility, performance, browser and rights checks to Phase 10. The political model still omits many periods and effective-control changes. Map playback skips unsupported years. Sources do not support site-level economic histories for the whole collection. No Phase 8 implementation.
+The [roadmap](../../ROADMAP.md) assigns regional evidence and photo gaps to Phase 9, and continued accessibility, performance, browser and rights checks to Phase 10. The political model still omits many periods and effective-control changes. Map playback skips unsupported years. Sources do not support site-level economic histories for the whole collection. No Phase 8 implementation.
