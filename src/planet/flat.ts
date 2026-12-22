@@ -92,7 +92,7 @@ export class Sheet {
   }
   pick(x: number, y: number): Place | undefined {
     const at = this.locate(x, y),
-      s = this.split >= 0 && x < this.split ? this.sides[0] : this.side
+      s = this.under(x)
     return at && s.geometry && hit(s.geometry, ...at)
   }
   resize(w: number, h: number) {
@@ -112,6 +112,9 @@ export class Sheet {
     this.ready = true
     this.wake()
     return true
+  }
+  under(x: number) {
+    return this.split >= 0 && x < this.split ? this.sides[0] : this.side
   }
   async compare(a: number, b: number) {
     const ticket = ++this.request,
@@ -193,6 +196,8 @@ export class Sheet {
       view: this.view,
       stage: this.stage,
       side: this.side,
+      split: this.split,
+      sides: this.sides,
       project: this.project,
       moving: this.busy,
     }

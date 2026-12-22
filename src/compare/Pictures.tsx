@@ -1,0 +1,165 @@
+import { useEffect, useRef, useState } from 'react'
+import pairs from '../../research/pairs.json'
+import { clear, go, mapOf, still, veil } from '../app/director'
+import { note, useRoute } from '../app/route'
+import { entity } from '../library/records'
+import { Foot } from '../app/Foot'
+
+type Pair = (typeof pairs)[number]
+type Shot = Pair['images'][number] & { observed?: string }
+const date = (i: Shot) =>
+  'observed' in i ? String(i.observed) : String(i.year)
+function Slide({ pair }: { pair: Pair }) {
+  const box = useRef<HTMLDivElement>(null),
+    input = useRef<HTMLInputElement>(null),
+    [bad, fail] = useState(false),
+    [a, b] = pair.images as Shot[]
+  // The numerals grow heavier as their picture takes over.
+  const cut = (n: number) => {
+    const s = box.current!.style
+    s.setProperty('--cut', n + '%')
+    s.setProperty('--first', String(180 + n * 6.6))
+    s.setProperty('--last', String(180 + (100 - n) * 6.6))
+    if (input.current) input.current.value = String(n)
+  }
+  useEffect(() => {
+    if (still.matches) return cut(50)
+    let raf = 0
+    const from = performance.now() + 500,
+      step = (now: number) => {
+        const t = Math.max(0, Math.min(1, (now - from) / 1900)),
+          e = 1 - (1 - t) ** 3
+        cut(100 - 50 * e)
+        if (t < 1) raf = requestAnimationFrame(step)
+      }
+    raf = requestAnimationFrame(step)
+    const stop = () => cancelAnimationFrame(raf)
+    const el = input.current
+    el?.addEventListener('pointerdown', stop)
+    return () => {
+      stop()
+      el?.removeEventListener('pointerdown', stop)
+    }
+  }, [])
+  return (
+    <div className="slide" ref={box}>
+      <p className="ends" aria-hidden="true">
+        <b>{date(a)}</b>
+        <b>{date(b)}</b>
+      </p>
+      <div className="over">
+        {[b, a].map((i) => (
+          <img
+            key={i.id}
+            src={`/pairs/${i.id}.webp`}
+            alt={`${pair.title}, ${date(i)}. ${i.description}`}
+            onError={() => fail(true)}
+          />
+        ))}
+        <i aria-hidden="true" />
+        <input
+          ref={input}
+          type="range"
+          min={0}
+          max={100}
+          step={0.5}
+          defaultValue={100}
+          aria-label={`Divider between ${date(a)} and ${date(b)}`}
+          onChange={(e) => cut(Number(e.target.value))}
+        />
+      </div>
+      {bad && <p role="alert">One of these pictures did not load.</p>}
+    </div>
+  )
+}
+const Both = ({ pair }: { pair: Pair }) => (
+  <div className="both">
+    {(pair.images as Shot[]).map((i) => (
+      <figure key={i.id}>
+        <b aria-hidden="true">{date(i)}</b>
+        <img
+          src={`/pairs/${i.id}.webp`}
+          alt={`${pair.title}, ${date(i)}. ${i.description}`}
+        />
+      </figure>
+    ))}
+  </div>
+)
+export function Pictures() {
+  const { query } = useRoute(),
+    pair = pairs.find((p) => p.id === query.get('pair')) ?? pairs[0],
+    top = useRef<HTMLDivElement>(null),
+    who = entity(pair.entity)
+  useEffect(() => {
+    clear()
+    veil(1)
+    return () => veil(0)
+  }, [])
+  useEffect(() => {
+    document.title = pair.title + ', then and now · Earth Through Time'
+    void go(mapOf(pair.images[1].year))
+  }, [pair])
+  return (
+    <>
+      <section className="then" ref={top} key={pair.id}>
+        <div>
+          <h1>{pair.title}</h1>
+          <p className="lede">{pair.story}</p>
+          {(pair.images as Shot[]).map((i) => (
+            <p key={i.id} className="fine">
+              <b>{date(i)}</b> {i.description}{' '}
+              <a href={i.source}>{i.creator}</a>,{' '}
+              <a href={i.terms}>{i.license}</a>
+            </p>
+          ))}
+          <p className="fine">
+            {pair.aligned
+              ? 'Both views share one frame. Season, sensor and processing can change the colours.'
+              : 'The camera stood in different places, so these cannot be laid over each other.'}
+          </p>
+          {who && (
+            <a className="text" href={'#/profile/' + who.id}>
+              The story of {who.name}
+            </a>
+          )}
+        </div>
+        {pair.aligned ? <Slide pair={pair} /> : <Both pair={pair} />}
+      </section>
+      <section className="more plate">
+        <h2>All places</h2>
+        <ul>
+          {pairs.map((p) => (
+            <li key={p.id}>
+              <button
+                aria-current={p === pair}
+                onClick={() => {
+                  note('#/compare?tab=photos&pair=' + p.id)
+                  scrollTo({
+                    top: 0,
+                    behavior: still.matches ? 'auto' : 'smooth',
+                  })
+                }}
+              >
+                <span aria-hidden="true">
+                  {p.images.map((i) => (
+                    <img
+                      key={i.id}
+                      src={`/pairs/${i.id}.webp`}
+                      alt=""
+                      loading="lazy"
+                    />
+                  ))}
+                </span>
+                <b>{p.title}</b>
+                <small>
+                  {p.images[0].year} and {p.images[1].year}
+                </small>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <Foot />
+    </>
+  )
+}

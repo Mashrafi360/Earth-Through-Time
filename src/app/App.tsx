@@ -4,6 +4,7 @@ import { Header } from './Header'
 import { Search } from './Search'
 import { Stage } from './Stage'
 import { nearest, useDirector } from './director'
+import { Versus, mapping } from '../compare/Versus'
 import { World, bridge } from '../world/World'
 import { MODERN } from '../dates'
 import { digits, era, say } from '../time/words'
@@ -11,6 +12,8 @@ import './app.css'
 const Loom = lazy(() => import('../ages/Loom'))
 const Gallery = lazy(() => import('../gallery/Gallery'))
 const Journeys = lazy(() => import('../journeys/Journeys'))
+const Compare = lazy(() => import('../compare/Compare'))
+const Measure = lazy(() => import('../measure/Measure'))
 const Story = lazy(() => import('../story/Story'))
 
 function Numeral({ year }: { year: number }) {
@@ -59,7 +62,8 @@ export default function App() {
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
   }, [])
-  const world = route.scene === 'world'
+  const world = route.scene === 'world',
+    duel = route.scene === 'compare' && mapping(route.query)
   return (
     <>
       <a
@@ -73,11 +77,13 @@ export default function App() {
         Skip to content
       </a>
       <Stage
-        live={world}
-        behind={world && <Numeral year={year} />}
+        live={world || duel || route.scene === 'measure'}
+        behind={world ? <Numeral year={year} /> : duel && <Versus />}
         description={`The world, ${say(year)}. Arrow keys turn the planet, plus and minus zoom, 0 resets. A list of every mapped polity is below.`}
         onPick={(p, pin) => bridge.pick?.(p, pin)}
         onTouch={() => bridge.touch?.()}
+        onHover={(p) => bridge.over?.(p)}
+        tell={(p) => bridge.tell?.(p)}
       />
       <Header scene={route.scene} search={() => search(true)} />
       {world && <World />}
@@ -91,6 +97,8 @@ export default function App() {
         {route.scene === 'ages' && <Loom />}
         {route.scene === 'profile' && <Story />}
         {route.scene === 'journeys' && <Journeys />}
+        {route.scene === 'compare' && <Compare />}
+        {route.scene === 'measure' && <Measure />}
         {route.scene === 'gallery' && <Gallery />}
       </Suspense>
       {searching && (

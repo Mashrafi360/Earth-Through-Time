@@ -60,6 +60,5 @@ export class Backdrop {
     gl.uniform1f(ground.at.uSplit, wave.split)
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
   }
-  destroy() {
-  }
+  destroy() {}
 }

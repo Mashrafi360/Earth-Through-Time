@@ -1,15 +1,7 @@
-import { useEffect, useState } from 'react'
 import { entity, profiles, span } from '../library/records'
 import { say } from '../time/words'
+import { useSizes } from './useSizes'
 
-type Size = [
-  id: string,
-  year: number,
-  w: number,
-  h: number,
-  km: number,
-  d: string,
-]
 const UNIT = 4
 const compact = new Intl.NumberFormat('en', {
   notation: 'compact',
@@ -17,15 +9,7 @@ const compact = new Intl.NumberFormat('en', {
 })
 // Every polity at its largest mapped extent, all drawn at the same scale.
 export function Sizes() {
-  const [rows, set] = useState<Size[]>()
-  useEffect(() => {
-    const stop = new AbortController()
-    fetch('/library/sizes.json', { signal: stop.signal })
-      .then((r) => (r.ok ? r.json() : []))
-      .then(set)
-      .catch(() => {})
-    return () => stop.abort()
-  }, [])
+  const rows = useSizes()
   const have = new Set(rows?.map((r) => r[0])),
     rest = profiles.filter((p) => !have.has(p.id))
   return (

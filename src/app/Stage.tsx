@@ -20,6 +20,9 @@ type Props = {
   description: string
   onPick?: (place?: Place, pin?: string) => void
   onTouch?: () => void
+  onHover?: (place?: Place) => void
+  // Words for the tooltip, where a scene has more to say than the name.
+  tell?: (place: Place) => string | undefined
 }
 const MAX = 14
 export function zoomAt(factor: number, x?: number, y?: number) {
@@ -39,7 +42,15 @@ export function zoomAt(factor: number, x?: number, y?: number) {
     })
   }
 }
-export function Stage({ live, behind, description, onPick, onTouch }: Props) {
+export function Stage({
+  live,
+  behind,
+  description,
+  onPick,
+  onTouch,
+  onHover,
+  tell,
+}: Props) {
   const box = useRef<HTMLDivElement>(null),
     sphere = useRef<HTMLCanvasElement>(null),
     page = useRef<HTMLCanvasElement>(null),
@@ -58,9 +69,9 @@ export function Stage({ live, behind, description, onPick, onTouch }: Props) {
       stop()
     }
   }, [])
-  const handlers = useRef({ onPick, onTouch })
+  const handlers = useRef({ onPick, onTouch, onHover, tell })
   useEffect(() => {
-    handlers.current = { onPick, onTouch }
+    handlers.current = { onPick, onTouch, onHover, tell }
   })
   useEffect(() => {
     const el = sphere.current!,
@@ -111,16 +122,13 @@ export function Stage({ live, behind, description, onPick, onTouch }: Props) {
         const pin = overlay?.pin(at.x, at.y),
           place = pin ? undefined : planet?.pick(at.x, at.y)
         planet?.hover(place?.gwcode)
+        handlers.current.onHover?.(place)
         frame.classList.toggle('over', !!(pin || place))
         setName(
           pin?.label ??
             (place
-              ? label(
-                  place,
-                  planet && 'side' in planet
-                    ? planet.side.year
-                    : current().year,
-                )
+              ? (handlers.current.tell?.(place) ??
+                label(place, planet?.under(at.x).year ?? current().year))
               : ''),
         )
         if (tip.current) {
@@ -195,6 +203,7 @@ export function Stage({ live, behind, description, onPick, onTouch }: Props) {
     }
     const leave = () => {
       planet?.hover()
+      handlers.current.onHover?.()
       setName('')
       frame.classList.remove('over')
     }
@@ -259,7 +268,7 @@ export function Stage({ live, behind, description, onPick, onTouch }: Props) {
       className={'stage' + (live ? ' live' : '') + (ready ? '' : ' waiting')}
     >
       <canvas ref={page} aria-hidden="true" />
-      {behind}
+      <div id="behind">{behind}</div>
       <canvas
         ref={sphere}
         className="sphere"

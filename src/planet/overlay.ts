@@ -2,8 +2,7 @@
 import type { Frame, Planet } from './engine'
 import type { Place } from './geometry'
 import { between, distance, wrap } from './camera'
-import { css, rgb } from './color'
-import type { Age } from '../time/ages'
+import { css, rgb, type RGB } from './color'
 
 export type Pin = {
   id: string
@@ -29,6 +28,9 @@ export const empty: Layer = {
 const FACE = '"Commissioner Variable", system-ui, sans-serif'
 type Box = [number, number, number, number]
 
+// Dark paint takes light lettering.
+const dark = (c?: RGB | null) =>
+  !!c && 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] < 0.42
 export class Overlay {
   layer: Layer = { ...empty }
   name: (p: Place, year: number) => string = (p) => p.country_name
@@ -100,6 +102,19 @@ export class Overlay {
     }
     ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0)
     ctx.clearRect(0, 0, w, h)
+    if (f.split >= 0) {
+      // Letter each half from its own survey, cut at the divider.
+      f.sides.forEach((side, i) => {
+        ctx.save()
+        ctx.beginPath()
+        ctx.rect(i ? f.split : 0, 0, i ? w - f.split : f.split, h)
+        ctx.clip()
+        this.paint({ ...f, side })
+        ctx.restore()
+      })
+    } else this.paint(f)
+  }
+  private paint(f: Frame) {
     const boxes: Box[] = []
     this.lines(f)
     this.chain(f)
@@ -185,7 +200,9 @@ export class Overlay {
         track,
         total,
         [(w + e) / 2, lat],
-        age,
+        dark(f.ink?.get(p.gwcode))
+          ? [age.land, age.line]
+          : [age.line, age.land],
         now,
       )
     }
@@ -200,7 +217,7 @@ export class Overlay {
     track: number,
     total: number,
     [lon, lat]: number[],
-    age: Age,
+    [ink, halo]: string[],
     alpha: number,
   ) {
     const { ctx } = this,
@@ -233,11 +250,11 @@ export class Overlay {
         )
         ctx.rotate(r)
         if (stroke) {
-          ctx.strokeStyle = css(rgb(age.land), 0.5 * alpha)
+          ctx.strokeStyle = css(rgb(halo), 0.5 * alpha)
           ctx.lineWidth = 2.6
           ctx.strokeText(c, 0, 0)
         } else {
-          ctx.fillStyle = css(rgb(age.line), 0.94 * alpha)
+          ctx.fillStyle = css(rgb(ink), 0.94 * alpha)
           ctx.fillText(c, 0, 0)
         }
       }

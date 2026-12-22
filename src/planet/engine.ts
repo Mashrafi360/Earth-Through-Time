@@ -58,6 +58,11 @@ export type Frame = {
   view: View
   stage: Stage
   side: { year: number; age: Age; geometry?: Geometry }
+  // Two surveys share the stage when the split is zero or more.
+  split: number
+  sides: { year: number; age: Age; geometry?: Geometry }[]
+  // Set when a measure, not a pigment, colours the land.
+  ink?: Ink
   project: ReturnType<typeof projector>
   moving: boolean
 }
@@ -333,6 +338,10 @@ export class Planet {
   get side() {
     return this.wave || this.split >= 0 ? this.sides[1] : this.sides[0]
   }
+  // The survey under a point of the stage.
+  under(x: number) {
+    return this.split >= 0 && x < this.split ? this.sides[0] : this.side
+  }
   async show(year: number, origin?: { x: number; y: number }) {
     const ticket = ++this.request
     const g = await geometry(year)
@@ -464,7 +473,7 @@ export class Planet {
   }
   pick(x: number, y: number): Place | undefined {
     const at = this.locate(x, y),
-      s = this.split >= 0 && x < this.split ? this.sides[0] : this.side
+      s = this.under(x)
     return at && s.geometry && hit(s.geometry, at[0], at[1])
   }
   wake() {
@@ -531,6 +540,9 @@ export class Planet {
       view: this.view,
       stage: this.stage,
       side: this.side,
+      split: this.split,
+      sides: this.sides,
+      ink: this.ink,
       project: projector(this.view, this.stage),
       moving: active,
     }

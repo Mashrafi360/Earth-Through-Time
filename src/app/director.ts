@@ -151,6 +151,23 @@ export async function go(year: number, origin?: { x: number; y: number }) {
     return false
   }
 }
+// Two surveys on one planet, met at a divider.
+export async function face(a: number, b: number) {
+  const mine = ++ticket
+  set({ year: b, loading: true, failed: undefined })
+  try {
+    const g = await geometry(b)
+    if (mine !== ticket) return false
+    if (planet) await planet.compare(a, b)
+    if (mine !== ticket) return false
+    dress(b)
+    set({ geometry: g, loading: false })
+    return true
+  } catch {
+    if (mine === ticket) set({ loading: false, failed: b })
+    return false
+  }
+}
 export const nearest = (year: number) =>
   year === MODERN
     ? MODERN

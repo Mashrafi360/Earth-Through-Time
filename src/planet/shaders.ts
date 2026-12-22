@@ -311,7 +311,7 @@ vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 cell, vec3 sphere, 
   vec3 col = mix(sea, ground, land);
   // The coast itself, cut a little deeper on the shaded side.
   col = mix(col, uLine[i], bump(px, .42) * .72);
-  col = mix(col, uAccent[i], ring * uFocus.x);
+  col = mix(col, mix(vec3(1.), uAccent[i], uSolo), ring * uFocus.x);
 
   // Surface character of the age.
   float tone = clamp(.42 - lit * .5 + hollow * .4, 0., 1.);

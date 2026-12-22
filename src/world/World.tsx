@@ -62,6 +62,8 @@ export type WorldEvents = {
   pick?: (p?: Place, pin?: string) => void
   touch?: () => void
   jump?: (y: number) => void
+  tell?: (p: Place) => string
+  over?: (p?: Place) => void
 }
 export const bridge: WorldEvents = {}
 
