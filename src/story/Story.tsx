@@ -65,6 +65,23 @@ function chart(p: Summary, year: number) {
 const codeAt = (p: Summary, y: number) =>
   p.maps.find(([a]) => (a || MODERN) === y)?.[1]
 
+// The title keeps to the space beside the planet, so its size depends on the
+// longest word and on how many lines the name will take.
+const widest = (name: string) =>
+  Math.max(...name.split(/[ -]/).map((w) => w.length))
+function lines(name: string) {
+  let count = 1,
+    used = 0
+  for (const w of name.split(/[ -]/)) {
+    if (used && used + 1 + w.length > widest(name)) {
+      count++
+      used = 0
+    }
+    used += w.length + (used ? 1 : 0)
+  }
+  return count
+}
+
 export default function Story() {
   const id = useRoute().parts[0],
     p = entity(id ?? '')
@@ -173,7 +190,14 @@ function Told({ p }: { p: Summary }) {
               : Math.min(innerWidth * 0.56, innerHeight * 0.24) /
                 (0.41 * least),
           }
-        : { x: reading ? 0.24 : 0.2, y: 0.02, fit: 1 }
+        : reading
+          ? { x: 0.24, y: 0.02, fit: 1 }
+          : // Whole and inside the window. The title is sized to match.
+            {
+              x: 0.5 - (0.41 * 0.92 * least + 24) / innerWidth,
+              y: 0.02,
+              fit: 0.92,
+            }
     planet?.select(place?.gwcode)
     if (place) {
       const f = frame(place, seat, 5)
@@ -252,7 +276,8 @@ function Told({ p }: { p: Summary }) {
         <h1
           style={
             {
-              '--n': Math.max(...p.name.split(/[ -]/).map((w) => w.length)),
+              '--n': widest(p.name),
+              '--l': lines(p.name),
             } as React.CSSProperties
           }
         >

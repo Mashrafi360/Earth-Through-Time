@@ -182,7 +182,8 @@
   font-size: clamp(72px, 17.5vw, 280px);
   line-height: 0.8;
   letter-spacing: -0.05em;
-  margin-left: -0.04em;
+  /* Room for the tail of the y. */
+  margin: 0 0 0.16em -0.04em;
 }
 .sort p {
   font-size: 18px;

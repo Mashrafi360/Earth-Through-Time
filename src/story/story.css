@@ -24,10 +24,19 @@
 }
 /* Long words set the size, so no name is ever broken. */
 .story h1 {
-  font-size: clamp(44px, min(17vw, calc(84vw / var(--n) * 1.05), 27vh), 300px);
+  --beside: calc(100vw - 75.5vmin - var(--gap) - 52px);
+  font-size: clamp(
+    44px,
+    min(
+      17vw,
+      calc(var(--beside) / var(--n) / 0.58),
+      calc((100vh - 330px) / var(--l) / 0.88)
+    ),
+    300px
+  );
   line-height: 0.88;
   letter-spacing: -0.04em;
-  max-width: 9ch;
+  max-width: var(--beside);
   margin-left: -0.04em;
 }
 .story .title > div {

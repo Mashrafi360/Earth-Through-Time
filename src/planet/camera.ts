@@ -67,7 +67,14 @@ export function lens(v: View, s: Stage) {
     radius: f / Math.sqrt((1 + f / scale) ** 2 - 1),
   }
 }
-export type Spot = { x: number; y: number; z: number; front: boolean }
+export type Spot = {
+  x: number
+  y: number
+  z: number
+  front: boolean
+  // 1 where the ground faces the eye, 0 at the edge of the globe.
+  face: number
+}
 export function projector(v: View, s: Stage) {
   const l = lens(v, s),
     sin = Math.sin(v.lat * R),
@@ -102,6 +109,7 @@ export function projector(v: View, s: Stage) {
       y: l.cy - (l.f * Y) / -Z,
       z: -Z,
       front: Z < 0 && (v.flat > 0.5 || face > 0.02),
+      face: v.flat > 0.5 ? 1 : face / Math.hypot(x, Y, Z),
     }
   }
 }

@@ -79,6 +79,7 @@ export class Sheet {
       y: this.stage.h * (0.5 + this.view.y) - (y - cy) * s,
       z: 1,
       front: true,
+      face: 1,
     }
   }
   locate(px: number, py: number): [number, number] | undefined {

@@ -27,6 +27,7 @@ export const empty: Layer = {
 }
 const FACE = '"Commissioner Variable", system-ui, sans-serif'
 type Box = [number, number, number, number]
+type Letter = { c: string; x: number; y: number; r: number; half: number }
 
 // Dark paint takes light lettering.
 const dark = (c?: RGB | null) =>
@@ -40,6 +41,7 @@ export class Overlay {
   private ratio = 1
   private widths = new Map<string, number[]>()
   private alpha = new Map<string, number>()
+  private seats = new Map<string, number>()
   private stop: () => void
   private last?: Frame
   constructor(canvas: HTMLCanvasElement, planet: Planet) {
@@ -133,12 +135,14 @@ export class Overlay {
       seen = new Set<string>()
     for (const p of g.places.toSorted((a, b) => b.area - a.area)) {
       const text = this.name(p, f.side.year),
-        [w, e] = p.run,
-        lat = p.center[1]
-      const a = f.project(w, lat),
-        b = f.project(e, lat),
-        mid = f.project((w + e) / 2, lat)
-      if (!mid.front) continue
+        key = f.side.year + '/' + p.gwcode,
+        way = this.way(f, p)
+      if (!way) {
+        this.alpha.delete(key)
+        continue
+      }
+      const span = way.long,
+        mid = way.at(span / 2)
       if (
         mid.x < -60 ||
         mid.x > f.stage.w + 60 ||
@@ -146,15 +150,6 @@ export class Overlay {
         mid.y > f.stage.h + 20
       )
         continue
-      // Width along the parallel, using only the side facing us.
-      const span =
-        a.front && b.front
-          ? Math.hypot(b.x - a.x, b.y - a.y)
-          : 2 *
-            Math.max(
-              a.front ? Math.hypot(mid.x - a.x, mid.y - a.y) : 0,
-              b.front ? Math.hypot(b.x - mid.x, b.y - mid.y) : 0,
-            )
       const letters = [...text],
         widths = this.measure(text),
         natural = widths.reduce((n, v) => n + v, 0),
@@ -162,7 +157,6 @@ export class Overlay {
           21,
           Math.max(10.5, (span * 0.8) / (natural + letters.length * 0.12)),
         )
-      const key = f.side.year + '/' + p.gwcode
       if (
         size * natural > span * 1.02 ||
         span < 26 ||
@@ -178,28 +172,40 @@ export class Overlay {
             (span * 0.72 - size * natural) / Math.max(1, letters.length - 1),
           ),
         ),
-        total = size * natural + track * (letters.length - 1),
-        box: Box = [
-          mid.x - total / 2 - 3,
-          mid.y - size * 0.62,
-          mid.x + total / 2 + 3,
-          mid.y + size * 0.62,
-        ]
-      if (!this.free(boxes, box)) continue
-      boxes.push(box)
+        total = size * natural + track * (letters.length - 1)
+      // A name keeps its seat while it can, and slides along when a city needs
+      // the room.
+      const slack = Math.max(0, span - total) / 2,
+        seat = this.seats.get(key) ?? 0
+      let set: Letter[] | undefined
+      for (const shift of [seat, 0, 0.45, -0.45, 0.9, -0.9]) {
+        const row = this.row(
+            way,
+            letters,
+            widths,
+            size,
+            track,
+            slack * (1 + shift),
+          ),
+          taken = this.around(row, size)
+        if (!taken.every((b) => this.free(boxes, b))) continue
+        boxes.push(...taken)
+        this.seats.set(key, shift)
+        set = row
+        break
+      }
+      if (!set) {
+        this.alpha.delete(key)
+        continue
+      }
       seen.add(text + Math.round(mid.x / 90))
       const old = this.alpha.get(key) ?? 0,
         now = Math.min(1, old + 0.12)
       this.alpha.set(key, now)
       if (now < 1) this.planet.wake()
-      this.arc(
-        f,
-        letters,
-        widths,
+      this.letter(
+        set,
         size,
-        track,
-        total,
-        [(w + e) / 2, lat],
         dark(f.ink?.get(p.gwcode))
           ? [age.land, age.line]
           : [age.line, age.land],
@@ -207,46 +213,130 @@ export class Overlay {
       )
     }
     if (this.alpha.size > 900) this.alpha.clear()
+    if (this.seats.size > 900) this.seats.clear()
   }
-  // Set each letter on its own spot of the parallel, so words wrap the globe.
-  private arc(
-    f: Frame,
+  // Each letter gets its own spot, so words follow the land.
+  private row(
+    way: { at: (d: number) => { x: number; y: number } },
     letters: string[],
     widths: number[],
     size: number,
     track: number,
-    total: number,
-    [lon, lat]: number[],
+    along: number,
+  ): Letter[] {
+    return letters.map((c, k) => {
+      const half = (widths[k] * size) / 2,
+        d = along + half,
+        a = way.at(d - half),
+        b = way.at(d + half)
+      along += 2 * half + track
+      return { c, half, ...way.at(d), r: Math.atan2(b.y - a.y, b.x - a.x) }
+    })
+  }
+  // A few boxes hug a curved word better than one.
+  private around(row: Letter[], size: number) {
+    const boxes: Box[] = []
+    for (let k = 0; k < row.length; k += 4) {
+      const box: Box = [Infinity, Infinity, -Infinity, -Infinity]
+      for (const { x, y, r, half } of row.slice(k, k + 4)) {
+        const cos = Math.abs(Math.cos(r)),
+          sin = Math.abs(Math.sin(r)),
+          hx = cos * half + sin * size * 0.6 + 2,
+          hy = sin * half + cos * size * 0.6 + 1
+        box[0] = Math.min(box[0], x - hx)
+        box[1] = Math.min(box[1], y - hy)
+        box[2] = Math.max(box[2], x + hx)
+        box[3] = Math.max(box[3], y + hy)
+      }
+      boxes.push(box)
+    }
+    return boxes
+  }
+  // The stretch of a place where its name can be read. It leaves out ground that
+  // turns away at the edge of the globe or runs too steeply near a pole.
+  private way(f: Frame, p: Place) {
+    const [w, e] = p.run,
+      lat = p.center[1],
+      n = Math.min(60, Math.max(4, Math.ceil((e - w) / 3))),
+      spots = Array.from({ length: n + 1 }, (_, i) =>
+        f.project(w + ((e - w) * i) / n, lat),
+      ),
+      gap = (i: number) =>
+        Math.hypot(spots[i + 1].x - spots[i].x, spots[i + 1].y - spots[i].y),
+      // Anything above 1 reads well.
+      clear = spots.map((s, i) => {
+        const a = Math.max(0, i - 1),
+          b = Math.min(n, i + 1)
+        if (!s.front) return 0
+        // The flat map is cut at its edges.
+        for (let k = a; k < b; k++) if (gap(k) > f.stage.w * 0.4) return 0
+        const x = spots[b].x - spots[a].x,
+          y = spots[b].y - spots[a].y
+        return Math.min(s.face / 0.34, x / (Math.hypot(x, y) || 1) / 0.3)
+      })
+    let best: [number, number] | undefined,
+      long = 0
+    for (let i = 0; i <= n; i++) {
+      if (clear[i] < 1) continue
+      const from = i
+      let sum = 0
+      while (i < n && clear[i + 1] >= 1) sum += gap(i++)
+      if (sum > long) {
+        long = sum
+        best = [from, i]
+      }
+    }
+    if (!best) return
+    const [from, to] = best,
+      line: { x: number; y: number }[] = spots.slice(from, to + 1),
+      // Reach part of the way to the next point, so names glide as it turns.
+      reach = (i: number, k: number) => {
+        const t = (clear[i] - 1) / (clear[i] - clear[k])
+        return {
+          x: spots[i].x + (spots[k].x - spots[i].x) * t,
+          y: spots[i].y + (spots[k].y - spots[i].y) * t,
+        }
+      }
+    if (from > 0 && spots[from - 1].front) line.unshift(reach(from, from - 1))
+    if (to < n && spots[to + 1].front) line.push(reach(to, to + 1))
+    const sums = [0]
+    for (let i = 1; i < line.length; i++)
+      sums.push(
+        sums[i - 1] +
+          Math.hypot(line[i].x - line[i - 1].x, line[i].y - line[i - 1].y),
+      )
+    return {
+      long: sums.at(-1)!,
+      at: (d: number) => {
+        let i = 1
+        while (i < line.length - 1 && sums[i] < d) i++
+        const a = line[i - 1],
+          b = line[i],
+          t = (d - sums[i - 1]) / (sums[i] - sums[i - 1] || 1)
+        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }
+      },
+    }
+  }
+  private letter(
+    set: Letter[],
+    size: number,
     [ink, halo]: string[],
     alpha: number,
   ) {
-    const { ctx } = this,
-      unit = f.project(lon + 0.5, lat),
-      back = f.project(lon - 0.5, lat),
-      per = Math.hypot(unit.x - back.x, unit.y - back.y) || 1
+    const { ctx } = this
     ctx.font = `640 ${size.toFixed(1)}px ${FACE}`
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     ctx.lineJoin = 'round'
-    let at = -total / 2
-    const set = letters.map((c, i) => {
-      const w = widths[i] * size,
-        d = (at + w / 2) / per
-      at += w + track
-      const s = f.project(lon + d, lat),
-        t = f.project(lon + d + 0.3, lat)
-      return { c, s, r: Math.atan2(t.y - s.y, t.x - s.x) }
-    })
     for (const stroke of [true, false])
-      for (const { c, s, r } of set) {
-        if (!s.front) continue
+      for (const { c, x, y, r } of set) {
         ctx.setTransform(
           this.ratio,
           0,
           0,
           this.ratio,
-          s.x * this.ratio,
-          s.y * this.ratio,
+          x * this.ratio,
+          y * this.ratio,
         )
         ctx.rotate(r)
         if (stroke) {
@@ -264,18 +354,25 @@ export class Overlay {
     const { ctx } = this,
       age = f.side.age
     const labelled = this.layer.pins.length < 40 || f.view.zoom > 2.2
-    for (const p of this.layer.pins) {
-      const s = f.project(...p.at)
-      if (
-        !s.front ||
-        s.x < -20 ||
-        s.y < -20 ||
-        s.x > f.stage.w + 20 ||
-        s.y > f.stage.h + 20
-      )
-        continue
-      const big = p.kind === 'here',
-        r = big ? 6 : p.kind === 'stop' ? 4.5 : p.kind === 'capital' ? 3.4 : 2.4
+    const shown = this.layer.pins.flatMap((p) => {
+      const s = f.project(...p.at),
+        out =
+          !s.front ||
+          s.x < -20 ||
+          s.y < -20 ||
+          s.x > f.stage.w + 20 ||
+          s.y > f.stage.h + 20,
+        big = p.kind === 'here'
+      const r = big
+        ? 6
+        : p.kind === 'stop'
+          ? 4.5
+          : p.kind === 'capital'
+            ? 3.4
+            : 2.4
+      return out ? [] : [{ ...p, s, big, r }]
+    })
+    for (const { s, big, r } of shown) {
       ctx.beginPath()
       ctx.arc(s.x, s.y, r + 1.8, 0, 7)
       ctx.fillStyle = css(rgb(age.land))
@@ -291,23 +388,45 @@ export class Overlay {
         ctx.lineWidth = 2
         ctx.stroke()
       }
-      if (!p.label || !labelled) continue
+    }
+    if (!labelled) return
+    // Every dot is taken before a word is set, so none lands on a word.
+    for (const { s, r } of shown)
+      boxes.push([s.x - r - 1, s.y - r - 1, s.x + r + 1, s.y + r + 1])
+    for (const { s, big, r, label } of shown) {
+      if (!label) continue
       const size = big ? 15 : 12
       ctx.font = `${big ? 700 : 560} ${size}px ${FACE}`
-      const wide = ctx.measureText(p.label).width,
-        left = s.x + wide + 24 > f.stage.w,
-        x = left ? s.x - r - 8 - wide : s.x + r + (big ? 12 : 5),
-        box: Box = [x - 2, s.y - size * 0.7, x + wide + 2, s.y + size * 0.7]
-      if (!this.free(boxes, box) && !big) continue
-      boxes.push(box)
+      const wide = ctx.measureText(label).width,
+        side = r + (big ? 12 : 5),
+        drop = side + size * 0.55,
+        spots: [number, number][] = [
+          [s.x + side, s.y],
+          [s.x - side - wide, s.y],
+          [s.x - wide / 2, s.y - drop],
+          [s.x - wide / 2, s.y + drop],
+        ]
+      const box = ([x, y]: [number, number]): Box => [
+          x - 2,
+          y - size * 0.6,
+          x + wide + 2,
+          y + size * 0.6,
+        ],
+        inside = ([x]: [number, number]) => x > 4 && x + wide < f.stage.w - 4,
+        spot =
+          spots.find((o) => inside(o) && this.free(boxes, box(o))) ??
+          (big ? (spots.find(inside) ?? spots[0]) : undefined)
+      if (!spot) continue
+      const [x, y] = spot
+      boxes.push(box(spot))
       ctx.textAlign = 'left'
       ctx.textBaseline = 'middle'
       ctx.lineJoin = 'round'
       ctx.strokeStyle = css(rgb(age.land), 0.85)
       ctx.lineWidth = 3.4
-      ctx.strokeText(p.label, x, s.y)
+      ctx.strokeText(label, x, y)
       ctx.fillStyle = css(rgb(age.line))
-      ctx.fillText(p.label, x, s.y)
+      ctx.fillText(label, x, y)
     }
   }
   private chain(f: Frame) {
