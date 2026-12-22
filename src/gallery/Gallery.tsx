@@ -85,7 +85,7 @@ export default function Gallery() {
       (query.get('by') as Order) in orders
         ? (query.get('by') as Order)
         : 'time',
-    q = query.get('q') ?? '',
+    q = query.get('q') ?? entity(query.get('entity') ?? '')?.name ?? '',
     subject = Number(query.get('category')) || 0,
     open = query.get('work') ?? undefined,
     { works, failed, retry } = useWorks(),

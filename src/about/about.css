@@ -85,6 +85,9 @@
 .columns a:focus-visible {
   background: color-mix(in srgb, currentColor 24%, transparent);
 }
+.columns .row {
+  display: none;
+}
 .columns .read {
   position: absolute;
   bottom: calc(100% + 10px);
@@ -334,13 +337,39 @@
     grid-template-columns: 1fr;
     gap: 22px;
   }
+  /* Columns this narrow could not be tapped, so they lie down as rows. */
   .columns {
-    gap: 1.5px;
-    height: 40svh;
-    margin-top: 90px;
+    display: block;
+    height: auto;
+    margin-top: 36px;
+    border: 0;
   }
-  .marks span:not(:first-child, :last-child, :nth-child(4)) {
+  .columns a {
+    background: none;
+    height: 27px;
+  }
+  .columns .fill,
+  .columns a:is(:hover, :focus-visible) .read,
+  .marks {
     display: none;
+  }
+  .columns .row {
+    display: grid;
+    grid-template-columns: 82px 1fr 48px;
+    align-items: center;
+    height: 100%;
+    font-size: 15px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .columns .row b {
+    text-align: left;
+  }
+  .columns .row i {
+    height: 17px;
+    width: max(3px, calc(var(--share) * 100%));
+    background: var(--fill);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pen) 70%, transparent);
   }
   .limits ul {
     grid-template-columns: 1fr;

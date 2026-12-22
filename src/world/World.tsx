@@ -7,6 +7,7 @@ import {
   go,
   label,
   lean,
+  nearest,
   overlay,
   planet,
   pose,
@@ -74,7 +75,11 @@ export const bridge: WorldEvents = {}
 
 export function World() {
   const route = useRoute(),
-    wanted = yearOf(route.parts[0]),
+    asked = Number(route.parts[0] || NaN),
+    // A link to a year without its own survey opens the closest one.
+    wanted =
+      yearOf(route.parts[0]) ??
+      (Number.isFinite(asked) ? nearest(asked) : undefined),
     code = route.parts[1] ? Number(route.parts[1]) : undefined,
     { year, geometry, loading, failed, sheet, ready, close } = useDirector(),
     [intro, setIntro] = useState(wanted === undefined),

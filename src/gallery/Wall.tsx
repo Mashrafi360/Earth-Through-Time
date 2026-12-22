@@ -26,7 +26,7 @@ export function Wall({
           >
             <button
               onClick={() => open(w.id)}
-              aria-label={`${w.title}, ${w.date}`}
+              aria-label={`${w.title} ${w.date}`}
             >
               <img
                 src={src(w, 360)}
@@ -39,8 +39,7 @@ export function Wall({
                 decoding="async"
               />
               <span>
-                <b>{w.title}</b>
-                {w.date}
+                <b>{w.title}</b> {w.date}
               </span>
             </button>
           </li>

@@ -199,9 +199,14 @@ function Coverage() {
           >
             <a
               href={at(y)}
-              aria-label={`${say(y)}: ${share}% of land, ${n} ${n === 1 ? 'area' : 'areas'}, ${survey(y).source}`}
+              aria-label={`${say(y)} ${share}% of land, ${n} ${n === 1 ? 'area' : 'areas'}, ${survey(y).source}`}
             >
               <span className="fill" />
+              <span className="row" aria-hidden="true">
+                <b>{say(y)}</b>
+                <i />
+                {share}%
+              </span>
               <span className="read">
                 <b>{say(y)}</b>
                 {share}% of land, {n} {n === 1 ? 'area' : 'areas'}

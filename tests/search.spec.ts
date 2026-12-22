@@ -1,0 +1,44 @@
+import { expect, test } from '@playwright/test'
+import { mapped, open } from './open.ts'
+
+test.beforeEach(async ({ page }) => {
+  await open(page, '#/at/1200')
+  await mapped(page)
+  await page.keyboard.press('/')
+  await expect(page.getByRole('dialog', { name: 'Search' })).toBeVisible()
+})
+const box = 'Search people, places and years'
+test('finds a story', async ({ page }) => {
+  await page.getByLabel(box).fill('inca')
+  await page
+    .getByRole('dialog')
+    .getByRole('link', { name: /Inca/ })
+    .first()
+    .click()
+  await expect(page).toHaveURL(/#\/profile\/inca$/)
+  await expect(page.getByRole('dialog', { name: 'Search' })).toBeHidden()
+})
+test('takes a year to the closest survey', async ({ page }) => {
+  await page.getByLabel(box).fill('480 bce')
+  await page.getByLabel(box).press('Enter')
+  await expect(page).toHaveURL(/#\/at\/-500$/)
+})
+test('turns the globe to a continent', async ({ page }) => {
+  await page.getByLabel(box).fill('south america')
+  await page.getByLabel(box).press('Enter')
+  await expect(page.getByRole('dialog', { name: 'Search' })).toBeHidden()
+  await expect(page).toHaveURL(/#\/at\/1200$/)
+})
+test('says when nothing matches, and Escape gives focus back', async ({
+  page,
+}) => {
+  await page.getByLabel(box).fill('zzzz')
+  await expect(page.getByText('Nothing here matches')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog', { name: 'Search' })).toBeHidden()
+  await page.getByRole('button', { name: 'Search', exact: true }).click()
+  await page.keyboard.press('Escape')
+  await expect(
+    page.getByRole('button', { name: 'Search', exact: true }),
+  ).toBeFocused()
+})

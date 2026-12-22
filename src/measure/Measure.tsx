@@ -63,8 +63,9 @@ const keyOf = (p: Place) =>
 export default function Measure() {
   const { parts, query } = useRoute(),
     m =
-      metrics.find((x) => x.id === parts[0]) ??
-      metrics.find((x) => x.id === FIRST)!,
+      metrics.find(
+        (x) => x.id === (parts[0] === 'world' ? 'SP.POP.TOTL' : parts[0]),
+      ) ?? metrics.find((x) => x.id === FIRST)!,
     { pack, failed, retry } = useSeries(m),
     { ready, geometry, close } = useDirector(),
     rows = pack?.rows,

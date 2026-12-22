@@ -1,0 +1,93 @@
+import { expect, test } from '@playwright/test'
+import { open } from './open.ts'
+
+test('a story is told from its record and links its sources', async ({
+  page,
+}) => {
+  await open(page, '#/profile/mali')
+  await expect(page.locator('h1')).toHaveText('Mali Empire')
+  await expect
+    .poll(() => page.locator('main a[href^="https://"]').count())
+    .toBeGreaterThan(3)
+})
+test('a story that fails to load offers another try', async ({ page }) => {
+  let block = true
+  await page.route('**/library/mali.json', (r) =>
+    block ? r.abort() : r.continue(),
+  )
+  await open(page, '#/profile/mali')
+  const alert = page.getByRole('alert').first()
+  await expect(alert).toBeVisible()
+  block = false
+  await alert.getByRole('button').click()
+  await expect(alert).toBeHidden()
+})
+test('the gallery filters, opens a picture and steps with the arrows', async ({
+  page,
+}) => {
+  await open(page, '#/archive?q=mosque')
+  const works = page.locator('main button:has(img), main a:has(img)')
+  await expect(works.first()).toBeVisible()
+  await works.first().click()
+  const box = page.getByRole('dialog').first()
+  await expect(box).toBeVisible()
+  const first = page.url()
+  await page.keyboard.press('ArrowRight')
+  await expect(page).not.toHaveURL(first)
+  await expect(
+    box.getByRole('link', { name: /licen[cs]e|domain|CC/i }).first(),
+  ).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(box).toBeHidden()
+})
+test('the gallery says when nothing matches or nothing loads', async ({
+  page,
+}) => {
+  await open(page, '#/archive?q=zzzz')
+  await expect(page.locator('.empty')).toBeVisible()
+  await page.route('**/visual/index.bin', (r) => r.abort())
+  await page.reload()
+  await expect(page.getByRole('alert')).toBeVisible()
+})
+test('a measure keeps its gaps and shows the published figure', async ({
+  page,
+}) => {
+  await open(page, '#/study/SP.DYN.LE00.IN/KEN/2000')
+  const panel = page.locator('.panel')
+  await expect(panel).toContainText('Kenya')
+  await expect(panel).toContainText('2000')
+  await page.getByRole('button', { name: 'All figures' }).click()
+  await expect(page.getByRole('table').first()).toBeVisible()
+})
+test('a measure that fails to load offers another try', async ({ page }) => {
+  let block = true
+  await page.route('**/series/**', (r) => (block ? r.abort() : r.continue()))
+  await open(page, '#/study')
+  const alert = page.getByRole('alert')
+  await expect(alert).toBeVisible()
+  block = false
+  await alert.getByRole('button').click()
+  await expect(page.getByRole('button', { name: 'All figures' })).toBeVisible()
+})
+test('world population is there as text, with its ranges', async ({ page }) => {
+  await open(page, '#/ages')
+  const table = page.getByRole('table', { name: 'World population by date' })
+  await expect(table.getByRole('row')).toHaveCount(48)
+  await expect(table.getByRole('row', { name: /^1 CE/ })).toContainText(
+    '170 to 400 million',
+  )
+})
+test('the sources page credits every map and its licence', async ({ page }) => {
+  await open(page, '#/about')
+  for (const t of [
+    'Cliopatria',
+    'CShapes',
+    'Natural Earth',
+    'Ancient World Mapping Center',
+    'CC BY-NC-SA 4.0',
+    'Commissioner',
+  ])
+    await expect(page.locator('main')).toContainText(t)
+  const r = await page.request.get('/runtime-licenses.txt')
+  expect(await r.text()).toContain('Commissioner')
+})

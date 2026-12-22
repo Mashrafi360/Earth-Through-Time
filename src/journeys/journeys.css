@@ -25,13 +25,13 @@
   min-height: 78vh;
   display: flex;
   align-items: center;
+}
+/* Words always keep their full contrast. Only the pictures step back. */
+.paths .strip {
   transition: opacity 500ms;
 }
-.paths li:not(.now) {
-  opacity: 0.5;
-}
-.paths li:is(:hover, :focus-within) {
-  opacity: 1;
+.paths li:not(.now, :hover, :focus-within) .strip {
+  opacity: 0.4;
 }
 .paths a {
   display: block;
