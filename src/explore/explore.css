@@ -1,0 +1,976 @@
+/* Explore: the front page, the seven times, civilizations and covers. */
+.explore,
+.period,
+.folks {
+  position: relative;
+  z-index: 5;
+  background: var(--ground);
+}
+.explore .opening,
+.folks .opening {
+  padding: calc(var(--top) + 26px) var(--gap) 30px;
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px 48px;
+}
+.explore .opening h1,
+.folks .opening h1 {
+  font-size: min(max(60px, 9vw), 17vw, 150px);
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  margin-left: -0.03em;
+}
+.folks .opening .crumb {
+  flex-basis: 100%;
+}
+.folks .opening p {
+  font-size: 18px;
+  max-width: 36ch;
+}
+.ask-for {
+  flex: 1 1 320px;
+  max-width: 640px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  font-size: clamp(18px, 1.6vw, 23px);
+  font-weight: 560;
+  border-bottom: 3px solid currentColor;
+}
+.ask-for:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+/* An object cut out of its picture. The box it stands in sets its size. */
+.cutout {
+  flex: none;
+  width: calc(var(--w) * var(--box) / 100);
+  height: calc(var(--h) * var(--box) / 100);
+  max-width: none;
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink) 55%, transparent))
+    drop-shadow(0 10px 8px rgb(0 0 0 / 0.28));
+}
+
+/* Seven sheets of paint. The one under the pointer opens up. */
+.times {
+  display: flex;
+  height: clamp(430px, 64svh, 660px);
+}
+.times li {
+  --box: clamp(150px, 13.4vw, 250px);
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--ground);
+  transition: flex-grow 700ms var(--ease);
+}
+.times li::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 74px;
+  background: var(--deep);
+}
+.times a {
+  position: absolute;
+  inset: 0;
+  padding: 24px 0 0 20px;
+  text-decoration: none;
+}
+.when-it-was {
+  font-size: 14px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.times h3 {
+  width: min-content;
+  margin-top: 8px;
+  font-size: clamp(23px, 2.15vw, 38px);
+  line-height: 0.95;
+}
+.times .gist {
+  position: absolute;
+  left: 20px;
+  top: 148px;
+  width: min(290px, 21vw);
+  font-size: 16px;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 260ms,
+    transform 500ms var(--ease);
+}
+.times .cast {
+  position: absolute;
+  inset: auto 0 34px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.times .cutout {
+  transition:
+    margin 700ms var(--ease),
+    opacity 400ms,
+    transform 700ms var(--ease);
+}
+.times .cutout + .cutout {
+  margin-left: calc(var(--w) * var(--box) / -100);
+  opacity: 0;
+  transform: translateX(30%) scale(0.8);
+}
+.times li:is(:hover, :focus-within) {
+  flex-grow: 2.5;
+}
+.times li:is(:hover, :focus-within) .gist {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+.times li:is(:hover, :focus-within) .cutout {
+  opacity: 1;
+  transform: none;
+}
+.times li:is(:hover, :focus-within) .cutout + .cutout {
+  margin-left: 16px;
+}
+.times a:focus-visible {
+  outline-offset: -6px;
+  outline-color: var(--ink);
+}
+/* The star of each sheet is as large as the closed sheet allows. */
+@media (min-width: 1101px) {
+  .times .cutout:first-child {
+    --box: min(250px, 17vw, calc(1130vw / var(--w)));
+  }
+}
+@media (max-width: 1100px) {
+  .times {
+    display: block;
+    height: auto;
+  }
+  .times li {
+    --box: 104px;
+    height: 132px;
+  }
+  .times li::before {
+    height: 30px;
+  }
+  .times a {
+    padding: 18px 0 0 var(--gap);
+  }
+  .times h3 {
+    width: auto;
+    margin-top: 4px;
+    font-size: clamp(28px, 5.2vw, 46px);
+  }
+  .times .gist {
+    display: none;
+  }
+  .times .cast {
+    inset: auto var(--gap) 12px auto;
+    gap: 14px;
+  }
+  .times .cutout,
+  .times .cutout + .cutout {
+    margin: 0 !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 720px) {
+  .times li {
+    --box: 92px;
+    height: 112px;
+  }
+  .times li::before {
+    height: 24px;
+  }
+  .times a {
+    padding-top: 16px;
+  }
+  .times .cast {
+    bottom: 8px;
+  }
+  .times .cutout:nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .times .cutout:nth-child(n + 2) {
+    display: none;
+  }
+}
+
+/* A row of covers under a heading, with the way to all of them. */
+.shelf {
+  position: relative;
+  padding: clamp(44px, 5vw, 84px) var(--gap) clamp(48px, 5.6vw, 92px);
+}
+.shelf > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 30px;
+  margin-bottom: 26px;
+}
+.shelf h2,
+.folk h2,
+.happenings h2 {
+  font-size: clamp(32px, 4.2vw, 66px);
+  letter-spacing: -0.03em;
+}
+.shelf > h2 {
+  margin-bottom: 26px;
+}
+.covers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 38px clamp(14px, 1.8vw, 28px);
+}
+.covers + h2 {
+  margin-top: clamp(56px, 7vw, 100px);
+}
+.tour[href] {
+  display: block;
+  text-decoration: none;
+  line-height: 1.42;
+}
+.poster {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  aspect-ratio: 4 / 3;
+  padding-bottom: 7%;
+  overflow: hidden;
+  border-radius: 3px;
+  background: linear-gradient(var(--ground) 80%, var(--deep) 80%);
+  container-type: inline-size;
+}
+.poster .cutout {
+  transition: transform 500ms var(--ease);
+}
+.poster .cutout:nth-child(2) {
+  transition-delay: 40ms;
+}
+.poster .cutout:nth-child(3) {
+  transition-delay: 80ms;
+}
+.tour:hover .cutout {
+  transform: translateY(-7px);
+}
+.poster img:not(.cutout) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease);
+}
+/* A statue shows its face, and two prints lose their paper margins. */
+.poster .cover-records {
+  object-position: 50% 8%;
+}
+.poster .cover-japan,
+.poster .cover-steam {
+  scale: 1.1;
+}
+/* The same place years later, on the right half. */
+.poster img.since {
+  clip-path: inset(0 0 0 50%);
+}
+.tour:hover .poster img:not(.cutout) {
+  transform: scale(1.04);
+}
+.tour b {
+  display: block;
+  margin: 13px 0 4px;
+  font-size: clamp(18px, 1.55vw, 23px);
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.tour:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+.tour .text {
+  display: block;
+  min-height: 0;
+  font-weight: inherit;
+  text-decoration: none;
+  font-size: 15.5px;
+}
+.tour small {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  color: var(--soft);
+}
+@media (max-width: 1100px) {
+  .covers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .covers {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 12px;
+  }
+  .tour .text {
+    display: none;
+  }
+  .tour b {
+    margin-top: 9px;
+    font-size: 17px;
+  }
+}
+
+/* Societies by their outline. */
+.folk {
+  padding: clamp(44px, 5vw, 84px) var(--gap) clamp(48px, 5.6vw, 92px);
+}
+.folk .gist {
+  margin: 14px 0 0;
+  max-width: 62ch;
+  font-size: 17px;
+}
+.outlined {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 30px 18px;
+  margin-top: 30px;
+}
+.outlined a {
+  display: block;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.outlined img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 104px;
+  margin: 0 auto 10px;
+  border-radius: 3px;
+}
+.outlined svg:not(.icon) {
+  display: block;
+  width: 100%;
+  height: 104px;
+  margin-bottom: 10px;
+  padding: 2px;
+  fill: currentColor;
+  overflow: visible;
+  transition: transform 500ms var(--ease);
+}
+.outlined a:hover svg:not(.icon) {
+  transform: scale(1.07);
+}
+.outlined b {
+  display: block;
+  font-weight: 680;
+}
+.outlined small {
+  font-size: 14px;
+  color: var(--soft);
+}
+.outlined a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.folk .solid {
+  margin-top: 32px;
+}
+.explore .outlined {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+.explore .folk > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 30px;
+}
+.explore .outlined b {
+  font-size: 15px;
+}
+@media (max-width: 1100px) {
+  .explore .outlined {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .explore .outlined,
+  .outlined {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+  .outlined svg:not(.icon) {
+    height: 70px;
+  }
+  .outlined b {
+    font-size: 15px;
+  }
+  .outlined small {
+    font-size: 13px;
+  }
+}
+.seen {
+  display: inline-flex;
+  vertical-align: -3px;
+  margin-left: 5px;
+}
+.seen .icon {
+  width: 17px;
+  height: 17px;
+}
+
+/* Three doors to the rest. */
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 52px);
+  padding: clamp(44px, 5vw, 84px) var(--gap) clamp(48px, 5.6vw, 92px);
+}
+.rooms a {
+  display: block;
+  text-decoration: none;
+}
+.rooms h2 {
+  margin: 20px 0 8px;
+  font-size: clamp(28px, 2.9vw, 46px);
+}
+.rooms a:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.12em;
+}
+.rooms a > span {
+  display: flex;
+  height: clamp(170px, 17vw, 260px);
+  overflow: hidden;
+}
+.hung {
+  gap: 4px;
+}
+.hung img {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  transition: flex-grow 600ms var(--ease);
+}
+.rooms a:hover .hung img:nth-child(2) {
+  flex-grow: 2.4;
+}
+.sign {
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.sign i {
+  font-style: normal;
+  font-weight: 200;
+  font-size: clamp(30px, 3.9vw, 62px);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  transition: font-weight 500ms var(--ease);
+}
+.sign i:nth-child(2) {
+  font-weight: 420;
+}
+.sign i:nth-child(3),
+.rooms a:hover .sign i {
+  font-weight: 800;
+}
+.rows {
+  position: relative;
+  align-items: flex-end;
+  gap: 5px;
+  padding-top: 28px;
+}
+.rows i {
+  flex: 1;
+  background: var(--pen);
+  border-radius: 2px 2px 0 0;
+  transition: background 300ms;
+}
+.rooms a:hover .rows i {
+  background: var(--accent);
+}
+.rows small {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 14px;
+}
+@media (max-width: 720px) {
+  .rooms {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+/* What this reader has opened. */
+.found {
+  display: grid;
+  grid-template-columns: auto minmax(0, 560px);
+  align-items: end;
+  gap: 20px clamp(30px, 6vw, 110px);
+  padding: clamp(44px, 5vw, 84px) var(--gap);
+}
+.found .display {
+  font-size: clamp(80px, 13vw, 210px);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+}
+.found .display small {
+  font-size: 0.22em;
+  letter-spacing: -0.02em;
+}
+.meter {
+  display: block;
+  height: 8px;
+  margin: 18px 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+.meter i {
+  display: block;
+  height: 100%;
+  min-width: 3px;
+  background: var(--accent);
+  transition: width 900ms var(--ease);
+}
+.found .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+@media (max-width: 720px) {
+  .found {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* One time. Its things stand along the edge of the next sheet. */
+.stand {
+  --words: 74px;
+  --box: clamp(110px, 12.2vw, 190px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 0 clamp(24px, 4vw, 70px);
+  padding: calc(var(--top) + 14px) var(--gap) 0;
+  min-height: min(100svh, 900px);
+  background: var(--ground);
+}
+.stand::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--words) + 48px);
+  background: var(--deep);
+}
+.stand > * {
+  position: relative;
+}
+.stand .crumb,
+.stand .dates {
+  grid-column: 1 / -1;
+}
+.stand .dates {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.stand h1 {
+  grid-row: 3 / 5;
+  font-size: clamp(56px, 9.6vw, 168px);
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  margin: 8px 0 26px -0.03em;
+}
+.stand .gist {
+  align-self: end;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.45;
+  max-width: 44ch;
+}
+.stand .solid {
+  align-self: start;
+  justify-self: start;
+  margin: 18px 0 26px;
+}
+.stand ul {
+  grid-column: 1 / -1;
+  align-self: end;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+.stand li {
+  flex: 0 1 auto;
+  min-width: 0;
+  animation: land 620ms calc(var(--i) * 70ms) var(--ease) backwards;
+}
+.stand li a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.22;
+}
+.stand .cutout {
+  transition: transform 420ms var(--ease);
+}
+.stand li a:hover .cutout {
+  transform: translateY(-9px) rotate(-1.4deg);
+}
+.stand li span {
+  height: calc(var(--words) - 2px);
+  margin-top: 13px;
+}
+.stand li b {
+  display: block;
+  max-width: 128px;
+  font-size: 14.5px;
+  font-weight: 680;
+}
+.stand li small {
+  max-width: 132px;
+  font-size: 13px;
+  color: var(--soft);
+}
+.stand li a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 960px) {
+  .stand {
+    display: block;
+    min-height: 0;
+  }
+  .stand h1 {
+    margin-bottom: 16px;
+  }
+  .stand ul {
+    justify-content: flex-start;
+    gap: 26px;
+    margin: 26px calc(-1 * var(--gap)) 0;
+    padding: 0 var(--gap);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .stand li {
+    flex: none;
+  }
+}
+.happenings {
+  padding: clamp(44px, 5vw, 84px) var(--gap) clamp(48px, 5.6vw, 92px);
+}
+.happenings h2 {
+  margin-bottom: 26px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 44vw), 1fr));
+  gap: 30px clamp(12px, 1.6vw, 24px);
+}
+.cards a {
+  display: block;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.cards img,
+.cards .dots {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  /* Tall pictures keep their upper part, where the faces are. */
+  object-position: 50% 12%;
+  border-radius: 3px;
+  background: var(--deep);
+  margin-bottom: 11px;
+}
+.cards .happened {
+  display: block;
+  font-weight: var(--wght);
+  font-variation-settings:
+    'FLAR' var(--flar),
+    'VOLM' var(--volm);
+  font-size: 25px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.cards b {
+  display: block;
+  font-size: 17px;
+  font-weight: 680;
+  margin: 3px 0 2px;
+  text-wrap: balance;
+}
+.cards small {
+  font-size: 14px;
+  color: var(--soft);
+}
+.cards a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.next-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.next-times a {
+  --box: clamp(120px, 14vw, 210px);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  align-items: center;
+  gap: 2px 14px;
+  min-height: 236px;
+  padding: 34px var(--gap);
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--ground);
+  text-decoration: none;
+}
+.next-times small {
+  grid-column: 2;
+  font-size: 15px;
+  font-weight: 560;
+}
+.next-times .display {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: clamp(26px, 3.6vw, 60px);
+  letter-spacing: -0.03em;
+}
+.next-times .icon {
+  grid-row: 2;
+  width: 30px;
+  height: 30px;
+  transition: transform 400ms var(--ease);
+}
+.next-times .cutout {
+  position: absolute;
+  right: 9%;
+  bottom: -14px;
+  transition: transform 500ms var(--ease);
+}
+.next-times a:hover .cutout {
+  transform: translateY(-14px);
+}
+.next-times a:hover .icon {
+  transform: translateX(-6px);
+}
+.next-times .later:hover .icon {
+  transform: translateX(6px);
+}
+@media (max-width: 720px) {
+  .next-times {
+    grid-template-columns: 1fr;
+  }
+  .next-times a {
+    min-height: 140px;
+  }
+}
+
+/* Civilizations */
+.sift {
+  position: sticky;
+  z-index: 8;
+  top: var(--top);
+  display: flex;
+  align-items: center;
+  gap: 6px 34px;
+  padding: 0 var(--gap);
+  background: var(--paper);
+}
+.sift .filter {
+  flex: 0 1 230px;
+  min-width: 130px;
+  margin: 0;
+  color: inherit;
+  border-radius: 0;
+}
+.sift .filter::placeholder {
+  color: var(--soft);
+}
+.sift ul {
+  display: flex;
+  gap: clamp(14px, 1.7vw, 26px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sift button {
+  min-height: 48px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+.sift button:hover {
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.sift [aria-pressed='true'] {
+  border-color: currentColor;
+}
+.folks .folk {
+  padding: 34px var(--gap) 26px;
+}
+.folks .folk h2 {
+  font-size: clamp(25px, 2.2vw, 34px);
+}
+.folks .outlined {
+  margin-top: 20px;
+}
+@media (min-width: 961px) {
+  .folks .folk {
+    display: grid;
+    grid-template-columns: 15vw minmax(0, 1fr);
+    gap: 24px;
+  }
+  .folks .outlined {
+    margin-top: 0;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+.folks .empty {
+  padding: 60px var(--gap) 120px;
+}
+.folks .empty p {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+.folks .lifelines {
+  margin-top: 50px;
+}
+.two {
+  padding: clamp(44px, 5vw, 84px) var(--gap);
+}
+.two h2 {
+  font-size: clamp(32px, 4.2vw, 66px);
+}
+.two p {
+  margin: 12px 0 22px;
+  max-width: 52ch;
+  font-size: 18px;
+}
+
+/* Every civilization on one sheet. */
+.lifelines {
+  background: var(--card);
+  color: var(--pen);
+  --soft: var(--dim);
+  padding: clamp(30px, 4vw, 56px) var(--gap) clamp(36px, 5vw, 70px);
+}
+.lifelines h2 {
+  font-size: clamp(30px, 3.4vw, 52px);
+}
+.lifelines h2 + p {
+  margin: 10px 0 20px;
+  max-width: 62ch;
+}
+.lifelines .scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin: 0 calc(-1 * var(--gap));
+  padding: 0 var(--gap) 8px;
+}
+.lifelines .sheetlike {
+  position: relative;
+  min-width: 1080px;
+  margin-top: 19px;
+  padding-top: 30px;
+}
+.lifelines .bounds {
+  position: absolute;
+  inset: 0 0 0 124px;
+}
+.lifelines .bounds span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding: 0 0 0 7px;
+  font-size: 13px;
+  font-weight: 640;
+  line-height: 1.2;
+  white-space: nowrap;
+  border-left: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+}
+/* The world wars are a thin slice on this scale, so their name sits higher. */
+.lifelines .bounds span:nth-child(6) {
+  top: -19px;
+}
+.region {
+  position: relative;
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  padding: 7px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+.region h3 {
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0;
+  font-weight: 640;
+}
+.region ul {
+  position: relative;
+  height: calc(var(--lanes) * 27px);
+}
+.region li {
+  position: absolute;
+  top: calc(var(--lane) * 27px);
+  height: 24px;
+}
+.region a {
+  position: absolute;
+  inset: 0;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 620;
+  line-height: 24px;
+  white-space: nowrap;
+  color: #14161c;
+}
+.region i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 5px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.3);
+}
+.region a span {
+  position: absolute;
+  left: 7px;
+  padding-right: 6px;
+}
+/* A short life carries its name beside the bar, on the paper itself. */
+.region .left a span {
+  left: auto;
+  right: 7px;
+}
+.region a:hover span,
+.region a:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.region a:hover i {
+  box-shadow: inset 0 0 0 2px #14161c;
+}

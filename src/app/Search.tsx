@@ -17,7 +17,10 @@ import {
   when,
   type Moment,
 } from '../time/moments'
+import { periods } from '../time/periods'
 import { say } from '../time/words'
+import { games } from '../play/games'
+import { allFinds, find, picture, thingAt } from '../world/things'
 
 type Hit = {
   key: string
@@ -29,7 +32,9 @@ type Hit = {
   year?: number
   region?: Region
   // Events and tours have a mark in place of an outline.
-  mark?: 'event' | 'tour'
+  mark?: 'event' | 'tour' | 'right'
+  // A thing beside the globe shows itself.
+  thing?: string
   first?: boolean
 }
 const starters = [
@@ -45,6 +50,90 @@ const starters = [
   'm:ww2',
   'maya',
   'm:qin',
+]
+// Pages and games, with the words people may use for them.
+const pages: [name: string, detail: string, href: string, words: string][] = [
+  ['Map', 'The globe and its timeline', '#/', 'home globe timeline'],
+  ['Explore', 'Times, tours, civilizations and more', '#/explore', 'menu'],
+  ['Play', 'Four games and four things to try', '#/play', 'games quiz fun'],
+  ...Object.values(games).map((g): [string, string, string, string] => [
+    g.name,
+    'Game',
+    '#/play/' + Object.entries(games).find(([, v]) => v === g)![0],
+    'game quiz play ' + g.text,
+  ]),
+  [
+    'Tours',
+    'Guided tours on the globe and in pictures',
+    '#/tours',
+    'stories journeys',
+  ],
+  [
+    'Pictures',
+    'Objects, buildings and photographs',
+    '#/pictures',
+    'gallery art photos museum',
+  ],
+  [
+    'Civilizations',
+    'Empires, kingdoms and countries',
+    '#/people',
+    'library timeline empires',
+  ],
+  [
+    'Cities',
+    'Their names and rulers at each date',
+    '#/compare?tab=places',
+    'towns places',
+  ],
+  [
+    'World in numbers',
+    'Population, income, health and more',
+    '#/numbers',
+    'statistics data figures population gdp',
+  ],
+  [
+    'Then and now',
+    'Two pictures of one place',
+    '#/compare?tab=photos',
+    'satellite compare before after',
+  ],
+  [
+    'Two dates',
+    'Compare two maps on one globe',
+    '#/compare?tab=maps',
+    'compare maps borders',
+  ],
+  [
+    'Compare two civilizations',
+    'Side by side',
+    '#/compare?tab=societies',
+    'societies empires',
+  ],
+  [
+    'Everyone alive',
+    'World population, dot by dot',
+    '#/play/alive',
+    'population people',
+  ],
+  [
+    'One scale for all',
+    'Empires at their largest',
+    '#/play/scale',
+    'size area largest empires',
+  ],
+  [
+    'Sources and methods',
+    'Where everything comes from',
+    '#/about',
+    'about credits licence help',
+  ],
+  ...periods.map((p): [string, string, string, string] => [
+    p.name,
+    'A time in history',
+    '#/time/' + p.id,
+    'era period age ' + p.text,
+  ]),
 ]
 const event = (m: Moment): Hit => ({
   key: 'm' + m.id,
@@ -144,6 +233,22 @@ function hits(q: string): Hit[] {
           mark: 'tour',
         })
   }
+  if (words[0]) {
+    for (const [name, detail, href, more] of pages)
+      if (words.every((w) => (' ' + norm(name + ' ' + more)).includes(' ' + w)))
+        add({ key: 'p' + href, name, detail, href, mark: 'right' })
+    for (const id of allFinds) {
+      const f = find(id)
+      if (words.every((w) => (' ' + norm(f.name)).includes(' ' + w)))
+        add({
+          key: 'f' + id,
+          name: f.name,
+          detail: 'Object · ' + f.date,
+          href: thingAt(id),
+          thing: id,
+        })
+    }
+  }
   for (const r of regions)
     if (
       words[0] &&
@@ -211,7 +316,7 @@ const rank = (h: Hit, t: string) => {
               ? 1
               : (' ' + n).includes(' ' + t)
                 ? 2
-                : 3) + (h.shape ? 0 : h.mark ? 0.25 : 0.5)
+                : 3) + (h.shape ? 0 : h.mark || h.thing ? 0.25 : 0.5)
 }
 function profile(i: Item): Hit {
   const p = i.profile!
@@ -314,6 +419,8 @@ export function Search({
               >
                 {h.shape ? (
                   <Outline id={h.shape} className="glyph" />
+                ) : h.thing ? (
+                  <img className="glyph" src={picture(h.thing)} alt="" />
                 ) : h.mark ? (
                   <Icon name={h.mark} />
                 ) : (

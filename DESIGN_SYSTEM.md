@@ -30,7 +30,7 @@ A single globe stays on stage. Scenes do not own it. They ask the director (`src
 | Mauveine | 1856 | lithograph |
 | Titanium white | 1950 | offset print |
 
-Each pigment has a date and a source, shown on the Sources page and nowhere else. The names of the ages are for us. A visitor sees the colours, not the labels. **Colour on a historical map only tells neighbours apart.** It never says anything about a people. In Data it shows a number and the scale is always visible.
+Each pigment has a date and a source, shown on the Sources page and nowhere else. The names of the ages are for us. A visitor sees the colours, not the labels. **Colour on a historical map only tells neighbours apart.** It never says anything about a people. In World in numbers it shows a number and the scale is always visible.
 
 `scripts/palette.mjs` fails if an age's text is hard to read or its painted land looks like bare ground.
 
@@ -46,15 +46,19 @@ One family, Commissioner, with three axes: weight, flare and volume. Each age se
 - Panels slide over the stage. The planet moves aside and stays in view.
 - Full-width sections use `--plate` or `--ground` at 99.5% opacity. Fully opaque sections over the canvas can crop it in Chromium.
 - Names on the map keep out from under whatever `src/app/covers.ts` lists. Add a new bar, card or button over the map there.
-- Class names are global. Check for an existing one before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate`, `.tools` or `.relics`.
+- Class names are global. Check for an existing one before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate`, `.tools`, `.ask` or `.relics`.
 
 ## Finding your way
 
-- Six sections with plain names: Map, Timeline, Stories, Gallery, Compare, Data. Search stands beside them with its word, not only an icon.
+- Three doors: Map, Explore, Play. Everything else is behind one of them and says so with a link back at the top (`src/app/Crumb.tsx`). Do not add a fourth word to the header. Give a new page a place on Explore or Play.
+- Beside the doors stand Surprise me, which opens something this reader has not seen, and Search, which also finds pages, games and objects.
+- A page shows its best things first and says how many more there are. Long lists open on request.
+- Explore and Play are made of posters: a flat sheet in the colours of its time with real objects standing on it (`src/explore/cast.ts` names them). No icons where an object, an outline or a number can stand.
+- A link opens a page at its top. Back returns to the same place.
 - Seven periods (`src/time/periods.ts`) run through the whole atlas. They are signposts, not claims that every region changed at once.
 - The strip under the map gives every date the same room, so each is easy to hit. Dots count the turning points of a date. Narrow screens scroll it sideways.
 - A card always has something to look at. Where no fitting picture exists it shows a dotted map with the place marked (`src/time/Dots.tsx`), never a picture that only looks right.
-- An event is always one click away: a dot on the globe, a line beside the year, the timeline, a tour, a story or search. It opens in the same panel each time, with Previous and Next in reach.
+- An event is always one click away: a dot on the globe, a line beside the year, the page of its time, a tour, a story or search. It opens in the same panel each time, with Previous and Next in reach.
 - A first visit shows one hint. It goes away once something has been opened.
 - Names of places come before names of events when both want the same spot on the map.
 - A picture beside an event says what it is and when it was made right below it, so a later picture is never taken for a view of the event.
@@ -70,6 +74,17 @@ The front page shows what the atlas holds instead of naming its sources. Up to f
 - Opening one turns the globe to the part of the world it comes from. Nothing is marked there, because the museums often name only a country.
 - They change with the date, so playing history also plays through what people made.
 - Sources, licences and links to data sets stay off the front page. They are one click away, under "How the maps were made" in the list of places, at the foot of the other pages and on the Sources page.
+
+## Games
+
+Four short games live in `src/play`. They are for fun and they also teach.
+
+- Every question and answer comes from the atlas. Nothing is made up to fill a game.
+- A question must be fair. Names that would answer it are hidden. Pairs that a flat outline or a thin map would misjudge stay out. The date of the map is always shown, unless the date is the question.
+- After each answer the game says what is true, how far off the guess was and where to read more. A wrong answer is never mocked.
+- The last page lists everything that came up, with links.
+- No clock, no account, no ads. The best result is kept in this browser only (`src/play/best.ts`).
+- Everything works from the keyboard. The globe can be turned with the arrow keys and a button drops the pin in its middle.
 
 ## Motion
 

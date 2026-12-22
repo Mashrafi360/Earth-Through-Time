@@ -15,6 +15,7 @@ import { Foot } from '../app/Foot'
 import { Icon } from '../app/Icon'
 import { note, useRoute, visit } from '../app/route'
 import { useSize } from '../app/size'
+import { trace } from '../app/trace'
 import {
   draw,
   get,
@@ -24,13 +25,15 @@ import {
 } from '../discover/routes'
 import { Lightbox } from '../gallery/Lightbox'
 import { entity } from '../library/records'
-import { link, moment, moments, tours, type Tour } from '../time/moments'
+import { moment, tours } from '../time/moments'
 import { say, survey } from '../time/words'
 import type { Work } from '../visual/catalog'
 import { src, srcset, useWorks } from '../world/art'
 import '../gallery/gallery.css'
 import { dated } from './dated'
-import { Dots } from '../time/Dots'
+import { Crumb } from '../app/Crumb'
+import { PictureCover, TourCover, start } from '../explore/Covers'
+import '../explore/explore.css'
 import './journeys.css'
 
 type Path = (typeof journeys)[number]
@@ -55,36 +58,17 @@ const spotOf = (s: Stop) =>
 const lookAt = (s: Stop) => spotOf(s) ?? sides[s.region] ?? [20, 20]
 const stopsOf = (p: Path) => p.ids.map((id) => get(id)!).filter(Boolean)
 const seen = new Set<string>()
-export const surprise = () => {
+const another = () => {
   const s = draw(allStops, seen)
-  if (s) visit('#/discover?item=' + s.id)
+  if (s) visit('#/tours?item=' + s.id)
 }
 
-function Strip({ list }: { list: Work[] }) {
-  return (
-    <span className="strip" aria-hidden="true">
-      {list.map((w) => (
-        <img
-          key={w.id}
-          src={src(w, 360)}
-          srcSet={srcset(w)}
-          sizes="(max-width: 960px) 24vw, 9vw"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      ))}
-    </span>
-  )
-}
-const start = (t: Tour) => link(moment(t.ids[0])!, t.id)
-
-function Index({ works }: { works: Works }) {
+function Index({ works }: { works?: Work[] }) {
   const { ready } = useDirector(),
     size = useSize(),
     [first, ...rest] = tours
   useEffect(() => {
-    document.title = 'Stories · Earth Through Time'
+    document.title = 'Tours · Earth Through Time'
     clear()
     return clear
   }, [])
@@ -111,10 +95,11 @@ function Index({ works }: { works: Works }) {
   return (
     <main id="main" tabIndex={-1} className="trips">
       <header>
-        <h1>Stories</h1>
+        <Crumb to="Explore" />
+        <h1>Tours</h1>
         <p>
-          Follow one idea through history. A tour walks you across the map, one
-          event at a time. A picture journey leads you from object to object.
+          Sit back and follow one idea through history. The globe turns to each
+          stop and the year changes with it.
         </p>
         <a className="solid" href={start(first)}>
           Start with the big picture
@@ -123,66 +108,22 @@ function Index({ works }: { works: Works }) {
         <p className="fine">{first.text}</p>
       </header>
       <section className="shelf plate">
-        <h2>Guided tours of the map</h2>
+        <h2>On the globe</h2>
         <ul className="covers">
           {rest.map((t) => (
-            <li key={t.id}>
-              <a href={start(t)}>
-                <Dots at={t.ids.map((id) => moment(id)!.at)} />
-                <h3>{t.title}</h3>
-                <p>{t.text}</p>
-                <small>{t.ids.length} stops</small>
-              </a>
-            </li>
+            <TourCover key={t.id} t={t} />
           ))}
         </ul>
-        <h2>Picture journeys</h2>
+        <h2>In pictures</h2>
         <ul className="covers">
           {journeys.map((j) => (
-            <li key={j.id}>
-              <a href={'#/discover?path=' + j.id}>
-                <Strip
-                  list={stopsOf(j)
-                    .map((s) => works.get(s.art)!)
-                    .filter(Boolean)
-                    .slice(0, 4)}
-                />
-                <h3>{j.title}</h3>
-                <p>{j.description}</p>
-                <small>{j.ids.length} stops</small>
-              </a>
-            </li>
+            <PictureCover key={j.id} j={j} works={works} />
           ))}
         </ul>
-        <p className="else">
-          Not sure where to begin?{' '}
-          <button className="text" onClick={surprise}>
-            Show me something
-          </button>{' '}
-          or read all <a href="#/ages">{moments.length} turning points</a>.
-        </p>
       </section>
       <Foot />
     </main>
   )
-}
-// Draw the reading line up to a stop. Returns a way to cancel it.
-function trace(from: number, to: number, time: number) {
-  if (still.matches) {
-    overlay?.set({ chainTo: to })
-    return
-  }
-  let frame = 0
-  const start = performance.now(),
-    step = (now: number) => {
-      const t = Math.min(1, (now - start) / time),
-        e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2
-      overlay?.set({ chainTo: from + (to - from) * e })
-      if (t < 1) frame = requestAnimationFrame(step)
-    }
-  overlay?.set({ chainTo: from })
-  frame = requestAnimationFrame(step)
-  return () => cancelAnimationFrame(frame)
 }
 function Year({ s }: { s: Stop }) {
   const d = dated(s.date, s.year)
@@ -286,7 +227,7 @@ function Reader({
     next = path && journeys[(journeys.indexOf(path) + 1) % journeys.length]
   const step = (n: number) => {
     const to = list[at + n]
-    if (to && path) note(`#/discover?path=${path.id}&item=${to.id}`)
+    if (to && path) note(`#/tours?path=${path.id}&item=${to.id}`)
   }
   useEffect(() => {
     clear()
@@ -389,7 +330,7 @@ function Reader({
       <nav className="track" aria-label={path?.title ?? 'Stops'}>
         {path ? (
           <>
-            <a href="#/discover" className="up">
+            <a href="#/tours" className="up">
               {path.title}
             </a>
             <ol>
@@ -422,7 +363,7 @@ function Reader({
                   <Icon name="right" />
                 </button>
               ) : (
-                <a className="solid" href={'#/discover?path=' + next!.id}>
+                <a className="solid" href={'#/tours?path=' + next!.id}>
                   {next!.title}
                   <Icon name="right" />
                 </a>
@@ -431,11 +372,11 @@ function Reader({
           </>
         ) : (
           <>
-            <a href="#/discover" className="up">
-              All stories
+            <a href="#/tours" className="up">
+              All tours
             </a>
             <span className="moves">
-              <button className="solid" onClick={surprise}>
+              <button className="solid" onClick={another}>
                 Take me somewhere else
               </button>
             </span>
@@ -474,7 +415,7 @@ export default function Journeys() {
           works={map}
         />
       ) : (
-        <Index works={map} />
+        <Index works={works} />
       )}
       {failed && (
         <div className="alert plate" role="alert">

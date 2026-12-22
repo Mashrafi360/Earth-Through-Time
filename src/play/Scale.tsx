@@ -1,7 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Crumb } from '../app/Crumb'
+import { clear, go, veil } from '../app/director'
+import { Foot } from '../app/Foot'
 import { entity, profiles, span } from '../library/records'
 import { say } from '../time/words'
-import { useSizes } from './useSizes'
+import { useSizes } from '../library/useSizes'
 
 const UNIT = 4,
   FIRST = 12
@@ -10,14 +13,22 @@ const compact = new Intl.NumberFormat('en', {
   maximumSignificantDigits: 2,
 })
 // Every polity at its largest mapped extent, all drawn at the same scale.
-export function Sizes() {
+export default function Scale() {
   const { rows, failed, retry } = useSizes(),
     [all, setAll] = useState(false)
   const have = new Set(rows?.map((r) => r[0])),
     rest = profiles.filter((p) => !have.has(p.id))
+  useEffect(() => {
+    document.title = 'One scale for all · Earth Through Time'
+    clear()
+    veil(1)
+    void go(1960)
+    return () => veil(0)
+  }, [])
   return (
-    <section className="sizes plate">
-      <h2>One scale for all</h2>
+    <main id="main" tabIndex={-1} className="sizes">
+      <Crumb to="Play" />
+      <h1>One scale for all</h1>
       <p>
         The largest civilizations at the greatest extent this atlas has mapped,
         all drawn at one scale. Older borders are modern estimates.
@@ -62,7 +73,7 @@ export function Sizes() {
           >
             {all ? 'Show only the largest' : `Show all ${rows.length}`}
           </button>
-          <h3>Stories without an outline</h3>
+          <h2>Without an outline</h2>
           <p>
             The map sources used here have no extent for these places and
             peoples.
@@ -79,6 +90,7 @@ export function Sizes() {
           </ul>
         </>
       )}
-    </section>
+      <Foot />
+    </main>
   )
 }

@@ -69,3 +69,22 @@ test('lists the events of a year', async ({ page }) => {
     page.getByRole('dialog').getByRole('link', { name: /1945 ·/ }),
   ).toHaveCount(3)
 })
+test('finds pages, games and objects too', async ({ page }) => {
+  const dialog = page.getByRole('dialog', { name: 'Search' }),
+    first = dialog.getByRole('listitem').first()
+  for (const [word, name] of [
+    ['tours', 'Tours'],
+    ['population', 'World in numbers'],
+    ['cities', 'Cities'],
+    ['quiz', 'Which'],
+    ['medieval', 'Medieval world'],
+  ]) {
+    await page.getByLabel(box).fill(word)
+    await expect(dialog.getByRole('link', { name }).first()).toBeVisible()
+  }
+  await page.getByLabel(box).fill('rosetta')
+  await expect(first).toContainText('Rosetta Stone')
+  await page.getByLabel(box).press('Enter')
+  await expect(page).toHaveURL(/#\/at\/.+\?thing=/)
+  await expect(page.locator('.panel h2')).toHaveText('Rosetta Stone')
+})

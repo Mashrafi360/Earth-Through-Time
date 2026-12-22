@@ -11,7 +11,7 @@ The rebuild of December 2026 changed the interface and kept every record. These 
 | `src/library/*` | `public/library` | Societies, events, cities and search. |
 | `src/studies/model.ts` | `public/series` | Published strings are kept. A missing value is a gap and never zero. |
 | `src/about/cover.json` | built by `scripts/cover.mjs` | Share of land outlined on each survey, without Antarctica. |
-| `src/ages/crowd.json` | built by `scripts/crowd.mjs` | World population at published dates only, with the lowest and highest estimates. |
+| `src/play/crowd.json` | built by `scripts/crowd.mjs` | World population at published dates only, with the lowest and highest estimates. |
 | `public/library/shapes.json`, `sizes.json` | built by `scripts/shapes.mjs` | Outlines on an equal-area projection. |
 | `src/gallery/tones.json` | built by `scripts/tones.mjs` | Dominant colour of each picture, for the colour arrangement. |
 | `src/story/sites.json` | by hand | One representative site for 7 societies that have no mapped extent. A point, never a border. |

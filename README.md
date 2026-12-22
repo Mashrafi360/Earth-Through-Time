@@ -20,18 +20,23 @@ Open the address Vite prints. For the finished build run `npm run build` and the
 | Place | Address | What it does |
 |---|---|---|
 | Map | `#/` | One globe and 48 dates, with the famous and important objects of each time beside it. Choose a date, a country, an event or an object, take a guided tour, or unroll the globe into a flat map. |
-| Timeline | `#/ages` | 108 turning points and 74 civilizations in seven periods, then everyone alive as dots and every polity drawn at one scale. |
-| Stories | `#/discover` | 17 guided tours of the map and 13 picture journeys. |
-| Gallery | `#/archive` | Pictures arranged by time, place or colour. |
-| Compare | `#/compare` | Two dates on one map, two photographs, two societies, or one city through time. |
-| Data | `#/study` | 25 measures painted onto the globe, with every published figure in a table. |
+| Explore | `#/explore` | The way into everything else: seven times in history, tours, civilizations, pictures, cities and numbers. |
+| A time | `#/time/medieval` | What people made, what happened and who was there, for each of the seven times. |
+| Tours | `#/tours` | 17 guided tours on the globe and 13 in pictures. |
+| Civilizations | `#/people` | 74 empires, kingdoms and countries by region, and all their lifetimes on one chart. |
+| Pictures | `#/pictures` | Objects, buildings and photographs arranged by time, place or colour. |
+| Cities | `#/compare?tab=places` | One city through its names and rulers. |
+| World in numbers | `#/numbers` | 25 measures painted onto the globe, with every published figure in a table. |
+| Play | `#/play` | Four games made from the atlas, and four things to try: two photographs of one place, two dates on one map, everyone alive as dots, and every empire at one scale. |
 | Sources | `#/about` | Where everything comes from and what the atlas cannot show. |
 
-Each society has its own page, such as `#/profile/mali`. Any year works in the address. `#/at/1234` opens the closest survey and says which one it is. Each event has an address too, such as `#/at/1500?event=columbus`.
+**Surprise me** opens something you have not seen. What you have opened and your best scores stay in your own browser.
+
+Each society has its own page, such as `#/profile/mali`. Any year works in the address. `#/at/1234` opens the closest survey and says which one it is. Events and objects have addresses too, such as `#/at/1500?event=columbus`. Addresses from earlier versions still open.
 
 **Keys.** `/` searches. With the globe in focus, arrows turn it, `+` and `−` zoom and `0` resets. With the timeline in focus, arrows step through surveys and Home and End jump to the ends. Escape closes what is open.
 
-**Good first stops.** [Mali](http://localhost:5173/#/profile/mali), [1914 beside 1925](http://localhost:5173/#/compare?tab=maps&x=1914&y=1925), [Roman roads at 117](http://localhost:5173/#/at/117), [life expectancy](http://localhost:5173/#/study) and [Memory beyond words](http://localhost:5173/#/discover?path=records). These use the development address.
+**Good first stops.** [Mali](http://localhost:5173/#/profile/mali), [1914 beside 1925](http://localhost:5173/#/compare?tab=maps&x=1914&y=1925), [Roman roads at 117](http://localhost:5173/#/at/117), [life expectancy](http://localhost:5173/#/numbers) and [Memory beyond words](http://localhost:5173/#/tours?path=records). These use the development address.
 
 ## Check it
 
@@ -54,9 +59,9 @@ Set `CHROMIUM_PATH` to use a Chromium you already have, or run `npx playwright i
 | Folder | Holds |
 |---|---|
 | `src/planet` | The globe: engine, shaders, camera, lettering, paper texture and the flat map used where WebGL is missing |
-| `src/app` | The stage, the director that scenes use to move the planet, addresses, menu and search |
+| `src/app` | The stage, the director that scenes use to move the planet, addresses, header, search and Surprise me |
 | `src/time` | The ten ages, the timeline and its scale |
-| `src/world`, `ages`, `story`, `journeys`, `gallery`, `compare`, `measure`, `about` | One folder per scene |
+| `src/world`, `explore`, `story`, `journeys`, `gallery`, `compare`, `measure`, `play`, `about` | One folder per scene |
 | `src/data`, `library`, `studies`, `discover`, `visual`, `layers` | Records and the code that reads them |
 | `public` | Maps, series, pictures and their notices |
 | `scripts` | Imports and checks |

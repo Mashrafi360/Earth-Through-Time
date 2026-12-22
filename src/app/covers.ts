@@ -1,6 +1,6 @@
 // What stands over the planet on this page. Names keep out from under it.
 const BARS =
-    '.top, .river, .sill, .panel, .floor, .modes, .measure.close > header, .story .telling, .city',
+    '.top, .river, .sill, .panel, .floor, .modes, .measure.close > header, .story .telling, .city, .question',
   LOOSE =
     '.tools, .measure.close > header, .when, .changes, .cut span, .survey, .relics li'
 // The title card in Measures has a rim of paper around it.

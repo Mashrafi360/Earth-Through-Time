@@ -16,7 +16,7 @@ const read = (f) => JSON.parse(readFileSync(f)),
         return [y, n, n]
       }),
     ]) + '\n',
-  file = 'src/ages/crowd.json'
+  file = 'src/play/crowd.json'
 if (process.argv.includes('--check')) {
   if (readFileSync(file, 'utf8') !== text) {
     console.error(file + ' is out of date. Run node scripts/crowd.mjs')

@@ -16,11 +16,13 @@ import {
   useDirector,
 } from '../app/director'
 import { at, note, read, stops, useRoute, visit, yearOf } from '../app/route'
+import { MODERN } from '../dates'
 import { useSize } from '../app/size'
 import { zoomAt } from '../app/Stage'
 import { River } from '../time/River'
 import { ageOf } from '../time/ages'
 import { link, moment, onMap, tour as tourOf } from '../time/moments'
+import { periodOf } from '../time/periods'
 import { say } from '../time/words'
 import type { Cities } from '../library/records'
 import { useRecord } from '../library/useRecord'
@@ -29,8 +31,9 @@ import type { View } from '../planet/camera'
 import { around } from './annals'
 import { Chronicle, Event } from './Event'
 import { collect, extras, trading, type Extra } from './extras'
-import { Finds, Thing, findsAt } from './Finds'
+import { Finds, Thing } from './Finds'
 import { Polity, Roster } from './Plate'
+import { findsAt, thingAt } from './things'
 
 // The planet sits right of the year on wide screens and under it on phones.
 export function home(open: boolean, intro = false): Partial<View> {
@@ -79,7 +82,7 @@ export function unrolled(): Partial<View> {
     fit: Math.min(1, (foot - top) / natural),
   }
 }
-type Side = 'list' | 'events' | `find/${string}` | undefined
+type Side = 'list' | 'events' | undefined
 // The first hint goes away for good once someone has opened something.
 const HINT = 'ett-hint'
 const learned = () => {
@@ -97,7 +100,7 @@ const learn = () => {
   }
 }
 export type WorldEvents = {
-  pick?: (p?: Place, pin?: string) => void
+  pick?: (p?: Place, pin?: string, at?: [number, number]) => void
   touch?: () => void
   jump?: (y: number) => void
   // A place to face, kept until the globe is there to turn.
@@ -164,9 +167,11 @@ export function World() {
   const fits = geometry?.year === year,
     place = fits ? geometry.places.find((p) => p.gwcode === code) : undefined,
     // A thing stays open only while it stands on the shelf of this date.
-    thing = findsAt(year).find((f) => side === 'find/' + f.id),
-    open = !!place || !!event || (side?.startsWith('find/') ? !!thing : !!side)
-  if (side?.startsWith('find/') && !thing) setSide(undefined)
+    thing = event
+      ? undefined
+      : findsAt(year).find((f) => f.id === route.query.get('thing')),
+    open = !!place || !!event || !!thing || !!side,
+    period = periodOf(year)
   useSize()
 
   // Settle the scene once when it opens.
@@ -203,7 +208,7 @@ export function World() {
       setIntro(false)
       play(false)
     }
-    if (event) setSide(undefined)
+    if (event || route.query.has('thing')) setSide(undefined)
   }
   useEffect(() => {
     if (wanted !== undefined) {
@@ -441,7 +446,7 @@ export function World() {
                 settle(year)
               }}
             >
-              Explore the map
+              Open the map
             </button>
             <a className="text" href={link(moment('writing')!, 'big')}>
               Take the tour
@@ -510,6 +515,11 @@ export function World() {
             'No map'
           )}
         </button>
+        {!intro && (
+          <a className="text else" href={'#/time/' + period.id}>
+            More about this time
+          </a>
+        )}
       </div>
       <Finds
         year={year}
@@ -518,8 +528,9 @@ export function World() {
         open={thing?.id}
         pick={(id) => {
           play(false)
-          choose()
-          setSide(`find/${id}`)
+          setSide(undefined)
+          setMenu(false)
+          note(thingAt(id, year))
         }}
       />
       {!open && (
@@ -574,6 +585,30 @@ export function World() {
               ) : (
                 <p>No extra layers for this date.</p>
               )}
+              <a
+                className="text"
+                href="#/compare?tab=maps"
+                onClick={(e) => {
+                  // Keep the reader's own view for the comparison.
+                  const v = planet?.view
+                  e.currentTarget.href =
+                    '#/compare?tab=maps&x=' +
+                    (year === MODERN ? 1914 : year) +
+                    '&y=' +
+                    MODERN +
+                    (v
+                      ? '&c=' +
+                        [v.lon, v.lat, Math.max(1.2, v.zoom)]
+                          .map((n) => +n.toFixed(2))
+                          .join(',')
+                      : '')
+                }}
+              >
+                Compare this map with today’s
+              </a>
+              <a className="text" href="#/numbers">
+                See the world in numbers
+              </a>
             </div>
           )}
           <button
@@ -710,8 +745,8 @@ export function World() {
         <Thing
           id={thing.id}
           year={year}
-          close={() => setSide(undefined)}
-          step={(id) => setSide(`find/${id}`)}
+          close={() => choose()}
+          step={(id) => note(thingAt(id, year))}
         />
       )}
       {failed !== undefined && (

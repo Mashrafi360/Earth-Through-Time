@@ -14,6 +14,7 @@ import { Outline } from '../app/Outline'
 import { useShapes } from '../app/shapes'
 import { Lost } from '../app/Lost'
 import { at, useRoute } from '../app/route'
+import { mark } from '../app/opened'
 import { useSize } from '../app/size'
 import {
   entity,
@@ -25,6 +26,7 @@ import {
 import { useRecord } from '../library/useRecord'
 import { MODERN } from '../dates'
 import type { View } from '../planet/camera'
+import { Crumb } from '../app/Crumb'
 import { journeys } from '../discover/routes'
 import stopsData from '../discover/stops.json'
 import notes from '../studies/notes.json'
@@ -107,8 +109,8 @@ export default function Story() {
     return (
       <Lost title="No such story">
         <p>This atlas has no page under that name.</p>
-        <a className="solid" href="#/ages">
-          See the timeline
+        <a className="solid" href="#/people">
+          See all civilizations
         </a>
       </Lost>
     )
@@ -182,6 +184,7 @@ function Told({ p }: { p: Summary }) {
   const opening = chart(p, p.start.year),
     wanted = chosen ?? (active ? steps[active - 1]?.map : undefined) ?? opening,
     spot = site(p.id)
+  useEffect(() => mark(`people/${p.id}`), [p])
   useEffect(() => {
     document.title = p.name + ' · Earth Through Time'
     clear()
@@ -292,6 +295,7 @@ function Told({ p }: { p: Summary }) {
     )
   return (
     <main id="main" tabIndex={-1} className="story">
+      <Crumb to="Civilizations" href="#/people" />
       <header className="title" ref={head}>
         <h1
           style={
@@ -472,11 +476,11 @@ function Told({ p }: { p: Summary }) {
             )}
             {trips.length > 0 && (
               <section className="ask">
-                <h2>In these stories</h2>
+                <h2>In these tours</h2>
                 <ul className="list">
                   {trips.map((j) => (
                     <li key={j.id}>
-                      <a href={'#/discover?path=' + j.id}>
+                      <a href={'#/tours?path=' + j.id}>
                         <span>
                           <b>{j.title}</b>
                           <br />

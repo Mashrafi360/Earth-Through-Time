@@ -1,7 +1,7 @@
 .compare {
   position: relative;
   z-index: 5;
-  --bar: 52px;
+  --bar: 46px;
 }
 .modes {
   position: fixed;
@@ -12,27 +12,12 @@
   height: var(--bar);
   padding: 0 var(--gap);
   display: flex;
-  gap: clamp(16px, 2.4vw, 36px);
   align-items: flex-start;
   background: var(--paper);
 }
 .compare:not(.on-maps, .on-places) .modes {
   position: absolute;
   background: none;
-}
-.modes a {
-  text-decoration: none;
-  font-weight: 660;
-  font-size: clamp(16px, 1.4vw, 21px);
-  padding: 6px 0 5px;
-  border-bottom: 3px solid transparent;
-  white-space: nowrap;
-}
-.modes a:hover {
-  border-color: color-mix(in srgb, currentColor 40%, transparent);
-}
-.modes a[aria-current] {
-  border-color: currentColor;
 }
 .compare .choose select {
   font-size: 18px;
@@ -660,14 +645,6 @@
   }
 }
 @media (max-width: 960px) {
-  .modes {
-    gap: 18px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .modes a {
-    font-size: 16px;
-  }
   .when > a {
     display: none;
   }

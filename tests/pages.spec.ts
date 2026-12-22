@@ -22,10 +22,10 @@ test('a story that fails to load offers another try', async ({ page }) => {
   await alert.getByRole('button').click()
   await expect(alert).toBeHidden()
 })
-test('the gallery filters, opens a picture and steps with the arrows', async ({
+test('the pictures filter, open large and step with the arrows', async ({
   page,
 }) => {
-  await open(page, '#/archive?q=mosque')
+  await open(page, '#/pictures?q=mosque')
   const works = page.locator('main button:has(img), main a:has(img)')
   await expect(works.first()).toBeVisible()
   await works.first().click()
@@ -40,10 +40,10 @@ test('the gallery filters, opens a picture and steps with the arrows', async ({
   await page.keyboard.press('Escape')
   await expect(box).toBeHidden()
 })
-test('the gallery says when nothing matches or nothing loads', async ({
+test('the pictures page says when nothing matches or nothing loads', async ({
   page,
 }) => {
-  await open(page, '#/archive?q=zzzz')
+  await open(page, '#/pictures?q=zzzz')
   await expect(page.locator('.empty')).toBeVisible()
   await page.route('**/visual/index.bin', (r) => r.abort())
   await page.reload()
@@ -52,7 +52,7 @@ test('the gallery says when nothing matches or nothing loads', async ({
 test('a measure keeps its gaps and shows the published figure', async ({
   page,
 }) => {
-  await open(page, '#/study/SP.DYN.LE00.IN/KEN/2000')
+  await open(page, '#/numbers/SP.DYN.LE00.IN/KEN/2000')
   const panel = page.locator('.panel')
   await expect(panel).toContainText('Kenya')
   await expect(panel).toContainText('2000')
@@ -62,7 +62,7 @@ test('a measure keeps its gaps and shows the published figure', async ({
 test('a measure that fails to load offers another try', async ({ page }) => {
   let block = true
   await page.route('**/series/**', (r) => (block ? r.abort() : r.continue()))
-  await open(page, '#/study')
+  await open(page, '#/numbers')
   const alert = page.getByRole('alert')
   await expect(alert).toBeVisible()
   block = false
@@ -70,12 +70,21 @@ test('a measure that fails to load offers another try', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'All figures' })).toBeVisible()
 })
 test('world population is there as text, with its ranges', async ({ page }) => {
-  await open(page, '#/ages')
+  await open(page, '#/play/alive')
   const table = page.getByRole('table', { name: 'World population by date' })
   await expect(table.getByRole('row')).toHaveCount(48)
   await expect(table.getByRole('row', { name: /^1 CE/ })).toContainText(
     '170 to 400 million',
   )
+})
+test('each group of pictures opens in full on request', async ({ page }) => {
+  await open(page, '#/pictures')
+  const group = page.locator('.groups section').first(),
+    works = group.locator('[data-work]')
+  await expect(works).toHaveCount(12)
+  await group.getByRole('button', { name: /^Show all/ }).click()
+  expect(await works.count()).toBeGreaterThan(15)
+  await expect(group.getByRole('button', { name: /^Show all/ })).toHaveCount(0)
 })
 test('the sources page credits every map and its licence', async ({ page }) => {
   await open(page, '#/about')

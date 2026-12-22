@@ -1,23 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { still } from '../app/director'
+import { Crumb } from '../app/Crumb'
+import { clear, still, veil } from '../app/director'
+import { Icon } from '../app/Icon'
 import { ageOf, ages } from '../time/ages'
 import { digits, era, say } from '../time/words'
 import steps from './crowd.json'
+import { paints } from './paints'
 
 const DOT = 5,
-  // One bright paint for each age, light enough to stand on the dark sheet.
-  paints = [
-    '#6fb2e8',
-    '#e0824f',
-    '#e2533a',
-    '#8c93f0',
-    '#a5cbb0',
-    '#f2efe4',
-    '#e84a78',
-    '#5c93ea',
-    '#c884d4',
-    '#ffffff',
-  ],
   rows = steps as [number, number, number][],
   total = Math.ceil(Math.max(...rows.map((r) => r[2])) / DOT),
   // The age in which the count first reached each dot colours it for good.
@@ -35,13 +25,14 @@ const range = (a: number, b: number) =>
     : b < 1000
       ? `${a} to ${b} million`
       : `${count(a)} to ${count(b)}`
-// Humanity as rings of dots. Scrolling steps through the published dates.
-export function Crowd() {
-  const box = useRef<HTMLElement>(null),
-    canvas = useRef<HTMLCanvasElement>(null),
+// Humanity as rings of dots, stepping through the published dates.
+export default function Alive() {
+  const canvas = useRef<HTMLCanvasElement>(null),
     want = useRef(rows[0]),
     wake = useRef<() => void>(() => {}),
-    [i, set] = useState(0)
+    // Without motion the page opens on the last date, where the crowd is whole.
+    [i, set] = useState(still.matches ? rows.length - 1 : 0),
+    [playing, play] = useState(!still.matches)
   useEffect(() => {
     const el = canvas.current!,
       ctx = el.getContext('2d')!,
@@ -121,58 +112,71 @@ export function Crowd() {
       cancelAnimationFrame(frame)
     }
   }, [])
+  // It runs once by itself, unless someone asked for less motion.
   useEffect(() => {
-    const scroll = () => {
-      const r = box.current!.getBoundingClientRect(),
-        t = -r.top / (r.height - innerHeight),
-        n = Math.max(0, Math.min(rows.length - 1, Math.floor(t * rows.length)))
-      if (want.current === rows[n]) return
-      want.current = rows[n]
-      wake.current()
-      set(n)
-    }
-    scroll()
-    addEventListener('scroll', scroll, { passive: true })
-    addEventListener('resize', scroll)
-    return () => {
-      removeEventListener('scroll', scroll)
-      removeEventListener('resize', scroll)
-    }
+    document.title = 'Everyone alive · Earth Through Time'
+    clear()
+    veil(1)
+    return () => veil(0)
   }, [])
+  useEffect(() => {
+    want.current = rows[i]
+    wake.current()
+    if (!playing) return
+    const t = setTimeout(
+      () => (i < rows.length - 1 ? set(i + 1) : play(false)),
+      i ? 420 : 1200,
+    )
+    return () => clearTimeout(t)
+  }, [i, playing])
   const [year, low, high] = rows[i]
   return (
-    <section
-      ref={box}
-      className="crowd"
-      style={{ '--steps': rows.length } as React.CSSProperties}
-      aria-labelledby="crowd"
-    >
-      <div className="hold">
-        <canvas ref={canvas} aria-hidden="true" />
-        <div className="count">
-          <h2 id="crowd">Everyone alive</h2>
-          <p className="display" aria-hidden="true">
-            {digits(year)} <small>{era(year)}</small>
-          </p>
-          <p className="many" aria-hidden="true">
-            {range(low, high)}
-          </p>
-        </div>
-        <p className="key">
-          A dot is five million people. A ring is where the lowest and highest
-          estimates disagree. Colours mark the age a dot first appeared in.
-          <small>
-            <a href="https://www.census.gov/data/tables/time-series/demo/international-programs/historical-est-worldpop.html">
-              US Census Bureau
-            </a>{' '}
-            to 1950, then{' '}
-            <a href="#/study/SP.POP.TOTL">World Bank and United Nations</a>.
-            Only published dates are shown.
-          </small>
+    <main id="main" tabIndex={-1} className="crowd">
+      <canvas ref={canvas} aria-hidden="true" />
+      <div className="count">
+        <Crumb to="Play" />
+        <h1>Everyone alive</h1>
+        <p className="display" aria-hidden="true">
+          {digits(year)} <small>{era(year)}</small>
         </p>
-        <i
-          className="bar"
-          style={{ width: (i / (rows.length - 1)) * 100 + '%' }}
+        <p className="many" aria-hidden="true">
+          {range(low, high)}
+        </p>
+      </div>
+      <p className="key">
+        A dot is five million people. A ring is where the lowest and highest
+        estimates disagree. Colours mark the age a dot first appeared in.
+        <small>
+          <a href="https://www.census.gov/data/tables/time-series/demo/international-programs/historical-est-worldpop.html">
+            US Census Bureau
+          </a>{' '}
+          to 1950, then{' '}
+          <a href="#/numbers/SP.POP.TOTL">World Bank and United Nations</a>.
+          Only published dates are shown.
+        </small>
+      </p>
+      <div className="slide-years">
+        <button
+          className="square"
+          onClick={() => {
+            if (!playing && i === rows.length - 1) set(0)
+            play(!playing)
+          }}
+          aria-label={playing ? 'Pause' : 'Play through the years'}
+        >
+          <Icon name={playing ? 'pause' : 'play'} />
+        </button>
+        <input
+          type="range"
+          min={0}
+          max={rows.length - 1}
+          value={i}
+          onChange={(e) => {
+            play(false)
+            set(+e.target.value)
+          }}
+          aria-label="Year"
+          aria-valuetext={`${say(year)}, ${range(low, high)} people`}
         />
       </div>
       <table className="hidden">
@@ -186,6 +190,6 @@ export function Crowd() {
           ))}
         </tbody>
       </table>
-    </section>
+    </main>
   )
 }

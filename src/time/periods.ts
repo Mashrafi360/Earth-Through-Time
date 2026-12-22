@@ -6,6 +6,8 @@ export type Period = {
   name: string
   from: number
   to: number
+  // Round years, as people say them.
+  dates: string
   text: string
 }
 export const periods: Period[] = [
@@ -14,6 +16,7 @@ export const periods: Period[] = [
     name: 'First cities',
     from: -3200,
     to: -1200,
+    dates: '3200 to 1200 BCE',
     text: 'Farming had fed villages for thousands of years. Now some of them grew into cities with writing, kings and monuments.',
   },
   {
@@ -21,6 +24,7 @@ export const periods: Period[] = [
     name: 'Ancient empires',
     from: -1199,
     to: 499,
+    dates: '1200 BCE to 500 CE',
     text: 'Alphabets, coins and iron tools spread. Large empires rose around the Mediterranean and in Persia, India and China, and teachers appeared whose words people still follow.',
   },
   {
@@ -28,6 +32,7 @@ export const periods: Period[] = [
     name: 'Medieval world',
     from: 500,
     to: 1449,
+    dates: '500 to 1450',
     text: 'Islam joined lands from Spain to the Indus. China printed books and sent out great fleets. The Mongols built the largest land empire of all, and the plague followed the trade routes.',
   },
   {
@@ -35,6 +40,7 @@ export const periods: Period[] = [
     name: 'Exploration',
     from: 1450,
     to: 1749,
+    dates: '1450 to 1750',
     text: 'Ships tied every inhabited continent together. That brought new food, new wealth and new ideas. It also brought conquest, disease and the slave trade.',
   },
   {
@@ -42,6 +48,7 @@ export const periods: Period[] = [
     name: 'Revolutions',
     from: 1750,
     to: 1913,
+    dates: '1750 to 1914',
     text: 'Steam, factories and railways changed how people worked. Americans, the French and the enslaved people of Haiti threw off their rulers, while Europe took over much of Asia and Africa.',
   },
   {
@@ -49,6 +56,7 @@ export const periods: Period[] = [
     name: 'World wars',
     from: 1914,
     to: 1945,
+    dates: '1914 to 1945',
     text: 'Two world wars and a great depression came within thirty years. Empires fell, dictators rose and tens of millions of people were killed.',
   },
   {
@@ -56,6 +64,7 @@ export const periods: Period[] = [
     name: 'Modern world',
     from: 1946,
     to: MODERN,
+    dates: '1945 to today',
     text: 'Colonies became countries, two superpowers faced each other, and machines took people to the Moon and joined up the world.',
   },
 ]

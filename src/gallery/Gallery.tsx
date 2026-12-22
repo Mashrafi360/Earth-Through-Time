@@ -1,6 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { clear, current, dress, go, still, veil } from '../app/director'
+import { Crumb } from '../app/Crumb'
 import { Foot } from '../app/Foot'
 import { note, stops, useRoute } from '../app/route'
 import { entity } from '../library/records'
@@ -16,6 +17,8 @@ import tones from './tones.json'
 import { when } from './when'
 import './gallery.css'
 
+// How many of a group show before someone asks for all of them.
+const FEW = 12
 const orders = { time: 'Time', place: 'Place', colour: 'Colour' }
 type Order = keyof typeof orders
 type Group = {
@@ -93,7 +96,10 @@ export default function Gallery() {
     slow = useDeferredValue(q),
     page = useRef<HTMLDivElement>(null),
     [text, type] = useState(q),
-    [held, hold] = useState(q)
+    [held, hold] = useState(q),
+    [whole, openGroup] = useState<string[]>([]),
+    // A search or a subject already makes the page short.
+    sifted = !!q.trim() || !!subject || by === 'colour'
   // The box follows the address when a link changes it.
   if (held !== q) {
     hold(q)
@@ -105,7 +111,7 @@ export default function Gallery() {
       if (v) n.set(k, v)
       else n.delete(k)
     const s = n.toString()
-    note('#/archive' + (s ? '?' + s : ''))
+    note('#/pictures' + (s ? '?' + s : ''))
   }
   const groups = useMemo(() => {
       const t = norm(slow).trim().split(' ').filter(Boolean),
@@ -130,7 +136,7 @@ export default function Gallery() {
     }, [works, slow, subject, by]),
     list = useMemo(() => groups.flatMap((g) => g.works), [groups])
   useEffect(() => {
-    document.title = 'Gallery · Earth Through Time'
+    document.title = 'Pictures · Earth Through Time'
     clear()
     veil(1)
     return () => veil(0)
@@ -200,7 +206,8 @@ export default function Gallery() {
   return (
     <main id="main" tabIndex={-1} className="gallery">
       <header>
-        <h1>Gallery</h1>
+        <Crumb to="Explore" />
+        <h1>Pictures</h1>
         <div className="sort">
           <p>
             {works ? works.length.toLocaleString('en') : 'Hundreds of'} objects,
@@ -228,8 +235,8 @@ export default function Gallery() {
                 type(e.target.value)
                 change({ q: e.target.value || undefined })
               }}
-              placeholder="Find a work"
-              aria-label="Find a work"
+              placeholder="Find a picture"
+              aria-label="Find a picture"
             />
             <select
               value={subject}
@@ -251,36 +258,49 @@ export default function Gallery() {
         </div>
       </header>
       <p className="hidden" role="status">
-        {works ? list.length + ' works shown' : 'Loading works'}
+        {works ? list.length + ' pictures found' : 'Loading pictures'}
       </p>
       <div ref={page} className={'groups by-' + by}>
-        {groups.map((g) => (
-          <section
-            key={g.key}
-            data-year={g.year}
-            aria-label={g.title || 'All works by colour'}
-          >
-            {g.title && (
-              <header>
-                <h2>{g.title}</h2>
-                <p>
-                  {g.note && g.note + ', '}
-                  {g.works.length === 1
-                    ? 'one work'
-                    : g.works.length + ' works'}
-                </p>
-              </header>
-            )}
-            <Wall
-              works={g.works}
-              open={(id) => change({ work: id })}
-              height={by === 'colour' ? 128 : 270}
-            />
-          </section>
-        ))}
+        {!works && !failed && <p className="empty">Loading pictures</p>}
+        {groups.map((g) => {
+          const cut =
+            !sifted && !whole.includes(g.key) && g.works.length > FEW + 3
+          return (
+            <section
+              key={g.key}
+              data-year={g.year}
+              aria-label={g.title || 'All pictures by colour'}
+            >
+              {g.title && (
+                <header>
+                  <h2>{g.title}</h2>
+                  <p>
+                    {g.note && g.note + ', '}
+                    {g.works.length === 1
+                      ? 'one picture'
+                      : g.works.length + ' pictures'}
+                  </p>
+                </header>
+              )}
+              <Wall
+                works={cut ? g.works.slice(0, FEW) : g.works}
+                open={(id) => change({ work: id })}
+                height={by === 'colour' ? 128 : 270}
+              />
+              {cut && (
+                <button
+                  className="solid"
+                  onClick={() => openGroup([...whole, g.key])}
+                >
+                  Show all {g.works.length}
+                </button>
+              )}
+            </section>
+          )
+        })}
         {works && !list.length && (
           <div className="empty">
-            <p>No work matches that search.</p>
+            <p>No picture matches that search.</p>
             <button
               className="solid"
               onClick={() => {
@@ -294,7 +314,7 @@ export default function Gallery() {
         )}
         {failed && (
           <div className="empty" role="alert">
-            <p>The gallery did not load.</p>
+            <p>The pictures did not load.</p>
             <button className="solid" onClick={retry}>
               Try again
             </button>

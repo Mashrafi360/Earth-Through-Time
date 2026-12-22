@@ -146,15 +146,19 @@ export function dress(year: number) {
     ?.setAttribute('content', a.ground)
 }
 let ticket = 0
-export async function go(year: number, origin?: { x: number; y: number }) {
+export async function go(
+  year: number,
+  origin?: { x: number; y: number },
+  paint = year,
+) {
   const mine = ++ticket
   set({ year, loading: true, failed: undefined })
   try {
     const g = await geometry(year)
     if (mine !== ticket) return false
-    if (planet) await planet.show(year, origin)
+    if (planet) await planet.show(year, origin, paint)
     if (mine !== ticket) return false
-    dress(year)
+    dress(paint)
     set({ geometry: g, loading: false })
     // Have the neighbours ready, so scrubbing and playback never wait.
     const i = stops.indexOf(year)

@@ -7,7 +7,7 @@ import { open } from './open.ts'
 for (const [from, to] of [
   [
     '#/compare?tab=stats&m=SP.POP.TOTL&a=IND&b=CHN',
-    /#\/study\/SP\.POP\.TOTL\/IND.*with=CHN/,
+    /#\/numbers\/SP\.POP\.TOTL\/IND.*with=CHN/,
   ],
   ['#/compare?tab=empires&a=rome', /#\/profile\/rome/],
   ['#/study/world/WLD/1960', /#\/study\//],
@@ -18,7 +18,13 @@ for (const [from, to] of [
   ['#/nowhere', /nowhere|#\//],
   ['#/constructor', /constructor|#\//],
   ['#/archive?work=nonsense', /#\/archive/],
+  ['#/ages', /#\/ages/],
   ['#/ages?y=1600', /#\/ages/],
+  ['#/library', /#\/library/],
+  ['#/study/SP.DYN.LE00.IN/KEN/2000', /KEN/],
+  ['#/time/nonsense', /nonsense/],
+  ['#/play/nonsense', /nonsense/],
+  ['#/tours?path=nonsense', /#\/tours/],
   ['#/discover?path=nonsense', /#\/discover/],
   ['#/at/1500?event=nonsense', /#\/at\/1500/],
 ] as const)
@@ -30,11 +36,21 @@ for (const [from, to] of [
     await expect(page.locator('h1').first()).toBeVisible()
     expect(errors).toEqual([])
   })
+test('the chapters of the old timeline open as pages', async ({ page }) => {
+  for (const [from, title] of [
+    ['#/ages?y=1600', 'Exploration'],
+    ['#/ages?p=wars', 'World wars'],
+    ['#/ages', 'Explore'],
+  ]) {
+    await open(page, from)
+    await expect(page.locator('h1')).toHaveText(title)
+  }
+})
 test('every story opens under its own name', async ({ page }) => {
   test.setTimeout(400_000)
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
-  await open(page, '#/ages')
+  await open(page, '#/people')
   for (const p of profiles) {
     await page.evaluate((id) => (location.hash = '#/profile/' + id), p.id)
     await expect(page.locator('h1')).toHaveText(p.name)
@@ -45,9 +61,9 @@ test('every stop opens with its record', async ({ page }) => {
   test.setTimeout(400_000)
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
-  await open(page, '#/discover')
+  await open(page, '#/tours')
   for (const s of stops) {
-    await page.evaluate((id) => (location.hash = '#/discover?item=' + id), s.id)
+    await page.evaluate((id) => (location.hash = '#/tours?item=' + id), s.id)
     await expect(page.locator('#main')).toContainText(s.title)
     await expect(page.locator('#main')).toContainText(s.date)
   }

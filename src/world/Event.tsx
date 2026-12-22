@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Icon } from '../app/Icon'
+import { mark, useSeen } from '../app/opened'
 import { entity, span } from '../library/records'
 import {
   link,
@@ -15,6 +16,7 @@ import { periodOf, periods } from '../time/periods'
 import { say, survey } from '../time/words'
 import { src, srcset, useWorks } from './art'
 import { Panel } from './Plate'
+import { Seen } from '../app/Seen'
 
 // An encyclopedia page goes by its title, any other source by its address.
 const name = (u: string) => {
@@ -38,6 +40,7 @@ export function Event({
   close: () => void
   step: (m: Moment) => void
 }) {
+  useEffect(() => mark(`event/${m.id}`), [m])
   const { words, failed, retry } = useWords(),
     { works } = useWorks(),
     art = m.art ? works?.find((w) => w.id === m.art) : undefined,
@@ -59,7 +62,7 @@ export function Event({
       )}
       {art && (
         <p className="shown">
-          <a href={'#/archive?work=' + art.id}>{art.title}</a>, {art.date}
+          <a href={'#/pictures?work=' + art.id}>{art.title}</a>, {art.date}
         </p>
       )}
       <div className="body event">
@@ -145,8 +148,8 @@ export function Event({
             <Icon name="right" />
           </button>
         ) : (
-          <a className="solid" href={tour ? '#/discover' : '#/ages'}>
-            {tour ? 'Choose another tour' : 'See the whole timeline'}
+          <a className="solid" href={tour ? '#/tours' : '#/explore'}>
+            {tour ? 'Choose another tour' : 'Find more to explore'}
             <Icon name="right" />
           </a>
         )}
@@ -162,7 +165,8 @@ export function Chronicle({
   year: number
   close: () => void
 }) {
-  const now = useRef<HTMLLIElement>(null),
+  const seen = useSeen(),
+    now = useRef<HTMLLIElement>(null),
     first = onMap(year)[0] ?? moments.findLast((m) => m.year <= year)
   useEffect(() => {
     now.current?.scrollIntoView({ block: 'center' })
@@ -177,7 +181,9 @@ export function Chronicle({
         </p>
         {periods.map((p) => (
           <section key={p.id}>
-            <h3>{p.name}</h3>
+            <h3>
+              <a href={'#/time/' + p.id}>{p.name}</a>
+            </h3>
             <ul className="list dated">
               {moments
                 .filter((m) => periodOf(m.year) === p)
@@ -186,6 +192,7 @@ export function Chronicle({
                     <a href={link(m)}>
                       <small>{when(m)}</small>
                       {m.title}
+                      {seen.has(`event/${m.id}`) && <Seen />}
                     </a>
                   </li>
                 ))}

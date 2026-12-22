@@ -14,11 +14,17 @@
   position: relative;
   z-index: 5;
 }
+.story > .crumb {
+  position: absolute;
+  top: calc(var(--top) + 4px);
+  left: var(--gap);
+  z-index: 1;
+}
 .story .title {
   /* The room left beside the planet. */
   --beside: calc(100vw - 75.5vmin - var(--gap) - 52px);
   min-height: 100svh;
-  padding: calc(var(--top) + 20px) var(--gap) 6vh;
+  padding: calc(var(--top) + 54px) var(--gap) 6vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -182,6 +188,7 @@
   columns: 2;
 }
 .sources li {
+  overflow-wrap: anywhere;
   padding: 5px 0;
 }
 .sources h2 {

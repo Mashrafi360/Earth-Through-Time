@@ -367,17 +367,18 @@ export class Planet {
     return this.split >= 0 && x < this.split ? this.sides[0] : this.side
   }
   // Only the borders are new. The land and sea below them stay as painted.
-  async show(year: number, origin?: { x: number; y: number }) {
+  // Another year's paint can be lent to a map whose date is still a question.
+  async show(year: number, origin?: { x: number; y: number }, paint = year) {
     const ticket = ++this.request
     const g = await geometry(year)
     if (ticket !== this.request) return false
-    const next: Side = { year, age: ageOf(year), geometry: g }
+    const next: Side = { year, age: ageOf(paint), geometry: g }
     this.settle()
     const [current] = this.sides
     if (!current.geometry || this.options.reduced) {
       this.release(current)
       this.sides[0] = next
-    } else if (current.year !== year) {
+    } else if (current.year !== year || current.age !== next.age) {
       this.release(this.sides[1])
       this.sides[1] = next
       const flood = current.age !== next.age

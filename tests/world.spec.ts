@@ -13,7 +13,7 @@ test('history plays on arrival and waits once someone starts exploring', async (
   await expect(year).not.toHaveAttribute('aria-valuetext', before!, {
     timeout: 40_000,
   })
-  await page.getByRole('button', { name: 'Explore the map' }).click()
+  await page.getByRole('button', { name: 'Open the map' }).click()
   await expect(page.getByRole('button', { name: 'Play history' })).toBeVisible()
   await expect(page).toHaveURL(/#\/at\//)
 })
@@ -191,7 +191,7 @@ test('every event can be listed from the map', async ({ page }) => {
   await mapped(page)
   await page.getByRole('button', { name: /all events/ }).click()
   const panel = page.locator('.panel')
-  await expect(panel.getByRole('link')).toHaveCount(moments.length)
+  await expect(panel.locator('a[href*="event="]')).toHaveCount(moments.length)
   await panel.getByRole('link', { name: /Black Death/ }).click()
   await expect(page).toHaveURL(/event=plague$/)
 })

@@ -7,11 +7,8 @@ export const Foot = () => (
     </p>
     <nav aria-label="More">
       <a href="#/">Map</a>
-      <a href="#/ages">Timeline</a>
-      <a href="#/discover">Stories</a>
-      <a href="#/archive">Gallery</a>
-      <a href="#/compare">Compare</a>
-      <a href="#/study">Data</a>
+      <a href="#/explore">Explore</a>
+      <a href="#/play">Play</a>
       <a href="#/about">Sources and methods</a>
     </nav>
   </footer>

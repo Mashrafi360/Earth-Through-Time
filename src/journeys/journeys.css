@@ -26,67 +26,6 @@
   font-size: 15px;
   margin: 12px 0 0;
 }
-.shelf {
-  position: relative;
-  background: var(--card);
-  padding: clamp(40px, 5vw, 80px) var(--gap) clamp(48px, 6vw, 90px);
-}
-.shelf h2 {
-  font-size: clamp(32px, 4.2vw, 66px);
-  margin-bottom: 26px;
-}
-.covers {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  gap: 40px clamp(18px, 2.4vw, 36px);
-}
-.covers + h2 {
-  margin-top: clamp(56px, 7vw, 100px);
-}
-.covers a {
-  display: block;
-  text-decoration: none;
-}
-.covers h3 {
-  font-size: clamp(22px, 1.9vw, 27px);
-  line-height: 1.08;
-  margin: 14px 0 6px;
-}
-.covers a:hover h3 {
-  text-decoration: underline;
-  text-underline-offset: 0.14em;
-}
-.covers p {
-  font-size: 16px;
-  line-height: 1.45;
-}
-.covers small {
-  display: block;
-  margin-top: 6px;
-  font-size: 14px;
-  color: var(--dim);
-}
-.shelf .else {
-  margin-top: 56px;
-  font-size: 18px;
-}
-.strip {
-  display: flex;
-  gap: 3px;
-  height: 148px;
-  border-radius: 3px;
-  overflow: hidden;
-  background: color-mix(in srgb, currentColor 12%, transparent);
-}
-.strip img {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 100%;
-  object-fit: cover;
-}
-.covers a:hover .strip img {
-  filter: brightness(1.06);
-}
 @keyframes unveil {
   from {
     clip-path: inset(0 100% 0 0);

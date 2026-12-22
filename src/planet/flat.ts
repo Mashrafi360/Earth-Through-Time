@@ -106,11 +106,11 @@ export class Sheet {
     this.wake()
     return () => void this.listeners.delete(f)
   }
-  async show(year: number) {
+  async show(year: number, _?: { x: number; y: number }, paint = year) {
     const ticket = ++this.request,
       g = await geometry(year)
     if (ticket !== this.request) return false
-    this.sides[0] = { year, age: ageOf(year), geometry: g }
+    this.sides[0] = { year, age: ageOf(paint), geometry: g }
     this.ready = true
     this.wake()
     return true

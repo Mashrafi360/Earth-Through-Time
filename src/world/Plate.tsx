@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from '../app/Icon'
 import { Outline } from '../app/Outline'
+import { mark } from '../app/opened'
 import { useShapes } from '../app/shapes'
 import { label } from '../app/director'
 import { inside, type Geometry, type Place } from '../planet/geometry'
@@ -145,6 +146,9 @@ export function Polity({
           .slice(0, 6)
           .sort((a, b) => a.year - b.year)
       : onMap(year).filter((m) => inside(geometry, place, ...m.at))
+  useEffect(() => {
+    if (p) mark(`people/${p.id}`)
+  }, [p])
   return (
     <Panel title={name} close={close}>
       {art && (
@@ -239,7 +243,7 @@ export function Polity({
         </p>
         {art && (
           <p className="credit">
-            Picture: <a href={'#/archive?work=' + art.id}>{art.title}</a>,{' '}
+            Picture: <a href={'#/pictures?work=' + art.id}>{art.title}</a>,{' '}
             {art.date}. {art.creator}. {art.license}.
           </p>
         )}

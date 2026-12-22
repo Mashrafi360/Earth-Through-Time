@@ -1,48 +1,33 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Icon } from './Icon'
-import type { Route } from './route'
-export const sections: [Route['scene'][], string, string, string][] = [
-  [['world'], '#/', 'Map', 'Turn the globe and see the world at any date'],
-  [
-    ['ages', 'profile'],
-    '#/ages',
-    'Timeline',
-    'Every turning point and civilization, period by period',
-  ],
-  [
-    ['journeys'],
-    '#/discover',
-    'Stories',
-    'Guided tours of the map and short picture journeys',
-  ],
-  [
-    ['gallery'],
-    '#/archive',
-    'Gallery',
-    'Objects, buildings and photographs from every age',
-  ],
-  [
-    ['compare'],
-    '#/compare',
-    'Compare',
-    'Two dates, two places or two lives, side by side',
-  ],
-  [
-    ['measure'],
-    '#/study',
-    'Data',
-    'Population, health, energy and trade on the globe',
-  ],
+import { door, useRoute } from './route'
+import { surprise } from './surprise'
+
+// Three words hold the whole atlas, so they fit on every screen and nothing
+// has to hide behind a menu button.
+const doors = [
+  ['Map', '#/'],
+  ['Explore', '#/explore'],
+  ['Play', '#/play'],
 ]
-export function Header({
-  scene,
-  search,
-}: {
-  scene: Route['scene']
-  search: () => void
-}) {
-  const sheet = useRef<HTMLDialogElement>(null),
-    [scrolled, set] = useState(false)
+// The globe from the browser tab, which stands in for the name on phones.
+const Mark = () => (
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <g transform="rotate(-23 32 32)">
+      <circle cx="32" cy="32" r="30" fill="#0f3352" />
+      <path fill="#7a4186" d="M32 2a30 30 0 0 0 0 60Q66 32 32 2z" />
+      <path fill="#a2c0a6" d="M32 2a30 30 0 0 0 0 60Q52 32 32 2z" />
+      <path fill="#f2efe4" d="M32 2a30 30 0 0 0 0 60Q38 32 32 2z" />
+      <path fill="#9e2a1c" d="M32 2a30 30 0 0 0 0 60Q24 32 32 2z" />
+      <path fill="#cd6f3f" d="M32 2a30 30 0 0 0 0 60Q11 32 32 2z" />
+      <path fill="#1b67a6" d="M32 2a30 30 0 0 0 0 60Q-2 32 32 2z" />
+    </g>
+  </svg>
+)
+export function Header({ search }: { search: () => void }) {
+  const here = door(useRoute()),
+    [scrolled, set] = useState(false),
+    [rolls, roll] = useState(0)
   useEffect(() => {
     const f = () => set(scrollY > 24)
     f()
@@ -57,62 +42,46 @@ export function Header({
           href="#/"
           aria-label="Earth Through Time, home"
         >
-          Earth Through Time
+          <Mark />
+          <span>Earth Through Time</span>
         </a>
         <nav aria-label="Main">
-          {sections.map(([s, href, name]) => (
+          {doors.map(([name, href]) => (
             <a
               key={name}
               href={href}
-              aria-current={s.includes(scene) ? 'page' : undefined}
+              aria-current={name === here ? 'page' : undefined}
             >
               {name}
             </a>
           ))}
         </nav>
-        <button className="find" onClick={search} title="Search ( / )">
-          <Icon name="search" />
-          <span>Search</span>
-        </button>
-        <button
-          className="square menu"
-          onClick={() => sheet.current?.showModal()}
-          aria-label="Menu"
-        >
-          <Icon name="menu" />
-        </button>
-      </header>
-      <dialog
-        ref={sheet}
-        className="sheet menuSheet"
-        aria-label="Menu"
-        onClick={(e) =>
-          (e.target as Element).closest('a') && sheet.current?.close()
-        }
-      >
-        <button
-          className="square"
-          onClick={() => sheet.current?.close()}
-          aria-label="Close menu"
-        >
-          <Icon name="close" />
-        </button>
-        {sections.map(([s, href, name, text]) => (
-          <a
-            key={name}
-            href={href}
-            className="display"
-            aria-current={s.includes(scene) ? 'page' : undefined}
+        <div className="ways">
+          <button
+            className="find"
+            onClick={() => {
+              roll(rolls + 1)
+              surprise()
+            }}
+            aria-label="Surprise me"
+            title="Open something at random"
           >
-            {name}
-            <small>{text}</small>
-          </a>
-        ))}
-        <a href="#/about" className="display">
-          About
-          <small>Sources, methods and what this atlas cannot show</small>
-        </a>
-      </dialog>
+            <span className="die" key={rolls} data-rolled={rolls || undefined}>
+              <Icon name="die" />
+            </span>
+            <span className="word">Surprise me</span>
+          </button>
+          <button
+            className="find"
+            onClick={search}
+            aria-label="Search"
+            title="Search ( / )"
+          >
+            <Icon name="search" />
+            <span className="word">Search</span>
+          </button>
+        </div>
+      </header>
     </div>
   )
 }

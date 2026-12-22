@@ -2,6 +2,26 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Three doors and four games · December 2026
+
+**Done**
+
+- Six sections became three: Map, Explore and Play. The phone menu is gone, because three words fit on every screen.
+- Explore gathers what was spread over Timeline, Stories, Gallery, Compare and Data. It opens with seven sheets of colour, one for each time, with famous objects standing on them.
+- Each time has its own page: what people made, what happened, who was there, the tours through it, and the times before and after.
+- Civilizations have a page of their own by region, with every lifetime on one chart below.
+- Play has four games: pin a place on the globe, guess the year of a map, put events in order, and pick the larger empire.
+- Surprise me opens something not seen before. Explore counts what has been opened. Both stay in the browser.
+- Search finds pages, games and objects as well.
+- Pictures shows a first dozen of each age and the rest on request.
+- Old addresses lead to the new pages.
+- Links open a page at its top, and Back returns to the same place.
+
+**Open**
+
+- The games use the events, places and maps already here. More places outside Europe and Asia would make "Where was it?" fairer.
+- British and Spanish rule is left out of "Which was bigger?", because flat outlines bend lands so far apart.
+
 ## A front page that shows its contents · December 2026
 
 **Done**

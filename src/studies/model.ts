@@ -19,7 +19,7 @@ export const reconstructed = (id?: string) =>
 export const valid = (k: string, y: number, id?: string) =>
   reconstructed(id) || y >= (subject(k)?.start.year ?? -10000)
 export const path = (m: string, k = 'WLD', year?: number) =>
-  '#/study/' + m + '/' + k + '/' + (year ?? '')
+  '#/numbers/' + m + '/' + k + '/' + (year ?? '')
 export const number = (v: string | number) =>
   Number(v).toLocaleString('en-US', { maximumSignificantDigits: 5 })
 export function readValue(row: Row, y?: number) {

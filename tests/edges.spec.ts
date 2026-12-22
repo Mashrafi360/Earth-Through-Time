@@ -44,7 +44,7 @@ test('a turned phone keeps every control inside the window', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  for (const hash of ['#/at/1500', '#/study', '#/compare?tab=maps']) {
+  for (const hash of ['#/at/1500', '#/numbers', '#/compare?tab=maps']) {
     await open(page, hash)
     await page.setViewportSize({ width: 844, height: 390 })
     for (const b of await page.locator('#main button:visible').all()) {
@@ -65,10 +65,10 @@ test('a page that cannot be downloaded leaves the others working', async ({
   await open(page, '#/at/1500')
   await mapped(page)
   await page.route('**/assets/Gallery-*.js', (r) => r.abort())
-  await page.evaluate(() => (location.hash = '#/archive'))
+  await page.evaluate(() => (location.hash = '#/pictures'))
   await expect(page.locator('h1')).toHaveText('This page did not load')
-  await page.evaluate(() => (location.hash = '#/ages'))
-  await expect(page.locator('.lives')).toBeVisible()
+  await page.evaluate(() => (location.hash = '#/people'))
+  await expect(page.locator('.lifelines')).toBeVisible()
 })
 test('a story whose map is missing offers another try', async ({ page }) => {
   let block = true
@@ -103,40 +103,45 @@ test('the name in the corner leads back to the opening', async ({ page }) => {
   await mapped(page)
   await expect(page.locator('h1')).toContainText('1500')
   await page.getByRole('link', { name: /home/ }).click()
-  await expect(
-    page.getByRole('button', { name: 'Explore the map' }),
-  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Open the map' })).toBeVisible()
   await expect(page).toHaveTitle('Earth Through Time')
   await page.goBack()
   await expect(page.locator('h1')).toContainText('1500')
 })
-test('Back closes a picture and stays in the gallery', async ({ page }) => {
-  await open(page, '#/archive')
+test('Back closes a picture and stays with the pictures', async ({ page }) => {
+  await open(page, '#/pictures')
   await page.locator('main button:has(img)').first().click()
   await expect(page.getByRole('dialog')).toBeVisible()
   await expect(page).toHaveURL(/work=/)
   await page.goBack()
   await expect(page.getByRole('dialog')).toBeHidden()
-  await expect(page).toHaveURL(/#\/archive$/)
+  await expect(page).toHaveURL(/#\/pictures$/)
   await expect(page.locator('main button:has(img)').first()).toBeVisible()
 })
-test('the menu starts the gallery and the timeline afresh', async ({
+test('a link starts a page afresh and Back keeps its place', async ({
   page,
 }) => {
-  const menu = page.getByRole('navigation', { name: 'Main' })
-  await open(page, '#/archive?q=gold')
+  const doors = page.getByRole('navigation', { name: 'Main' })
+  await open(page, '#/pictures?q=gold')
   await expect(page.locator('main input[type=search]')).toHaveValue('gold')
-  await menu.getByRole('link', { name: 'Gallery' }).click()
-  await expect(page.locator('main input[type=search]')).toHaveValue('')
-  await menu.getByRole('link', { name: 'Timeline' }).click()
-  await expect(page.locator('.lives')).toBeVisible()
-  await page.evaluate(() => scrollTo(0, 4000))
-  await expect(page).toHaveURL(/#\/ages\?p=\w+/)
-  await menu.getByRole('link', { name: 'Timeline' }).click()
+  await doors.getByRole('link', { name: 'Explore' }).click()
+  const all = page.getByRole('link', { name: 'All 74 civilizations' })
+  await all.scrollIntoViewIfNeeded()
+  const from = await page.evaluate(() => scrollY)
+  expect(from).toBeGreaterThan(300)
+  await all.click()
+  await expect(page.locator('h1')).toHaveText('Civilizations')
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+  await page.goBack()
+  await expect(page.locator('h1')).toHaveText('Explore')
+  await expect
+    .poll(() => page.evaluate(() => scrollY))
+    .toBeGreaterThan(from - 200)
+  await doors.getByRole('link', { name: 'Explore' }).click()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
 test('browser shortcuts do not step a journey', async ({ page }) => {
-  await open(page, '#/discover?path=records')
+  await open(page, '#/tours?path=records')
   const title = await page.locator('h1').textContent()
   await page.evaluate(() =>
     dispatchEvent(

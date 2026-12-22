@@ -9,6 +9,7 @@ import {
   still,
   useDirector,
 } from '../app/director'
+import { Crumb } from '../app/Crumb'
 import { Icon } from '../app/Icon'
 import { note, useRoute } from '../app/route'
 import { useSize } from '../app/size'
@@ -115,7 +116,7 @@ export default function Measure() {
             ? undefined
             : (o.year ?? (parts[2] ? year : undefined))
       note(
-        `#/study/${o.m ?? m.id}/${a ?? 'WLD'}/${y ?? ''}${b && a ? '?with=' + b : ''}`,
+        `#/numbers/${o.m ?? m.id}/${a ?? 'WLD'}/${y ?? ''}${b && a ? '?with=' + b : ''}`,
       )
     },
     [m, own, other, year, parts],
@@ -273,6 +274,7 @@ export default function Measure() {
           behind,
         )}
       <header>
+        <Crumb to="Explore" />
         <div className="title">
           <h1>
             {title(m)} <Icon name="down" />

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { clear, go, mapOf, veil, wear } from '../app/director'
 import { Foot } from '../app/Foot'
 import { note, useRoute } from '../app/route'
-import { useSizes, type Size } from '../ages/useSizes'
+import { useSizes, type Size } from '../library/useSizes'
 import { Lightbox } from '../gallery/Lightbox'
 import { Wall } from '../gallery/Wall'
 import {
@@ -251,7 +251,7 @@ export function Lives() {
                   style={
                     r - l > 0.3
                       ? { left: l * 100 + '%', color: 'var(--ground)' }
-                      : l > 0.5
+                      : l > 1 - r // The name goes where there is more room.
                         ? { right: (1 - l) * 100 + '%' }
                         : { left: r * 100 + '%' }
                   }

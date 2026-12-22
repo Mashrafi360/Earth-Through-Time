@@ -46,7 +46,7 @@ const sources: [string, Source[]][] = [
     ],
   ],
   [
-    'Measures',
+    'World in numbers',
     [
       [
         'World Development Indicators',
@@ -133,7 +133,7 @@ const sources: [string, Source[]][] = [
       [
         'The Metropolitan Museum of Art',
         'https://www.metmuseum.org/about-the-met/policies-and-documents/open-access',
-        'Famous works of every age, beside the globe, in the gallery and in the stories.',
+        'Famous works of every age, beside the globe, in Pictures and on the pages of civilizations.',
         'CC0',
       ],
       [
@@ -145,7 +145,7 @@ const sources: [string, Source[]][] = [
       [
         'NASA Earth Observatory',
         'https://earthobservatory.nasa.gov/',
-        'Satellite pairs in Compare, used for teaching.',
+        'Satellite pairs in Then and now, used for teaching.',
         'Editorial use',
       ],
     ],

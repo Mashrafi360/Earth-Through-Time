@@ -10,7 +10,7 @@ The curated collection now has 95 stops including 33 engineering projects, 25 jo
 
 ## Earlier implementation record
 
-Start at `/#/discover`. Use `?path=water` for Across the water, `?path=capital` for a connection, `?item=padma` for one project or `?tab=Megaprojects` for the collection. Links use the same hash reader as profiles. The atlas stays mounted underneath. History records stops and the draw result so a shared destination is reproducible. A fresh tab does not reproduce unsaved camera state.
+Start at `/#/tours`. The older `/#/discover` still opens. Use `?path=water` for Across the water, `?path=capital` for a connection, `?item=padma` for one project or `?tab=Megaprojects` for the collection. Links use the same hash reader as profiles. The atlas stays mounted underneath. History records stops and the draw result so a shared destination is reproducible. A fresh tab does not reproduce unsaved camera state.
 
 ## Editorial model
 

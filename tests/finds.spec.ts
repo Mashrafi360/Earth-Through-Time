@@ -40,8 +40,8 @@ test('a thing opens with its own date, turns to the next and closes', async ({
   await expect(panel.locator('h2')).toHaveText(String(first[0]))
   await expect(panel.locator('.happened')).toHaveText(String(first[1]))
   await expect(
-    panel.getByRole('link', { name: 'See it in the gallery' }),
-  ).toHaveAttribute('href', '#/archive?work=' + data.dates['1500'][0])
+    panel.getByRole('link', { name: 'See the full picture' }),
+  ).toHaveAttribute('href', '#/pictures?work=' + data.dates['1500'][0])
   await expect(panel.locator('.credit')).toContainText('CC0')
   await panel.getByRole('button', { name: /^Next/ }).click()
   await expect(panel.locator('h2')).toHaveText(String(second[0]))

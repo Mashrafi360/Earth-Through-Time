@@ -1,35 +1,12 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Icon } from '../app/Icon'
 import { stops } from '../app/route'
+import { mark } from '../app/opened'
 import { entity, span } from '../library/records'
 import { say } from '../time/words'
 import { src, srcset, useWorks } from './art'
-import data from './finds.json'
 import { Fact, Panel } from './Plate'
-
-// The famous and important things people made around each date, cut out of their
-// pictures.
-// research/finds.txt says which stand where and scripts/finds.mjs checks it.
-export type Find = {
-  id: string
-  name: string
-  date: string
-  ratio: number
-  // The way the globe turns when it opens.
-  lon: number
-  lat: number
-}
-const things = data.things as unknown as Record<
-    string,
-    [string, string, number, number, number, number]
-  >,
-  dates = data.dates as Record<string, string[]>
-export const findsAt = (year: number): Find[] =>
-  (dates[year] ?? []).map((id) => {
-    const [name, date, w, h, lon, lat] = things[id]
-    return { id, name, date, ratio: w / h, lon, lat }
-  })
-const picture = (id: string) => '/finds/' + id + '.webp'
+import { findsAt, fit, picture } from './things'
 
 // Where the globe rests, in pixels, and the room for things on its right.
 export type Rest = { x: number; y: number; r: number }
@@ -81,13 +58,6 @@ function ring({ x, y, r }: Rest, n: number, words: number): Spot[] | undefined {
     }
   })
 }
-// Things of different shapes look the same size when they cover the same area.
-const fit = (ratio: number, box: number) => {
-  const h = Math.min(box, (box * 0.84) / Math.sqrt(ratio)),
-    w = Math.min(box * 1.08, h * ratio)
-  return { width: w, height: w / ratio }
-}
-
 export function Finds({
   year,
   rest,
@@ -172,6 +142,7 @@ export function Thing({
   close: () => void
   step: (id: string) => void
 }) {
+  useEffect(() => mark(`thing/${id}`), [id])
   const list = findsAt(year),
     i = list.findIndex((f) => f.id === id),
     f = list[i],
@@ -206,8 +177,8 @@ export function Thing({
             ) : (
               <p>{w.caption}</p>
             )}
-            <a className="solid" href={'#/archive?work=' + id}>
-              See it in the gallery
+            <a className="solid" href={'#/pictures?work=' + id}>
+              See the full picture
             </a>
             {p && (
               <>

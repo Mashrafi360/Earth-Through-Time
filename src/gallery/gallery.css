@@ -163,27 +163,31 @@
 }
 @media (max-width: 720px) {
   .wall {
-    --tall: 180px !important;
-    gap: 22px 10px;
+    --tall: 150px !important;
+    gap: 20px 10px;
   }
 }
 .gallery {
   position: relative;
   z-index: 5;
 }
+.gallery > header > .crumb {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-bottom: -20px;
+}
 .gallery > header {
-  padding: calc(var(--top) + 8vh) var(--gap) 5vh;
+  padding: calc(var(--top) + 14px) var(--gap) 24px;
   display: grid;
   grid-template-columns: 1fr minmax(320px, 420px);
   gap: 30px;
   align-items: end;
 }
 .gallery h1 {
-  font-size: clamp(72px, 17.5vw, 280px);
-  line-height: 0.8;
+  font-size: clamp(64px, 12.5vw, 210px);
+  line-height: 0.84;
   letter-spacing: -0.05em;
-  /* Room for the tail of the y. */
-  margin: 0 0 0.16em -0.04em;
+  margin: 0 0 0.04em -0.04em;
 }
 .sort p {
   font-size: 18px;
@@ -254,7 +258,7 @@
   background: #fff;
 }
 .groups section {
-  padding: 0 var(--gap) clamp(60px, 9vw, 140px);
+  padding: 0 var(--gap) clamp(40px, 5vw, 80px);
 }
 .groups section > header {
   display: flex;
@@ -269,6 +273,9 @@
 }
 .groups section > header p {
   font-size: 17px;
+}
+.groups .solid {
+  margin-top: 30px;
 }
 .by-colour .wall {
   gap: 5px;
@@ -299,11 +306,11 @@
 @media (max-width: 960px) {
   .gallery > header {
     display: block;
-    padding-top: calc(var(--top) + 24px);
+    padding-top: calc(var(--top) + 14px);
   }
   .gallery h1 {
-    font-size: 24vw;
-    margin-bottom: calc(5vw + 8px);
+    font-size: 19vw;
+    margin-bottom: 20px;
   }
 }
 @media (max-width: 720px) {

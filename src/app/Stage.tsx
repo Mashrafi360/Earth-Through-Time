@@ -18,7 +18,7 @@ type Props = {
   live: boolean
   behind?: ReactNode
   description: string
-  onPick?: (place?: Place, pin?: string) => void
+  onPick?: (place?: Place, pin?: string, at?: [number, number]) => void
   onTouch?: () => void
   onHover?: (place?: Place) => void
   // Words for the tooltip, where a scene has more to say than the name.
@@ -181,6 +181,7 @@ export function Stage({
         handlers.current.onPick?.(
           pin ? undefined : planet?.pick(at.x, at.y),
           pin?.id,
+          planet?.locate(at.x, at.y),
         )
         // Fingers cannot hover, so a tap reads out the pin.
         if (touch && pin?.label) say(pin.label, at)
