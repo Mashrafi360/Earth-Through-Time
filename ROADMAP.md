@@ -2,6 +2,20 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## A front page that shows its contents · December 2026
+
+**Done**
+
+- Source names, the link to GitHub, the paint names and their colour squares are off the front page. The credits stay on the Sources page, one click away.
+- 115 real objects take their place, up to five for each of the 48 dates: a bull of 3250 BCE, a llama from Peru, a radio of 1948, a twin of the Mars rovers. They change as history moves. Opening one turns the globe to where it comes from.
+- 23 new objects from the Smithsonian fill dates that had none, above all the last hundred years.
+- Headlines keep clear of the year on low windows. Names on the map stay out from under an open panel.
+- Works dated to a century BCE sat among the works of the same century CE in the Gallery. They are in the right place now.
+
+**Open**
+
+- The objects of the last hundred years are mostly American, because the open collections used here are. Look for free pictures from other places.
+
 ## Focus and finding your way · December 2026
 
 **Done**

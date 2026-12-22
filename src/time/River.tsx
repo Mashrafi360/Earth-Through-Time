@@ -9,7 +9,7 @@ import { stops } from '../app/route'
 import { still } from '../app/director'
 import { onMap } from './moments'
 import { periodOf, periods } from './periods'
-import { say, survey } from './words'
+import { say } from './words'
 
 const columns = stops.map((year) => ({
   year,
@@ -70,7 +70,7 @@ export function River({
         aria-valuemin={0}
         aria-valuemax={stops.length - 1}
         aria-valuenow={i}
-        aria-valuetext={say(year) + ', ' + survey(year).source}
+        aria-valuetext={say(year)}
         onKeyDown={(e) => {
           const to: Record<string, number> = {
             ArrowRight: i + 1,

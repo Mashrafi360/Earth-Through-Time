@@ -25,7 +25,7 @@ It goes when it is a near-duplicate, when only specialists know it, or when the 
 | Guided tours of the map | 0 | 17 |
 | Picture journeys | 25 | 13 |
 | Pairs of stories | 16 | 0 |
-| Pictures | 595 | 312 |
+| Pictures | 595 | 312, then 335 with the objects beside the globe |
 | Places in the picture journeys | 95 | 68 |
 | Then and now pairs | 25 | 15 |
 | Measures | 51 | 25 |

@@ -16,7 +16,6 @@ import { useRecord } from '../library/useRecord'
 import { statuses } from '../data/political'
 import { MODERN } from '../dates'
 import { say, survey } from '../time/words'
-import { ageOf } from '../time/ages'
 import { link, moments, onMap, when } from '../time/moments'
 import packs from '../library/maps.json'
 import { pictures, src, srcset, useWorks } from './art'
@@ -248,7 +247,13 @@ export function Polity({
     </Panel>
   )
 }
-const Fact = ({ name, children }: { name: string; children: ReactNode }) => (
+export const Fact = ({
+  name,
+  children,
+}: {
+  name: string
+  children: ReactNode
+}) => (
   <div style={{ margin: '6px 0' }}>
     <dt style={{ display: 'inline', fontWeight: 650 }}>{name}: </dt>
     <dd style={{ display: 'inline' }}>{children}</dd>
@@ -283,7 +288,7 @@ export function Roster({
           {of && of > geometry.places.length
             ? `The source lists ${of} polities for this date. This map keeps the ${geometry.places.length} largest and best known, so it stays readable. `
             : ''}
-          {s.note} Source: <a href={s.url}>{s.source}</a>.
+          {s.note} <a href="#/about">How the maps were made</a>
         </p>
         {geometry.places.length > 12 && (
           <input
@@ -305,35 +310,6 @@ export function Roster({
           ))}
         </ul>
         {!rows.length && <p>No mapped name contains “{q}”.</p>}
-      </div>
-    </Panel>
-  )
-}
-export function Paints({ year, close }: { year: number; close: () => void }) {
-  const age = ageOf(year)
-  return (
-    <Panel title="Pigments of this age" close={close}>
-      <div className="body">
-        <h2>{age.name}</h2>
-        <p>
-          Every page of this atlas is painted with materials people had at the
-          time. The colours set a mood. They say nothing about any one
-          territory.
-        </p>
-        <ul className="pigments">
-          {age.pigments.map((p) => (
-            <li key={p.name}>
-              <span className="chip" style={{ background: p.hex }} />
-              <div>
-                <h3>{p.name}</h3>
-                <small>{p.date}</small>
-                <p>
-                  {p.text} <a href={p.ref}>Source</a>
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
       </div>
     </Panel>
   )

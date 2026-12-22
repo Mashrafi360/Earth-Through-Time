@@ -771,7 +771,8 @@ export class Overlay {
   ) {
     if (!this.labelled(f)) return
     const { ctx } = this,
-      age = f.side.age
+      age = f.side.age,
+      [left, , right] = this.room(f)
     for (const { s, big, r, label, kind, quiet } of shown) {
       if (!label || quiet) continue
       const size = big ? 15 : kind === 'event' ? 13 : 12
@@ -791,7 +792,8 @@ export class Overlay {
           x + wide + 2,
           y + size * 0.6,
         ],
-        inside = ([x]: [number, number]) => x > 4 && x + wide < f.stage.w - 4,
+        // Never under a panel that is open beside the map.
+        inside = ([x]: [number, number]) => x > left && x + wide < right,
         spot =
           spots.find((o) => inside(o) && this.free(boxes, box(o))) ??
           (big ? (spots.find(inside) ?? spots[0]) : undefined)

@@ -30,7 +30,7 @@ A single globe stays on stage. Scenes do not own it. They ask the director (`src
 | Mauveine | 1856 | lithograph |
 | Titanium white | 1950 | offset print |
 
-Each pigment has a date and a source, shown under "Painted in" and on the Sources page. **Colour on a historical map only tells neighbours apart.** It never says anything about a people. In Data it shows a number and the scale is always visible.
+Each pigment has a date and a source, shown on the Sources page and nowhere else. The names of the ages are for us. A visitor sees the colours, not the labels. **Colour on a historical map only tells neighbours apart.** It never says anything about a people. In Data it shows a number and the scale is always visible.
 
 `scripts/palette.mjs` fails if an age's text is hard to read or its painted land looks like bare ground.
 
@@ -46,7 +46,7 @@ One family, Commissioner, with three axes: weight, flare and volume. Each age se
 - Panels slide over the stage. The planet moves aside and stays in view.
 - Full-width sections use `--plate` or `--ground` at 99.5% opacity. Fully opaque sections over the canvas can crop it in Chromium.
 - Names on the map keep out from under whatever `src/app/covers.ts` lists. Add a new bar, card or button over the map there.
-- Class names are global. Check for an existing one before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate` or `.tools`.
+- Class names are global. Check for an existing one before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate`, `.tools` or `.relics`.
 
 ## Finding your way
 
@@ -58,6 +58,16 @@ One family, Commissioner, with three axes: weight, flare and volume. Each age se
 - A first visit shows one hint. It goes away once something has been opened.
 - Names of places come before names of events when both want the same spot on the map.
 - A picture beside an event says what it is and when it was made right below it, so a later picture is never taken for a view of the event.
+
+## Things of the time
+
+The front page shows what the atlas holds instead of naming its sources. Up to five real objects made around the date stand along the edge of the globe (`src/world/Finds.tsx`).
+
+- On a wide window they run down the right side, on a tall one over the top, and on a phone they are a small row. They leave when the map is close, flat or beside a panel, and the row stays.
+- Each has a plain short name and its own date. It never takes the date of the map.
+- Opening one turns the globe to the part of the world it comes from. Nothing is marked there, because the museums often name only a country.
+- They change with the date, so playing history also plays through what people made.
+- Sources, licences and links to data sets stay off the front page. They are one click away, under "How the maps were made" in the list of places, at the foot of the other pages and on the Sources page.
 
 ## Motion
 

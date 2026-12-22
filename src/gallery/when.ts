@@ -5,8 +5,15 @@ export function when(text: string): number | undefined {
   const part = /\b(early|mid|late)\b/i.exec(text)?.[1].toLowerCase(),
     shift = part === 'late' ? 70 : part === 'mid' ? 40 : 0,
     before = /BCE/.test(text),
-    age = /(\d{1,2})(?:st|nd|rd|th)[- ](?:\d+th[- ])?century/i.exec(text)
-  if (age) return (Number(age[1]) - 1) * 100 + (shift || 1)
+    age =
+      /(\d{1,2})(?:st|nd|rd|th)(?:[-–— ]+(?:early |mid |late )?\d+(?:st|nd|rd|th))?[- ]century/i.exec(
+        text,
+      )
+  if (age)
+    // Centuries before the common era count down, so the first year is the largest.
+    return before
+      ? -(Number(age[1]) * 100 - shift)
+      : (Number(age[1]) - 1) * 100 + (shift || 1)
   const n = /\d{1,4}/.exec(text)
   if (!n) return
   const year = Number(n[0]),

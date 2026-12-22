@@ -34,7 +34,7 @@ for (const [width, height] of [
     await open(page, '#/at/-3000')
     await mapped(page)
     expect((await ink(page, '.numeral')).right).toBeLessThanOrEqual(width)
-    // The headline sits on the row of sources without touching it.
+    // The headline sits on the row of links without touching it.
     const news = await ink(page, '.around li span'),
       row = await ink(page, '.survey')
     expect(news.bottom <= row.top || news.top >= row.bottom).toBe(true)

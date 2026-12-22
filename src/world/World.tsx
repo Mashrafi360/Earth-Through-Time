@@ -16,11 +16,12 @@ import {
   useDirector,
 } from '../app/director'
 import { at, note, read, stops, useRoute, visit, yearOf } from '../app/route'
+import { useSize } from '../app/size'
 import { zoomAt } from '../app/Stage'
 import { River } from '../time/River'
 import { ageOf } from '../time/ages'
 import { link, moment, onMap, tour as tourOf } from '../time/moments'
-import { say, survey } from '../time/words'
+import { say } from '../time/words'
 import type { Cities } from '../library/records'
 import { useRecord } from '../library/useRecord'
 import type { Place } from '../planet/geometry'
@@ -28,7 +29,8 @@ import type { View } from '../planet/camera'
 import { around } from './annals'
 import { Chronicle, Event } from './Event'
 import { collect, extras, trading, type Extra } from './extras'
-import { Paints, Polity, Roster } from './Plate'
+import { Finds, Thing, findsAt } from './Finds'
+import { Polity, Roster } from './Plate'
 
 // The planet sits right of the year on wide screens and under it on phones.
 export function home(open: boolean, intro = false): Partial<View> {
@@ -45,11 +47,22 @@ export function home(open: boolean, intro = false): Partial<View> {
         : h - (intro ? 150 : 236),
     side = slim ? w * 0.56 : w * 0.36,
     r = Math.max(60, Math.min((foot - top) / 2, side)),
-    plate = Math.min(440, Math.max(330, w * 0.34))
+    plate = Math.min(440, Math.max(330, w * 0.34)),
+    // Right of the words, with room on the other side for the things of the time.
+    middle = Math.min(w * 0.625, Math.max(r + 390, w - r - 224))
   return {
-    x: slim ? 0 : open ? -plate / 2 / w : w > 1100 ? 0.125 : 0.1,
+    x: slim ? 0 : open ? -plate / 2 / w : w > 1100 ? middle / w - 0.5 : 0.1,
     y: (top + foot) / 2 / h - 0.5,
     fit: r / (0.41 * Math.min(w, h)),
+  }
+}
+// The same place in pixels, for what stands beside the globe.
+function rest(intro: boolean) {
+  const { x, y, fit } = home(false, intro)
+  return {
+    x: innerWidth * (0.5 + x!),
+    y: innerHeight * (0.5 + y!),
+    r: fit! * 0.41 * Math.min(innerWidth, innerHeight),
   }
 }
 // The unrolled map keeps clear of the menu and the river.
@@ -66,7 +79,7 @@ export function unrolled(): Partial<View> {
     fit: Math.min(1, (foot - top) / natural),
   }
 }
-type Side = 'list' | 'paint' | 'events' | undefined
+type Side = 'list' | 'events' | `find/${string}` | undefined
 // The first hint goes away for good once someone has opened something.
 const HINT = 'ett-hint'
 const learned = () => {
@@ -150,7 +163,11 @@ export function World() {
     } = useRecord<Cities>('cities')
   const fits = geometry?.year === year,
     place = fits ? geometry.places.find((p) => p.gwcode === code) : undefined,
-    open = !!place || !!side || !!event
+    // A thing stays open only while it stands on the shelf of this date.
+    thing = findsAt(year).find((f) => side === 'find/' + f.id),
+    open = !!place || !!event || (side?.startsWith('find/') ? !!thing : !!side)
+  if (side?.startsWith('find/') && !thing) setSide(undefined)
+  useSize()
 
   // Settle the scene once when it opens.
   useEffect(() => {
@@ -272,11 +289,28 @@ export function World() {
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [event, ready])
+  // An object turns it to the part of the world it comes from.
   useEffect(() => {
-    if (!ready || place || event) return
+    if (!thing || !ready) return
+    learn()
+    void pose(
+      {
+        lon: thing.lon,
+        lat: flat ? 8 : Math.max(-40, Math.min(48, thing.lat)),
+        zoom: 1,
+        tilt: 0,
+        flat: flat ? 1 : 0,
+        ...home(true),
+      },
+      1500,
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [thing?.id, ready])
+  useEffect(() => {
+    if (!ready || place || event || thing) return
     void planet?.fly(flat && !open ? unrolled() : home(open, intro), 900)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, place, event, ready, intro])
+  }, [open, place, event, thing?.id, ready, intro])
   useEffect(() => {
     const size = () =>
       planet?.seat(flat && !open ? unrolled() : home(open, intro))
@@ -378,8 +412,6 @@ export function World() {
   }, [menu])
   const news = around(year, phone() ? 1 : 4),
     more = onMap(year).length - news.length,
-    info = survey(year),
-    age = ageOf(year),
     options = extras.filter((x) => x.when(year))
   return (
     <main
@@ -399,7 +431,7 @@ export function World() {
           <h1>Earth Through Time</h1>
           <p>
             Five thousand years of world history on one globe. Choose a date,
-            then click a country or an event to read about it.
+            then click a country, an event or an object to read about it.
           </p>
           <div className="acts">
             <button
@@ -455,8 +487,7 @@ export function World() {
       <p className="hidden" role="status">
         {loading
           ? 'Loading map'
-          : geometry &&
-            `${say(year)}, ${geometry.places.length} mapped areas, ${info.source}`}
+          : geometry && `${say(year)}, ${geometry.places.length} mapped areas`}
       </p>
       <div className="survey">
         <button
@@ -468,38 +499,29 @@ export function World() {
             setSide(side === 'list' ? undefined : 'list')
           }}
         >
-          {fits
-            ? geometry.places.length + ' places on this map'
-            : failed === undefined
-              ? 'Loading map'
-              : 'No map loaded'}
+          {fits ? (
+            <span>
+              {geometry.places.length} places
+              <span className="else"> on this map</span>
+            </span>
+          ) : failed === undefined ? (
+            'Loading map'
+          ) : (
+            'No map'
+          )}
         </button>
-        <button
-          className="text paint"
-          onClick={() => {
-            play(false)
-            choose()
-            setSide(side === 'paint' ? undefined : 'paint')
-          }}
-        >
-          <i className="swatches" aria-hidden="true">
-            {age.pigments.map((p) => (
-              <i key={p.name} style={{ background: p.hex }} />
-            ))}
-          </i>
-          <span>Painted in </span>
-          {age.name}
-        </button>
-        <a
-          className="text twice"
-          href={`#/compare?tab=maps&x=${year}&y=${stops[Math.min(stops.length - 1, stops.indexOf(year) + 1)]}`}
-        >
-          Compare dates
-        </a>
-        <a className="text" href={info.url}>
-          {info.source}
-        </a>
       </div>
+      <Finds
+        year={year}
+        rest={open || close || flat || sheet ? undefined : rest(intro)}
+        words={intro ? 400 : 310}
+        open={thing?.id}
+        pick={(id) => {
+          play(false)
+          choose()
+          setSide(`find/${id}`)
+        }}
+      />
       {!open && (
         <div className="tools" ref={tools}>
           {menu && (
@@ -684,8 +706,13 @@ export function World() {
           pick={choose}
         />
       )}
-      {side === 'paint' && (
-        <Paints year={year} close={() => setSide(undefined)} />
+      {thing && (
+        <Thing
+          id={thing.id}
+          year={year}
+          close={() => setSide(undefined)}
+          step={(id) => setSide(`find/${id}`)}
+        />
       )}
       {failed !== undefined && (
         <div className="alert plate" role="alert">

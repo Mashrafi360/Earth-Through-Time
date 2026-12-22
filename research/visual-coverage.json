@@ -1,22 +1,22 @@
 {
-  "works": 312,
-  "variants": 775,
-  "bytes": 77512890,
+  "works": 335,
+  "variants": 844,
+  "bytes": 84195858,
   "bySize": [
     {
       "maxWidth": 360,
-      "files": 312,
-      "bytes": 5312292
+      "files": 335,
+      "bytes": 5508184
     },
     {
       "maxWidth": 900,
-      "files": 312,
-      "bytes": 32523682
+      "files": 335,
+      "bytes": 33938006
     },
     {
       "maxWidth": 1800,
-      "files": 151,
-      "bytes": 39676916
+      "files": 174,
+      "bytes": 44749668
     }
   ],
   "profiles": {
@@ -41,7 +41,7 @@
     "Ancient Greece": 1,
     "Gupta Empire": 4,
     "Vijayanagara Empire": 1,
-    "Han dynasty": 2,
+    "Han dynasty": 5,
     "Heian Japan": 1,
     "Hittite kingdom": 2,
     "Inca Empire": 5,
@@ -91,7 +91,7 @@
     "Tokugawa Japan": 2,
     "Republic of Turkey": 1,
     "Umayyad Caliphate": 1,
-    "United States": 15,
+    "United States": 25,
     "Yuan dynasty": 1,
     "Great Zimbabwe": 2
   },
@@ -150,25 +150,25 @@
     "Photograph of a reconstruction": 1,
     "Retrospective engraving": 1,
     "Modern reconstruction": 1,
-    "Photograph of an object": 11,
+    "Photograph of an object": 34,
     "Woodcut": 1
   },
   "region": {
-    "Africa": 33,
-    "East Asia": 57,
-    "Southeast Asia": 9,
+    "Africa": 35,
+    "East Asia": 66,
+    "Southeast Asia": 10,
     "South Asia": 35,
     "Middle East": 49,
-    "Europe": 63,
-    "South America": 7,
+    "Europe": 65,
+    "South America": 8,
     "Oceania": 10,
-    "North America": 40,
+    "North America": 48,
     "Central Asia": 9
   },
   "era": {
-    "Ancient": 57,
-    "Medieval": 57,
-    "Modern": 59,
+    "Ancient": 66,
+    "Medieval": 58,
+    "Modern": 72,
     "Industrial": 71,
     "Early modern": 50,
     "Other periods": 18
@@ -180,26 +180,26 @@
     "4": 12,
     "5": 58,
     "6": 24,
-    "7": 8,
-    "8": 12,
-    "9": 74,
-    "10": 59,
-    "11": 2,
+    "7": 10,
+    "8": 13,
+    "9": 84,
+    "10": 67,
+    "11": 3,
     "12": 11,
     "13": 3,
-    "14": 15,
+    "14": 16,
     "15": 8
   },
   "provider": {
     "Wikimedia Commons": 83,
     "Cleveland Museum of Art": 200,
-    "Smithsonian": 29
+    "Smithsonian": 52
   },
   "license": {
     "CC BY-SA 2.0": 8,
     "Public domain": 23,
     "CC BY-SA 4.0": 24,
-    "CC0": 231,
+    "CC0": 254,
     "CC BY-SA 3.0": 15,
     "CC BY 2.0": 5,
     "CC BY 3.0": 5,

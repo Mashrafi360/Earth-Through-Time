@@ -1,11 +1,18 @@
 # Source and licensing registry
 
+## The objects beside the globe · December 2026
+
+- 115 museum objects stand beside the globe, up to five for each date: 85 from the Cleveland Museum of Art and 30 from the Smithsonian. All are CC0. The list, with the years each may have been made, is [research/finds.txt](research/finds.txt). `node scripts/finds.mjs --check` fails when an object stands too far from its own date, is not in the archive or is not free to change.
+- 23 of the Smithsonian objects are new to the archive. Each keeps its museum record, maker and date in [research/visuals.json](research/visuals.json).
+- The cut-outs in `public/finds` were made from the archive's own pictures with [rembg](https://github.com/danielgatis/rembg) (MIT) and its general model, [IS-Net](https://github.com/xuebinqin/DIS) (Apache 2.0). Three needed work by hand: a flag, a set of vaccine bottles and a glass vase. Every one was compared with its original. The tool is not part of the site.
+- The front page no longer names the map sources. The credits and licences for the maps are unchanged on the Sources page, at the foot of the other pages, in the event panel and in the list of places.
+
 ## The focused atlas · December 2026
 
 - **Turning points.** 108 events, each with its own sources in [research/moments.txt](research/moments.txt), shown in the event's panel. Most link to Wikipedia, with museums, UNESCO and archives where one was found. Facts were checked through search results, because this workspace could not open most reference sites.
 - **Seven new societies.** Their sources are in `public/library/<id>.json` and at the foot of each page.
 - **Maps before 1886.** Still [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria), CC BY 4.0, now a selection of its polities for each date. The outlines are unchanged. The three maps from the Ancient World Mapping Center and the six from CShapes Europe are no longer used. The Center's roads and aqueducts still are.
-- **New pictures.** 29 CC0 works from [Smithsonian Open Access](https://www.si.edu/openaccess), fetched from its [public data on AWS](https://registry.opendata.aws/smithsonian-open-access/), and 7 files from Wikimedia Commons. Each keeps its museum record, author and date in [research/visuals.json](research/visuals.json).
+- **New pictures.** 29 CC0 works, now 52, from [Smithsonian Open Access](https://www.si.edu/openaccess), fetched from its [public data on AWS](https://registry.opendata.aws/smithsonian-open-access/), and 7 files from Wikimedia Commons. Each keeps its museum record, author and date in [research/visuals.json](research/visuals.json).
 - What was cut and why is in [docs/data/FOCUS.md](docs/data/FOCUS.md).
 
 ## Added in the rebuild · December 2026

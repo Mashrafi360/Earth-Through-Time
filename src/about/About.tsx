@@ -121,7 +121,7 @@ const sources: [string, Source[]][] = [
       [
         'Smithsonian Open Access',
         'https://www.si.edu/openaccess',
-        'Objects, portraits and prints from seven of its museums.',
+        'Objects, portraits and prints from its museums.',
         'CC0',
       ],
       [
@@ -190,6 +190,10 @@ const limits = [
   [
     'Pictures have two dates',
     'A photograph of a temple shows the day it was taken. The age it is filed under is the temple’s.',
+  ],
+  [
+    'The things beside the globe are real',
+    'They are museum objects, cut out of the museums’ own photographs. Each stands next to a date close to when it was made, with its own date below. They are not to scale.',
   ],
 ]
 function Coverage() {

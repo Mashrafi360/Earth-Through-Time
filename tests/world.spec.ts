@@ -25,7 +25,7 @@ test('nothing moves on its own when motion is reduced', async ({ page }) => {
   await page.waitForTimeout(6000)
   await expect(year).toHaveAttribute('aria-valuetext', before!)
 })
-test('the timeline works from the keyboard and names its source', async ({
+test('the timeline works from the keyboard and says its date', async ({
   page,
 }) => {
   await open(page, '#/at/1200')
@@ -33,11 +33,11 @@ test('the timeline works from the keyboard and names its source', async ({
   const year = page.getByRole('slider', { name: 'Year' })
   await year.focus()
   await year.press('Home')
-  await expect(year).toHaveAttribute('aria-valuetext', '3000 BCE, Cliopatria')
+  await expect(year).toHaveAttribute('aria-valuetext', '3000 BCE')
   await year.press('End')
-  await expect(year).toHaveAttribute('aria-valuetext', /^Today, Natural Earth/)
+  await expect(year).toHaveAttribute('aria-valuetext', 'Today')
   await year.press('ArrowLeft')
-  await expect(year).toHaveAttribute('aria-valuetext', /^2019.*, CShapes/)
+  await expect(year).toHaveAttribute('aria-valuetext', '2019 CE')
   await expect(page).toHaveURL(/#\/at\/2019$/)
 })
 test('a year without a survey opens the closest one and says so', async ({
@@ -46,7 +46,7 @@ test('a year without a survey opens the closest one and says so', async ({
   await open(page, '#/at/1234')
   await mapped(page)
   await expect(page.locator('main [role=status]').first()).toHaveText(
-    /^12\d\d CE, \d+ mapped areas, Cliopatria$/,
+    /^12\d\d CE, \d+ mapped areas$/,
   )
   await expect(page).toHaveTitle(/^12\d\d CE/)
 })

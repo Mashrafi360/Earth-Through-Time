@@ -2,7 +2,22 @@
 
 ## Since December 2026
 
-Counts below describe earlier editions. The archive now has 312 works: 200 from Cleveland, 83 from Wikimedia Commons and 29 from the Smithsonian. Smithsonian records are matched by the museum’s own title, date and place, and only items marked CC0 are used. The atlas was made smaller on purpose. See [FOCUS.md](FOCUS.md) for the rule, today's counts and the full list of cuts.
+Counts below describe earlier editions. The archive now has 335 works: 200 from Cleveland, 83 from Wikimedia Commons and 52 from the Smithsonian. Smithsonian records are matched by the museum’s own title, date and place, and only items marked CC0 are used. The atlas was made smaller on purpose. See [FOCUS.md](FOCUS.md) for the rule, today's counts and the full list of cuts.
+
+### Objects beside the globe
+
+[research/finds.txt](../../research/finds.txt) has two parts. The first gives an archive id, a short name and, where a date is a range, the last year. The second gives the objects for each date on the timeline, best first. `scripts/finds.mjs` reads the first year from the archive's date, checks that every object was made near its date on the timeline and writes `src/world/finds.json`.
+
+| Date on the timeline | An object may be this far away |
+|---|---:|
+| Before 1400 BCE | 500 years |
+| 1000 BCE | 250 years |
+| 660 BCE to 999 CE | 125 years |
+| 1000 to 1699 | 75 years |
+| 1700 to 1899 | 35 years |
+| 1900 to today | 25 years |
+
+The object always shows its own date as the museum gives it. "c." is written out as "about", and later additions to an object are left to the gallery. To add one, put a cut-out named by its id with a transparent ground in a folder, add the lines and run `node scripts/finds.mjs <folder>`. Only CC0 and public domain works may be cut out. Look at each cut-out beside its original: the tool once kept the emblem of a flag and dropped the flag.
 
 ## Phase 10 · current scope
 

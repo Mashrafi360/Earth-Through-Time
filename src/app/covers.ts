@@ -1,7 +1,8 @@
 // What stands over the planet on this page. Names keep out from under it.
 const BARS =
     '.top, .river, .sill, .panel, .floor, .modes, .measure.close > header, .story .telling, .city',
-  LOOSE = '.tools, .measure.close > header, .when, .changes, .cut span, .survey'
+  LOOSE =
+    '.tools, .measure.close > header, .when, .changes, .cut span, .survey, .relics li'
 // The title card in Measures has a rim of paper around it.
 const edge = (e: Element) => {
   const { left, top, right, bottom, width, height } = e.getBoundingClientRect(),

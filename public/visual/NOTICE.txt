@@ -9,3 +9,5 @@ Phase 9 additions follow the per-work terms in index.json, including Cleveland M
 Phase 10 additions • December 13, 2026. The same per-work attribution and license rules apply to the 53 further records. See index.json for the evidence date and the date of each representation.
 
 December 22, 2026. 29 Smithsonian and 7 Wikimedia Commons pictures were added for the turning points and the new societies, and the collection was cut to 312 works. A later picture of an earlier event is labelled “Later interpretation”.
+
+December 22, 2026. 23 more Smithsonian objects were added, 335 works in all. The files in public/finds are cut-outs of 115 CC0 works from this archive, made from the Cleveland Museum of Art and Smithsonian pictures listed in index.json under the same ids. The backgrounds were removed and the pictures made smaller. No endorsement implied.

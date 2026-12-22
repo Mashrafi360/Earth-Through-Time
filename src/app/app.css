@@ -900,6 +900,11 @@ svg.icon {
     grid-template-columns: repeat(3, 1fr);
     gap: 28px;
   }
+  /* One row above the map, and nothing about turning a globe. */
+  .world.flat .around li:nth-child(n + 4),
+  .world.flat .around .hint {
+    display: none;
+  }
 }
 @media (min-width: 721px) and (max-height: 639px),
   (min-width: 560px) and (max-height: 560px) {
@@ -924,6 +929,112 @@ svg.icon {
 }
 .survey .text {
   font-size: 14px;
+}
+/* Things people made around this date. They stand along the edge of the globe,
+   or as a small row where there is no room beside it. */
+.relics {
+  position: absolute;
+  right: var(--gap);
+  bottom: calc(var(--river) + 2px);
+  pointer-events: none;
+}
+.relics ul {
+  display: flex;
+  gap: 0 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.relics li {
+  pointer-events: auto;
+  animation: land 620ms calc(var(--i) * 80ms) var(--ease) backwards;
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.72) rotate(5deg);
+  }
+}
+.relics button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  line-height: 1.2;
+}
+.relics .thing {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  transition: transform 320ms var(--ease);
+}
+.relics button:hover .thing {
+  transform: translateY(-3px) scale(1.07);
+}
+.relics b,
+.relics small {
+  display: none;
+}
+.relics img {
+  display: block;
+  /* A thin rim in the colour of the text keeps dark things clear of dark ground. */
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink) 60%, transparent))
+    drop-shadow(0 2px 2px rgb(0 0 0 / 0.28));
+}
+.relics button[aria-pressed='true'] {
+  box-shadow: 0 2px 0 var(--ink);
+}
+.relics.ring {
+  position: static;
+}
+.relics.ring li {
+  position: absolute;
+}
+.relics.ring button {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0 5px;
+  text-align: center;
+}
+.relics.ring b,
+.relics.ring small {
+  display: block;
+}
+.relics.ring b {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 680;
+}
+.relics.ring small {
+  font-size: 13px;
+  color: var(--soft);
+}
+.relics.ring button:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.relics.ring img {
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink) 60%, transparent))
+    drop-shadow(0 9px 7px rgb(0 0 0 / 0.26));
+  animation: drift 7s calc(var(--i) * -1.7s) ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from {
+    transform: translateY(-4px) rotate(-1.2deg);
+  }
+  to {
+    transform: translateY(4px) rotate(1.2deg);
+  }
+}
+.world.open .relics {
+  right: calc(var(--side) + var(--gap));
 }
 .tools {
   position: absolute;
@@ -1213,47 +1324,6 @@ svg.icon {
   color: var(--dim);
   opacity: 1;
 }
-.pigments li {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 16px;
-  padding: 16px 0;
-}
-.pigments .chip {
-  width: 64px;
-  height: 84px;
-  border-radius: 3px;
-}
-.pigments h3 {
-  margin: 0;
-  font-size: 21px;
-}
-.pigments p {
-  font-size: 15px;
-  margin-top: 4px;
-}
-.pigments small {
-  font-size: 13.5px;
-  color: var(--soft);
-}
-.swatches {
-  display: inline-flex;
-}
-.swatches {
-  box-shadow: 0 0 0 1px var(--ink);
-  border-radius: 2px;
-}
-.swatches i {
-  width: 14px;
-  height: 22px;
-  display: block;
-}
-.swatches i:first-child {
-  border-radius: 2px 0 0 2px;
-}
-.swatches i:last-child {
-  border-radius: 0 2px 2px 0;
-}
 .alert {
   position: fixed;
   z-index: 30;
@@ -1361,10 +1431,6 @@ svg.icon {
     bottom: calc(var(--river) + 48px);
     width: calc(100vw - 96px);
   }
-  /* Two ways into the same page are one too many here. */
-  .survey .twice {
-    display: none;
-  }
   .lead .acts .text {
     padding: 0 16px;
     border-radius: 3px;
@@ -1385,10 +1451,8 @@ svg.icon {
     font-size: 16.5px;
     margin: 12px 0 16px;
   }
-  .survey {
-    gap: 0 16px;
-  }
-  .survey .paint span {
+  /* The things of the time share this row. */
+  .survey .else {
     display: none;
   }
   .tools {
@@ -1445,27 +1509,24 @@ svg.icon {
     transform: translateY(100%);
   }
 }
-/* The survey stays on one line, on the paper and off the map. */
-@media (max-width: 401px) {
-  .survey,
-  .survey .text {
-    font-size: 13px;
-  }
-  .survey {
-    gap: 0 10px;
-  }
-}
 @media (max-width: 359px) {
-  .survey {
-    gap: 0 8px;
-  }
-  .survey .swatches {
+  .relics li:nth-child(n + 5) {
     display: none;
   }
 }
 /* The year grows with the window faster than the headlines above it. */
-@media (min-width: 721px) and (max-height: 690px) {
+@media (min-width: 961px) and (max-height: 890px) {
+  .world:not(.flat) .around li:nth-child(n + 4) {
+    display: none;
+  }
+}
+@media (min-width: 721px) and (max-height: 800px) {
   .world:not(.flat) .around li:nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (min-width: 721px) and (max-height: 740px) {
+  .world:not(.flat) .around:has(.hint) li:nth-child(n + 2) {
     display: none;
   }
 }

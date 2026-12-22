@@ -1,0 +1,169 @@
+# Objects that stand beside the globe on the front page. scripts/finds.mjs checks and packs them.
+#
+# archive id | short name | last year it may have been made, if later than the first
+# The first year is read from the date in the archive.
+cma-150515 | Stone bull
+cma-151962 | Striding goat | -3000
+cma-150548 | Cup with bulls | -2900
+cma-161747 | Jar with ibex | -2500
+cma-145396 | Bull calf
+cma-138765 | Gudea of Lagash | -2124
+cma-154651 | Bronze lioness
+cma-94551 | Silver necklace
+cma-151352 | Bronze mirror | -1296
+cma-156830 | Gazelle ring | -1353
+cma-94136 | Paint box | -1401
+cma-130493 | Jade bird | -1100
+cma-94032 | Statue of Osiris | -1069
+cma-155596 | Olmec bowl | -900
+cma-144842 | Hand drummer | -700
+si-a3af9a805f16 | Bronze for offerings | -701
+cma-102378 | Jackal jar lid | -525
+si-561438ee4966 | Bronze bird | -401
+cma-137336 | Lion’s head | -500
+cma-136657 | Bronze ibex | -450
+si-6b565741b021 | Jade cup | -221
+si-545da89c6a97 | Bronze bell | -221
+cma-98355 | Silver coin | -374
+si-059b50d03f4b | Dragon belt hook | -301
+si-a69a698dd4ee | Crouching figure | -201
+cma-149103 | Carved ringstone | -200
+cma-161980 | Bronze cup | -185
+si-6bf6a93b1f25 | Bronze jar | -206
+si-31e4ae33cf31 | Shell turtle | 220
+si-ca917b0e09fc | Tiger pitcher | 220
+si-f934d357f003 | Clay horse | 230
+cma-152257 | Roman girl | 30
+cma-141164 | Glass mask | 199
+cma-111432 | Clay mask | 100
+cma-113899 | Parthian jar | 200
+cma-156290 | Hunt vase | 160
+cma-155511 | Bowl from Teotihuacán | 550
+cma-157184 | Jade from a crown | 900
+cma-100122 | Nasca vase | 500
+cma-112277 | Glass bracelet | 500
+cma-149134 | Gold coins
+cma-147481 | Seated Buddha | 430
+cma-123945 | Persian jar | 650
+cma-127718 | Silver chalice | 700
+cma-131719 | Gold necklace | 599
+cma-111799 | Tang jar | 660
+cma-124124 | Jade head | 900
+cma-170115 | Maya lord | 800
+si-ac0002fd3506 | Buddha of Borobudur | 800
+cma-155446 | Carved Maya bowl | 1000
+cma-143463 | Carved lintel | 925
+cma-126726 | Alms bowl | 999
+cma-124985 | Enamel pendant | 1100
+cma-111811 | Dancing Shiva | 1099
+cma-95120 | Lustre bowl | 1099
+cma-136608 | Song jade cup | 1279
+cma-154790 | Khmer vase | 1199
+cma-679641 | Conch shell stand | 1299
+cma-152011 | Khmer earrings | 1299
+cma-125997 | Plum blossom cup | 1399
+cma-125990 | Dragon jar | 1368
+cma-151386 | Wine flask
+cma-142279 | The fasting Buddha | 1330
+cma-136395 | Stone feline | 1519
+cma-126803 | Goddess in jade | 1519
+cma-135580 | Stone monkey | 1519
+cma-126143 | Head in a snake’s mouth | 1519
+cma-149924 | Piggy bank | 1499
+cma-149330 | Terracotta woman | 1478
+cma-126795 | Inca hat | 1532
+cma-128191 | Llama with packs | 1532
+cma-97532 | Ming jar | 1566
+cma-163512 | Iznik tile | 1575
+cma-117905 | Head from Benin | 1630
+cma-95039 | Persian bowl | 1630
+cma-155499 | Memorial head | 1730
+cma-148158 | Akan head | 1700
+cma-130076 | Court necklace | 1799
+cma-144926 | A poet in amber | 1799
+cma-151444 | Round white jar | 1799
+si-992fbedd1cf8 | Shackles for captives | 1850
+si-221bf1205688 | Haitian flag | 1830
+cma-95619 | Silk robe | 1830
+cma-99311 | Blue and white jar | 1860
+cma-123778 | Gold disc | 1871
+cma-136918 | Fish gold weight | 1899
+cma-136929 | Rei miro | 1899
+cma-131369 | Hei-tiki | 1899
+cma-118876 | Carved paddle | 1899
+cma-98647 | Tanbur | 1899
+si-44bbfdb1fcb1 | Edison lamp
+cma-142725 | Fabergé crown | 1890
+cma-680793 | Glass vase | 1903
+cma-151885 | Vienna armchair
+cma-138379 | Antelope headdress | 1930
+cma-142772 | Pink stone clock | 1915
+cma-160750 | Yam mask | 1999
+cma-98657 | Mangbetu harp | 1999
+cma-159011 | Beaded crown | 1999
+si-c5807d478100 | Soldier’s helmet
+si-aab4f5ab265e | Folding camera
+si-627c7547a5a8 | Typewriter
+si-307efe3497e8 | Armstrong’s trumpet
+si-ec97a0b41415 | Table radio
+si-bafcb54eb59a | Polio vaccine
+si-e1a3f98ce057 | March pennant
+si-5b7fc860cf8f | Ali’s gloves | 1979
+si-24dc316b3cf7 | Berlin Wall piece
+si-665d91835ec3 | Boombox
+si-5c876fbf162c | Fire engine door
+si-afc535a8d350 | Synthesizer | 2005
+si-f2152c03e91b | Mars rover twin | 2003
+si-6fab0b01752f | Rice basket
+si-4b87bac64354 | Cowrie basket
+si-b73398d4bfa6 | Olympic swim cap
+
+# date on the timeline: up to five objects made around it, the best ones first
+-3000: Cup with bulls, Stone bull, Striding goat, Jar with ibex
+-2500: Jar with ibex, Bull calf, Gudea of Lagash, Bronze lioness
+-1500: Silver necklace, Gazelle ring, Jade bird, Bronze mirror, Paint box
+-1000: Olmec bowl, Statue of Osiris, Jade bird, Hand drummer, Bronze for offerings
+-660: Bronze for offerings, Jackal jar lid, Hand drummer, Bronze bird, Lion’s head
+-500: Bronze bird, Lion’s head, Bronze ibex, Bronze bell, Jackal jar lid
+-323: Silver coin, Jade cup, Dragon belt hook, Carved ringstone, Bronze bell
+-250: Carved ringstone, Crouching figure, Bronze cup, Jade cup, Dragon belt hook
+-210: Bronze jar, Crouching figure, Bronze cup, Shell turtle, Carved ringstone
+-100: Shell turtle, Parthian jar, Tiger pitcher, Bronze cup
+1: Roman girl, Shell turtle, Clay mask, Tiger pitcher, Parthian jar
+117: Clay horse, Hunt vase, Bowl from Teotihuacán, Glass mask, Parthian jar
+300: Nasca vase, Persian jar, Jade from a crown, Glass bracelet, Bowl from Teotihuacán
+450: Seated Buddha, Glass bracelet, Nasca vase, Gold coins, Jade from a crown
+650: Tang jar, Silver chalice, Maya lord, Persian jar, Gold necklace
+720: Buddha of Borobudur, Maya lord, Tang jar, Jade head, Silver chalice
+800: Jade head, Buddha of Borobudur, Carved Maya bowl, Carved lintel, Alms bowl
+1000: Dancing Shiva, Lustre bowl, Enamel pendant, Alms bowl, Carved Maya bowl
+1100: Khmer vase, Dancing Shiva, Enamel pendant, Lustre bowl, Song jade cup
+1200: Plum blossom cup, Conch shell stand, Stone feline, Khmer vase, Song jade cup
+1227: Khmer earrings, Song jade cup, Stone feline, Plum blossom cup, Conch shell stand
+1280: Dragon jar, Goddess in jade, Wine flask, Khmer earrings, Plum blossom cup
+1350: The fasting Buddha, Dragon jar, Terracotta woman, Stone monkey, Wine flask
+1400: Piggy bank, Inca hat, Stone monkey, Terracotta woman, Goddess in jade
+1450: Inca hat, Head in a snake’s mouth, Piggy bank, Terracotta woman, Stone monkey
+1500: Ming jar, Llama with packs, Head in a snake’s mouth, Inca hat, Head from Benin
+1550: Head from Benin, Ming jar, Llama with packs, Iznik tile
+1600: Iznik tile, Head from Benin, Persian bowl, Ming jar
+1650: Persian bowl, Akan head, Court necklace, Memorial head
+1700: Court necklace, Memorial head, Round white jar, Akan head, A poet in amber
+1750: Round white jar, Shackles for captives, A poet in amber, Court necklace, Memorial head
+1783: Silk robe, Shackles for captives, Round white jar, A poet in amber, Haitian flag
+1812: Haitian flag, Silk robe, Gold disc, Rei miro, Shackles for captives
+1830: Hei-tiki, Haitian flag, Blue and white jar, Fish gold weight, Carved paddle
+1860: Blue and white jar, Gold disc, Tanbur, Hei-tiki, Edison lamp
+1886: Fabergé crown, Edison lamp, Tanbur, Fish gold weight, Rei miro
+1900: Glass vase, Antelope headdress, Vienna armchair, Fabergé crown, Tanbur
+1914: Soldier’s helmet, Pink stone clock, Antelope headdress, Vienna armchair, Yam mask
+1925: Folding camera, Antelope headdress, Mangbetu harp, Soldier’s helmet, Yam mask
+1939: Typewriter, Yam mask, Armstrong’s trumpet, Mangbetu harp, Folding camera
+1945: Table radio, Armstrong’s trumpet, Beaded crown, Typewriter, Yam mask
+1960: Polio vaccine, March pennant, Beaded crown, Table radio, Armstrong’s trumpet
+1975: Ali’s gloves, Yam mask, March pennant, Beaded crown, Boombox
+1990: Boombox, Berlin Wall piece, Mangbetu harp, Ali’s gloves
+2000: Mars rover twin, Fire engine door, Synthesizer, Berlin Wall piece
+2010: Rice basket, Synthesizer, Cowrie basket, Mars rover twin, Olympic swim cap
+2019: Olympic swim cap, Cowrie basket, Rice basket, Synthesizer
+Today: Cowrie basket, Olympic swim cap, Rice basket, Synthesizer

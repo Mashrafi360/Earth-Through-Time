@@ -65,7 +65,7 @@ function arrange(works: Work[], by: Order): Group[] {
         a.from < -9000
           ? 'Before 1200 BCE'
           : `${say(a.from)} to ${until(a) ? say(until(a)!) : 'now'}`,
-      note: a.name,
+      note: '',
       year: a.from,
       works: sorted
         .filter((o) => o.y !== undefined && ageOf(o.y) === a)
