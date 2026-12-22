@@ -163,14 +163,15 @@ function Told({ p }: { p: Summary }) {
     if (!ready || year !== wanted) return
     const slim = innerWidth <= 960,
       reading = active > 0,
+      least = Math.min(innerWidth, innerHeight),
       seat = slim
         ? {
             x: 0,
-            y: reading ? -0.12 : -0.06,
+            y: reading ? -0.12 : 0.015,
             fit: reading
               ? 1
-              : (0.92 * Math.min(innerWidth, innerHeight * 0.7)) /
-                Math.min(innerWidth, innerHeight),
+              : Math.min(innerWidth * 0.56, innerHeight * 0.24) /
+                (0.41 * least),
           }
         : { x: reading ? 0.24 : 0.2, y: 0.02, fit: 1 }
     planet?.select(place?.gwcode)
@@ -235,8 +236,7 @@ function Told({ p }: { p: Summary }) {
       .filter((o) => o.id !== p.id)
       .map((o) => ({
         o,
-        shared:
-          Math.min(b, o.end?.year ?? 2026) - Math.max(a, o.start.year),
+        shared: Math.min(b, o.end?.year ?? 2026) - Math.max(a, o.start.year),
       }))
       .filter((o) => o.shared > 0)
       .sort((x, y) => y.shared - x.shared)

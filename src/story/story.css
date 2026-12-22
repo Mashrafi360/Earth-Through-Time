@@ -251,13 +251,15 @@
     padding: 4px 20px 10px;
   }
   .globe {
-    left: 14px;
-    right: 14px;
+    left: 0;
+    right: 0;
     bottom: auto;
-    top: calc(var(--top) + 4px);
+    top: var(--top);
+    z-index: 6;
     max-width: none;
-    padding: 7px 12px;
+    padding: 7px 20px;
     font-size: 13px;
+    border-radius: 0;
   }
   .ask {
     display: block;

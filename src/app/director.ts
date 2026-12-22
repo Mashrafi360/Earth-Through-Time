@@ -94,30 +94,38 @@ export function mount(
     planet = overlay = undefined
   }
 }
-// Put the page in the colours and letterforms of the age.
+const colours = [
+  'ground',
+  'deep',
+  'ink',
+  'soft',
+  'plate',
+  'pen',
+  'dim',
+  'accent',
+  'on',
+  'land',
+  'line',
+  'sea',
+] as const
+// The colours and letterforms of an age, as custom properties.
+export function wear(year: number) {
+  const a = ageOf(year),
+    [wght, flar, volm] = a.type
+  return {
+    ...Object.fromEntries(colours.map((k) => ['--' + k, a[k]])),
+    '--wght': wght,
+    '--flar': flar,
+    '--volm': volm,
+  } as React.CSSProperties
+}
+// Put the whole page in them.
 export function dress(year: number) {
   const a = ageOf(year),
     root = document.documentElement
   root.dataset.age = a.id
-  for (const k of [
-    'ground',
-    'deep',
-    'ink',
-    'soft',
-    'plate',
-    'pen',
-    'dim',
-    'accent',
-    'on',
-    'land',
-    'line',
-    'sea',
-  ] as const)
-    root.style.setProperty('--' + k, a[k])
-  const [w, f, v] = a.type
-  root.style.setProperty('--wght', String(w))
-  root.style.setProperty('--flar', String(f))
-  root.style.setProperty('--volm', String(v))
+  for (const [k, v] of Object.entries(wear(year)))
+    root.style.setProperty(k, String(v))
   document
     .querySelector('meta[name=theme-color]')
     ?.setAttribute('content', a.ground)
@@ -150,6 +158,11 @@ export const nearest = (year: number) =>
         b !== MODERN && Math.abs(b - year) < Math.abs(a - year) ? b : a,
       )
 
+// The survey to show for a moment in history, today's units included.
+export const mapOf = (year: number) => {
+  const y = nearest(year)
+  return year !== MODERN && year - y > 2022 - year ? MODERN : y
+}
 // Show or hide the planet and its lettering. The page keeps its colours.
 export function veil(amount: number) {
   document.documentElement.style.setProperty('--veil', String(1 - amount))

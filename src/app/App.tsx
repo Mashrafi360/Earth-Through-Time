@@ -9,6 +9,8 @@ import { MODERN } from '../dates'
 import { digits, era, say } from '../time/words'
 import './app.css'
 const Loom = lazy(() => import('../ages/Loom'))
+const Gallery = lazy(() => import('../gallery/Gallery'))
+const Journeys = lazy(() => import('../journeys/Journeys'))
 const Story = lazy(() => import('../story/Story'))
 
 function Numeral({ year }: { year: number }) {
@@ -88,6 +90,8 @@ export default function App() {
       >
         {route.scene === 'ages' && <Loom />}
         {route.scene === 'profile' && <Story />}
+        {route.scene === 'journeys' && <Journeys />}
+        {route.scene === 'gallery' && <Gallery />}
       </Suspense>
       {searching && (
         <Search

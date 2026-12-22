@@ -19,7 +19,11 @@ export function Wall({
         const v = w.variants.at(-1)!,
           r = v.w / v.h
         return (
-          <li key={w.id} style={{ '--r': r } as React.CSSProperties}>
+          <li
+            key={w.id}
+            data-work={w.id}
+            style={{ '--r': r } as React.CSSProperties}
+          >
             <button
               onClick={() => open(w.id)}
               aria-label={`${w.title}, ${w.date}`}
