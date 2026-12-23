@@ -489,8 +489,14 @@ export class Planet {
   get swift() {
     return this.quality > 0.6
   }
-  rotate(speed: number) {
+  // Asked anew, it forgets how slow the device was while it had other work, and
+  // finds out within a few frames.
+  rotate(speed: number, anew = false) {
     this.spin = speed
+    if (anew) {
+      this.quality = 1
+      this.slow = 17
+    }
     this.wake()
   }
   // Opacity of the planet's shadow and halo on the page.

@@ -240,7 +240,7 @@ export async function gather(origin?: { x: number; y: number }) {
   const mine = ++ticket
   // No map is on show, so every address asks for its own again.
   borrowed = fanned = true
-  set({ loading: false, failed: undefined })
+  set({ loading: true, failed: undefined })
   planet?.fan(blank(state.year), cover, slices, origin)
   bare()
   let failed: number | undefined
@@ -250,7 +250,7 @@ export async function gather(origin?: { x: number; y: number }) {
     if (g) planet?.unfold(g)
     else failed = year
   }
-  set({ failed })
+  set({ loading: false, failed })
 }
 // Two surveys on one planet, met at a divider.
 export async function face(a: number, b: number) {

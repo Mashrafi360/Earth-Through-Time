@@ -94,7 +94,7 @@ A poster that turns (`src/world/Opening.tsx`). The name of the atlas stands in l
 - One name, one line, one button. No play button, no timeline, no object, no traveller, no list. If something new wants to be there, it belongs on another page.
 - Whatever is touched opens. A click on a slice leads to the map of its date, which spreads from that spot. The wheel, two fingers and a swipe upwards do the same. Start begins at the first slice, 1500 BCE.
 - A hand spins the Earth, but only sideways: the pole stays near the upper edge, where all the slices meet.
-- It turns by itself, slowly and eastward, so later dates come round. It stands still with reduced motion and on hardware that cannot keep the picture sharp.
+- It turns by itself, slowly and eastward, so later dates come round. It stands still with reduced motion and on hardware that cannot keep the picture sharp. That is judged again once the last survey is painted, because every device is slow until then.
 - The surveys come one after another and are painted as they arrive. A slice whose survey does not come stays bare and has no tag, and the page says so.
 - The name stands behind the Earth, which covers the feet of a few letters and no more. `tests/looks.spec.ts` measures it. Upright pages set the name in three lines, wide ones in one.
 - Its colours (`cover` in `src/time/ages.ts`) belong to no age: a night sky, so that ten sets of colours can shine in front of it.

@@ -133,6 +133,53 @@ test('the first Earth stands still when motion is reduced', async ({
   await page.waitForTimeout(1500)
   expect(await at()).toEqual(rest)
 })
+test('the first Earth turns by itself and rests on a slow device', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 320, height: 568 })
+  // The planet reads the time of its pictures, so they can seem to come fast or
+  // slowly on any machine.
+  await page.addInitScript(() => {
+    const own = window as unknown as { step: number },
+      real = requestAnimationFrame.bind(window)
+    let now = 0,
+      seen = 0
+    own.step = 90
+    window.requestAnimationFrame = (f) =>
+      real((t) => {
+        if (t !== seen) now += own.step
+        seen = t
+        f(now)
+      })
+  })
+  const step = (ms: number) =>
+      page.evaluate(
+        (n) => void ((window as unknown as { step: number }).step = n),
+        ms,
+      ),
+    at = () =>
+      page
+        .locator('.years li')
+        .evaluateAll((all) =>
+          all.map((e) => (e as HTMLElement).style.transform).join(),
+        ),
+    moves = async () => {
+      const was = await at()
+      await page.waitForTimeout(700)
+      return was !== (await at())
+    }
+  await open(page)
+  await risen(page)
+  // It was slow while everything loaded, and gets another chance.
+  await step(16)
+  await expect.poll(moves).toBe(true)
+  await page.waitForTimeout(2000)
+  expect(await moves()).toBe(true)
+  expect(await moves()).toBe(true)
+  await step(90)
+  await expect.poll(moves).toBe(false)
+})
 test('the keyboard brings every slice to the front', async ({ page }) => {
   await open(page)
   await risen(page)
