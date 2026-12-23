@@ -29,6 +29,45 @@ test('an object on a cover opens beside the globe', async ({ page }) => {
   await expect(page).toHaveURL(/#\/at\/.+\?thing=/)
   await expect(page.locator('.panel h2')).toHaveText('Apollo 11 capsule')
 })
+test('names, dates and objects fit on the seven sheets', async ({ page }) => {
+  for (const [width, height] of [
+    [1241, 700],
+    [1366, 768],
+    [1440, 810],
+    [1920, 1080],
+    [820, 1180],
+    [320, 568],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await open(page, '#/explore')
+    const sheets = page.locator('.times li')
+    await expect(sheets).toHaveCount(7)
+    for (let i = 0; i < 7; i++) {
+      await sheets.nth(i).scrollIntoViewIfNeeded()
+      await sheets.nth(i).hover({ position: { x: 30, y: 40 } })
+      const cut = await sheets.evaluateAll((all) =>
+        all.flatMap((sheet) => {
+          const box = sheet.getBoundingClientRect()
+          return [
+            ...sheet.querySelectorAll<HTMLElement>('.when-it-was, h2, .cutout'),
+          ]
+            .filter((e) => getComputedStyle(e).opacity !== '0')
+            .filter((e) => {
+              const words = document.createRange()
+              words.selectNodeContents(e)
+              const r = (
+                e.tagName === 'IMG' ? e : words
+              ).getBoundingClientRect()
+              return r.width && (r.left < box.left || r.right > box.right)
+            })
+            .map((e) => sheet.textContent + ' cuts ' + e.tagName)
+        }),
+      )
+      expect(cut, `${width} wide, sheet ${i + 1} open`).toEqual([])
+    }
+  }
+})
 test('five words lead through Explore, one page at a time', async ({
   page,
 }) => {
