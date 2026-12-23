@@ -123,7 +123,9 @@ export function Outlines({
           <Outline id={p.id} year={+y} />
           {say(+y)}
           <br />
-          <span style={{ fontWeight: 430 }}>{compact.format(km)} km²</span>
+          <span style={{ fontWeight: 'var(--book)' }}>
+            {compact.format(km)} km²
+          </span>
         </button>
       ))}
     </div>
@@ -286,7 +288,7 @@ export const Fact = ({
   children: ReactNode
 }) => (
   <div style={{ margin: '6px 0' }}>
-    <dt style={{ display: 'inline', fontWeight: 650 }}>{name}: </dt>
+    <dt style={{ display: 'inline', fontWeight: 'var(--strong)' }}>{name}: </dt>
     <dd style={{ display: 'inline' }}>{children}</dd>
   </div>
 )

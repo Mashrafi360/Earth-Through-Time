@@ -13,19 +13,19 @@
 /* No wider than its words, because the planet stands beside them. */
 .about h1 {
   width: max-content;
-  font-size: clamp(64px, 11.5vw, 210px);
-  line-height: 0.86;
+  font-size: var(--poster);
   letter-spacing: -0.045em;
+  line-height: 0.86;
   margin-left: -0.04em;
 }
 .about .opening p {
-  font-size: clamp(18px, 1.5vw, 23px);
+  font-size: var(--lede);
   line-height: 1.45;
   margin: 34px 0 0;
   max-width: min(24em, 44vw);
 }
 .about .opening .fine {
-  font-size: 15px;
+  font-size: var(--small);
   margin-top: 14px;
 }
 .about .leaf {
@@ -44,13 +44,13 @@
 .cover h2,
 .paints > header h2,
 .origins > h2 {
-  font-size: clamp(38px, 5.2vw, 88px);
-  line-height: 0.94;
-  letter-spacing: -0.035em;
+  font-size: var(--section);
+  letter-spacing: -0.03em;
+  line-height: 0.96;
 }
 .cover header p,
 .paints > header p {
-  font-size: 19px;
+  font-size: var(--large);
   line-height: 1.5;
   max-width: 30em;
 }
@@ -98,7 +98,7 @@
   width: max-content;
   max-width: 260px;
   padding: 9px 13px;
-  font-size: 15px;
+  font-size: var(--small);
   line-height: 1.4;
   background: var(--pen);
   color: var(--plate);
@@ -110,10 +110,10 @@
   display: block;
 }
 .columns .read b {
-  font-size: 19px;
+  font-size: var(--large);
 }
 .columns .read small {
-  font-size: 13px;
+  font-size: var(--fine);
   color: var(--dim);
 }
 .columns a:hover .read,
@@ -127,7 +127,7 @@
 .marks {
   position: relative;
   height: 34px;
-  font-size: 14px;
+  font-size: var(--small);
 }
 .marks span {
   position: absolute;
@@ -140,7 +140,7 @@
   right: 0;
 }
 .cover .gloss {
-  font-size: 16.5px;
+  font-size: var(--base);
   line-height: 1.5;
   max-width: 42em;
   margin-top: 26px;
@@ -184,13 +184,11 @@
   list-style: none;
 }
 .limits h2 {
-  font-size: clamp(25px, 2.2vw, 36px);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-size: var(--card-title);
   margin-bottom: 14px;
 }
 .limits p {
-  font-size: 17px;
+  font-size: var(--base);
   line-height: 1.5;
   max-width: 30em;
 }
@@ -206,9 +204,9 @@
   padding: 0 var(--gap);
 }
 .paints h3 {
-  font-size: clamp(34px, 4vw, 70px);
-  line-height: 0.92;
+  font-size: var(--section);
   letter-spacing: -0.03em;
+  line-height: 0.96;
   padding-top: 44px;
   font-weight: var(--wght);
   font-variation-settings:
@@ -217,11 +215,11 @@
 }
 .paints h3 small {
   display: block;
-  font-size: 16px;
+  font-size: var(--base);
   letter-spacing: 0;
   line-height: 1.4;
   margin-top: 16px;
-  font-weight: 480;
+  font-weight: var(--book);
   font-variation-settings: normal;
 }
 .paints ul {
@@ -239,19 +237,19 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 40%, transparent);
 }
 .paints h4 {
-  font-size: 19px;
+  font-size: var(--large);
   line-height: 1.2;
 }
 .paints h4 a {
   color: inherit;
 }
 .paints li p {
-  font-size: 15.5px;
+  font-size: var(--base);
   line-height: 1.45;
   margin-top: 8px;
 }
 .paints li .date {
-  font-size: 14px;
+  font-size: var(--small);
   margin-top: 3px;
 }
 .origins {
@@ -268,7 +266,7 @@
   margin-bottom: 8svh;
 }
 .origins h3 {
-  font-size: 22px;
+  font-size: var(--head);
 }
 .origins ul {
   margin: 0;
@@ -281,12 +279,12 @@
   display: grid;
   grid-template-columns: 1.1fr 1.7fr 0.6fr;
   gap: 24px;
-  font-size: 16.5px;
+  font-size: var(--base);
   line-height: 1.5;
 }
 .origins li a {
-  font-weight: 660;
-  font-size: 18px;
+  font-weight: var(--strong);
+  font-size: var(--large);
   line-height: 1.35;
   color: inherit;
 }
@@ -294,7 +292,7 @@
   text-align: right;
 }
 .origins > div > p {
-  font-size: 17px;
+  font-size: var(--base);
   line-height: 1.55;
   max-width: 44em;
 }
@@ -323,18 +321,14 @@
   .about .opening {
     padding-block: calc(var(--top) + 6px) 10px;
   }
-  .about h1 {
-    font-size: min(11.5vw, 15svh);
-  }
   .about .opening p {
     margin-top: 14px;
-    font-size: 16px;
+    font-size: var(--base);
     line-height: 1.35;
     max-width: min(24em, 50vw);
   }
   .about .opening .fine {
     margin-top: 8px;
-    font-size: 14px;
   }
 }
 /* Words above the planet instead of beside it. src/world/seat.ts draws the same line. */
@@ -345,12 +339,8 @@
     justify-content: flex-start;
     padding-top: calc(var(--top) + 20px);
   }
-  .about h1 {
-    font-size: min(21vw, 15svh);
-  }
   .about .opening p {
     margin-top: 20px;
-    font-size: clamp(17px, 2.3vw, 21px);
     max-width: 24em;
   }
   .about .opening .fine {
@@ -384,7 +374,7 @@
     grid-template-columns: 82px 1fr 48px;
     align-items: center;
     height: 100%;
-    font-size: 15px;
+    font-size: var(--small);
     text-align: right;
     font-variant-numeric: tabular-nums;
   }
@@ -407,6 +397,6 @@
   }
   .origins li span {
     text-align: left;
-    font-size: 15px;
+    font-size: var(--small);
   }
 }

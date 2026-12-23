@@ -158,7 +158,7 @@ const sources: [string, Source[]][] = [
       [
         'Commissioner',
         'https://github.com/kosbarts/Commissioner',
-        'One variable typeface by Kostas Bartsokas. Its weight, flare and volume change with every age.',
+        'One variable typeface by Kostas Bartsokas. All titles, years and dates share one setting of it.',
         'OFL 1.1',
       ],
       [
@@ -186,6 +186,10 @@ const limits = [
   [
     'Nothing is drawn between two dates',
     'The planet jumps from one survey to the next. It never invents a border for the years in between.',
+  ],
+  [
+    'Days follow the calendar of their time',
+    'An event has a day where the sources agree on one. Days before 15 October 1582 are Julian, as history books give them. “About” marks an estimate.',
   ],
   [
     'The land is modern',
@@ -340,9 +344,8 @@ export default function About() {
         <header className="leaf">
           <h2 id="paints">Painted with what people had</h2>
           <p>
-            Ten ages, each in colours that were made or prized at the time. The
-            lettering shifts with them. Shades on a screen are a likeness,
-            picked by eye.
+            Ten ages, each in colours that were made or prized at the time.
+            Shades on a screen are a likeness, picked by eye.
           </p>
         </header>
         {ages.map((a) => (

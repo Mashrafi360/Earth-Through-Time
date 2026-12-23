@@ -20,8 +20,8 @@
   background: none;
 }
 .compare .choose select {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: var(--large);
+  font-weight: var(--strong);
   min-height: 46px;
   max-width: 100%;
   color: inherit;
@@ -37,12 +37,12 @@
   color: #111;
 }
 .compare .fine {
-  font-size: 14px;
+  font-size: var(--small);
   line-height: 1.45;
   color: var(--soft);
 }
 .compare .lede {
-  font-size: clamp(18px, 1.5vw, 22px);
+  font-size: var(--lede);
   line-height: 1.45;
 }
 
@@ -70,7 +70,7 @@
   gap: 20px;
 }
 .looks button {
-  font-size: 15px;
+  font-size: var(--small);
   padding: 9px 0 7px;
   border-bottom: 1.5px solid transparent;
   white-space: nowrap;
@@ -145,7 +145,7 @@
   background: var(--ground);
   color: var(--ink);
   border-radius: 3px;
-  font-size: 14px;
+  font-size: var(--small);
 }
 .when.before {
   left: calc(var(--gap) - 12px);
@@ -161,8 +161,7 @@
   align-items: center;
 }
 .when select {
-  font-size: clamp(24px, 2.5vw, 40px);
-  line-height: 1.1;
+  font-size: var(--card-title);
   min-height: 60px;
   border: 0;
   background: none;
@@ -202,7 +201,7 @@
   right: 8px;
 }
 .differ > p {
-  font-size: 15px;
+  font-size: var(--small);
   line-height: 1.45;
   padding-right: 48px;
   max-width: 60ch;
@@ -214,13 +213,13 @@
   margin-top: 18px;
 }
 .differ h2 {
-  font-size: 24px;
+  font-size: var(--title);
   margin-bottom: 8px;
 }
 .differ li button {
   text-align: left;
   padding: 6px 0;
-  font-size: 16px;
+  font-size: var(--base);
 }
 .differ li button:hover {
   text-decoration: underline;
@@ -236,8 +235,9 @@
   align-items: end;
 }
 .then h1 {
-  font-size: clamp(38px, 4.3vw, 72px);
-  line-height: 0.95;
+  font-size: var(--section);
+  letter-spacing: -0.03em;
+  line-height: 0.96;
   margin-bottom: 18px;
   overflow-wrap: break-word;
 }
@@ -245,7 +245,7 @@
   margin-top: 14px;
 }
 .then .fine b {
-  font-weight: 720;
+  font-weight: var(--bold);
   color: var(--ink);
 }
 .then .text {
@@ -370,7 +370,9 @@
   padding: clamp(40px, 6vw, 90px) var(--gap);
 }
 .more h2 {
-  font-size: clamp(34px, 5vw, 80px);
+  font-size: var(--section);
+  letter-spacing: -0.03em;
+  line-height: 0.96;
   margin-bottom: 0.6em;
 }
 .more ul {
@@ -406,13 +408,13 @@
 }
 .more b {
   display: block;
-  font-weight: 660;
+  font-weight: var(--strong);
 }
 .more button:hover b {
   text-decoration: underline;
 }
 .more small {
-  font-size: 14px;
+  font-size: var(--small);
   color: var(--dim);
 }
 
@@ -421,9 +423,9 @@
   padding: calc(var(--top) + var(--bar) + 4svh) var(--gap) 34px;
 }
 .spans h1 {
-  font-size: clamp(40px, 6.8vw, 116px);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
+  font-size: var(--poster);
+  letter-spacing: -0.045em;
+  line-height: 0.86;
   margin-bottom: 0.5em;
 }
 .spans ul {
@@ -453,14 +455,14 @@
   position: absolute;
   line-height: 34px;
   padding: 0 12px;
-  font-size: 16px;
-  font-weight: 680;
+  font-size: var(--base);
+  font-weight: var(--bold);
   white-space: nowrap;
 }
 .spans .years {
   position: relative;
   height: 24px;
-  font-size: 13.5px;
+  font-size: var(--fine);
   color: var(--soft);
 }
 .spans .years span {
@@ -506,7 +508,7 @@
     'VOLM' var(--volm);
 }
 .half .kind {
-  font-weight: 600;
+  font-weight: var(--strong);
 }
 .extent {
   display: flex;
@@ -527,11 +529,11 @@
   min-width: 0;
 }
 :where(.half) .fact h3 {
-  font-size: clamp(21px, 1.9vw, 30px);
+  font-size: var(--head);
   margin-bottom: 8px;
 }
 :where(.half) .fact > p {
-  font-size: 17px;
+  font-size: var(--base);
   line-height: 1.5;
   max-width: 38em;
 }
@@ -576,18 +578,18 @@
   border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 }
 .records b {
-  font-size: 21px;
-  font-weight: 420;
+  font-size: var(--head);
+  font-weight: var(--book);
 }
 .records [aria-pressed='true'] b,
 .records [aria-pressed='true'] span {
-  font-weight: 760;
+  font-weight: var(--bold);
 }
 .records button:hover span {
   text-decoration: underline;
 }
 .city h2 {
-  font-size: 24px;
+  font-size: var(--title);
   margin: 40px 0 10px;
 }
 .picks {
@@ -605,7 +607,7 @@
   padding: 10px 14px;
   background: var(--card);
   color: var(--pen);
-  font-size: 14px;
+  font-size: var(--small);
   border-radius: 3px;
 }
 @media (max-width: 1180px) {
@@ -658,19 +660,19 @@
   .half .kind,
   :where(.half) .fact > p,
   .extent p {
-    font-size: 15.5px;
+    font-size: var(--base);
     line-height: 1.42;
     hyphens: auto;
   }
   .compare .half .lede {
-    font-size: 16.5px;
+    font-size: var(--base);
   }
   :where(.half) .fact h3 {
-    font-size: 19px;
+    font-size: var(--large);
   }
   .half .choose select {
     width: 100%;
-    font-size: 16px;
+    font-size: var(--base);
   }
   .half .solid {
     padding: 12px 14px;
@@ -721,7 +723,7 @@
     bottom: auto;
     top: calc(var(--top) + var(--bar));
     max-width: none;
-    font-size: 13px;
+    font-size: var(--fine);
     padding: 6px var(--gap);
     border-radius: 0;
   }
@@ -739,7 +741,7 @@
     width: 40px;
   }
   .when select {
-    font-size: 20px;
+    font-size: var(--head);
     min-height: 52px;
     min-width: 0;
     flex: 1;
@@ -781,9 +783,9 @@
 @media (max-height: 560px) and (min-width: 560px) and (max-width: 660px) {
   .changes {
     padding-inline: 9px;
-    font-size: 14.5px;
+    font-size: var(--small);
   }
   .when select {
-    font-size: 21px;
+    font-size: var(--head);
   }
 }

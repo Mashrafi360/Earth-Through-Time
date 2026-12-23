@@ -85,7 +85,7 @@ function beside() {
   }
 }
 // The words and the object above the planet, where they stand there.
-const brow = () => (phone() ? clamp(innerHeight * 0.19, 140, 170) : 210)
+const brow = () => (phone() ? clamp(innerHeight * 0.2, 148, 180) : 210)
 // What hangs over the planet stays below this line.
 export const ceiling = () => bar('--top') + (tall() ? brow() - 10 : 0)
 // The largest globe that leaves the corners to the year, the headline and the

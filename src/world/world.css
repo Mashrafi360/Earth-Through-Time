@@ -315,7 +315,7 @@
 }
 .lead h1 {
   font-size: clamp(22px, 2.1vw, 34px);
-  font-weight: 640;
+  font-weight: var(--strong);
   font-variation-settings:
     'FLAR' 40,
     'VOLM' 20;
@@ -330,7 +330,7 @@
 .lead .solid {
   min-height: 54px;
   padding: 10px 30px;
-  font-size: 18px;
+  font-size: var(--large);
   pointer-events: auto;
 }
 /* The accent of this age is as dark as the ground here. */
@@ -370,8 +370,8 @@
   height: 48px;
   overflow: hidden;
   padding-top: 13px;
-  font-size: clamp(12.5px, 1.3vw, 14.5px);
-  font-weight: 580;
+  font-size: var(--small);
+  font-weight: var(--strong);
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -405,7 +405,7 @@
   }
 }
 .reel [aria-current] {
-  font-weight: 740;
+  font-weight: var(--bold);
 }
 .horizon :focus-visible {
   outline-color: #fff;
@@ -436,8 +436,8 @@
   position: absolute;
   left: 3px;
   top: calc(100% + 13px);
-  font-size: 15.5px;
-  font-weight: 600;
+  font-size: var(--base);
+  font-weight: var(--strong);
   font-variation-settings: normal;
   line-height: 1.2;
   letter-spacing: 0;
@@ -458,9 +458,6 @@
     opacity 300ms,
     transform 600ms var(--ease);
 }
-.numeral.corner.word {
-  font-size: min(6.6vw, 13svh);
-}
 :root:has(.world.open) .numeral.corner {
   transform: scale(0.62);
 }
@@ -480,8 +477,8 @@
 }
 .around b {
   display: block;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: var(--head);
+  font-weight: var(--bold);
   text-wrap: balance;
 }
 .around a:hover b {
@@ -492,7 +489,7 @@
 .around a span {
   display: block;
   margin-top: 4px;
-  font-size: 14.5px;
+  font-size: var(--small);
   color: var(--soft);
 }
 .around a i {
@@ -500,7 +497,7 @@
 }
 .around .text {
   margin-top: 4px;
-  font-size: 15px;
+  font-size: var(--small);
 }
 .world.close .around,
 .world.open .around {
@@ -599,14 +596,14 @@
 }
 .flag .display {
   display: block;
-  font-size: 23px;
+  font-size: var(--head);
   line-height: 1.1;
 }
 .flag b {
   display: block;
   margin-top: 4px;
-  font-size: 15.5px;
-  font-weight: 640;
+  font-size: var(--base);
+  font-weight: var(--strong);
   line-height: 1.25;
   text-wrap: balance;
 }
@@ -628,7 +625,7 @@
 /* What happened, in a sentence or two. Teller.tsx brings it where there is room. */
 .around .gist {
   margin: 10px 0 8px;
-  font-size: 16.5px;
+  font-size: var(--base);
   line-height: 1.45;
   text-wrap: pretty;
   animation: come 500ms backwards;
@@ -647,10 +644,7 @@
     padding: 14px 20px 17px;
   }
   .flag .display {
-    font-size: 28px;
-  }
-  .flag b {
-    font-size: 17px;
+    font-size: var(--title);
   }
 }
 /* Shown until someone has turned the globe or opened a place. */
@@ -661,8 +655,8 @@
   width: max-content;
   max-width: min(300px, 74vw);
   padding: 10px 16px;
-  font-size: 15px;
-  font-weight: 560;
+  font-size: var(--small);
+  font-weight: var(--strong);
   line-height: 1.35;
   text-align: center;
   text-wrap: balance;
@@ -723,11 +717,11 @@
 }
 .relic b {
   display: block;
-  font-size: 15.5px;
-  font-weight: 700;
+  font-size: var(--base);
+  font-weight: var(--bold);
 }
 .relic small {
-  font-size: 13.5px;
+  font-size: var(--fine);
   color: var(--soft);
 }
 .relic .one:hover b {
@@ -784,8 +778,8 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  font-size: 15px;
-  font-weight: 620;
+  font-size: var(--small);
+  font-weight: var(--strong);
 }
 .tools .open:hover span {
   text-decoration: underline;
@@ -812,7 +806,7 @@
 .popover > .text {
   display: flex;
   width: max-content;
-  font-size: 15.5px;
+  font-size: var(--base);
 }
 .views {
   display: flex;
@@ -825,8 +819,8 @@
   justify-items: center;
   gap: 3px;
   padding: 9px 4px 7px;
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: var(--fine);
+  font-weight: var(--strong);
   border-radius: 3px;
   background: color-mix(in srgb, var(--pen) 9%, transparent);
 }
@@ -929,8 +923,8 @@
   bottom: 15px;
   transform: translateX(-50%);
   padding: 4px 9px;
-  font-size: 14px;
-  font-weight: 720;
+  font-size: var(--small);
+  font-weight: var(--bold);
   line-height: 1.15;
   white-space: nowrap;
   color: var(--ground);
@@ -965,8 +959,8 @@
   position: relative;
   height: 40px;
   padding: 10px 8px 0 0;
-  font-size: 14px;
-  font-weight: 560;
+  font-size: var(--small);
+  font-weight: var(--strong);
   line-height: 1.12;
   text-align: left;
   vertical-align: top;
@@ -995,7 +989,7 @@
   right: 6px;
 }
 .eras [aria-current] {
-  font-weight: 740;
+  font-weight: var(--bold);
 }
 /* A folded age has no room for its name here. Its button still says it. */
 @container strip (max-width: 699px) {
@@ -1012,7 +1006,7 @@
     --fold: 82px;
   }
   .eras button {
-    font-size: 13.5px;
+    font-size: var(--fine);
   }
 }
 @container strip (min-width: 960px) {
@@ -1021,7 +1015,7 @@
     --fold: 124px;
   }
   .eras button {
-    font-size: 14.5px;
+    font-size: var(--small);
   }
   .eras button span {
     white-space: nowrap;
@@ -1079,7 +1073,7 @@
   }
   :root:has(.world.flat:not(.open)) .numeral .survey {
     top: calc(100% + 20px);
-    font-size: 27px;
+    font-size: calc(var(--base) * 132 / 70);
   }
   /* A narrower headline takes two lines, so the place gives way. */
   @media (max-width: 900px) {
@@ -1129,14 +1123,14 @@
     gap: 14px;
   }
   .lead h1 {
-    font-size: 19px;
+    font-size: var(--large);
     max-width: 24ch;
   }
   .lead .display {
     display: block;
     margin-bottom: -8px;
-    font-size: 25px;
-    font-weight: 740;
+    font-size: var(--title);
+    font-weight: var(--bold);
     text-shadow: 0 1px 12px rgb(0 0 0 / 0.7);
   }
   .reel {
@@ -1146,9 +1140,6 @@
   .numeral.corner {
     top: calc(var(--top) + 14px);
     font-size: clamp(48px, 15.4vw, 132px);
-  }
-  .numeral.corner.word {
-    font-size: clamp(40px, 12vw, 100px);
   }
   .around {
     top: calc(var(--top) + 14px + clamp(35px, 11.1vw, 95px) + 16px);
@@ -1161,7 +1152,7 @@
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
-    font-size: 17px;
+    font-size: var(--base);
   }
   /* The date alone. Its place is a tap away. */
   .around a span {
@@ -1172,18 +1163,13 @@
   }
   .around .text {
     margin-top: 0;
-    font-size: 14.5px;
   }
   .hint {
     max-width: 262px;
     padding: 8px 12px;
-    font-size: 14px;
   }
   .relic b {
-    font-size: 14px;
-  }
-  .relic small {
-    font-size: 12.5px;
+    font-size: var(--small);
   }
   .relic .said {
     margin-top: 7px;
@@ -1232,14 +1218,14 @@
 }
 @media (min-width: 768px) and (max-aspect-ratio: 19/20) {
   .lead h1 {
-    font-size: 26px;
+    font-size: var(--title);
     max-width: none;
   }
   .lead .display {
     display: none;
   }
   .around b {
-    font-size: 21px;
+    font-size: var(--head);
   }
 }
 /* Room for the name of the age in view alone. */
@@ -1273,24 +1259,23 @@
     bottom: 62px;
   }
   .lead h1 {
-    font-size: 19px;
+    font-size: var(--large);
   }
   .lead .solid {
     min-height: 44px;
-    font-size: 16px;
+    font-size: var(--base);
   }
   .reel {
     bottom: 6px;
   }
   .around b {
-    font-size: 16px;
+    font-size: var(--base);
   }
   .around a i {
     display: none;
   }
   .around .text {
     margin-top: 0;
-    font-size: 14px;
   }
   .numeral.corner {
     top: calc(var(--top) + 8px);
@@ -1326,7 +1311,7 @@
     gap: 10px;
   }
   .lead h1 {
-    font-size: 17px;
+    font-size: var(--base);
   }
   .lead .solid {
     min-height: 48px;
@@ -1344,7 +1329,7 @@
 }
 @media (max-width: 359px) {
   .around b {
-    font-size: 15.5px;
+    font-size: var(--base);
   }
 }
 @media (forced-colors: active) {

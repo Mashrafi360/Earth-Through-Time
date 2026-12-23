@@ -2,6 +2,22 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Slower history, exact dates, one lettering · December 2026
+
+**Done**
+
+- History plays event by event. The globe turns to each place and a card gives the exact date, such as 29 May 1453 for Constantinople. One event takes about six seconds. Before, a whole map passed every two.
+- The dates of all 108 events were gone through again. 66 have their day now and 12 their month. The rest stay a year or an estimate.
+- The large year is the year of the event that is told or open. The date of the map stands under it when it is another one. Phones show the exact date too, which they used to leave out.
+- Nothing else asks for attention while history plays. A pause brings the shelf, the marks and the list back.
+- Explore names the event whose day comes next in the calendar.
+- One lettering for all ages and one size for each kind of text. Before, every age had its own weight and there were more than eighty sizes.
+
+**Open**
+
+- The sources of the new days could only be read through a search engine from here.
+- Real phones, Safari and Firefox have not been tried.
+
 ## Lapis, gold and glass · December 2026
 
 **Done**

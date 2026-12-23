@@ -177,16 +177,13 @@ const colours = [
   'line',
   'sea',
 ] as const
-// The colours and letterforms of an age, as custom properties.
+// The colours of an age, as custom properties. The letters are the same in all of
+// them.
 export function wear(year: number) {
-  const a = ageOf(year),
-    [wght, flar, volm] = a.type
-  return {
-    ...Object.fromEntries(colours.map((k) => ['--' + k, a[k]])),
-    '--wght': wght,
-    '--flar': flar,
-    '--volm': volm,
-  } as React.CSSProperties
+  const a = ageOf(year)
+  return Object.fromEntries(
+    colours.map((k) => ['--' + k, a[k]]),
+  ) as React.CSSProperties
 }
 // Put the whole page in them.
 function dress(year: number, ground = ageOf(year).ground) {

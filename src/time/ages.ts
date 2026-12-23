@@ -45,8 +45,6 @@ export type Age = {
   mark: string
   gloss: number
   washes: string[]
-  // Letterforms: weight, flare, volume.
-  type: [number, number, number]
   pigments: Pigment[]
 }
 export const ages: Age[] = [
@@ -83,7 +81,6 @@ export const ages: Age[] = [
       '#a9bb5c',
       '#a88bb0',
     ],
-    type: [800, 100, 100],
     pigments: [
       {
         name: 'Egyptian blue',
@@ -148,7 +145,6 @@ export const ages: Age[] = [
       '#a2ab62',
       '#8d97a8',
     ],
-    type: [700, 100, 100],
     pigments: [
       {
         name: 'Attic black gloss',
@@ -206,7 +202,6 @@ export const ages: Age[] = [
       '#dd6a50',
       '#a3b56c',
     ],
-    type: [560, 100, 100],
     pigments: [
       {
         name: 'Cinnabar',
@@ -264,7 +259,6 @@ export const ages: Age[] = [
       '#e27440',
       '#e890a8',
     ],
-    type: [330, 100, 60],
     pigments: [
       {
         name: 'Ultramarine',
@@ -322,7 +316,6 @@ export const ages: Age[] = [
       '#c4946c',
       '#b99bbd',
     ],
-    type: [250, 90, 50],
     pigments: [
       {
         name: 'Celadon glaze',
@@ -373,7 +366,6 @@ export const ages: Age[] = [
       '#e8ad66',
       '#e99bad',
     ],
-    type: [200, 70, 20],
     pigments: [
       {
         name: 'Underglaze cobalt',
@@ -431,7 +423,6 @@ export const ages: Age[] = [
       '#b497c6',
       '#a3b865',
     ],
-    type: [320, 60, 70],
     pigments: [
       {
         name: 'Cochineal',
@@ -489,7 +480,6 @@ export const ages: Age[] = [
       '#b79cd0',
       '#6cc8a8',
     ],
-    type: [420, 30, 40],
     pigments: [
       {
         name: 'Prussian blue',
@@ -547,7 +537,6 @@ export const ages: Age[] = [
       '#a9a3e0',
       '#b8c472',
     ],
-    type: [620, 10, 20],
     pigments: [
       {
         name: 'Mauveine',
@@ -605,7 +594,6 @@ export const ages: Age[] = [
       '#bba6ea',
       '#aebccb',
     ],
-    type: [850, 0, 0],
     pigments: [
       {
         name: 'Phthalo blue',

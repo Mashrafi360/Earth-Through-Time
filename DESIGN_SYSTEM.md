@@ -17,7 +17,7 @@ The planet stays out of sight until the page has said where it stands, and the y
 
 ## Ten ages
 
-`src/time/ages.ts` holds each age: ground, ink, plate, accent, sea, land, washes, material and letterforms.
+`src/time/ages.ts` holds each age: ground, ink, plate, accent, sea, land, washes and material.
 
 | Age | From | Surface |
 |---|---|---|
@@ -40,7 +40,22 @@ Lapis and gold is the jewel among them: a sea of polished lapis with flecks of p
 
 ## Type
 
-One family, Commissioner, with three axes: weight, flare and volume. Each age sets them differently, so 1500 BCE is heavy and flared while 1400 is thin and even. Year numerals are the largest thing on screen because time is the subject.
+One family, Commissioner, and one lettering for all ages. Until December 2026 each age set its own weight and flare, so 1500 BCE and 1500 CE looked like two different sites. Colour and material tell the ages apart now. Year numerals are the largest thing on screen because time is the subject.
+
+Every kind of text has one size and one weight, set at the top of `src/app/app.css`. Use the names, never a number of your own.
+
+| Name | For |
+|---|---|
+| `--fine` | credits, dates under small pictures, axes |
+| `--small` | second lines, notes, controls |
+| `--base` | reading text, names on cards, buttons |
+| `--large` | menu, small headings, tour names |
+| `--head` | headline on the map, choices |
+| `--title` | dates of events |
+| `--lede` | the first lines of a page |
+| `--card-title`, `--heading`, `--section`, `--poster` | titles, from a card to a whole page |
+
+`--book`, `--strong` and `--bold` are the three weights, `--wght`, `--flar` and `--volm` the lettering of titles, years and dates. A size of its own is allowed only where letters are drawn to fill a space, such as the large years and the name of a society. `tests/type.spec.ts` checks this.
 
 ## Layout
 
@@ -90,6 +105,14 @@ The first page is a poster that moves (`src/world/Opening.tsx`). The same globe 
 
 The globe has the middle of the page to itself. A small year and one headline stand in the upper left corner, one object on the right, the timeline below. Their boxes may reach into the corners that the round globe leaves free, never over the globe. `rest()` finds the largest globe that fits between them. `tests/clear.ts` checks that no two words or pictures touch.
 
+## Playing history
+
+- History plays event by event, not map by map (`src/world/beats.ts`). The globe turns to the place, a card (`src/world/Teller.tsx`) gives the exact date and the title, and after about four seconds it goes on. A map tells at most four events. The others are marked as an aside in `research/moments.txt` and wait in the list.
+- One thing at a time. The shelf, the hint, the headline and the marks are gone while it plays and come back with a pause.
+- The large year is the year of the event. If the map has another date, that date stands under it. Never let one pass for the other.
+- The card opens the page of the event. Pointing at it holds the clock. A hand on the globe pauses. The timeline and the arrows move the story along without stopping it. The space bar plays and pauses.
+- With reduced motion the globe is simply there. The cards keep their pace.
+
 ## Things of the time
 
 The front page shows what the atlas holds instead of naming its sources. One real object made around the date stands beside the globe, and dots or a swipe lead to up to four others (`src/world/Finds.tsx`).
@@ -99,7 +122,7 @@ The front page shows what the atlas holds instead of naming its sources. One rea
 - On a wide window it stands at the right, on a tall one in the upper right corner. It leaves when the map is close or a panel is open.
 - Each has a plain short name and its own date. It never takes the date of the map.
 - Opening one turns the globe to the part of the world it comes from. Nothing is marked there, because the museums often name only a country.
-- They change with the date, so playing history also plays through what people made.
+- They change with the date. While history plays they make room for its events.
 - Sources, licences and links to data sets stay off the front page. They are one click away, under "How the maps were made" in the list of places, at the foot of the other pages and on the Sources page.
 
 ## Games

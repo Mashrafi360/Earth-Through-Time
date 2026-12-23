@@ -29,7 +29,7 @@
 }
 .wall button span {
   display: block;
-  font-size: 13.5px;
+  font-size: var(--fine);
   line-height: 1.3;
   padding-top: 8px;
   color: var(--soft);
@@ -39,8 +39,8 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-weight: 640;
-  font-size: 15px;
+  font-weight: var(--strong);
+  font-size: var(--small);
   color: var(--ink);
 }
 .plate .wall button b {
@@ -99,7 +99,8 @@
   padding: 96px 36px 40px 8px;
 }
 .lightbox h2 {
-  font-size: clamp(28px, 2.7vw, 42px);
+  font-size: var(--heading);
+  line-height: 1;
   overflow-wrap: break-word;
 }
 .lightbox figcaption > p {
@@ -109,14 +110,14 @@
   display: grid;
   grid-template-columns: 64px 1fr;
   gap: 7px 14px;
-  font-size: 14.5px;
+  font-size: var(--small);
   margin: 22px 0;
 }
 .lightbox dt {
   color: var(--dim);
 }
 .lightbox .fine {
-  font-size: 13px;
+  font-size: var(--fine);
   color: var(--dim);
 }
 .lightbox .flip {
@@ -126,7 +127,7 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  font-size: 14px;
+  font-size: var(--small);
 }
 @media (max-width: 960px) {
   .lightbox {
@@ -184,13 +185,13 @@
   align-items: end;
 }
 .gallery h1 {
-  font-size: clamp(64px, 12.5vw, 210px);
-  line-height: 0.84;
-  letter-spacing: -0.05em;
+  font-size: var(--poster);
+  letter-spacing: -0.045em;
+  line-height: 0.86;
   margin: 0 0 0.04em -0.04em;
 }
 .sort p {
-  font-size: 18px;
+  font-size: var(--large);
   line-height: 1.4;
   margin-bottom: 20px;
 }
@@ -206,7 +207,7 @@
 }
 .sort legend {
   float: left;
-  font-size: 15px;
+  font-size: var(--small);
   color: var(--soft);
   padding: 0;
   margin-right: 2px;
@@ -223,8 +224,8 @@
 .sort label span {
   display: block;
   padding: 9px 0 7px;
-  font-size: 21px;
-  font-weight: 660;
+  font-size: var(--head);
+  font-weight: var(--strong);
   border-bottom: 3px solid transparent;
 }
 .sort label:hover span {
@@ -270,11 +271,12 @@
   padding: 34px 0 24px;
 }
 .groups h2 {
-  font-size: clamp(38px, 6.4vw, 104px);
-  line-height: 0.95;
+  font-size: var(--section);
+  letter-spacing: -0.03em;
+  line-height: 0.96;
 }
 .groups section > header p {
-  font-size: 17px;
+  font-size: var(--base);
 }
 .groups .solid {
   margin-top: 30px;
@@ -293,7 +295,8 @@
   padding: 4svh var(--gap) 20svh;
 }
 .gallery .empty p {
-  font-size: clamp(28px, 4vw, 56px);
+  font-size: var(--heading);
+  line-height: 1;
   font-weight: var(--wght);
   margin-bottom: 24px;
 }
@@ -311,7 +314,6 @@
     padding-top: calc(var(--top) + 14px);
   }
   .gallery h1 {
-    font-size: 19vw;
     margin-bottom: 20px;
   }
 }

@@ -31,9 +31,9 @@
   border-radius: 0;
 }
 .measure h1 {
-  font-size: clamp(30px, 3.9vw, 68px);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  font-size: var(--section);
+  letter-spacing: -0.03em;
+  line-height: 0.96;
 }
 .measure .title {
   position: relative;
@@ -51,7 +51,7 @@
   height: 100%;
   opacity: 0;
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--base);
 }
 .measure .title:hover h1 {
   text-decoration: underline;
@@ -63,13 +63,13 @@
   outline-offset: 6px;
 }
 .measure .unit {
-  font-size: 17px;
+  font-size: var(--base);
   margin: 10px 0 12px;
   color: var(--soft);
 }
 .choose select {
   max-width: 100%;
-  font-weight: 600;
+  font-weight: var(--strong);
   min-height: 46px;
   color: inherit;
   background: none;
@@ -86,13 +86,13 @@
 .measure .ends {
   display: block;
   min-height: 3.2em;
-  font-size: 16px;
+  font-size: var(--base);
   line-height: 1.6;
   margin: 18px 0 10px;
   letter-spacing: 0;
 }
 .measure .ends button {
-  font-weight: 680;
+  font-weight: var(--bold);
 }
 .measure .ends button:hover {
   text-decoration: underline;
@@ -160,7 +160,7 @@
   stroke-width: 1;
 }
 .swarm text {
-  font-size: 13.5px;
+  font-size: var(--fine);
   fill: var(--ink);
 }
 .swarm .whole {
@@ -176,7 +176,7 @@
   top: 0;
   margin: 0;
   padding: 4px 9px;
-  font-size: 14px;
+  font-size: var(--small);
   line-height: 1.25;
   white-space: nowrap;
   background: var(--plate);
@@ -186,7 +186,7 @@
   transition: transform 340ms linear;
 }
 .swarm .tag b {
-  font-weight: 740;
+  font-weight: var(--bold);
 }
 .swarm .tag.quiet {
   background: none;
@@ -244,7 +244,7 @@
   box-shadow: 0 0 0 2px var(--ink);
 }
 .run p {
-  font-size: 14px;
+  font-size: var(--small);
   color: var(--soft);
   flex: none;
   max-width: 30ch;
@@ -319,7 +319,7 @@
   stroke: var(--plate);
   stroke-width: 4px;
   stroke-linejoin: round;
-  font-size: 12.5px;
+  font-size: var(--fine);
   fill: var(--dim);
 }
 .chart .now {
@@ -330,7 +330,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
-  font-size: 15px;
+  font-size: var(--small);
   margin-bottom: 14px;
   min-height: 48px;
   align-content: flex-start;
@@ -355,15 +355,15 @@
   width: 100%;
   border-collapse: collapse;
   margin-top: 18px;
-  font-size: 16px;
+  font-size: var(--base);
 }
 .measure th {
   text-align: left;
-  font-weight: 480;
+  font-weight: var(--book);
   padding: 0;
 }
 .measure thead th {
-  font-size: 14px;
+  font-size: var(--small);
   color: var(--dim);
   padding: 6px 0;
 }
@@ -402,12 +402,8 @@
   .measure.close > header {
     box-shadow: 0 0 0 var(--gap) var(--paper);
   }
-  .measure h1 {
-    font-size: 34px;
-  }
   .measure .unit {
     margin: 6px 0 4px;
-    font-size: 16px;
   }
   .measure .ends {
     display: none;
@@ -431,7 +427,7 @@
     display: none;
   }
   .measure.open h1 {
-    font-size: 24px;
+    font-size: var(--title);
   }
   .swarm {
     height: 128px;
@@ -445,7 +441,7 @@
     flex: 1 0 100%;
     max-width: none;
     padding-left: 12px;
-    font-size: 13px;
+    font-size: var(--fine);
   }
 }
 @media (max-width: 559px) and (max-height: 619px) {
@@ -486,7 +482,7 @@
     font-size: min(25px, 3.8vw);
   }
   .measure .unit {
-    font-size: 14px;
+    font-size: var(--small);
     margin: 5px 0 2px;
   }
   .measure .ends {
@@ -494,7 +490,7 @@
   }
   .measure .links {
     gap: 0 18px;
-    font-size: 15px;
+    font-size: var(--small);
   }
   /* No room for the year below the title, so it stands on the other side. */
   .numeral.data {
@@ -525,7 +521,7 @@
   }
   .run p {
     flex: none;
-    font-size: 12.5px;
+    font-size: var(--fine);
     max-width: 34ch;
     padding: 0;
   }

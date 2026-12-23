@@ -12,18 +12,18 @@
   align-items: flex-start;
 }
 .trips h1 {
-  font-size: clamp(64px, 11vw, 180px);
-  line-height: 0.84;
-  letter-spacing: -0.05em;
+  font-size: var(--poster);
+  letter-spacing: -0.045em;
+  line-height: 0.86;
   margin-left: -0.04em;
 }
 .trips > header p {
-  font-size: 20px;
+  font-size: var(--head);
   margin: 24px 0 22px;
   max-width: 38ch;
 }
 .trips > header .fine {
-  font-size: 15px;
+  font-size: var(--small);
   margin: 12px 0 0;
 }
 @keyframes unveil {
@@ -85,7 +85,7 @@
   background: color-mix(in srgb, currentColor 8%, transparent);
 }
 .frame figcaption {
-  font-size: 13px;
+  font-size: var(--fine);
   color: var(--soft);
   padding-top: 8px;
 }
@@ -106,7 +106,7 @@
   margin-left: 0;
 }
 .trip h1 {
-  font-size: clamp(30px, 3vw, 50px);
+  font-size: var(--heading);
   line-height: 1;
   outline: none;
   flex: 1;
@@ -114,15 +114,15 @@
   text-wrap: balance;
 }
 .trip .where {
-  font-weight: 600;
+  font-weight: var(--strong);
   margin-bottom: 10px;
 }
 .trip article p:not(.year) {
-  font-size: clamp(16.5px, 1.25vw, 19px);
+  font-size: var(--lede);
   line-height: 1.5;
 }
 .trip .fine {
-  font-size: 14px !important;
+  font-size: var(--small) !important;
   color: var(--soft);
   margin-top: 10px;
 }
@@ -139,7 +139,7 @@
   background: var(--paper);
 }
 .track .up {
-  font-weight: 680;
+  font-weight: var(--bold);
   flex: none;
 }
 .track ol {
@@ -156,11 +156,11 @@
   gap: 9px;
   min-width: 32px;
   min-height: 44px;
-  font-size: 15px;
+  font-size: var(--small);
   white-space: nowrap;
 }
 .track li [aria-current] {
-  font-weight: 680;
+  font-weight: var(--bold);
   padding: 0 14px 0 10px;
 }
 .track i {
@@ -213,7 +213,7 @@
 /* On a phone on its side everything runs down beside the globe. */
 @media (max-height: 560px) and (min-width: 560px) {
   .trips > header p {
-    font-size: 17px;
+    font-size: var(--base);
     margin: 14px 0 16px;
   }
   .trip {
@@ -228,7 +228,7 @@
     font-size: calc(min(9.5vw, 25svh) * 5 / var(--len));
   }
   .trip .year small {
-    font-size: 16px;
+    font-size: var(--base);
   }
   .trip h1 {
     font-size: clamp(24px, 3.4vw, 34px);
@@ -299,7 +299,7 @@
     );
   }
   .trip .year small {
-    font-size: 16px;
+    font-size: var(--base);
   }
 }
 /* On small screens the dots are enough. The name stands in the title. */

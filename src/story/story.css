@@ -38,11 +38,11 @@
   width: min(430px, var(--beside));
 }
 .story .kind {
-  font-weight: 560;
+  font-weight: var(--strong);
   margin-bottom: 10px;
 }
 .story .overview {
-  font-size: clamp(19px, 1.65vw, 24px);
+  font-size: var(--lede);
   line-height: 1.36;
 }
 .telling {
@@ -74,21 +74,21 @@
 }
 .telling .year small:first-child {
   margin: 0 0.5em 0 0.15em;
-  font-size: 20px;
-  font-weight: 480;
+  font-size: var(--head);
+  font-weight: var(--book);
 }
 .telling h2 {
-  font-size: clamp(28px, 2.9vw, 44px);
-  line-height: 1.04;
+  font-size: var(--heading);
+  line-height: 1;
   margin-bottom: 14px;
 }
 .telling p:not(.year) {
-  font-size: clamp(17.5px, 1.35vw, 20px);
+  font-size: var(--lede);
   line-height: 1.52;
   max-width: 36em;
 }
 .telling h3 {
-  font-size: 19px;
+  font-size: var(--large);
   margin: 34px 0 10px;
 }
 .telling dl {
@@ -96,7 +96,7 @@
   grid-template-columns: 76px 1fr;
   gap: 6px 14px;
   margin-top: 22px;
-  font-size: 16px;
+  font-size: var(--base);
 }
 .telling dt {
   color: var(--dim);
@@ -114,7 +114,7 @@
   padding: 10px 14px;
   background: var(--card);
   color: var(--pen);
-  font-size: 14px;
+  font-size: var(--small);
   line-height: 1.4;
   border-radius: 3px;
   opacity: 0;
@@ -137,7 +137,9 @@
   margin-bottom: clamp(72px, 10vw, 150px);
 }
 :where(.story) .after h2 {
-  font-size: clamp(36px, 5vw, 76px);
+  font-size: var(--section);
+  letter-spacing: -0.03em;
+  line-height: 0.96;
   margin-bottom: clamp(24px, 3vw, 44px);
   max-width: 15ch;
 }
@@ -149,11 +151,11 @@
 }
 .ask > div > p,
 .ask .list {
-  font-size: clamp(17px, 1.4vw, 20px);
+  font-size: var(--large);
   line-height: 1.55;
 }
 .ask .fine {
-  font-size: 14px !important;
+  font-size: var(--small) !important;
   color: var(--soft);
   margin-top: 14px;
 }
@@ -165,11 +167,11 @@
 }
 .ask .list li > a {
   display: block;
-  font-weight: 430;
+  font-weight: var(--book);
 }
 .ask .dated li > a {
   display: flex;
-  font-weight: 640;
+  font-weight: var(--strong);
 }
 .sources ul {
   margin-top: 18px;
@@ -180,10 +182,11 @@
   padding: 5px 0;
 }
 .sources h2 {
-  font-size: clamp(28px, 3vw, 44px);
+  font-size: var(--heading);
+  line-height: 1;
 }
 .sources > div > p {
-  font-size: 16px !important;
+  font-size: var(--base) !important;
   margin-bottom: 10px;
 }
 .peers {
@@ -213,14 +216,14 @@
 }
 .peers b {
   display: block;
-  font-size: 17px;
-  font-weight: 680;
+  font-size: var(--base);
+  font-weight: var(--bold);
 }
 .peers a:hover b {
   text-decoration: underline;
 }
 .peers small {
-  font-size: 14px;
+  font-size: var(--small);
   color: var(--soft);
 }
 @media (max-width: 559px), (max-width: 960px) and (min-height: 561px) {
@@ -275,7 +278,7 @@
     z-index: 6;
     max-width: none;
     padding: 7px 20px;
-    font-size: 13px;
+    font-size: var(--fine);
     border-radius: 0;
   }
   .ask {

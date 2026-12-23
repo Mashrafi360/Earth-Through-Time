@@ -59,21 +59,6 @@
   inherits: true;
   initial-value: #1a5f9e;
 }
-@property --wght {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 800;
-}
-@property --flar {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 100;
-}
-@property --volm {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 100;
-}
 
 :root {
   /* A hair short of opaque. Chromium miscrops a canvas under solid layers. */
@@ -85,10 +70,31 @@
   --side: min(440px, max(34vw, 330px));
   --top: 72px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* One lettering for years, dates and titles, in every age. */
+  --wght: 600;
+  --flar: 100;
+  --volm: 40;
+  /* And three weights for everything else. */
+  --book: 430;
+  --strong: 620;
+  --bold: 720;
+  /* One size for each kind of text. Nothing on the page uses another, except
+     letters that are drawn to fill a space, such as the large years. */
+  --fine: 13px;
+  --small: 14.5px;
+  --base: 16px;
+  --large: 18px;
+  --head: 21px;
+  --title: 25px;
+  --lede: clamp(17px, 1.45vw, 21px);
+  --card-title: clamp(23px, 2.3vw, 36px);
+  --heading: clamp(28px, 3.1vw, 48px);
+  --section: clamp(32px, 4.2vw, 66px);
+  --poster: clamp(min(54px, 14.5vw), min(10.4vw, 18.5svh), 176px);
   font-family: var(--face);
-  font-size: 16px;
+  font-size: var(--base);
   line-height: 1.5;
-  font-weight: 430;
+  font-weight: var(--book);
   color: var(--ink);
   background: var(--ground);
   font-variation-settings:
@@ -107,10 +113,7 @@
     --on 500ms 350ms,
     --land 700ms 250ms,
     --line 700ms 250ms,
-    --sea 700ms 250ms,
-    --wght 1100ms var(--ease),
-    --flar 1100ms var(--ease),
-    --volm 1100ms var(--ease);
+    --sea 700ms 250ms;
 }
 * {
   box-sizing: border-box;
@@ -152,6 +155,11 @@ h3,
 }
 p {
   text-wrap: pretty;
+}
+b,
+strong,
+th {
+  font-weight: var(--bold);
 }
 a {
   color: inherit;
@@ -233,7 +241,7 @@ svg.icon {
   padding: 12px 18px;
   background: var(--accent);
   color: var(--on);
-  font-weight: 650;
+  font-weight: var(--strong);
 }
 .skip:focus {
   top: 12px;
@@ -247,7 +255,7 @@ svg.icon {
   padding: 10px 22px;
   background: var(--accent);
   color: var(--on);
-  font-weight: 680;
+  font-weight: var(--bold);
   border-radius: 3px;
   text-decoration: none;
   transition: transform 200ms var(--ease);
@@ -263,7 +271,7 @@ svg.icon {
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  font-weight: 600;
+  font-weight: var(--strong);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
@@ -282,7 +290,7 @@ svg.icon {
   gap: 5px;
   min-height: 40px;
   margin-left: -5px;
-  font-weight: 640;
+  font-weight: var(--strong);
   text-decoration: none;
 }
 .crumb:hover {
@@ -303,8 +311,8 @@ svg.icon {
   position: relative;
   z-index: 5;
   padding: calc(var(--top) + 24px) var(--gap);
-  font-size: 20px;
-  font-weight: 560;
+  font-size: var(--head);
+  font-weight: var(--strong);
   animation: late 300ms 700ms both;
 }
 .alert.late {
@@ -376,14 +384,14 @@ svg.icon {
     'FLAR' var(--flar),
     'VOLM' var(--volm);
 }
-.numeral.word {
+.numeral.word:not(.dawn, .corner) {
   font-size: clamp(90px, min(15vw, 34svh), 300px);
 }
 .numeral.away {
   opacity: 0;
 }
 .numeral small {
-  font-size: 0.2em;
+  font-size: max(0.2em, 13px);
   letter-spacing: -0.01em;
   margin-left: 0.25em;
   vertical-align: baseline;
@@ -406,8 +414,8 @@ svg.icon {
   z-index: 3;
   padding: 5px 11px;
   pointer-events: none;
-  font-size: 14px;
-  font-weight: 620;
+  font-size: var(--small);
+  font-weight: var(--strong);
   background: var(--plate);
   color: var(--pen);
   border-radius: 3px;
@@ -434,7 +442,7 @@ svg.icon {
   pointer-events: auto;
 }
 .mark {
-  font-size: 19px;
+  font-size: var(--large);
   line-height: 1;
   text-decoration: none;
   justify-self: start;
@@ -456,8 +464,8 @@ svg.icon {
 .top nav a {
   text-decoration: none;
   padding: 11px 0;
-  font-size: 18px;
-  font-weight: 640;
+  font-size: var(--large);
+  font-weight: var(--strong);
   position: relative;
 }
 .top .ways {
@@ -508,7 +516,7 @@ svg.icon {
   align-items: center;
   gap: 8px;
   min-height: 48px;
-  font-weight: 560;
+  font-weight: var(--strong);
 }
 .find:hover span {
   text-decoration: underline;
@@ -587,7 +595,7 @@ svg.icon {
 .search h2 {
   max-width: 1100px;
   margin: 22px auto 0;
-  font-size: 18px;
+  font-size: var(--large);
 }
 .search li .icon {
   justify-self: center;
@@ -616,16 +624,16 @@ svg.icon {
 }
 .search li b {
   display: block;
-  font-weight: 680;
+  font-weight: var(--bold);
   line-height: 1.25;
 }
 .search li small {
-  font-size: 14px;
+  font-size: var(--small);
 }
 .search .none {
   max-width: 1100px;
   margin: 24px auto;
-  font-size: 18px;
+  font-size: var(--large);
 }
 .glyph {
   width: 44px;
@@ -647,15 +655,15 @@ svg.icon {
   gap: 10px;
   align-items: start;
   padding: 8px 0;
-  font-weight: 580;
+  font-weight: var(--strong);
   line-height: 1.3;
   cursor: pointer;
 }
 .popover label small {
   display: block;
-  font-weight: 430;
+  font-weight: var(--book);
   color: var(--soft);
-  font-size: 13.5px;
+  font-size: var(--fine);
   margin-top: 2px;
 }
 .finds {
@@ -663,7 +671,7 @@ svg.icon {
   overflow: auto;
   margin: 0 0 8px;
   padding-left: 34px;
-  font-size: 14px;
+  font-size: var(--small);
   line-height: 1.4;
 }
 .finds li {
@@ -710,8 +718,8 @@ svg.icon {
   padding: 26px 28px 40px;
 }
 .panel h2 {
-  font-size: clamp(34px, 3.4vw, 50px);
-  line-height: 0.95;
+  font-size: var(--heading);
+  line-height: 1;
   margin: 0 40px 10px 0;
   overflow-wrap: break-word;
   hyphens: auto;
@@ -735,7 +743,7 @@ svg.icon {
 /* What the picture is and when it was made, right below it. */
 .panel .shown {
   padding: 9px 28px 0;
-  font-size: 13.5px;
+  font-size: var(--fine);
   line-height: 1.35;
   color: var(--soft);
 }
@@ -746,16 +754,16 @@ svg.icon {
   margin: 14px 0;
 }
 .panel .fact {
-  font-size: 14.5px;
+  font-size: var(--small);
   color: var(--soft);
 }
 .panel .credit {
-  font-size: 13px;
+  font-size: var(--fine);
   color: var(--soft);
   margin-top: 8px;
 }
 .panel h3 {
-  font-size: 19px;
+  font-size: var(--large);
   margin: 28px 0 10px;
 }
 .outlines {
@@ -774,8 +782,8 @@ svg.icon {
   padding: 8px 6px;
   border-radius: 3px;
   text-align: center;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--fine);
+  font-weight: var(--strong);
   text-decoration: none;
   line-height: 1.25;
 }
@@ -810,7 +818,7 @@ svg.icon {
   min-height: 48px;
   padding: 9px 0;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: var(--strong);
   line-height: 1.25;
 }
 .list button:hover,
@@ -827,7 +835,7 @@ svg.icon {
 }
 /* One event, with its way on kept in reach. */
 .event .happened {
-  font-size: 30px;
+  font-size: var(--title);
 }
 .event h2 {
   margin-top: 2px;
@@ -841,7 +849,7 @@ svg.icon {
   position: relative;
   margin: 0 44px 18px 0 !important;
   padding-bottom: 9px;
-  font-size: 14.5px;
+  font-size: var(--small);
   border-bottom: 3px solid color-mix(in srgb, currentColor 18%, transparent);
 }
 .event .tour b {
@@ -892,13 +900,13 @@ svg.icon {
 }
 .turns small {
   display: block;
-  font-size: 13.5px;
-  font-weight: 500;
+  font-size: var(--fine);
+  font-weight: var(--book);
 }
 .list small {
-  font-weight: 430;
+  font-weight: var(--book);
   color: var(--soft);
-  font-size: 13.5px;
+  font-size: var(--fine);
   text-align: right;
 }
 .filter {
@@ -909,7 +917,7 @@ svg.icon {
   background: none;
   border: 0;
   border-bottom: 2px solid currentColor;
-  font-size: 18px;
+  font-size: var(--large);
   outline-offset: 4px;
 }
 .filter::placeholder {
@@ -939,11 +947,13 @@ svg.icon {
   padding: calc(var(--top) + 12svh) var(--gap);
 }
 .lost h1 {
-  font-size: clamp(48px, 9vw, 130px);
+  font-size: var(--poster);
+  letter-spacing: -0.045em;
+  line-height: 0.86;
 }
 .lost p {
   margin: 20px 0 28px;
-  font-size: 20px;
+  font-size: var(--head);
 }
 .seen {
   display: inline-flex;
@@ -991,7 +1001,7 @@ svg.icon {
   right: var(--gap);
 }
 .versus small {
-  font-size: 0.14em;
+  font-size: 0.2em;
   letter-spacing: 0;
   margin-left: 0.4em;
 }
@@ -1007,10 +1017,10 @@ svg.icon {
   display: grid;
   grid-template-columns: 1fr 1.4fr auto;
   gap: 24px 48px;
-  font-size: 15px;
+  font-size: var(--small);
 }
 .foot .display {
-  font-size: 24px;
+  font-size: var(--title);
 }
 .foot nav {
   display: flex;
@@ -1052,7 +1062,7 @@ svg.icon {
     gap: clamp(9px, calc(8vw - 14px), 26px);
   }
   .top nav a {
-    font-size: 17px;
+    font-size: var(--base);
   }
   .top .ways {
     gap: 0;

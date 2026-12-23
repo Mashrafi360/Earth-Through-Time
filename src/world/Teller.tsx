@@ -26,22 +26,24 @@ export function Teller({
 }) {
   const flag = useRef<HTMLDivElement>(null),
     card = useRef<HTMLAnchorElement>(null),
-    top = useRef(0)
+    room = useRef({ top: 0, w: 0, h: 0 })
   useEffect(() => () => hold(false), [hold])
-  // The map page draws itself again when the window changes, and this with it.
+  // Measured here and not for every frame. The map page draws itself again when
+  // the window changes, and this with it.
   useLayoutEffect(() => {
-    top.current = ceiling()
+    const { offsetWidth: w, offsetHeight: h } = card.current!
+    room.current = { top: ceiling(), w, h }
   })
   useLayoutEffect(() => {
     return planet?.on((f) => {
       const el = flag.current
-      if (!el || !card.current) return
+      if (!el) return
       const p = f.project(...m.at),
-        { offsetWidth: w, offsetHeight: h } = card.current,
+        { top, w, h } = room.current,
         half = w / 2 + 10,
         x = clamp(p.x, half, Math.max(half, f.stage.w - half)),
         // Without room above, it hangs below the place.
-        under = p.y - h - 34 < top.current
+        under = p.y - h - 34 < top
       el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`
       el.style.setProperty('--aside', (x - p.x).toFixed(1) + 'px')
       el.classList.toggle('under', under)
