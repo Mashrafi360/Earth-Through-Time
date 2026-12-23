@@ -146,7 +146,7 @@ test('the whole Earth stands between the name and the line', async ({
     const at = `${width} by ${height}`
     expect(above, at).toBeGreaterThan(-20)
     expect(below, at).toBeGreaterThan(8)
-    expect(aside, at).toBeGreaterThan(width * 0.12)
+    expect(aside, at).toBeGreaterThan(width * 0.08)
   }
 })
 test('the first Earth stands still when motion is reduced', async ({

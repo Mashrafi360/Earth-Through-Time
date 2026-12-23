@@ -156,8 +156,8 @@ export function poster() {
     h = innerHeight,
     three = tall(),
     size = three
-      ? Math.min(w * 0.238, h * 0.128)
-      : Math.min(w * 0.103, h * 0.25),
+      ? Math.min(w * 0.19, h * 0.102)
+      : Math.min(w * 0.08, h * 0.185),
     top = bar('--top') + (three ? 6 : 0)
   return { size, top, foot: top + size * (three ? 0.86 * 3 : 1) }
 }
@@ -171,7 +171,7 @@ export function earth(): Rest {
     room = h - top - (tall() ? 138 : 22),
     r = Math.min(
       room / 2,
-      w * (tall() ? 0.345 : 0.3),
+      w * (tall() ? 0.395 : 0.3),
       // The line on the left keeps clear of it.
       tall() ? w : w / 2 - gap() - (w < 1200 || h <= 560 ? 162 : 222),
     )

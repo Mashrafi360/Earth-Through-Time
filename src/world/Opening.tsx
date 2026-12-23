@@ -24,7 +24,7 @@ import { sliceAt, slices } from './slices'
 // west and time goes forward.
 const TURN = -2.4
 
-// The name of the atlas in letters as large as the page allows, under real stars,
+// The name of the atlas in large letters under real stars,
 // and what stands behind the Earth.
 export function Name() {
   const { opening, placed, sheet } = useDirector(),

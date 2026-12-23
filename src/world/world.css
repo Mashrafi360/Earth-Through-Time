@@ -11,7 +11,7 @@
   pointer-events: auto;
 }
 
-/* The front page: the name in letters as large as the page allows, and every age
+/* The front page: the name in large letters, and every age
    on one Earth before it. Their size and place come from seat.ts. */
 .banner {
   position: absolute;

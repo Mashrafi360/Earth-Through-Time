@@ -88,7 +88,7 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 
 ## The front page
 
-A poster that turns (`src/world/Opening.tsx`). The name of the atlas stands in letters as large as the page allows. Below it one whole Earth floats in the night and carries every age at once, in slices from pole to pole. A thin golden ring goes round it with the years on it. The sign of the site is a small picture of it.
+A poster that turns (`src/world/Opening.tsx`). The name of the atlas stands in large letters. Below it one whole Earth, larger than anything else on the page, floats in the night and carries every age at once, in slices from pole to pole. A thin golden ring goes round it with the years on it. The sign of the site is a small picture of it.
 
 - Each slice is the real survey of its own date in the colours of its own age, and a small tag on the ring names that date. `src/world/slices.ts` says which date lies where. A slice shows its borders as they are in that survey, cut at the slice's edge. Never move or join them.
 - One name, one line, one button, and room around them. No play button, no timeline, no object, no traveller, no list. If something new wants to be there, it belongs on another page.
@@ -97,7 +97,7 @@ A poster that turns (`src/world/Opening.tsx`). The name of the atlas stands in l
 - It turns by itself, slowly and eastward, so later dates come round. It stands still with reduced motion and on hardware that cannot keep the picture sharp. That is judged again once the last survey is painted, because every device is slow until then.
 - The surveys come one after another and are painted as they arrive. A slice whose survey does not come stays bare and has no tag, and the page says so.
 - Nothing covers the name, neither the Earth nor its shadow. `tests/looks.spec.ts` measures it. Upright pages set the name in three lines, wide ones in one.
-- The Earth is always whole and leaves the night around it free. `earth()` and `orbit()` in `src/world/seat.ts` say how large it and its ring are.
+- The Earth comes first, then the name. It is always whole and leaves the night around it free. `earth()` and `orbit()` in `src/world/seat.ts` say how large it and its ring are.
 - A year goes round on the ring beside its slice, smaller towards the back. It is hidden behind the Earth, at the edge of a phone and where it would touch a nearer year.
 - The stars are real (`src/world/stars.json`), every one down to magnitude 5 in its true place, as the camera sees them behind the Earth. They stand still while the Earth turns. Never add one for looks. Leave out those that fall between small letters.
 - Its colours (`cover` in `src/time/ages.ts`) belong to no age: a night sky, so that ten sets of colours can shine in front of it.
