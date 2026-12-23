@@ -16,10 +16,12 @@ test('the front page shows things of the time, not its sources', async ({
       /Cliopatria|CShapes|Natural Earth|GitHub|Painted in|Source/i,
     )
     await expect(main.locator('a[href^=http]')).toHaveCount(0)
-    // One thing at a time, with a dot for each of the others.
-    await expect(page.locator('.hero, .relic .one')).toHaveCount(1)
+    // One thing at a time, with a dot for each of the others. The opening has
+    // no things and no pictures at all.
+    await expect(page.locator('.relic .one')).toHaveCount(hash ? 1 : 0)
     if (hash)
       expect(await page.locator('.beads button').count()).toBeGreaterThan(2)
+    else await expect(page.locator('main img, #behind img')).toHaveCount(0)
   }
   expect(bad).toEqual([])
 })

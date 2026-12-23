@@ -66,11 +66,14 @@ One family, Commissioner, with three axes: weight, flare and volume. Each age se
 
 ## The opening
 
-The first page is a poster that moves (`src/world/Opening.tsx`). The same globe stands close, so its edge is a horizon at a little under half the height. The year is set behind it and rises like a sun. One object stands on the ground where it was made or found.
+The first page is a poster that moves (`src/world/Opening.tsx`). The same globe stands close, so its edge is a horizon at a little under half the height. The year is set behind it and rises like a sun. Someone small crosses the edge of the Earth in front of it: a Nile boat, a camel, a train, a satellite.
 
-- Three things to do: Start exploring, pick an age, pause. A click on the object opens its page. A click anywhere else starts the map, and on touch screens a sideways swipe turns to the next age. Keep it to that.
-- The year must stay readable. On wide windows the object stands to one side and the figures move to the other. On tall windows it stands in the middle, under them. BCE and CE stand where nothing covers them.
-- The object has a small label with its name, its place and its own date. The year behind the Earth is the date of the map.
+- Three things to do: Start exploring, pick an age, pause. A click anywhere else starts the map, and on touch screens a sideways swipe turns to the next age. Keep it to that.
+- Nothing else to read. No object, no label, no names on the map, no second sentence. The empty sky is part of the picture.
+- The travellers (`src/world/Traveller.tsx`) are drawings and make no claim, so they have no name and no date. There are fourteen, one for each scene in `src/world/scenes.ts`. Each is at most a sixth of the width of the window and keeps moving, so it never covers a figure of the year for long.
+- They wear only the accent and the ink of their age. An outline in the colour of the page keeps them clear of the year. Draw a new one on a sheet of 160 by 110, facing right, standing on the line at 100.
+- They ride on the same circle as the edge of the globe (`brim()` in `src/world/seat.ts`) and on the sheet behind it, so they rise and sink behind the Earth together with the year. Pause stops them. With reduced motion they stand still in the middle.
+- The year must stay readable. On tall windows it stands higher, because small figures cannot hide much of themselves.
 - White words stand on a dark shade over the near side of the Earth, so they can be read over any land.
 - `src/world/seat.ts` says where the globe stands, here and on the map. The media queries in `src/world/world.css` draw the same lines between wide, tall and low windows. Change them together.
 - The next turn waits until the Earth has arrived. On slow hardware the globe rests between turns, because it is sharper at rest.

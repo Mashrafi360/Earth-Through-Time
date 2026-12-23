@@ -6,9 +6,10 @@ Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) w
 
 **Done**
 
-- The site opens close to the Earth. The year rises behind the horizon and one famous object stands where it was made. Every few seconds the Earth turns to another age, with its own colours. There are fourteen scenes, two for each age.
+- The large object, its label and the names on the map are gone from the opening. A small traveller of each age crosses the edge of the Earth instead: boats, a camel, an elephant, a train, a plane, a satellite. The objects keep their place beside the globe on the map.
+- The site opens close to the Earth. The year rises behind the horizon. Every few seconds the Earth turns to another age, with its own colours. There are fourteen scenes, two for each age.
 - One sentence, one button and the seven ages are all there is to choose from. Before, the first page had 28 controls on a desktop.
-- Start pulls back until the whole globe is in sight. The year and the object travel to their places beside it.
+- Start pulls back until the whole globe is in sight. The year travels to its place in the corner.
 - On the map the year stands small in the corner, so nothing covers the globe. One event is named and the rest are a click away. One object is shown at a time, with a dot for each of the others.
 - The timeline shows seven ages. The one in view opens up and its dates get room. The others fold away, so nothing scrolls sideways on a phone any more.
 - Zoom, flat map, layers, the list of places and the comparison are behind one button, Map tools. Zoom buttons come out by themselves when the map is close.

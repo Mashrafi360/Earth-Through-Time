@@ -48,7 +48,7 @@ export async function mapped(page: Page) {
     /, \d+ mapped areas$/,
   )
 }
-// The Earth has turned to its first age and the thing stands on it.
+// The Earth has turned to its first age and rests there.
 export async function risen(page: Page) {
   await expect(page.locator('.horizon.here')).toBeAttached()
 }

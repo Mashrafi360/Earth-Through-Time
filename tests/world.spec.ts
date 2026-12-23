@@ -8,24 +8,38 @@ test('the Earth turns from age to age until someone starts', async ({
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await open(page)
   await risen(page)
-  const thing = page.locator('.hero'),
-    first = await thing.getAttribute('aria-label')
-  await expect(thing).not.toHaveAttribute('aria-label', first!, {
-    timeout: 30_000,
-  })
+  const year = page.locator('.numeral')
+  await expect(year).toHaveText('1500BCE')
+  await expect(year).not.toHaveText('1500BCE', { timeout: 30_000 })
   await page.getByRole('button', { name: 'Start exploring' }).click()
   await expect(page).toHaveURL(/#\/at\/-?\d+$/)
   await expect(page.getByRole('button', { name: 'Play history' })).toBeVisible()
   await expect(page.locator('.horizon')).toHaveCount(0)
+  // Whoever crossed the horizon has gone behind it.
+  await expect(page.locator('.rider:not(.down)')).toHaveCount(0)
 })
 test('nothing moves on its own when motion is reduced', async ({ page }) => {
   await open(page)
   await risen(page)
   await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
-  const thing = page.locator('.hero'),
-    before = await thing.getAttribute('aria-label')
+  const rider = page.locator('.rider svg'),
+    before = await rider.boundingBox()
   await page.waitForTimeout(6500)
-  await expect(thing).toHaveAttribute('aria-label', before!)
+  await expect(page.locator('.numeral')).toHaveText('1500BCE')
+  expect(await rider.boundingBox()).toEqual(before)
+})
+test('pausing stops whoever crosses the horizon', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await open(page)
+  await risen(page)
+  const orbit = page.locator('.orbit'),
+    at = () => orbit.evaluate((e) => getComputedStyle(e).transform),
+    first = await at()
+  await expect.poll(at).not.toBe(first)
+  await page.getByRole('button', { name: 'Pause' }).click()
+  const held = await at()
+  await page.waitForTimeout(700)
+  expect(await at()).toBe(held)
 })
 // Fourteen turns of the globe are a lot for a machine without a graphics card.
 for (const part of [
@@ -33,50 +47,40 @@ for (const part of [
   [2, 3],
   [4, 5, 6],
 ])
-  test(`the ages ${part} of the opening have two things each`, async ({
+  test(`the ages ${part} of the opening have two scenes each`, async ({
     page,
   }) => {
     const bad = watch(page)
     await open(page)
     await risen(page)
     const ages = page.locator('.reel li button'),
-      seen = new Set<string>()
+      years = new Set<string>(),
+      riders = new Set<string>()
     for (const i of part)
       for (const again of [false, true]) {
         if (i || again) await ages.nth(i).click()
         await expect
           .poll(async () => {
             await risen(page)
-            const label = await page.locator('.hero').getAttribute('aria-label')
-            return label && !seen.has(label)
+            return years.has(await page.locator('.numeral').innerText())
           })
-          .toBeTruthy()
-        seen.add((await page.locator('.hero').getAttribute('aria-label'))!)
+          .toBe(false)
+        years.add(await page.locator('.numeral').innerText())
         await expect(ages.nth(i)).toHaveAttribute('aria-current', 'true')
-        const img = page.locator('.hero img')
-        await expect
-          .poll(() =>
-            img.evaluate((e: HTMLImageElement) =>
-              Math.max(e.naturalWidth, e.naturalHeight),
-            ),
-          )
-          .toBeGreaterThan(500)
-        const box = (await img.boundingBox())!
-        expect(box.x).toBeGreaterThan(-1)
-        expect(box.x + box.width).toBeLessThan(1281)
+        // Small, on the page and above the edge of the Earth.
+        const rider = page.locator('.rider:not(.down) svg')
+        riders.add(await rider.innerHTML())
+        const box = (await rider.boundingBox())!
+        expect(box.width).toBeLessThan(1280 / 6)
+        expect(box.x).toBeGreaterThan(0)
+        expect(box.x + box.width).toBeLessThan(1280)
+        expect(box.y).toBeGreaterThan(80)
+        expect(box.y + box.height).toBeLessThan(800 / 2)
       }
-    expect(seen.size).toBe(part.length * 2)
+    expect(years.size).toBe(part.length * 2)
+    expect(riders.size).toBe(part.length * 2)
     expect(bad).toEqual([])
   })
-test('the thing of the opening leads to its page on the map', async ({
-  page,
-}) => {
-  await open(page)
-  await risen(page)
-  await page.getByRole('button', { name: /^Nefertiti/ }).click()
-  await expect(page).toHaveURL(/#\/at\/-1500\?thing=/)
-  await expect(page.locator('.panel h2')).toHaveText('Nefertiti')
-})
 test('a click anywhere on the Earth starts the map too', async ({ page }) => {
   await open(page)
   await risen(page)

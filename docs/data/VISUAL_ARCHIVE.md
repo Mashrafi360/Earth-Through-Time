@@ -6,7 +6,7 @@ Counts below describe earlier editions. The archive now has 427 works: 200 from 
 
 ### Objects beside the globe
 
-[research/finds.txt](../../research/finds.txt) has three parts. The first gives an archive id, a short name and, where a date is a range, the last year. The second gives the objects for each date on the timeline, best first. The third lists the fourteen scenes of the opening: a date, one of its objects, the place where it was made or found as the archive words it, the position of that place, and the side of the page it stands on. `scripts/finds.mjs` reads the first year from the archive's date, checks that every object was made near its date on the timeline and writes `src/world/finds.json`.
+[research/finds.txt](../../research/finds.txt) has two parts. The first gives an archive id, a short name and, where a date is a range, the last year. The second gives the objects for each date on the timeline, best first. `scripts/finds.mjs` reads the first year from the archive's date, checks that every object was made near its date on the timeline and writes `src/world/finds.json`.
 
 | Date on the timeline | An object may be this far away |
 |---|---:|
@@ -17,7 +17,7 @@ Counts below describe earlier editions. The archive now has 427 works: 200 from 
 | 1700 to 1899 | 35 years |
 | 1900 to today | 25 years |
 
-The object always shows its own date as the museum gives it. "c." is written out as "about", and later additions to an object are left to the gallery. A cut-out is saved with its longer side at 420 pixels. The objects of the opening are also saved at 860 pixels in `public/finds/large`, and each is loaded only shortly before it is shown. The positions were set by hand from the place the archive names. A country is marked near its middle or in the region where the object was made. To add one, put a cut-out named by its id with a transparent ground in a folder, add the lines and run `node scripts/finds.mjs <folder>`. Only CC0 and public domain works may be cut out. Look at each cut-out beside its original: the tool once kept the emblem of a flag and dropped the flag.
+The object always shows its own date as the museum gives it. "c." is written out as "about", and later additions to an object are left to the gallery. A cut-out is saved with its longer side at 420 pixels. The positions were set by hand from the place the archive names. A country is marked near its middle or in the region where the object was made. To add one, put a cut-out named by its id with a transparent ground in a folder, add the lines and run `node scripts/finds.mjs <folder>`. Only CC0 and public domain works may be cut out. Look at each cut-out beside its original: the tool once kept the emblem of a flag and dropped the flag.
 
 ## Phase 10 · current scope
 

@@ -11,10 +11,10 @@ export function touching() {
       e.getClientRects().length > 0 &&
       getComputedStyle(e).visibility !== 'hidden' &&
       getComputedStyle(e).opacity !== '0',
-    // The year may stand behind the thing in the opening, as a poster has it.
+    // The year stands behind the Earth in the opening, as a poster has it.
     parts = [
       ...document.querySelectorAll(
-        '.top a, .top button, .numeral.corner, .around b, .around a > span, .around .text, .relic img, .relic b, .relic small, .relic .beads button, .tools > button, .river .keys button, .stop.now b, .eras button > span, .lead h1, .lead .display, .lead .solid, .nameplate b, .nameplate, .hero img, .reel > button, .reel li button > span',
+        '.top a, .top button, .numeral.corner, .around b, .around a > span, .around .text, .relic img, .relic b, .relic small, .relic .beads button, .tools > button, .river .keys button, .stop.now b, .eras button > span, .lead h1, .lead .display, .lead .solid, .reel > button, .reel li button > span',
       ),
     ]
       .filter(seen)

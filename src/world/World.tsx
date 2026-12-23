@@ -43,6 +43,7 @@ import { Opening } from './Opening'
 import { Polity, Roster } from './Plate'
 import './world.css'
 import type { Scene } from './scenes'
+import { Traveller } from './Traveller'
 import { home, rest, unrolled } from './seat'
 import { findsAt, thingAt } from './things'
 
@@ -128,6 +129,7 @@ export function World() {
     [missing, setMissing] = useState<string[]>([]),
     [fresh, setFresh] = useState(() => !learned()),
     scene = useRef<Scene>(undefined),
+    [rider, ride] = useState<{ by: string; up: boolean }>(),
     tools = useRef<HTMLDivElement>(null),
     {
       value: cities,
@@ -192,19 +194,18 @@ export function World() {
   useEffect(() => {
     if (intro) begun.current = false
   }, [intro])
-  const start = useCallback(
-    (id?: string) => {
-      const y = current().year
-      begun.current = true
-      play(false)
-      settle(y)
-      if (id) note(thingAt(id, y))
-      document.getElementById('main')?.focus({ preventScroll: true })
-    },
-    [settle],
-  )
-  const show = useCallback((s: Scene) => {
-    if (!begun.current) scene.current = s
+  const start = useCallback(() => {
+    const y = current().year
+    begun.current = true
+    play(false)
+    settle(y)
+    document.getElementById('main')?.focus({ preventScroll: true })
+  }, [settle])
+  const show = useCallback((s: Scene, up: boolean) => {
+    if (begun.current) return
+    scene.current = s
+    // It keeps going while it sinks, and the next one comes up in its place.
+    ride((r) => (up ? { by: s.by, up } : r && { ...r, up }))
   }, [])
   const travel = useCallback(
     (y: number, x?: number, c?: number) => {
@@ -315,7 +316,7 @@ export function World() {
   }, [intro])
   useEffect(() => {
     if (intro) {
-      overlay?.set({ pins: [], lines: [], names: true })
+      overlay?.set({ pins: [], lines: [], names: false })
       return
     }
     let live = true
@@ -451,6 +452,14 @@ export function World() {
       tabIndex={-1}
     >
       {!intro && <div className="sill" aria-hidden="true" />}
+      {rider && (
+        <Traveller
+          key={rider.by}
+          by={rider.by}
+          up={rider.up && intro}
+          halt={!playing}
+        />
+      )}
       {intro ? (
         <Opening
           start={start}

@@ -1,11 +1,4 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-} from 'react'
-import { still } from '../app/director'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Icon } from '../app/Icon'
 import { stops } from '../app/route'
 import { mark } from '../app/opened'
@@ -16,8 +9,6 @@ import { Fact, Panel } from './Plate'
 import { rest, tall } from './seat'
 import { findsAt, fit, picture } from './things'
 
-// What the opening hands over to the map: the thing in sight and where it was.
-export const carried: { id?: string; from?: DOMRect } = {}
 type Spot = { left: number; top: number; width: number; box: number }
 // Below the picture stand a name, a date and the row of dots.
 const WORDS = 92
@@ -55,13 +46,7 @@ export function Finds({
   pick: (id: string) => void
 }) {
   const now = findsAt(year),
-    [seen, see] = useState(() => ({
-      year,
-      i: Math.max(
-        0,
-        now.findIndex((f) => f.id === carried.id),
-      ),
-    })),
+    [seen, see] = useState({ year, i: 0 }),
     // Every date starts with its best known thing.
     i = seen.year === year ? seen.i : 0,
     f = now[i],
@@ -69,7 +54,6 @@ export function Finds({
     // Wide things stay within their column.
     size = f && fit(f.ratio, box),
     scale = size ? Math.min(1, width / size.width) : 1,
-    img = useRef<HTMLImageElement>(null),
     down = useRef<number>(undefined),
     swiped = useRef(false),
     turn = (to: number) => see({ year, i: (to + now.length) % now.length })
@@ -86,23 +70,6 @@ export function Finds({
     return () => clearTimeout(wait)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [year])
-  // The thing from the opening flies to its place beside the globe.
-  useLayoutEffect(() => {
-    const { from } = carried,
-      e = img.current
-    carried.from = carried.id = undefined
-    if (!from || !e || still.matches) return
-    const to = e.getBoundingClientRect()
-    e.animate(
-      [
-        {
-          transform: `translate(${from.x + from.width / 2 - to.x - to.width / 2}px, ${from.y + from.height / 2 - to.y - to.height / 2}px) scale(${from.height / to.height})`,
-        },
-        { transform: 'none' },
-      ],
-      { duration: 1100, easing: 'cubic-bezier(0.2, 0.75, 0.2, 1)' },
-    )
-  }, [])
   if (!f) return null
   return (
     <section
@@ -127,7 +94,6 @@ export function Finds({
       >
         <span className="thing">
           <img
-            ref={img}
             src={picture(f.id)}
             alt=""
             draggable={false}

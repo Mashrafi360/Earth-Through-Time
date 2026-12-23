@@ -1,9 +1,9 @@
 import { phone } from '../app/director'
-import { clamp, projector, type View } from '../planet/camera'
+import { clamp, type View } from '../planet/camera'
 
 // Where the planet stands on the page, in pixels.
 export type Rest = { x: number; y: number; r: number }
-// The words and the object stand above the globe instead of beside it. The media
+// The words and the object of the map stand above the globe instead of beside it. The media
 // queries in app.css draw the same line.
 export const tall = () => phone() || innerWidth / innerHeight < 0.95
 // The heights of the header and the timeline are set in app.css.
@@ -60,22 +60,29 @@ export function rest(open = false): Rest {
 export const home = (open = false) => seat(rest(open))
 
 // The opening stands close by, so the Earth fills the page below its horizon.
-export const HORIZON = 0.475
+// The same shares are set for the year in world.css.
+const edge = () => (tall() ? 0.43 : 0.475)
 // Width over height of the flat map.
 const SHAPE = 2.056
-export function horizon(
-  at: { lon: number; lat: number; side: number },
-  // Without WebGL there is a flat map, and its upper edge is the horizon.
-  sheet = false,
-): View {
+// The circle whose top is the horizon. Whoever crosses it rides on this.
+export function brim(sheet = false): Rest {
   const w = innerWidth,
     h = innerHeight,
-    up = tall()
+    r = Math.max(Math.min(1.02 * h, 1.1 * w), 0.6 * w)
+  // Without WebGL there is a flat map, and its upper edge is straight.
+  return sheet
+    ? { x: w / 2, y: h * (edge() - 0.03) + 40 * w, r: 40 * w }
+    : { x: w / 2, y: h * edge() + r, r }
+}
+export function horizon(at: { lon: number; lat: number }, sheet = false): View {
+  const w = innerWidth,
+    h = innerHeight
   if (sheet) {
-    const wide = Math.max(up ? 2 * w : 1.04 * w, h)
+    const up = tall(),
+      wide = Math.max(up ? 2 * w : 1.04 * w, h)
     return {
       x: 0,
-      y: HORIZON - 0.03 + wide / SHAPE / 2 / h - 0.5,
+      y: edge() - 0.03 + wide / SHAPE / 2 / h - 0.5,
       fit: wide / Math.min(w * 0.94, h * 0.8 * SHAPE),
       lon: up ? clamp(at.lon, -88, 88) : 0,
       lat: 0,
@@ -84,24 +91,16 @@ export function horizon(
       flat: 1,
     }
   }
-  const r = Math.max(Math.min(1.02 * h, 1.1 * w), 0.6 * w),
-    view = {
-      ...seat({ x: w / 2, y: h * HORIZON + r, r }),
-      lon: at.lon,
-      // The object stands a little before the horizon.
-      lat: at.lat - 47,
-      zoom: 1,
-      tilt: 0,
-      flat: 0,
-    } as View
-  // On wide windows it stands to one side, so the year stays readable.
-  if (!up)
-    for (let turn = 0; turn < 34; turn += 0.5) {
-      view.lon = at.lon - at.side * turn
-      const { x } = projector(view, { w, h })(at.lon, at.lat)
-      if (Math.abs(x / w - 0.5) > 0.335) break
-    }
-  return view
+  return {
+    ...seat(brim()),
+    lon: at.lon,
+    // The place lies between the horizon and the words, and never so far south
+    // that Antarctica fills the page.
+    lat: Math.max(at.lat - 56, -46),
+    zoom: 1,
+    tilt: 0,
+    flat: 0,
+  } as View
 }
 // The unrolled map keeps clear of the words above it and of the timeline.
 export function unrolled(): Partial<View> {
