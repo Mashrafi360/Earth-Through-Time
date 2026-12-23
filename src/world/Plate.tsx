@@ -17,7 +17,7 @@ import { useRecord } from '../library/useRecord'
 import { statuses } from '../data/political'
 import { MODERN } from '../dates'
 import { say, survey } from '../time/words'
-import { link, moments, onMap, when } from '../time/moments'
+import { brief, link, moments, onMap } from '../time/moments'
 import packs from '../library/maps.json'
 import type { Work } from '../visual/catalog'
 import { pictures, src, srcset, useWorks } from './art'
@@ -244,7 +244,7 @@ export function Polity({
               {happened.map((m) => (
                 <li key={m.id}>
                   <a href={link(m)}>
-                    <small>{when(m)}</small>
+                    <small>{brief(m)}</small>
                     {m.title}
                   </a>
                 </li>

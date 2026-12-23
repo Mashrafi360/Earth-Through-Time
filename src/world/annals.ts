@@ -30,6 +30,8 @@ export type News = {
   id: string
   year: number
   title: string
+  when: string
+  // Where it happened, or whose event it is.
   detail: string
   href: string
 }
@@ -41,7 +43,8 @@ export function around(year: number, limit = 4): News[] {
       id: 'm' + m.id,
       year: m.year,
       title: m.title,
-      detail: when(m) + ', ' + m.place,
+      when: when(m),
+      detail: m.place,
       href: link(m),
     }))
   if (news.length >= limit) return news.slice(0, limit)
@@ -67,7 +70,8 @@ export function around(year: number, limit = 4): News[] {
       id: e.id,
       year: e.year,
       title: e.title,
-      detail: when(e) + ', ' + e.people,
+      when: when(e),
+      detail: e.people,
       href: '#/profile/' + e.entity,
     })
   return news.sort((a, b) => a.year - b.year)

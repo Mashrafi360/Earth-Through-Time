@@ -10,11 +10,15 @@ export type Moment = {
   id: string
   year: number
   about?: boolean
+  // The month and the day, where the sources agree on them.
+  day?: number[]
   title: string
   place: string
   at: [number, number]
   of: string[]
   art?: string
+  // Left out while history plays, because its map has enough to tell.
+  aside?: boolean
 }
 export type Tour = (typeof list)[number]
 type Words = Record<string, { what: string; why: string; refs: string[] }>
@@ -30,9 +34,25 @@ for (const m of moments) {
   bySurvey.set(y, [...(bySurvey.get(y) ?? []), m])
 }
 export const onMap = (year: number) => bySurvey.get(year) ?? []
-export const when = (m: { year: number; about?: boolean }) =>
-  (m.about ? 'about ' : '') +
-  (m.year < 0 ? -m.year + ' BCE' : m.year < 1000 ? m.year + ' CE' : m.year)
+const months =
+  'January February March April May June July August September October November December'.split(
+    ' ',
+  )
+type Dated = Pick<Moment, 'year' | 'about' | 'day'>
+const dated = (m: Dated, short?: boolean) => {
+  const [month, day] = m.day ?? [],
+    name = month && months[month - 1]
+  return (
+    (m.about ? 'about ' : '') +
+    (day ? day + ' ' : '') +
+    (name ? (short && name.length > 4 ? name.slice(0, 3) : name) + ' ' : '') +
+    (m.year < 0 ? -m.year + ' BCE' : m.year < 1000 ? m.year + ' CE' : m.year)
+  )
+}
+// As exact as the sources allow: 29 May 1453, October 1347, about 1450.
+export const when = (m: Dated) => dated(m)
+// The same with a short month, for narrow columns.
+export const brief = (m: Dated) => dated(m, true)
 export const link = (m: Moment, on?: string) =>
   at(mapOf(m.year)) + '?event=' + m.id + (on ? '&tour=' + on : '')
 let job: Promise<Words> | undefined

@@ -431,6 +431,23 @@
 .world.close .sill {
   opacity: 1;
 }
+/* The date of the map stands under the year of the event. */
+.numeral .survey {
+  position: absolute;
+  left: 3px;
+  top: calc(100% + 13px);
+  font-size: 15.5px;
+  font-weight: 600;
+  font-variation-settings: normal;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--soft);
+  animation: come 400ms backwards;
+}
+/* The years run by without each figure rising on its own. */
+.numeral.told .digit {
+  animation: none;
+}
 .numeral.corner {
   left: calc(var(--gap) - 0.03em);
   top: calc(var(--top) + 18px);
@@ -478,6 +495,9 @@
   font-size: 14.5px;
   color: var(--soft);
 }
+.around a i {
+  font-style: normal;
+}
 .around .text {
   margin-top: 4px;
   font-size: 15px;
@@ -486,6 +506,152 @@
 .world.open .around {
   visibility: hidden;
   opacity: 0;
+}
+/* The event that history tells: a card held by a pin at its place. Teller.tsx
+   moves both with the globe. */
+.flag {
+  --stem: 30px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 2;
+  transition:
+    opacity 260ms,
+    visibility 260ms;
+}
+.flag.gone {
+  opacity: 0;
+  visibility: hidden;
+}
+.flag::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  width: 2px;
+  height: var(--stem);
+  background: var(--accent);
+  transform-origin: bottom;
+  animation: stem 260ms var(--ease) backwards;
+}
+@keyframes stem {
+  from {
+    transform: scaleY(0);
+  }
+}
+.flag .spot {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--on);
+  border-radius: 50%;
+  background: var(--accent);
+}
+.flag .spot::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ring 2s ease-out infinite;
+}
+@keyframes ring {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(4);
+  }
+}
+.flag a {
+  position: absolute;
+  left: 0;
+  bottom: var(--stem);
+  translate: calc(-50% + var(--aside, 0px)) 0;
+  width: max-content;
+  max-width: min(270px, 70vw);
+  padding: 11px 16px 14px;
+  overflow: hidden;
+  text-align: center;
+  text-decoration: none;
+  color: var(--on);
+  background: var(--accent);
+  border-radius: 3px;
+  box-shadow: 0 10px 26px rgb(0 0 0 / 0.28);
+  animation: land 420ms 120ms var(--ease) backwards;
+}
+.flag.under::before {
+  bottom: auto;
+  top: 0;
+  transform-origin: top;
+}
+.flag.under a {
+  bottom: auto;
+  top: var(--stem);
+}
+.flag .display {
+  display: block;
+  font-size: 23px;
+  line-height: 1.1;
+}
+.flag b {
+  display: block;
+  margin-top: 4px;
+  font-size: 15.5px;
+  font-weight: 640;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.flag a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+/* It fills up until the next event comes. */
+.flag i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: currentColor;
+  opacity: 0.75;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: fill linear forwards;
+}
+/* What happened, in a sentence or two. Teller.tsx brings it where there is room. */
+.around .gist {
+  margin: 10px 0 8px;
+  font-size: 16.5px;
+  line-height: 1.45;
+  text-wrap: pretty;
+  animation: come 500ms backwards;
+}
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+.world.told .around {
+  padding-top: 26px;
+}
+@media (min-aspect-ratio: 19/20) and (min-width: 1000px) and (min-height: 640px) {
+  .flag a {
+    max-width: 320px;
+    padding: 14px 20px 17px;
+  }
+  .flag .display {
+    font-size: 28px;
+  }
+  .flag b {
+    font-size: 17px;
+  }
 }
 /* Shown until someone has turned the globe or opened a place. */
 .hint {
@@ -908,9 +1074,16 @@
   .world.flat .around .text {
     margin-top: 0;
   }
+  .world.flat.told .around {
+    padding-top: 0;
+  }
+  :root:has(.world.flat:not(.open)) .numeral .survey {
+    top: calc(100% + 20px);
+    font-size: 27px;
+  }
   /* A narrower headline takes two lines, so the place gives way. */
   @media (max-width: 900px) {
-    .world.flat .around a span {
+    .world.flat .around a i {
       display: none;
     }
   }
@@ -990,7 +1163,11 @@
     overflow: hidden;
     font-size: 17px;
   }
+  /* The date alone. Its place is a tap away. */
   .around a span {
+    margin-top: 2px;
+  }
+  .around a i {
     display: none;
   }
   .around .text {
@@ -1108,7 +1285,7 @@
   .around b {
     font-size: 16px;
   }
-  .around a span {
+  .around a i {
     display: none;
   }
   .around .text {

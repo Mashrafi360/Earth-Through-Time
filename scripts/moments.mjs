@@ -1,6 +1,7 @@
 // Turning points and tours: checked here, then split into a short index that
 // the map loads at once and the longer text it asks for later.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { MODERN, timeline } from '../src/dates.ts'
 const rows = (f) =>
   readFileSync(f, 'utf8')
     .split('\n')
@@ -13,18 +14,49 @@ const profiles = new Set(read('src/library/profiles.json').map((p) => p.id)),
   works = new Set(read('public/visual/index.json').map((w) => w.id)),
   index = [],
   text = {},
-  used = new Map()
-let last = -Infinity
+  used = new Map(),
+  // How many events history tells at each map while it plays.
+  told = new Map(),
+  // The longest month, so 29 February passes and 31 April does not.
+  days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
+  // The map nearest to a year, as in src/app/director.ts.
+  mapOf = (year) => {
+    const y = timeline.reduce((a, b) =>
+      Math.abs(b - year) < Math.abs(a - year) ? b : a,
+    )
+    return year - y > 2022 - year ? MODERN : y
+  }
+let last = [-Infinity, 0, 0]
 for (const r of rows('research/moments.txt')) {
-  const [id, when, title, place, spot, of, refs, what, why, art = ''] = r,
-    year = Number(when.replace('~', '')),
+  const [id, when, title, place, spot, of, refs, what, why] = r,
+    [art = '', aside = ''] = r.slice(9),
+    [, about, y, month = 0, day = 0] = (
+      /^(~?)(-?\d+)(?:-(\d\d)(?:-(\d\d))?)?$/.exec(when) ?? []
+    ).map((n, i) => (i > 1 ? Number(n ?? 0) : n)),
+    year = y ?? NaN,
     at = spot.split(',').map(Number),
     sources = refs.split(' '),
     societies = of ? of.split(' ') : []
   need(/^[a-z0-9]+$/.test(id) && !text[id], id + ' is not a new id')
   need(Number.isInteger(year) && year, id + ' has no year')
-  need(year >= last, id + ' is out of order')
-  last = year
+  need(!(about && month), id + ' has a month but is approximate')
+  need(
+    month <= 12 && day <= (days[month - 1] ?? 0),
+    `${id} has an impossible date`,
+  )
+  // Without a month there is nothing to compare inside a year.
+  need(
+    year > last[0] ||
+      (year === last[0] &&
+        (!month ||
+          !last[1] ||
+          month > last[1] ||
+          (month === last[1] && day >= last[2]))),
+    id + ' is out of order',
+  )
+  last = [year, month, day]
+  need(['', 'aside'].includes(aside), id + ' has a strange last column')
+  if (!aside) told.set(mapOf(year), (told.get(mapOf(year)) ?? 0) + 1)
   need(title.length <= 44, id + ' has a long title')
   need(
     at.length === 2 && Math.abs(at[0]) <= 180 && Math.abs(at[1]) <= 90,
@@ -46,15 +78,21 @@ for (const r of rows('research/moments.txt')) {
   index.push({
     id,
     year,
-    ...(when.startsWith('~') && { about: true }),
+    ...(about && { about: true }),
+    ...(month && { day: day ? [month, day] : [month] }),
     title,
     place,
     at,
     of: societies,
     ...(art && { art }),
+    ...(aside && { aside: true }),
   })
   text[id] = { what, why, refs: sources }
 }
+for (const [y, n] of told)
+  need(n <= 4, `the map of ${y} tells ${n} events. Four is the most`)
+for (const m of index)
+  need(told.has(mapOf(m.year)), `the map of ${m.id} tells nothing`)
 const tours = rows('research/tours.txt').map(([id, title, about, ids]) => ({
   id,
   title,
@@ -86,5 +124,5 @@ if (problems.length) {
   process.exit(1)
 }
 console.log(
-  `${index.length} turning points, ${used.size} with a picture, ${tours.length} tours`,
+  `${index.length} turning points, ${index.filter((m) => m.day?.[1]).length} to the day, ${[...told.values()].reduce((a, b) => a + b)} told while history plays, ${used.size} with a picture, ${tours.length} tours`,
 )

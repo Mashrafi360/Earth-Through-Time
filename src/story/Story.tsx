@@ -32,7 +32,7 @@ import { journeys } from '../discover/routes'
 import stopsData from '../discover/stops.json'
 import notes from '../studies/notes.json'
 import people from '../studies/people.json'
-import { link, moments, when } from '../time/moments'
+import { brief, link, moments } from '../time/moments'
 import { digits, era, say, survey } from '../time/words'
 import { all } from '../world/annals'
 import { pictures, useWorks } from '../world/art'
@@ -396,7 +396,7 @@ function Told({ p }: { p: Summary }) {
                   {turning.map((m) => (
                     <li key={m.id}>
                       <a href={link(m)}>
-                        <small>{when(m)}</small>
+                        <small>{brief(m)}</small>
                         {m.title}
                       </a>
                     </li>

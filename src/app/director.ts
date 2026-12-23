@@ -16,6 +16,8 @@ import { scenes } from '../world/scenes'
 // One planet serves every page. Scenes direct it from here.
 export type State = {
   year: number
+  // The year of the event being told. It can lie some years away from the map.
+  told?: number
   // The year whose age the map is painted in. The games lend it another one.
   paint: number
   geometry?: Geometry
@@ -91,6 +93,9 @@ const subscribe = (f: () => void) => {
 }
 export const curtain = (opening: boolean) => {
   if (state.opening !== opening) set({ opening })
+}
+export const speak = (told?: number) => {
+  if (state.told !== told) set({ told })
 }
 export const useDirector = () => useSyncExternalStore(subscribe, () => state)
 export const current = () => state
@@ -322,6 +327,7 @@ addEventListener('resize', () => {
   high = h
 })
 export function clear() {
+  speak()
   overlay?.set({ ...empty })
   planet?.paint()
   planet?.select()

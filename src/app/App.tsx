@@ -26,7 +26,7 @@ const About = page(() => import('../about/About'))
 
 export default function App() {
   const route = useRoute(),
-    { year, ready, broken, failed, covered } = useDirector(),
+    { year, told, ready, broken, failed, covered } = useDirector(),
     [searching, search] = useState(false)
   // The first page is there, so the others can come. Without the planet in
   // sight nobody waits for it.
@@ -77,7 +77,13 @@ export default function App() {
       </a>
       <Stage
         live={!covered && (world || duel || game || route.scene === 'measure')}
-        behind={world ? <Numeral year={year} world /> : duel && <Versus />}
+        behind={
+          world ? (
+            <Numeral year={told ?? year} map={year} world />
+          ) : (
+            duel && <Versus />
+          )
+        }
         description={`The world${game ? '' : ', ' + say(year)}. Arrow keys turn the planet, plus and minus zoom, 0 resets. ${game ? '' : route.scene === 'measure' ? 'The All figures button lists every value.' : 'Map tools has a list of every place.'}`}
         onPick={(p, pin, at) => bridge.pick?.(p, pin, at)}
         onTouch={() => bridge.touch?.()}

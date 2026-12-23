@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { Icon } from '../app/Icon'
+import { MODERN } from '../dates'
 import { mark, useSeen } from '../app/opened'
 import { Step } from '../app/Step'
 import { entity, span } from '../library/records'
 import {
+  brief,
   link,
   moment,
   moments,
@@ -76,7 +78,14 @@ export function Event({
         )}
         <p className="display happened">{when(m)}</p>
         <h2>{m.title}</h2>
-        <p className="fact">{m.place}</p>
+        <p className="fact">
+          {m.place}
+          {m.year !== year && (
+            <span className="on-map">
+              Map of {year === MODERN ? 'today' : say(year)}
+            </span>
+          )}
+        </p>
         {text ? (
           <>
             <p>{text.what}</p>
@@ -124,6 +133,10 @@ export function Event({
               </>
             )}
             The map shows {say(year)}, {survey(year).source}.
+            {/* Gregory's calendar began on 15 October 1582. */}
+            {m.day?.[1] && m.year < 1582
+              ? ' The day follows the Julian calendar, which was in use then.'
+              : ''}
             {art && (
               <>
                 {' '}
@@ -190,7 +203,7 @@ export function Chronicle({
                 .map((m) => (
                   <li key={m.id} ref={m === first ? now : undefined}>
                     <a href={link(m)}>
-                      <small>{when(m)}</small>
+                      <small>{brief(m)}</small>
                       {m.title}
                       {seen.has(`event/${m.id}`) && <Seen />}
                     </a>

@@ -15,6 +15,7 @@ import crowd from '../play/crowd.json'
 import { heroes } from './cast'
 import { PictureCover, TourCover } from './Covers'
 import { paint } from './spans'
+import { Today } from './Today'
 import './explore.css'
 
 // The first shelf of tours, for someone who has not taken one yet.
@@ -138,6 +139,7 @@ export default function Explore({ search }: { search: () => void }) {
           Pick a time
         </h2>
         <Posters />
+        <Today />
       </section>
       <section className="shelf plate" aria-labelledby="tours">
         <header>

@@ -2,7 +2,7 @@
 const BARS =
     '.top, .river, .sill, .panel, .floor, .modes, .measure.close > header, .story .telling, .city, .question',
   LOOSE =
-    '.tools, .measure.close > header, .when, .changes, .cut span, .around, .relic, .hint, .numeral.corner, .lead h1, .lead .solid, .reel, .story .title > div, .trip header > *, .trip .frame, .trip article > *'
+    '.tools, .measure.close > header, .when, .changes, .cut span, .around, .relic, .flag a, .hint, .numeral.corner, .lead h1, .lead .solid, .reel, .story .title > div, .trip header > *, .trip .frame, .trip article > *'
 // The title card in Measures has a rim of paper around it.
 const edge = (e: Element) => {
   const { left, top, right, bottom, width, height } = e.getBoundingClientRect(),

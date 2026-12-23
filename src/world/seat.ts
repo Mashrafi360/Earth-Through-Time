@@ -17,6 +17,8 @@ export const tall = () => phone() || innerWidth / innerHeight < 0.95
 // object. In lower and narrower windows they stand beside it. world.css draws the
 // same line.
 export const row = () => !tall() && innerWidth > 720 && innerHeight >= 480
+// Whether a sentence or two fit beside the globe.
+export const roomy = () => !tall() && innerWidth >= 1000 && innerHeight >= 640
 // A place on a page that scrolls. It is given in shares of the window with the
 // address bar in it, because the words are laid out for that one.
 export const settle = <V extends Partial<View>>(v: V): V => {
@@ -82,6 +84,10 @@ function beside() {
       : [0, 0]) as [number, number],
   }
 }
+// The words and the object above the planet, where they stand there.
+const brow = () => (phone() ? clamp(innerHeight * 0.19, 140, 170) : 210)
+// What hangs over the planet stays below this line.
+export const ceiling = () => bar('--top') + (tall() ? brow() - 10 : 0)
 // The largest globe that leaves the corners to the year, the headline and the
 // object. A globe curves away from the corners, so it may reach in between them.
 export function rest(open = false): Room {
@@ -99,7 +105,7 @@ export function rest(open = false): Room {
     }
   }
   if (tall()) {
-    const top = head + (phone() ? clamp(h * 0.19, 140, 170) : 210),
+    const top = head + brow(),
       r = Math.max(
         60,
         Math.min((foot - 12 - top) / 2, phone() ? w * 0.54 : free / 2 - 20),

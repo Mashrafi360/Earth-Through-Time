@@ -10,7 +10,7 @@ import { Seen } from '../app/Seen'
 import { span } from '../library/records'
 import crowd from '../play/crowd.json'
 import { Dots } from '../time/Dots'
-import { link, tours, when, type Moment } from '../time/moments'
+import { brief, link, tours, type Moment } from '../time/moments'
 import { periods, type Period } from '../time/periods'
 import { say } from '../time/words'
 import type { Work } from '../visual/catalog'
@@ -39,7 +39,7 @@ function Card({ m, art, seen }: { m: Moment; art?: Work; seen: boolean }) {
           <Dots at={[m.at]} near />
         )}
         <span className="happened">
-          {when(m)}
+          {brief(m)}
           {seen && <Seen />}
         </span>
         <b>{m.title}</b>

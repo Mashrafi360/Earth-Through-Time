@@ -143,6 +143,58 @@
   outline-offset: -6px;
   outline-color: var(--ink);
 }
+/* The turning point whose day comes next, in the colours of its own time. */
+.today {
+  display: flex;
+  align-items: center;
+  gap: 8px 26px;
+  min-height: 84px;
+  padding: 16px var(--gap);
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--ground);
+}
+.today > span {
+  font-size: 15.5px;
+  white-space: nowrap;
+}
+.today strong {
+  font-size: clamp(25px, 2.4vw, 36px);
+  white-space: nowrap;
+}
+.today b {
+  font-size: 18px;
+  text-wrap: balance;
+}
+.today:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.today svg {
+  flex: none;
+  margin-left: auto;
+}
+.today:focus-visible {
+  outline-offset: -6px;
+  outline-color: var(--ink);
+}
+@media (max-width: 720px) {
+  .today {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 16px;
+    padding: 20px var(--gap);
+  }
+  .today > :not(svg) {
+    grid-column: 1;
+  }
+  .today svg {
+    grid-area: 1 / 2 / span 3;
+  }
+  .today strong {
+    font-size: 29px;
+  }
+}
 /* The star of each sheet is as large as the closed sheet allows. */
 @media (min-width: 1101px) {
   .times .cutout:first-child {

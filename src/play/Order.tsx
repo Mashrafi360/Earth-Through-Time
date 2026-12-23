@@ -3,7 +3,7 @@ import { still, useCover } from '../app/director'
 import { Icon } from '../app/Icon'
 import { mark } from '../app/opened'
 import { Dots } from '../time/Dots'
-import { link, moments, when, type Moment } from '../time/moments'
+import { brief, link, moments, when, type Moment } from '../time/moments'
 import type { Work } from '../visual/catalog'
 import { src, srcset, useWorks } from '../world/art'
 import { keep, shuffle } from './best'
@@ -152,7 +152,7 @@ function Line({ again }: { again: () => void }) {
             )}
             <div>
               <Face m={m} art={picture(m)} />
-              <b className="happened">{when(m)}</b>
+              <b className="happened">{brief(m)}</b>
               <span>{m.title}</span>
             </div>
             {!done && i === line.length - 1 && (

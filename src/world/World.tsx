@@ -20,6 +20,7 @@ import {
   pose,
   seat,
   shift,
+  speak,
   still,
   useDirector,
   wantedBy,
@@ -31,24 +32,25 @@ import { useResize, useWindow } from '../app/size'
 import { hush, zoomAt } from '../app/Stage'
 import { Step } from '../app/Step'
 import { River } from '../time/River'
-import { ageOf } from '../time/ages'
-import { link, moment, onMap, tour as tourOf } from '../time/moments'
+import { link, moment, onMap, tour as tourOf, when } from '../time/moments'
 import { periodOf } from '../time/periods'
 import { say } from '../time/words'
 import type { Cities } from '../library/records'
 import { useRecord } from '../library/useRecord'
 import type { Place } from '../planet/geometry'
-import { clamp } from '../planet/camera'
+import { clamp, distance } from '../planet/camera'
 import { around } from './annals'
+import { beats, startOf, stay } from './beats'
 import { Chronicle, Event } from './Event'
 import { collect, extras, trading, type Extra } from './extras'
 import { Finds, Thing } from './Finds'
 import { Opening } from './Opening'
 import { Polity, Roster } from './Plate'
+import { Gist, Teller } from './Teller'
 import './world.css'
 import type { Scene } from './scenes'
 import { Traveller } from './Traveller'
-import { CLOSER, home, rest, sheet as spread, unrolled } from './seat'
+import { CLOSER, home, rest, roomy, sheet as spread, unrolled } from './seat'
 import { findsAt, thingAt } from './things'
 
 // The first hint goes away for good once someone has opened something.
@@ -120,6 +122,12 @@ export function World() {
     tour = event && tourOf(route.query.get('tour')),
     { year, geometry, loading, failed, sheet, ready, close } = useDirector(),
     [playing, play] = useState(intro && !still.matches),
+    // What history tells right now. It stays when it is paused.
+    [step, tell] = useState<number>(),
+    // The globe has come to it.
+    [reached, reach] = useState<number>(),
+    [held, hold] = useState(false),
+    clock = useRef({ step: -1, left: 0 }),
     [menu, setMenu] = useState(false),
     [unrolls, setFlat] = useState(false),
     // Without WebGL there is only the flat map.
@@ -158,6 +166,13 @@ export function World() {
       // The globe stays aside while the map of a list or a place loads.
       (side === 'places' && (fits || coming)) ||
       (code !== undefined && (!!place || coming)),
+    kept = step !== undefined && beats[step].year === wanted ? step : undefined,
+    // It makes way for a closer look at the map.
+    beat = kept !== undefined && (playing || !close) ? beats[kept] : undefined,
+    // Nothing else moves or asks for attention then.
+    calm = playing && !!beat && !open,
+    // A pause on the way there shows it too.
+    there = !!beat && !loading && (reached === step || !calm),
     period = periodOf(year),
     headline = around(year, 1)[0]
   useWindow()
@@ -177,6 +192,10 @@ export function World() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   useLayoutEffect(() => curtain(intro), [intro])
+  // The large year belongs to what is told: an open event, or one that history
+  // has come to.
+  const spoken = event?.year ?? beat?.m?.year ?? (calm ? year : undefined)
+  useLayoutEffect(() => speak(spoken), [spoken])
   // The name in the corner leads back to the opening, also from here. Start,
   // Forward or a link to a year leave it again.
   const [was, setWas] = useState({ intro, open })
@@ -185,6 +204,7 @@ export function World() {
     if (was.intro !== intro) {
       play(intro && !still.matches)
       setMenu(false)
+      tell(undefined)
       if (intro) {
         setFlat(false)
         // The next traveller begins its own way.
@@ -236,8 +256,13 @@ export function World() {
   }, [intro])
   const travel = useCallback(
     (y: number, x?: number, c?: number) => {
-      play(false)
-      planet?.rotate(0)
+      // Whoever moves along the timeline while history plays stays with it.
+      if (calm && c === undefined) tell(startOf(y))
+      else {
+        play(false)
+        tell(undefined)
+        planet?.rotate(0)
+      }
       if (intro) enter(at(y, c))
       else if (c !== undefined) note(at(y, c))
       // An open list stays open and shows the new date.
@@ -245,30 +270,118 @@ export function World() {
       else shut(at(y))
       void go(y, x === undefined ? undefined : { x, y: innerHeight - 60 })
     },
-    [intro, side],
+    [intro, side, calm],
   )
-  // Turn slowly while history plays.
-  useEffect(() => {
-    if (!intro) planet?.rotate(playing && !open ? 3.4 : 0)
-  }, [playing, intro, open, ready])
-  useEffect(() => {
-    if (intro || open || !playing || loading || !ready) return
-    const i = stops.indexOf(year)
-    if (i === stops.length - 1) {
-      const t = setTimeout(() => play(false), 4200)
-      return () => clearTimeout(t)
-    }
-    const t = setTimeout(
-      () => {
-        void go(stops[i + 1])
-        note(at(stops[i + 1]))
-      },
-      ageOf(stops[i + 1]) === ageOf(year) ? 2100 : 2900,
-    )
-    return () => clearTimeout(t)
-  }, [playing, year, loading, ready, intro, open])
+  // Play goes on where it was paused, or starts with the map in view.
+  const run = useCallback(() => {
+    if (playing) return play(false)
+    const from =
+        kept === beats.length - 1 ||
+        (kept === undefined && year === stops.at(-1))
+          ? 0
+          : (kept ?? startOf(year)),
+      y = beats[from].year
+    tell(from)
+    if (y !== year) void go(y)
+    shut(at(y))
+    play(true)
+  }, [playing, kept, year])
   // Where the planet stands, as a globe or as a flat map.
   const stand = (open = false) => (flat ? unrolled(open) : home(open))
+  const world = (level = flat) =>
+    level
+      ? { zoom: 1, tilt: 0, lat: 0, lon: 11, ...unrolled() }
+      : { zoom: 1, tilt: 0, lat: 24, ...home() }
+  // The space bar plays and pauses, as it does for films. Where it presses a
+  // button or scrolls a list it does only that.
+  useEffect(() => {
+    if (intro) return
+    const key = (e: KeyboardEvent) => {
+      if (
+        e.key !== ' ' ||
+        e.repeat ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        open ||
+        !(e.target as Element).matches('body, #main, .sphere')
+      )
+        return
+      e.preventDefault()
+      run()
+    }
+    addEventListener('keydown', key)
+    return () => removeEventListener('keydown', key)
+  }, [intro, open, run])
+  // The screen of a phone stays awake while history plays.
+  useEffect(() => {
+    if (!calm) return
+    let live = true,
+      lock: { release: () => Promise<void> } | undefined
+    navigator.wakeLock?.request('screen').then(
+      (l) => {
+        lock = l
+        if (!live) void l.release()
+      },
+      () => {},
+    )
+    return () => {
+      live = false
+      void lock?.release()
+    }
+  }, [calm])
+  // The globe turns until the place looks at the reader.
+  useEffect(() => {
+    if (!calm || !ready) return
+    let live = true
+    const m = beat?.m,
+      v = planet?.view,
+      to = m && {
+        lon: m.at[0],
+        // The card stands above the place and needs the room there.
+        lat: clamp(m.at[1] + 7, -30, 42),
+      },
+      way = to && v ? distance([v.lon, v.lat], [to.lon, to.lat]) : 0.6
+    planet?.rotate(0)
+    void pose(flat ? world() : { ...world(), ...to }, 1300 + way * 500).then(
+      () => {
+        if (!live) return
+        reach(step)
+        // It keeps turning a little, where the drawing is fast enough to stay
+        // sharp.
+        if (!flat && planet?.swift) planet.rotate(1.4)
+      },
+    )
+    return () => {
+      live = false
+      planet?.rotate(0)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [calm, step, ready, flat])
+  // And then to the next one. A map that did not load holds everything up until
+  // somebody tries again.
+  const ticking = calm && there && !held && failed === undefined
+  useEffect(() => {
+    if (!ticking) return
+    const c = clock.current
+    if (c.step !== step) {
+      c.step = step!
+      c.left = stay(beats[step!])
+    }
+    const began = performance.now(),
+      next = beats[step! + 1],
+      t = setTimeout(() => {
+        if (!next) return play(false)
+        tell(step! + 1)
+        if (next.year === year) return
+        void go(next.year)
+        note(at(next.year))
+      }, c.left)
+    return () => {
+      clearTimeout(t)
+      c.left = Math.max(2200, c.left - (performance.now() - began))
+    }
+  }, [ticking, step, year])
   // Selection drives the camera.
   useEffect(() => {
     planet?.select(place?.gwcode)
@@ -318,10 +431,6 @@ export function World() {
   useResize(() => {
     if (!intro) seat(stand(open))
   })
-  const world = (level = flat) =>
-    level
-      ? { zoom: 1, tilt: 0, lat: 0, lon: 11, ...unrolled() }
-      : { zoom: 1, tilt: 0, lat: 24, ...home() }
   // The flat map shows all of itself from the start.
   useEffect(() => {
     if (sheet && !intro && !open) void pose(world())
@@ -340,8 +449,8 @@ export function World() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [intro])
   useEffect(() => {
-    if (intro) {
-      overlay?.set({ pins: [], lines: [], names: false })
+    if (intro || calm) {
+      overlay?.set({ pins: [], lines: [], names: !intro })
       return
     }
     let live = true
@@ -351,16 +460,18 @@ export function World() {
         pins: [
           // First in the list, first to be named. The open event always has its
           // pin, even when an address asks for it on another date.
-          ...[...new Set([...(event ? [event] : []), ...onMap(year)])].map(
-            (m) => ({
+          ...[...new Set([...(event ? [event] : []), ...onMap(year)])]
+            // The one that history has told has its card.
+            .filter((m) => open || m !== beat?.m)
+            .map((m) => ({
               id: 'event/' + m.id,
               at: m.at,
-              label: m.title,
+              // Without the day, which its page tells.
+              label: `${m.title}, ${when({ ...m, day: undefined })}`,
               kind: m === event ? ('here' as const) : ('event' as const),
               // The headline beside the globe has a name already.
               quiet: !close && m !== event,
-            }),
-          ),
+            })),
           ...pins.map((p) => ({
             ...p,
             quiet: !close && (p.kind === 'city' || p.kind === 'capital'),
@@ -375,7 +486,7 @@ export function World() {
       live = false
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [on, year, cities, ready, event, close, intro])
+  }, [on, year, cities, ready, event, close, intro, calm, open, beat?.m])
   const choose = useCallback(
     (p?: Place) => {
       play(false)
@@ -411,12 +522,13 @@ export function World() {
       else if (!pin) choose(p)
     }
     bridge.touch = () => {
-      if (intro) start()
-      else if (fresh) {
-        // Whoever has turned the globe needs no hint about it.
-        learn()
-        setFresh(false)
-      }
+      if (intro) return start()
+      // A hand on the globe takes over.
+      play(false)
+      if (!fresh) return
+      // Whoever has turned the globe needs no hint about it.
+      learn()
+      setFresh(false)
     }
     bridge.wait = () => play(false)
     bridge.jump = (y) => travel(y)
@@ -485,6 +597,7 @@ export function World() {
         (close ? ' close' : '') +
         (open ? ' open' : '') +
         (flat ? ' flat' : '') +
+        (beat?.m ? ' told' : '') +
         (intro ? ' intro' : '')
       }
       tabIndex={-1}
@@ -503,18 +616,27 @@ export function World() {
       ) : (
         <div className="around">
           <h1 className="hidden">The world, {say(year)}</h1>
-          {headline && (
+          {/* The card on the globe names the event that history tells. */}
+          {headline && !beat?.m && (
             <a href={headline.href}>
               <b>{headline.title}</b>
-              <span>{headline.detail}</span>
+              <span>
+                {headline.when}
+                <i>, {headline.detail}</i>
+              </span>
             </a>
           )}
-          <button
-            className="text"
-            onClick={() => reveal(at(year) + '?show=events')}
-          >
-            {count > 1 ? count + ' events around this time' : 'All events'}
-          </button>
+          {beat?.m && there && !flat && roomy() && (
+            <Gist key={beat.m.id} m={beat.m} />
+          )}
+          {!calm && (
+            <button
+              className="text"
+              onClick={() => reveal(at(year) + '?show=events')}
+            >
+              {count > 1 ? count + ' events around this time' : 'All events'}
+            </button>
+          )}
         </div>
       )}
       <p className="hidden" role="status">
@@ -523,17 +645,28 @@ export function World() {
           ? ''
           : loading
             ? 'Loading map'
-            : geometry &&
-              `${say(year)}, ${geometry.places.length} mapped areas`}
+            : calm && beat?.m
+              ? there && `${when(beat.m)}: ${beat.m.title}`
+              : geometry &&
+                `${say(year)}, ${geometry.places.length} mapped areas`}
       </p>
-      {!intro && !open && !close && (
+      {!intro && !open && beat?.m && there && (
+        <Teller
+          key={beat.m.id}
+          m={beat.m}
+          time={stay(beat)}
+          running={ticking}
+          hold={hold}
+        />
+      )}
+      {!intro && !open && !close && !calm && (
         <Finds
           year={year}
           flat={flat}
           pick={(id) => reveal(thingAt(id, year))}
         />
       )}
-      {!intro && fresh && !open && !close && (
+      {!intro && fresh && !open && !close && !beat && (
         <p className="hint" style={{ left: (flat ? spread() : rest()).x }}>
           {flat ? 'Drag to move the map.' : 'Drag to turn the globe.'}{' '}
           {matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click'} a coloured
@@ -709,14 +842,7 @@ export function World() {
             />
             <button
               className="square"
-              onClick={() => {
-                if (!playing) {
-                  const from = year === stops.at(-1) ? stops[0] : year
-                  if (from !== year) void go(from)
-                  shut(at(from))
-                }
-                play(!playing)
-              }}
+              onClick={run}
               aria-label={playing ? 'Pause' : 'Play history'}
             >
               <Icon name={playing ? 'pause' : 'play'} />

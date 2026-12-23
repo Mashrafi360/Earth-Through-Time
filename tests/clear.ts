@@ -14,7 +14,7 @@ export function touching() {
     // The year stands behind the Earth in the opening, as a poster has it.
     parts = [
       ...document.querySelectorAll(
-        '.top a, .top button, .numeral.corner, .around b, .around a > span, .around .text, .relic img, .relic b, .relic small, .relic .beads button, .tools > button, .river .keys button, .bed, .stop.now b, .eras button > span, .lead h1, .lead .display, .lead .solid, .reel > button, .reel li button > span',
+        '.top a, .top button, .numeral.corner, .numeral .survey, .flag a, .around .gist, .around b, .around a > span, .around .text, .relic img, .relic b, .relic small, .relic .beads button, .tools > button, .river .keys button, .bed, .stop.now b, .eras button > span, .lead h1, .lead .display, .lead .solid, .reel > button, .reel li button > span',
       ),
     ]
       .filter(seen)
