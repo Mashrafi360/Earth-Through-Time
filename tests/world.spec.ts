@@ -32,12 +32,13 @@ test('the front page has a name, a line, a door and nothing to play', async ({
   await expect(main.locator('h1')).toHaveText('Earth Through Time')
   await expect(main.getByText(front)).toBeVisible()
   await expect(main.getByRole('button')).toHaveText(['Start exploring'])
-  await expect(main.locator('svg, img')).toHaveCount(0)
+  // Nothing to look at but the Earth and its ring.
+  await expect(main.locator('img, svg:not(.ring)')).toHaveCount(0)
   await expect(page.locator('.numeral')).toHaveCount(0)
   await main.getByRole('button').click()
   await expect(page).toHaveURL(/#\/at\/-1500$/)
   await mapped(page)
-  await expect(page.locator('.horizon, .banner, .halo')).toHaveCount(0)
+  await expect(page.locator('.horizon, .banner, .halo, .night')).toHaveCount(0)
   await expect(page.locator('.numeral')).toHaveText('1500BCE')
   await expect(page.getByRole('button', { name: 'Play history' })).toBeVisible()
   expect(bad).toEqual([])
@@ -59,8 +60,8 @@ test('a click on a slice opens the map of its time', async ({ page }) => {
     for (const up of [0, 90]) {
       await risen(page)
       const { x, y } = await tag(page, name)
-      // Slices narrow towards the pole above the middle of the page.
-      await page.mouse.click(x + (640 - x) * (up / 700), y - up)
+      // The year stands on the ring, and its slice lies nearer to the middle.
+      await page.mouse.click(x + (640 - x) * (up / 300), y - up)
       await expect(page).toHaveURL(new RegExp(`#/at/${year}$`))
       await mapped(page)
       await page.goBack()
@@ -107,14 +108,45 @@ test('the line on the front page keeps clear of the Earth', async ({
       const range = document.createRange()
       range.selectNodeContents(document.querySelector('.lead p')!)
       const words = range.getBoundingClientRect(),
-        // The light behind the Earth is 3.4 times as wide as half of it.
+        // The light behind the Earth is 3.2 times as wide as half of it.
         light = document.querySelector('.halo')!.getBoundingClientRect(),
         x = light.x + light.width / 2,
         y = light.y + light.height / 2,
         near = Math.min(words.bottom, Math.max(words.top, y))
-      return Math.hypot(x - words.right, y - near) - light.width / 3.4
+      return Math.hypot(x - words.right, y - near) - light.width / 3.2
     })
     expect(far, `${width} by ${height}`).toBeGreaterThan(3)
+  }
+})
+test('the whole Earth stands between the name and the line', async ({
+  page,
+}) => {
+  await open(page)
+  for (const [width, height] of [
+    [411, 777],
+    [390, 844],
+    [320, 568],
+    [820, 1180],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await risen(page)
+    const [above, below, aside] = await page.evaluate(() => {
+      const light = document.querySelector('.halo')!.getBoundingClientRect(),
+        y = light.y + light.height / 2,
+        r = light.width / 3.2
+      return [
+        // The last line of the name has nothing below its feet.
+        y -
+          r -
+          document.querySelector('.banner')!.getBoundingClientRect().bottom,
+        document.querySelector('.lead p')!.getBoundingClientRect().top - y - r,
+        innerWidth / 2 - r,
+      ]
+    })
+    const at = `${width} by ${height}`
+    expect(above, at).toBeGreaterThan(-20)
+    expect(below, at).toBeGreaterThan(8)
+    expect(aside, at).toBeGreaterThan(width * 0.12)
   }
 })
 test('the first Earth stands still when motion is reduced', async ({

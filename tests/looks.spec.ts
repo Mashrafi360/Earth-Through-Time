@@ -157,7 +157,8 @@ async function layer(
 }
 const far = (a: Buffer, b: Buffer, i: number) =>
   Math.max(...[0, 1, 2].map((c) => Math.abs(a[i + c] - b[i + c])))
-const REST = '.stage>canvas:first-child,.letters,.halo,main,main *,header,'
+const REST =
+  '.stage>canvas:first-child,.letters,.halo,.night,main,main *,header,'
 // The planet alone, once it stands still.
 async function standing(page: Page, clip?: Parameters<typeof layer>[2]) {
   let now = await layer(page, REST + '.none', clip)
@@ -460,8 +461,8 @@ test('no page is wider than a narrow phone', async ({ page }) => {
   }
 })
 
-// The big year, or the name on the front page, stands behind the planet, which must
-// leave it readable.
+// The big year stands behind the planet, which must leave it readable. The name on
+// the front page is clear of the Earth altogether.
 const years: [string, number, number][] = [
   ['#/', 1280, 800],
   ['#/', 411, 777],
@@ -504,8 +505,7 @@ for (const [to, width, height] of years)
         if (far(bare, still, i) > 60) gone++
       }
     expect(ink).toBeGreaterThan(500)
-    // The Earth covers the feet of a few letters of the name, and no more.
-    expect(gone / ink).toBeLessThan(to === '#/' ? 0.12 : 0.01)
+    expect(gone / ink).toBeLessThan(to === '#/' ? 0.001 : 0.01)
   })
 test('the names of the stops on a tour never overlap', async ({ page }) => {
   await open(page, '#/tours?path=wonders&item=marble')

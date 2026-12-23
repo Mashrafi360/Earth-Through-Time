@@ -6,7 +6,8 @@ Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) w
 
 **Done**
 
-- A new front page. Ten dates lie side by side on one turning Earth, each a slice of its real map in its own colours, before the name of the atlas in large letters.
+- A new front page. Ten dates lie side by side on one turning Earth, each a slice of its real map in its own colours, under the name of the atlas in large letters.
+- The Earth is whole and leaves room around it. A golden ring carries the years, and the stars behind are the real ones.
 - The play button, the line of ages, the big year and the small travellers are gone. One line and one button are left.
 - Touch a slice and its map opens from that spot. A hand spins the Earth. The keyboard and the flat map can do the same.
 

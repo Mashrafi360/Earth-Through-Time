@@ -1133,6 +1133,10 @@ export class Planet {
     if (!grain || !surface || !this.relief || !this.water || !A.drawn) return
     const second = B.drawn ? B : A
     if (view.flat < 1 && this.presence > 0) {
+      const k = this.split >= 0 ? 0.5 : mode === 1 ? wave : 0,
+        // With every age on it the planet shines by itself at night, and what
+        // stands behind it stays clear.
+        lit = (A.fan ? 0 : 1 - k) + (second.fan ? 0 : k)
       shadow.use()
       this.looks(shadow)
       gl.uniform2f(shadow.at.uStage, stage.w, stage.h)
@@ -1141,12 +1145,9 @@ export class Planet {
         l.cx,
         l.cy,
         l.radius,
-        this.presence * (1 - view.flat),
+        this.presence * (1 - view.flat) * lit,
       )
-      gl.uniform1f(
-        shadow.at.uMix,
-        this.split >= 0 ? 0.5 : mode === 1 ? wave : 0,
-      )
+      gl.uniform1f(shadow.at.uMix, k)
       gl.bindVertexArray(null)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
     }

@@ -47,8 +47,60 @@
   }
 }
 .banner.gone,
-.halo.gone {
+.halo.gone,
+.night.gone {
   opacity: 0;
+}
+/* Real stars, drawn once. A few of the bright ones shimmer. */
+.night {
+  position: absolute;
+  inset: 0;
+  transition: opacity 260ms;
+}
+.stars canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stars {
+  opacity: 0;
+  transition: opacity 1800ms;
+}
+.stars.out {
+  opacity: 1;
+}
+.stars .lively {
+  animation: shimmer 5s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+  to {
+    opacity: 0.35;
+  }
+}
+/* The ring of years: half of it goes behind the Earth. It is drawn round the globe
+   once the globe is in its place. */
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.ring path {
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1400ms ease-in-out;
+}
+.ring path + path {
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+}
+:root:has(.horizon.here) .ring path {
+  stroke-dashoffset: 0;
 }
 /* The name is large here already, so the corner shows its sign. */
 @media (min-width: 560px) {
@@ -107,7 +159,7 @@
   opacity: 0;
   transition: opacity 400ms;
 }
-.years li.there {
+.horizon.here .years li.there {
   opacity: 1;
 }
 .years a {
@@ -137,7 +189,7 @@
 .sky:active {
   cursor: grabbing;
 }
-.years li.there a {
+.horizon.here .years li.there a {
   pointer-events: auto;
 }
 /* One line and one button. Beside the Earth on wide pages, under it on phones. */
@@ -889,15 +941,6 @@
     align-items: center;
     gap: 14px;
     text-align: center;
-  }
-  /* The Earth goes into the dark behind the words, below the years. */
-  .horizon::before {
-    content: '';
-    position: fixed;
-    inset: auto 0 0;
-    height: 190px;
-    background: linear-gradient(transparent, var(--deep) 72%);
-    pointer-events: none;
   }
   .lead p {
     max-width: none;

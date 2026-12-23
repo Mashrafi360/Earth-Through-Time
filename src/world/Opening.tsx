@@ -16,15 +16,16 @@ import { useResize, useSize } from '../app/size'
 import { drag } from '../app/Stage'
 import { say } from '../time/words'
 import { clamp } from '../planet/camera'
-import { earth, front, poster, tall } from './seat'
+import { earth, front, orbit, poster } from './seat'
+import { Ring, Sky } from './Sky'
 import { sliceAt, slices } from './slices'
 
 // Degrees a second. The Earth turns east, so the next age comes round from the
 // west and time goes forward.
 const TURN = -2.4
 
-// The name of the atlas in letters as large as the page allows. It stands behind
-// the Earth.
+// The name of the atlas in letters as large as the page allows, under real stars,
+// and what stands behind the Earth.
 export function Name() {
   const { opening, placed, sheet } = useDirector(),
     [here, stay] = useState(opening)
@@ -42,11 +43,17 @@ export function Name() {
   let n = 0
   return (
     <>
+      {!sheet && (
+        <div className={'night' + (opening ? '' : ' gone')} aria-hidden="true">
+          <Sky />
+          <Ring of={orbit()} back />
+        </div>
+      )}
       {/* Light behind the Earth, or its darker seas would be lost in the night. */}
       {placed && !sheet && (
         <div
           className={'halo' + (opening ? '' : ' gone')}
-          style={{ left: x, top: y, width: r * 3.4 }}
+          style={{ left: x, top: y, width: r * 3.2 }}
         />
       )}
       <p
@@ -76,11 +83,11 @@ export function Opening({
   // Goes on to the map of a year, from the spot that was touched.
   start: (year: number, from?: { x: number; y: number }) => void
 }) {
+  useSize()
   const { ready, placed, sheet, loading } = useDirector(),
     // The globe has come to its place.
     [here, arrive] = useState(false),
     years = useRef<HTMLUListElement>(null),
-    words = useRef<HTMLDivElement>(null),
     hand = useRef<{
       id: number
       // Where it came down, and on which year.
@@ -169,27 +176,50 @@ export function Opening({
         planet!.rotate(0)
       }
       const fan = f.sides.find((s) => s.fan)?.fan,
-        // The years stand on one ring of latitude, close above the words.
-        low = tall()
-          ? words.current!.offsetTop - 34
-          : f.stage.h - (f.stage.h <= 560 ? 40 : 66),
-        ring = planet!.locate(f.stage.w * (0.5 + f.view.x), low),
-        lat = clamp(ring?.[1] ?? 0, 2, 46)
-      slices.forEach((s, i) => {
-        const el = years.current?.children[i] as HTMLElement | undefined
-        if (!el) return
-        const lon = (s.west + s.east) / 2,
-          p = f.project(lon, lat),
-          a = f.project(lon - 2, lat),
-          b = f.project(lon + 2, lat),
-          // It comes with the survey and goes before the edge of the globe, or of
-          // a phone, could cut it.
-          grown = fan?.[i].grown === 1 && fan[i].side ? 1 : 0,
-          // The flat map shows every slice at once, so the years take three rows.
-          row = f.view.flat ? (i % 3) * 36 - 36 : 0
-        el.style.transform = `translate(${p.x.toFixed(1)}px, ${(p.y + row).toFixed(1)}px) rotate(${Math.atan2(b.y - a.y, b.x - a.x).toFixed(3)}rad) scale(${(0.72 + 0.28 * Math.min(1, p.face)).toFixed(3)})`
-        el.classList.toggle('there', !!grown && p.face > 0.56)
-      })
+        flat = f.view.flat > 0,
+        ring = orbit(),
+        // The years are smaller on a small ring.
+        room = clamp(ring.a / 185, 0.78, 1),
+        taken: [number, number, number][] = []
+      slices
+        .map((s, i) => {
+          const lon = (s.west + s.east) / 2,
+            t = ((lon - f.view.lon) * Math.PI) / 180
+          return { i, lon, t, near: flat ? 1 : Math.cos(t) }
+        })
+        // The nearest first. Another one that would touch it has to wait.
+        .sort((a, b) => b.near - a.near)
+        .forEach(({ i, lon, t, near }) => {
+          const el = years.current?.children[i] as HTMLElement | undefined
+          if (!el) return
+          const size = flat ? 1 : (0.7 + 0.3 * near) * room,
+            half =
+              ((el.firstElementChild as HTMLElement).offsetWidth / 2) * size,
+            // The flat map shows every slice at once, so the years take three rows.
+            p = flat
+              ? f.project(lon, 20)
+              : {
+                  x: ring.x + ring.a * 0.98 * Math.sin(t),
+                  y: ring.y + ring.b * 0.98 * near,
+                },
+            y = p.y + (flat ? (i % 3) * 36 - 36 : 0),
+            // It comes with the survey, and goes on the way behind the Earth or
+            // where the page would cut it.
+            there =
+              fan?.[i].grown === 1 &&
+              !!fan[i].side &&
+              (flat ||
+                (near > 0.1 &&
+                  Math.abs(p.x - f.stage.w / 2) + half < f.stage.w / 2 - 2 &&
+                  taken.every(
+                    ([x, up, wide]) =>
+                      Math.abs(p.x - x) > half + wide ||
+                      Math.abs(y - up) > 28 * room,
+                  )))
+          if (there) taken.push([p.x, y, half])
+          el.style.transform = `translate(${p.x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${size.toFixed(3)})`
+          el.classList.toggle('there', there)
+        })
     })
   }, [ready])
   return (
@@ -272,6 +302,7 @@ export function Opening({
           spun.current = false
         }}
       >
+        {!sheet && <Ring of={orbit()} />}
         <ul className="years" ref={years} aria-label="Maps to begin with">
           {slices.map((s) => (
             <li key={s.year} style={wear(s.year)}>
@@ -304,7 +335,7 @@ export function Opening({
           ))}
         </ul>
       </div>
-      <div className="lead" ref={words}>
+      <div className="lead">
         <h1 className="hidden">Earth Through Time</h1>
         <p>Five thousand years of history on one globe</p>
         <button

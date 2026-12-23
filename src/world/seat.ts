@@ -161,22 +161,30 @@ export function poster() {
     top = bar('--top') + (three ? 6 : 0)
   return { size, top, foot: top + size * (three ? 0.86 * 3 : 1) }
 }
-// The Earth on the front page. Its upper edge covers the feet of the letters, and
-// it is so large that the page ends before it does.
+// The Earth on the front page. It floats whole in the night, between the name and
+// the words, with room for its ring.
 export function earth(): Rest {
   const w = innerWidth,
     h = innerHeight,
     { size, foot } = poster(),
-    top = foot - size * (tall() ? 0.17 : 0.28),
-    r = tall()
-      ? Math.max(w * 0.6, (h - top) * 0.44)
-      : Math.min(
-          w * 0.36,
-          (h - top) * 0.66,
-          // The line on the left keeps clear of it.
-          w / 2 - gap() - (w < 1200 || h <= 560 ? 162 : 222),
-        )
-  return { x: w / 2, y: top + r, r }
+    top = foot + size * 0.2,
+    room = h - top - (tall() ? 138 : 22),
+    r = Math.min(
+      room / 2,
+      w * (tall() ? 0.345 : 0.3),
+      // The line on the left keeps clear of it.
+      tall() ? w : w / 2 - gap() - (w < 1200 || h <= 560 ? 162 : 222),
+    )
+  return { x: w / 2, y: top + room / 2, r }
+}
+// The ring that the years go round on. It lies over the equator, so it has the same
+// tilt as the globe.
+const LAT = 36
+export type Orbit = { x: number; y: number; a: number; b: number }
+export function orbit(): Orbit {
+  const { x, y, r } = earth(),
+    a = Math.min(r * 1.42, innerWidth / 2 - 8)
+  return { x, y, a, b: a * Math.sin((LAT * Math.PI) / 180) }
 }
 export function front(sheet = false): View {
   const w = innerWidth,
@@ -202,7 +210,7 @@ export function front(sheet = false): View {
   return {
     ...seat(earth()),
     lon: 24,
-    lat: 38,
+    lat: LAT,
     zoom: 1,
     tilt: 0,
   }
