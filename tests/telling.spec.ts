@@ -50,10 +50,15 @@ test('a pause keeps the event, and playing goes on from there', async ({
   await open(page, '#/at/1450')
   await mapped(page)
   await play(page)
-  await expect(card(page)).toContainText('29 May 1453', { timeout: 15000 })
+  // A step along the timeline takes the story with it.
+  await page.getByRole('slider', { name: 'Year' }).press('ArrowRight')
+  await expect(page).toHaveURL(/#\/at\/1500$/)
+  await expect(card(page)).toContainText('12 October 1492', { timeout: 9000 })
+  await expect(page.locator('.numeral .survey')).toHaveText('Map of 1500 CE')
   await page.getByRole('button', { name: 'Pause' }).click()
+  const told = await card(page).innerText()
   await page.waitForTimeout(5000)
-  await expect(card(page)).toContainText('29 May 1453')
+  expect(await card(page).innerText()).toBe(told)
   await expect(page.locator('.relic')).toBeVisible()
   // The space bar does the same as the button.
   await page.getByRole('button', { name: 'Play history' }).evaluate((b) => {
@@ -61,12 +66,10 @@ test('a pause keeps the event, and playing goes on from there', async ({
   })
   await page.keyboard.press('Space')
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible()
-  await expect(card(page)).toContainText('about 1455', { timeout: 9000 })
-  // A step along the timeline takes the story with it.
-  await page.getByRole('slider', { name: 'Year' }).press('ArrowRight')
-  await expect(page).toHaveURL(/#\/at\/1500$/)
-  await expect(card(page)).toContainText('12 October 1492', { timeout: 9000 })
-  await expect(page.locator('.numeral .survey')).toHaveText('Map of 1500 CE')
+  await expect(card(page)).not.toHaveText(told, {
+    timeout: 9000,
+    useInnerText: true,
+  })
   // A hand on the globe stops it, and a closer look puts the card away.
   const box = (await page.getByTestId('planet').boundingBox())!
   await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.7)

@@ -45,7 +45,7 @@ async function under(page: Page, room: [number, number, number, number]) {
   return found
 }
 for (const [year, x, y, width, height] of [
-  ['1886', 0.5, 0.3, 390, 844],
+  ['1886', 0.5, 0.33, 390, 844],
   ['1914', 0.52, 0.66, 900, 640],
   ['10001', 0.47, 0.3, 900, 640],
   ['10001', 0.4, 0.5, 390, 844],

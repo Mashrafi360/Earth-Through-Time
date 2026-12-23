@@ -13,7 +13,7 @@
 
 ## The focused atlas · December 2026
 
-- **Turning points.** 108 events, each with its own sources in [research/moments.txt](research/moments.txt), shown in the event's panel. Most link to Wikipedia, with museums, UNESCO and archives where one was found. Facts were checked through search results, because this workspace could not open most reference sites.
+- **Turning points.** 108 events, each with its own sources in [research/moments.txt](research/moments.txt), shown in the event's panel. Most link to Wikipedia, with museums, UNESCO and archives where one was found. Facts were checked through search results, because this workspace could not open most reference sites. 66 events have an exact day and 12 a month. Days before 15 October 1582 follow the Julian calendar.
 - **Seven new societies.** Their sources are in `public/library/<id>.json` and at the foot of each page.
 - **Maps before 1886.** Still [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria), CC BY 4.0, now a selection of its polities for each date. The outlines are unchanged. The three maps from the Ancient World Mapping Center and the six from CShapes Europe are no longer used. The Center's roads and aqueducts still are.
 - **New pictures.** 29 CC0 works, now 52, from [Smithsonian Open Access](https://www.si.edu/openaccess), fetched from its [public data on AWS](https://registry.opendata.aws/smithsonian-open-access/), and 7 files from Wikimedia Commons. Each keeps its museum record, author and date in [research/visuals.json](research/visuals.json).

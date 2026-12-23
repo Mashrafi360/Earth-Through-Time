@@ -1228,6 +1228,12 @@
     font-size: var(--head);
   }
 }
+/* Seven names side by side need smaller letters here. */
+@media (max-width: 1000px) {
+  .reel li button {
+    font-size: var(--fine);
+  }
+}
 /* Room for the name of the age in view alone. */
 @media (max-width: 799px), (max-aspect-ratio: 19/20) {
   .reel li:not(:has([aria-current])) span {
