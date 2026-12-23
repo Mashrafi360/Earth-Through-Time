@@ -17,6 +17,8 @@ const profiles = new Set(read('src/library/profiles.json').map((p) => p.id)),
   used = new Map(),
   // How many events history tells at each map while it plays.
   told = new Map(),
+  // Maps that name the event to stand beside them.
+  leads = new Set(),
   // The longest month, so 29 February passes and 31 April does not.
   days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
   // The map nearest to a year, as in src/app/director.ts.
@@ -29,7 +31,9 @@ const profiles = new Set(read('src/library/profiles.json').map((p) => p.id)),
 let last = [-Infinity, 0, 0]
 for (const r of rows('research/moments.txt')) {
   const [id, when, title, place, spot, of, refs, what, why] = r,
-    [art = '', aside = ''] = r.slice(9),
+    [art = '', mark = ''] = r.slice(9),
+    aside = mark === 'aside',
+    lead = mark === 'lead',
     [, about, y, month = 0, day = 0] = (
       /^(~?)(-?\d+)(?:-(\d\d)(?:-(\d\d))?)?$/.exec(when) ?? []
     ).map((n, i) => (i > 1 ? Number(n ?? 0) : n)),
@@ -55,7 +59,11 @@ for (const r of rows('research/moments.txt')) {
     id + ' is out of order',
   )
   last = [year, month, day]
-  need(['', 'aside'].includes(aside), id + ' has a strange last column')
+  need(!mark || aside || lead, id + ' has a strange last column')
+  if (lead) {
+    need(!leads.has(mapOf(year)), `the map of ${id} has two leads`)
+    leads.add(mapOf(year))
+  }
   if (!aside) told.set(mapOf(year), (told.get(mapOf(year)) ?? 0) + 1)
   need(title.length <= 44, id + ' has a long title')
   // The order game asks when it was.
@@ -87,7 +95,8 @@ for (const r of rows('research/moments.txt')) {
     at,
     of: societies,
     ...(art && { art }),
-    ...(aside && { aside: true }),
+    ...(aside && { aside }),
+    ...(lead && { lead }),
   })
   text[id] = { what, why, refs: sources }
 }

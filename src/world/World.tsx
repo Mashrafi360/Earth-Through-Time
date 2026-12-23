@@ -40,7 +40,7 @@ import type { Cities } from '../library/records'
 import { useRecord } from '../library/useRecord'
 import type { Place } from '../planet/geometry'
 import { clamp, distance } from '../planet/camera'
-import { around } from './annals'
+import { headline } from './annals'
 import { beats, startOf, stay } from './beats'
 import { Chronicle, Event } from './Event'
 import { collect, extras, trading, type Extra } from './extras'
@@ -171,7 +171,7 @@ export function World() {
     // A pause on the way there shows it too.
     there = !!beat && !loading && (reached === step || !calm),
     period = periodOf(year),
-    headline = around(year, 1)[0]
+    news = headline(year)
   useWindow()
 
   // Settle the scene once when it opens.
@@ -592,12 +592,12 @@ export function World() {
         <div className="around">
           <h1 className="hidden">The world, {say(year)}</h1>
           {/* The card on the globe names the event that history tells. */}
-          {headline && !beat?.m && (
-            <a href={headline.href}>
-              <b>{headline.title}</b>
+          {news && !beat?.m && (
+            <a href={news.href}>
+              <b>{news.title}</b>
               <span>
-                {headline.when}
-                <i>, {headline.detail}</i>
+                {news.when}
+                <i>, {news.detail}</i>
               </span>
             </a>
           )}

@@ -174,38 +174,9 @@ pack(
     urls[14],
     "CC BY-NC-SA 3.0 IGO with underlying credits",
 )
-events = []
-cities = read("public/library/cities.json")
-for y, city, label, subject in [
-    (330, "istanbul", "Constantinople", "byzantine"),
-    (1204, "istanbul", "Constantinople", "byzantine"),
-    (1324, "cairo", "Cairo", "mali"),
-    (1453, "istanbul", "Constantinople", "ottoman"),
-    (1521, "mexico-city", "Tenochtitlan", "aztec"),
-    (1644, "beijing", "Beijing", "qing"),
-]:
-    p = read("public/library/" + subject + ".json")
-    event = next(e for e in p["events"] if e["date"]["year"] == y)
-    loc = next(c for c in cities[city] if c["year"] == 0)
-    events.append(
-        feature(
-            str(y) + "-" + city,
-            label + " · " + event["title"],
-            event["text"],
-            *loc["point"],
-            year=y,
-            entity=subject,
-            credit=loc["note"],
-            url=p["sources"][event["refs"][0]],
-        )
-    )
-pack(
-    "events",
-    events,
-    "City-scale references · approximate",
-    "/library/NOTICE.txt",
-    "Original notes and public-domain reference points",
-)
+# scripts/event-layer.mjs makes the events from the records of their societies.
+kept = read("src/layers/keys.json")
+manifest["packs"]["events"] = kept["packs"]["events"]
 group = {
     m["id"]: (2 if m["category"] == 11 else m["category"])
     for m in read("src/studies/metrics.json")
@@ -213,7 +184,7 @@ group = {
 group.update(density=2, plants=13, ports=4, railroads=6, roads=6, events=15)
 Path("src/layers/groups.json").write_bytes(encode(group))
 stops = {
-    "events": [r["year"] for r in events],
+    "events": kept["events"],
     "plants": [2019],
     "roads": [],
     "railroads": [],
@@ -244,7 +215,7 @@ for m in read("src/studies/metrics.json") + [dict(id="density")]:
     manifest.setdefault("observations", {})[m["id"]] = len(values)
 Path("src/layers/stops.json").write_bytes(encode(stops))
 Path("src/layers/keys.json").write_bytes(
-    encode(dict(cuts=cuts, packs=manifest["packs"], events=[r["year"] for r in events]))
+    encode(dict(cuts=cuts, packs=manifest["packs"], events=kept["events"]))
 )
 if pins:
     assert pins == manifest

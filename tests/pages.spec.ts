@@ -9,6 +9,22 @@ test('a story is told from its record and links its sources', async ({
   await expect
     .poll(() => page.locator('main a[href^="https://"]').count())
     .toBeGreaterThan(3)
+  // Encyclopedia pages go by their title.
+  await expect(
+    page.getByRole('link', { name: 'Mansa Musa (Wikipedia)' }),
+  ).toBeVisible()
+})
+test('an event of two societies has the same title on both pages', async ({
+  page,
+}) => {
+  for (const id of ['ottoman', 'byzantine']) {
+    await open(page, '#/profile/' + id)
+    await expect(
+      page.getByRole('heading', {
+        name: 'Constantinople falls to the Ottomans',
+      }),
+    ).toBeVisible()
+  }
 })
 test('a story that fails to load offers another try', async ({ page }) => {
   let block = true

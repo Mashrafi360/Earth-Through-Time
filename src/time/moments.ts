@@ -19,6 +19,8 @@ export type Moment = {
   art?: string
   // Left out while history plays, because its map has enough to tell.
   aside?: boolean
+  // Stands beside its map in place of the first event there.
+  lead?: boolean
 }
 export type Tour = (typeof list)[number]
 type Words = Record<string, { what: string; why: string; refs: string[] }>

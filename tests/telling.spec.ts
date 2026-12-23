@@ -99,7 +99,7 @@ test('a phone shows the exact date beside the name of the map', async ({
   await page.setViewportSize({ width: 390, height: 844 })
   await open(page, '#/at/1945')
   await mapped(page)
-  await expect(page.locator('.around a > span')).toHaveText(/2 February 1943/)
+  await expect(page.locator('.around a > span')).toHaveText(/6 August 1945/)
   for (const y of [1, 1450, 1945]) {
     await page.goto('/#/at/' + y)
     await expect(page.locator('.around a > span')).toBeVisible()
@@ -139,4 +139,13 @@ test('days in the list exist and stand in their order', () => {
   }
   for (const [id, day] of Object.entries(want))
     expect(data.find((m) => m.id === id)).toMatchObject({ day })
+})
+test('the most important event stands beside its map', async ({ page }) => {
+  for (const [year, title] of [
+    ['1945', 'Atomic bombs destroy Hiroshima and Nagasaki'],
+    ['1450', 'Constantinople falls to the Ottomans'],
+  ]) {
+    await open(page, '#/at/' + year)
+    await expect(page.getByRole('link', { name: title })).toBeVisible()
+  }
 })

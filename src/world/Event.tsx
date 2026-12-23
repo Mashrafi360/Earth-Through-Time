@@ -17,18 +17,11 @@ import {
 } from '../time/moments'
 import { periodOf, periods } from '../time/periods'
 import { say, survey } from '../time/words'
+import { cite } from '../library/cite'
 import { useWorks } from './art'
 import { Art, Panel } from './Plate'
 import { Seen } from '../app/Seen'
 
-// An encyclopedia page goes by its title, any other source by its address.
-const name = (u: string) => {
-  const { hostname, pathname } = new URL(u)
-  return hostname.endsWith('wikipedia.org')
-    ? decodeURIComponent(pathname.split('/').at(-1)!).replaceAll('_', ' ') +
-        ' (Wikipedia)'
-    : hostname.replace(/^(www|en)\./, '')
-}
 // One turning point: what happened, why it matters and where to go next.
 export function Event({
   m,
@@ -126,7 +119,7 @@ export function Event({
                 {text.refs.map((u, n) => (
                   <span key={u}>
                     {n > 0 && ', '}
-                    <a href={u}>{name(u)}</a>
+                    <a href={u}>{cite(u)}</a>
                   </span>
                 ))}
                 .{' '}

@@ -178,6 +178,7 @@
   columns: 2;
 }
 .sources li {
+  break-inside: avoid;
   overflow-wrap: anywhere;
   padding: 5px 0;
 }

@@ -7,6 +7,10 @@ Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) w
 - 85 of the 108 turning points and 144 of the 180 events in the stories have a new title. Vague ones such as “Ashoka regrets a war”, “A dated stela is carved at Tikal” or “Meroë loses its position” now say who did what and what changed.
 - Each title was read against its own record, and nothing was added that the record does not say. Dates, places and sources are the same.
 - Search also finds these events by the names people know them by, such as the Industrial Revolution or the Cuban Missile Crisis.
+- 184 of the 191 short texts under the titles in the stories are new. Many only repeated the title, such as “Ismail took the throne.” They now tell what happened next, what it cost people or what is still disputed.
+- The facts in them were checked through search results, and 144 new source links stand at the foot of the stories. The articles themselves could not be opened from this workspace.
+- The most important event stands beside its map, not the first one. 1945 leads with Hiroshima and Nagasaki, 1450 with Constantinople.
+- An event of two societies has the same title on both pages.
 - Where was it? leaves out the events whose new title names the place.
 
 ## Every age on one Earth · December 2026

@@ -82,6 +82,8 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 - A card always has something to look at. Where no fitting picture exists it shows a dotted map with the place marked (`src/time/Dots.tsx`), never a picture that only looks right.
 - An event is always one click away: a dot on the globe, the headline beside the year, the list behind it, the page of its time, a tour, a story or search. It opens in the same panel each time, with Previous and Next in reach.
 - The title of an event says who did what, in words a person of twelve knows, and shows why it mattered: “After a bloody war, Ashoka chooses peace”, not “Ashoka regrets a war”. It is one plain sentence in the present, at most 44 characters on the map and 64 in a story. It never says more than its sources, gives no year, and names a group or a ruler that readers may not know together with what they did. Another name people search by goes into `known` in `src/app/Search.tsx`.
+- The text under a title does not repeat it. In one or two plain sentences it adds what the title leaves out: how it happened, what followed for people, or what is not known. “Perhaps”, “by tradition” and “still debated” stay where the sources say so.
+- `lead` in `research/moments.txt` marks the event that stands beside its map when that is not the first one.
 - A first visit shows one hint on the globe. It goes away for good once someone has turned the globe or opened something.
 - Everything else about the map waits behind one button, Map tools. Do not put a new control beside the globe.
 - Names of places come before names of events when both want the same spot on the map.

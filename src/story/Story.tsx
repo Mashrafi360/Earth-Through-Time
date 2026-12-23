@@ -35,6 +35,7 @@ import people from '../studies/people.json'
 import { brief, link, moments } from '../time/moments'
 import { digits, era, say, survey } from '../time/words'
 import { all } from '../world/annals'
+import { cite } from '../library/cite'
 import { pictures, useWorks } from '../world/art'
 import { Outlines } from '../world/Plate'
 import { nearest, stacked } from '../app/director'
@@ -135,21 +136,11 @@ function Told({ p }: { p: Summary }) {
   const steps = useMemo<Step[]>(() => {
     if (!record) return []
     const last = p.end?.year ?? 2022,
-      known = all
-        .filter(
-          (m) =>
-            record.events.some((e) => e.date.year === m.year) &&
-            (m.entity === p.id || m.id.startsWith(p.id)),
-        )
-        .map((m) => ({
-          m,
-          e: record.events.find((e) => e.date.year === m.year)!,
-        })),
-      // Shared events are stored once, under the first society involved.
       told = record.events.map((e) => ({
         e,
         title:
-          known.find(({ m }) => m.year === e.date.year)?.m.title ?? e.title,
+          all.find((m) => m.year === e.date.year && m.of.includes(p.id))
+            ?.title ?? e.title,
       })),
       mid = Math.round((p.start.year + last) / 2)
     return [
@@ -514,7 +505,12 @@ function Told({ p }: { p: Summary }) {
                   {p.aliases.length
                     ? ' (also ' + p.aliases.join(', ') + ')'
                     : ''}
-                  . Dates and wording were last reviewed on {record.reviewed}.
+                  . Dates and wording were last reviewed on{' '}
+                  {new Date(record.reviewed).toLocaleDateString('en-GB', {
+                    dateStyle: 'long',
+                    timeZone: 'UTC',
+                  })}
+                  .
                 </p>
                 {record.uncertainty && <p>{record.uncertainty}</p>}
                 {record.capitals.length > 0 && (
@@ -529,7 +525,7 @@ function Told({ p }: { p: Summary }) {
                 <ul>
                   {Object.entries(record.sources).map(([k, u]) => (
                     <li key={k}>
-                      <a href={u}>{new URL(u).hostname.replace('www.', '')}</a>
+                      <a href={u}>{cite(u)}</a>
                     </li>
                   ))}
                 </ul>
