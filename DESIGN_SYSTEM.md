@@ -24,7 +24,7 @@ The planet stays out of sight until the page has said where it stands, and the y
 | Egyptian blue | earliest | plaster |
 | Fired iron | 1200 BCE | gloss |
 | Cinnabar and Han purple | 250 BCE | fresco |
-| Lapis and gold | 250 | mosaic |
+| Lapis and gold | 250 | cloisonné enamel |
 | Celadon | 700 | glaze |
 | Blue and white | 1300 | porcelain |
 | Cochineal | 1500 | engraving |
@@ -33,6 +33,8 @@ The planet stays out of sight until the page has said where it stands, and the y
 | Titanium white | 1950 | offset print |
 
 Each pigment has a date and a source, shown on the Sources page and nowhere else. The names of the ages are for us. A visitor sees the colours, not the labels. **Colour on a historical map only tells neighbours apart.** It never says anything about a people. In World in numbers it shows a number and the scale is always visible.
+
+Lapis and gold is the jewel among them: a sea of polished lapis with flecks of pyrite that glint as the globe turns, land in chased gold, and every realm in coloured glass held by a gold wire. The wire follows the recorded border and nothing else. Where the source calls a frontier uncertain it is fainter, as in every age, and the flecks and clouds in the sea are kept too fine and too soft to read as routes. No surface may be built from squares.
 
 `scripts/palette.mjs` fails if an age's text is hard to read or its painted land looks like bare ground.
 

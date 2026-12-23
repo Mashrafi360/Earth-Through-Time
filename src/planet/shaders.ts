@@ -207,16 +207,42 @@ int owner(sampler2D s, vec2 uv) {
   vec4 v = texture(s, uv);
   return int(v.r * 255. + .5) + 256 * int(v.g * 255. + .5);
 }
-// Lay the flat grain image over the sphere from its nearest side.
+// What one pixel covers, of the sphere and in longitude and latitude. Worked out
+// at the start, because a graphics chip may not do so inside a branch.
+float spread;
+vec2 wide;
+// Lay the flat grain image over the sphere from its nearest side. Where two
+// sides are about as near, one passes into the other without a line.
 vec3 cloth(vec3 p, float f) {
-  vec3 b = abs(p);
-  vec2 q = b.z >= b.x && b.z >= b.y ? p.xy + 3. : b.x > b.y ? p.yz + 5. : p.xz + 7.;
-  vec2 dx = vec2(length(dFdx(p)), 0.) * f, dy = vec2(0., length(dFdy(p))) * f;
-  return textureGrad(uGrain, q * f, dx, dy).rgb;
+  vec3 b = abs(p), c = vec3(0.);
+  b = smoothstep(-.14, 0., b - max(b.x, max(b.y, b.z)));
+  b /= b.x + b.y + b.z;
+  float l = log2(max(spread * f * float(textureSize(uGrain, 0).x), 1e-6));
+  if (b.z > 0.) c += textureLod(uGrain, (p.xy + 3.) * f, l).rgb * b.z;
+  if (b.x > 0.) c += textureLod(uGrain, (p.yz + 5.) * f, l).rgb * b.x;
+  if (b.y > 0.) c += textureLod(uGrain, (p.xz + 7.) * f, l).rgb * b.y;
+  return c;
 }
 float bump(float d, float w) { return smoothstep(w + .6, w - .6, abs(d)); }
+// Flecks of pyrite, about one to a cell. Each has its own angle to the light.
+float flecks(vec2 at, float f, float share, float grow, vec3 look) {
+  float row = floor(at.y * f), c = max(1., floor(cos((row + .5) / f) * f * 6.2831853));
+  vec2 p = vec2(at.x / 6.2831853 * c, at.y * f), id = vec2(mod(floor(p.x), c), row);
+  vec2 cell = wide * vec2(c / 6.2831853, f);
+  float r = hash(id + 3.);
+  vec2 d = (fract(p) - .25 - .5 * vec2(hash(id), hash(id + 9.))) / max(cell, vec2(1e-5));
+  float glint = .5 + .5 * sin(r * 80. + dot(look, vec3(31., 23., 17.)));
+  float size = (.35 + .75 * r * r) * mix(.7, 1.2, glint) * grow * uDpr;
+  return smoothstep(size + .5, size - .5, length(d)) * step(hash(id + 5.), share) *
+    smoothstep(0., .3, grow) * smoothstep(.4, .2, max(cell.x, cell.y));
+}
+// Gold, round in section, from the side the light comes from to the side it leaves.
+vec3 metal(float lit) {
+  vec3 c = mix(vec3(.36, .19, .06), vec3(.88, .65, .24), smoothstep(-.9, .1, lit));
+  return mix(c, vec3(1., .95, .74), smoothstep(.15, .95, lit));
+}
 
-vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 cell, vec3 sphere, out float shine) {
+vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 sphere, vec3 look, out vec3 finish) {
   vec3 rel = texture(uRelief, uv).rgb, wat = texture(uWater, uv).rgb;
   vec3 top = texture(uSurface, vec2(at.x / 6.2831853 + .5, .5 - at.y / 3.14159265)).rgb;
   int m = uMaterial[i];
@@ -238,8 +264,10 @@ vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 cell, vec3 sphere, 
   vec3 wash = vec3(0.);
   float cover = 0., chosen = 0., hover = 0., dim = 0., ruled = 0., here = 0., ring = 0.;
   vec2 taps[4] = vec2[4](vec2(.125, .375), vec2(-.375, .125), vec2(-.125, -.375), vec2(.375, -.125));
+  // Close in, one texel of the survey covers more than a pixel. Reach further then.
+  float reach = clamp(1. / max(length(vec2(dx.y, dy.y)) * float(textureSize(uOwnerA, 0).y), 1e-6), 1., 2.6);
   for (int t = 0; t < 4; t++) {
-    vec2 q = cell.z > .5 ? uv : uv + dx * taps[t].x + dy * taps[t].y;
+    vec2 q = uv + (dx * taps[t].x + dy * taps[t].y) * reach;
     int id = i == 0 ? owner(uOwnerA, q) : owner(uOwnerB, q);
     vec4 c = i == 0 ? texelFetch(uTintA, ivec2(id, 0), 0) : texelFetch(uTintB, ivec2(id, 0), 0);
     vec4 s = i == 0 ? texelFetch(uTintA, ivec2(id, 1), 0) : texelFetch(uTintB, ivec2(id, 1), 0);
@@ -261,10 +289,13 @@ vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 cell, vec3 sphere, 
   }
   float edge = i == 0 ? texture(uEdgeA, uv).r : texture(uEdgeB, uv).r;
   float pool = 0.;
+  vec2 rise = vec2(0.);
   for (float a = 0.; a < 4.; a++) {
     vec2 d = vec2(cos(a * 1.5708 + .6), sin(a * 1.5708 + .6)) * 3.2 * uDpr;
     vec2 q = uv + dx * d.x + dy * d.y;
-    pool += (i == 0 ? textureLod(uEdgeA, q, 3.1).r : textureLod(uEdgeB, q, 3.1).r) * .25;
+    float near = i == 0 ? textureLod(uEdgeA, q, 3.1).r : textureLod(uEdgeB, q, 3.1).r;
+    pool += near * .25;
+    rise += d / uDpr * near;
   }
   pool = clamp(pool * 2.6, 0., 1.);
   float inland = smoothstep(2., 11., px);
@@ -307,10 +338,93 @@ vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 cell, vec3 sphere, 
   sea = mix(sea, crest, lines * smoothstep(-40., -.5, shore) * (shore > -31. ? 1. : 0.));
   sea = mix(sea, crest, exp(-off * .42) * .34);
 
-  shine = uGloss[i] * mix(.16, 1., 1. - land);
+  // How much it shines, how far a polish hides the relief, and how much is metal.
+  finish = vec3(uGloss[i] * mix(.16, 1., 1. - land), 0., 0.);
+  float wire = 0., bend = 0.;
+  if (m == 3) {
+    // Cloisonne. Lapis for the sea, chased gold for the land, and glass for
+    // every realm, held by a gold wire where the survey has its border. Each
+    // part is worked out only where it shows, to spare a phone.
+    vec2 sun = vec2(-.6, .8);
+    vec2 bank = vec2(texture(uWater, uv + dx * 2. * uDpr).r, texture(uWater, uv + dy * 2. * uDpr).r) - wat.r;
+    // One pixel of land to a pixel of distance. Less than that is a marsh or a
+    // pond, where the shore has no line to follow. A lake smaller than its own
+    // wire goes without one too.
+    float slant = length(bank) * 64. * 7.67e-4 * uScale / 2.;
+    float open = smoothstep(.56 + .06 * uDetail, .525 + .025 * uDetail, textureLod(uWater, uv, 4.2 + 1.2 * uDetail + log2(uDpr)).r) *
+      smoothstep(.3, .7, slant);
+    bank /= max(length(bank), 1e-5);
+    float girth = mix(.8, 1.3, uDetail), inner = 0., lean = 0., glass = cover * mix(1., .3, mute);
+    float outer = smoothstep(girth + .5 * aa, girth - .5 * aa, abs(px)) * open;
+    if (land < 1.) {
+      float l = log2(max(uScale, 1.) / 260.), n = floor(l);
+      // Turned away from the poles and stirred, so the grain shows no weave.
+      vec3 stone = mat3(.36, .48, -.8, -.8, .6, 0., .48, .64, .6) * sphere;
+      stone += (cloud - .5) * vec3(.4, -.3, .35) * exp2(-n);
+      vec3 vein = mix(cloth(stone, .4 * exp2(n)), cloth(stone.yzx, .8 * exp2(n)), smoothstep(0., 1., l - n));
+      float seam = pow(1. - abs(vein.b * 2. - 1.), 7.) * smoothstep(.3, .62, vein.r);
+      sea = mix(uSea[i], uAbyss[i], clamp(deep * .7 + (.5 - vein.r) * .85, 0., 1.));
+      sea *= 1. + lit * .2;
+      sea = mix(sea, uSea[i] * 1.5 + .05, seam * .34 + exp(-off * .16) * .3);
+      // The coarse flecks shrink as the fine ones grow, so a zoom never jumps.
+      float g = log2(max(uScale, 1.) / 9.), f = exp2(floor(g)), t = fract(g), share = .035 + seam * .75;
+      float gold = max(flecks(at, f, share, 1. - t, look), flecks(at, f * 2., share, t, look));
+      sea = mix(sea, vec3(1., .78, .3), gold * smoothstep(3., 7., off));
+      sea *= 1. - smoothstep(girth + 3., girth, off) * .45;
+    }
+    if (land > 0.) {
+      if (pool > 0.) {
+        // The outline of a survey can run beside the coast of the same realm.
+        // That is a coast drawn twice, so a wire needs two sides.
+        float two = smoothstep(11., 15., shore), far = two;
+        if (two < 1.) {
+          int own = i == 0 ? owner(uOwnerA, uv) : owner(uOwnerB, uv);
+          for (float a = 0.; a < 8.; a++) {
+            float wander = mod(a, 2.) < .5 ? 2.4 : 7.;
+            vec2 q = uv + (dx * cos(a * .785398 + .4) + dy * sin(a * .785398 + .4)) * wander * uDpr;
+            float other = (i == 0 ? owner(uOwnerA, q) : owner(uOwnerB, q)) == own ? 0. : 1.;
+            far = max(far, other);
+            if (wander < 3.) two = max(two, other);
+          }
+        }
+        pool *= far;
+        rise *= far;
+        if (two > 0.) {
+          float w = mix(.75, 1.15, uDetail) * uDpr, e[4];
+          for (int t = 0; t < 4; t++) {
+            vec2 q = uv + (t < 2 ? dx : dy) * (t % 2 == 0 ? w : -w);
+            e[t] = i == 0 ? textureGrad(uEdgeA, q, dx, dy).r : textureGrad(uEdgeB, q, dx, dy).r;
+          }
+          // An uncertain frontier is stored fainter, and stays fainter here.
+          float firm = max(edge, max(max(e[0], e[1]), max(e[2], e[3])));
+          inner = smoothstep(.1, .35, firm) * mix(.6, 1., smoothstep(.45, .7, firm)) * step(0., px);
+          lean = dot(vec2(e[1] - e[0], e[3] - e[2]), sun);
+        }
+      }
+      vec3 plate = bare * mix(vec3(1.), uShade[i] * 1.7, clamp(-lit * 1.1 + hollow * .2, 0., 1.) * strength);
+      plate = mix(plate, vec3(1., .96, .8), clamp(lit * 1.15, 0., 1.) * .5);
+      // Glass is deepest where it meets the wire, and its rounded edge takes
+      // the light, which falls from the upper left.
+      vec3 melt = mix(mix(wash, rich, .28), rich * .72, clamp(pool * 1.1 * inland + exp(-px * .3) * .55, 0., .8));
+      melt *= (.94 + .12 * cloud) * (1. + lit * .26);
+      float dome = clamp(dot(rise, sun) * 1.1, -1., 1.) * inland - dot(bank, sun) * exp(-max(px - 1.5, 0.) * .4) * open;
+      melt = mix(melt * (1. + min(dome, 0.) * .3), vec3(1.), clamp(dome, 0., 1.) * .3);
+      if (ruled > 0.) melt = mix(melt, painted, .55);
+      ground = mix(plate, melt, glass);
+      ground = mix(ground, ground * 1.08 + .03, hover * (1. - chosen));
+      // Rivers are cut into the gold, and fill with lapis closer up.
+      ground = mix(ground, mix(ground * mix(vec3(.78, .66, .5), vec3(.68), glass), uSea[i], uDetail), stream);
+      // The wire throws a thin shadow beside it.
+      ground *= 1. - max(smoothstep(girth + 2.4, girth, abs(px)) * open, clamp(pool * 1.6, 0., 1.) * inland * glass) * .3;
+    }
+    wire = max(inner * mix(1., .6, mute), outer);
+    bend = mix(lean, px / girth * dot(bank, sun), outer);
+    finish = vec3(mix(mix(.4, .85, glass) * uGloss[i], uGloss[i], 1. - land), glass, max(land * (1. - glass) * (1. - top.b), wire));
+  }
   vec3 col = mix(sea, ground, land);
+  if (m == 3) col = mix(col, metal(bend + (cloud - .5) * .8), wire);
   // The coast itself, cut a little deeper on the shaded side.
-  col = mix(col, uLine[i], bump(px, .42) * .72);
+  else col = mix(col, uLine[i], bump(px, .42) * .72);
   col = mix(col, mix(vec3(1.), uAccent[i], uSolo), ring * uFocus.x);
 
   // Surface character of the age.
@@ -343,14 +457,6 @@ vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 cell, vec3 sphere, 
     float t = land > .5 ? tone * .5 : .2 + deep * .3;
     col = mix(col, land > .5 ? uShade[i] : uAbyss[i], smoothstep(t + .14, t - .06, length(q)) * .34);
   }
-  if (cell.z > .5) {
-    // Each tessera sits at its own small angle and answers the light alone.
-    float r = hash(cell.xy);
-    float gold = step(.955 - .3 * exp(-max(off, 0.) * .09), hash(cell.yx + 7.)) * (1. - land);
-    col = mix(col, uAccent[i], gold * .72);
-    col *= .9 + .2 * r;
-    shine = mix(shine, 1.5, step(.9, r)) * (.3 + r);
-  }
   return col;
 }
 
@@ -358,6 +464,8 @@ void main() {
   vec2 stage = vec2(gl_FragCoord.x, uStage.y * uDpr - gl_FragCoord.y) / uDpr;
   vec2 dx = dFdx(vUv), dy = dFdy(vUv);
   vec3 sphere = vec3(cos(vAt.y) * cos(vAt.x), cos(vAt.y) * sin(vAt.x), sin(vAt.y));
+  spread = max(length(dFdx(sphere)), length(dFdy(sphere)));
+  wide = fwidth(vAt);
   float ragged = cloth(sphere, .7).r;
   float k = 0.;
   if (uWaving == 1) k = smoothstep(0., .035, uWave.z * 1.32 - distance(stage, uWave.xy) / length(uStage) - texture(uGrain, stage / 900.).r * .16);
@@ -365,42 +473,19 @@ void main() {
   float seam = 0.;
   if (uSplit >= 0.) k = step(uSplit, stage.x);
 
-  int lead = k > .5 ? 1 : 0;
-  vec2 uv = vUv, at = vAt;
-  vec3 cell = vec3(0.);
-  float grout = 0.;
-  if (uMaterial[lead] == 3) {
-    float f = exp2(floor(log2(uScale / 4.4) * 2.) / 2.);
-    float row = floor(vAt.y * f), c = max(1., floor(cos((row + .5) / f) * f * 6.2831853));
-    float u = vAt.x / 6.2831853 * c + hash(vec2(row, 3.));
-    vec2 q = vec2(fract(u), fract(vAt.y * f));
-    vec2 w = vec2(fwidth(vAt.x) / 6.2831853 * c, fwidth(vAt.y) * f);
-    if (max(w.x, w.y) < .6) {
-      at = vec2((floor(u) + .5 - hash(vec2(row, 3.))) / c * 6.2831853, (row + .5) / f);
-      uv = vUv + (at - vAt) / uWindow.zw;
-      cell = vec3(mod(floor(u), 997.), row, 1.);
-      vec2 g = abs(q - .5) * 2.;
-      grout = smoothstep(.8, 1., max(g.x, g.y)) * smoothstep(.6, .25, max(w.x, w.y));
-    }
-  }
-  float shineA = 0., shineB = 0.;
-  vec3 col = vec3(0.);
-  vec3 a = k < 1. ? surface(0, uv, at, dx, dy, cell, sphere, shineA) : vec3(0.);
-  vec3 b = k > 0. ? surface(1, uv, at, dx, dy, cell, sphere, shineB) : vec3(0.);
-  col = mix(a, b, k);
-  float shine = mix(shineA, shineB, k);
+  vec3 n = normalize(vNormal), eye = normalize(vEye);
+  vec3 finishA = vec3(0.), finishB = vec3(0.);
+  vec3 a = k < 1. ? surface(0, vUv, vAt, dx, dy, sphere, n, finishA) : vec3(0.);
+  vec3 b = k > 0. ? surface(1, vUv, vAt, dx, dy, sphere, n, finishB) : vec3(0.);
+  vec3 col = mix(a, b, k);
+  vec3 finish = mix(finishA, finishB, k);
+  float shine = finish.x;
   // A bright wet edge while new pigment arrives.
   if (uWaving > 0 && uSplit < 0.) seam = k * (1. - k) * 4.;
 
-  vec3 n = normalize(vNormal), eye = normalize(vEye);
   vec2 slope = (texture(uRelief, vUv).rg - .5) * 2.;
-  float wet = smoothstep(.505, .495, texture(uWater, vUv).r);
+  float wet = max(smoothstep(.505, .495, texture(uWater, vUv).r), finish.y);
   vec3 rough = normalize(n - (normalize(vEast) * slope.x + normalize(vNorth) * slope.y) * mix(.22, .012, wet));
-  if (cell.z > .5) {
-    vec2 j = vec2(hash(cell.xy + 1.), hash(cell.xy + 2.)) - .5;
-    rough = normalize(n + (normalize(vEast) * j.x + normalize(vNorth) * j.y) * .55);
-    col *= 1. - grout * .42;
-  }
   vec3 sun = normalize(vec3(-.52, .62, .62));
   float day = dot(n, sun);
   float form = mix(mix(.4, 1.06, smoothstep(-.55, .75, day)), 1., uFlat);
@@ -410,6 +495,9 @@ void main() {
   // A tall studio window, reflected in glazes.
   vec2 pane = r.xy / max(r.z + 1., .2) - vec2(-1., .88);
   float window = smoothstep(.3, .25, abs(pane.x + pane.y * .16)) * smoothstep(.36, .3, abs(pane.y)) * smoothstep(.008, .022, abs(pane.x + pane.y * .16)) * smoothstep(.008, .022, abs(pane.y));
+  // Metal has no colour of its own light. It shows the room, bright and dark.
+  vec3 room = mix(vec3(.8, .68, .5), vec3(1.16, 1.12, 1.04), smoothstep(-.9, 1., sin(r.y * 4.2 - r.x * 2.6 + .5)));
+  col *= mix(vec3(1.), room, finish.z * mix(1., .4, uFlat));
   col += shine * (spot + window * .24) * mix(1., .25, uFlat) * mix(uGlow[0], uGlow[1], k);
   float rim = pow(1. - max(dot(n, eye), 0.), 3.4) * (1. - uFlat);
   col = mix(col, mix(uGlow[0], uGlow[1], k), rim * .38 * smoothstep(-.5, .6, day));

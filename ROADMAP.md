@@ -2,6 +2,18 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Lapis, gold and glass · December 2026
+
+**Done**
+
+- The maps from 250 to 699 no longer look like a grid of cubes. The sea is polished lapis with gold flecks, the land is chased gold, and the realms are glass held by gold wire, after the garnet cloisonné of the time.
+- The eight colours of that age are now jewel colours, with no white that could pass for ice. The borders, dates and names are the same.
+- The grain of all ages had a faint line at every 45th degree, where the pattern turned. It is blended now, and the grain costs less to paint.
+
+**Open**
+
+- The museum page behind the new source card could only be read through a search engine from here. Open it once in a browser.
+
 ## A round of repairs · December 2026
 
 Every page was used, resized, interrupted and compared on phones, tablets and desktops, with slow and broken connections, and what went wrong was repaired.

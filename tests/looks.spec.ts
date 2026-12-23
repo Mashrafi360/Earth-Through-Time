@@ -310,6 +310,30 @@ test('the planet stays with the words while the address bar comes and goes', asy
     expect(Math.abs(first.left - last.left), to).toBeLessThan(4)
   }
 })
+// The maps from 250 to 699 were once cut into small squares, with a dark joint
+// around each, and it looked like a grid of pixels.
+test('the maps from 250 to 699 are smooth, not cut into squares', async ({
+  page,
+}) => {
+  const clip = { x: 490, y: 230, width: 300, height: 260 }
+  for (const year of [300, 450, 650]) {
+    await page.goto('/#/at/' + year)
+    await expect(page.locator('.numeral').first()).toContainText(String(year))
+    await expect(page.locator('.stage')).toHaveClass(/live/)
+    const now = await standing(page, clip)
+    let sharply = 0
+    for (let i = 3; i < now.length; i += 3)
+      if ((i / 3) % clip.width) {
+        const step = [0, 1, 2].reduce(
+          (sum, c) => sum + Math.abs(now[i + c] - now[i + c - 3]),
+          0,
+        )
+        if (step > 36) sharply++
+      }
+    // Squares gave 35 in a hundred. Smooth glass and gold give about 14.
+    expect(sharply / (clip.width * clip.height)).toBeLessThan(0.24)
+  }
+})
 test('a picture that does not come leaves its room empty', async ({ page }) => {
   await page.route(/\/visual\/.*\.webp$/, (r) => r.abort())
   await open(page, '#/tours?path=wonders&item=giza')

@@ -11,7 +11,7 @@ export type Material =
   | 'plaster'
   | 'gloss'
   | 'fresco'
-  | 'mosaic'
+  | 'enamel'
   | 'celadon'
   | 'porcelain'
   | 'engraving'
@@ -235,7 +235,7 @@ export const ages: Age[] = [
     id: 'lapis',
     name: 'Lapis and gold',
     from: 250,
-    material: 'mosaic',
+    material: 'enamel',
     ground: '#1c2663',
     deep: '#10163f',
     ink: '#fbeccb',
@@ -245,24 +245,24 @@ export const ages: Age[] = [
     dim: '#3d3a3b',
     accent: '#f0c65f',
     on: '#171b40',
-    sea: '#25368c',
-    abyss: '#131b52',
-    land: '#ecd9ab',
-    grass: '#d4c88f',
-    shade: '#5b3b46',
+    sea: '#2440a6',
+    abyss: '#0f1857',
+    land: '#ddbc78',
+    grass: '#cbaa68',
+    shade: '#623d1e',
     line: '#1a1436',
-    glow: '#ffd986',
+    glow: '#ffe0a0',
     mark: '#fff2cf',
-    gloss: 0.4,
+    gloss: 0.8,
     washes: [
-      '#f0b32f',
-      '#6cc4cf',
-      '#db7266',
-      '#96a8e4',
-      '#b98fc1',
-      '#79be8b',
-      '#e3904a',
-      '#dc9fb4',
+      '#c9433f',
+      '#3aacb0',
+      '#3f9d6d',
+      '#a3c04c',
+      '#a67acb',
+      '#7f9ff0',
+      '#e27440',
+      '#e890a8',
     ],
     type: [330, 100, 60],
     pigments: [
@@ -274,11 +274,11 @@ export const ages: Age[] = [
         ref: 'https://journals.ub.uni-heidelberg.de/index.php/monsites/article/view/22986/16753',
       },
       {
-        name: 'Gold tesserae',
+        name: 'Gold cloisonné',
         hex: '#e7bf5b',
-        date: 'Ravenna, 6th century',
-        text: 'Gold leaf sealed under a skin of glass, then set by hand at slightly different angles so walls shimmer.',
-        ref: 'https://conservation-science.unibo.it/article/download/4186/3665',
+        date: 'from about the early 200s',
+        text: 'Narrow strips of gold, set on edge, make small cells for garnets. It probably began around the Black Sea, the Caucasus or West Asia. The ship burial at Sutton Hoo in England, from around 600, held more than 4,000 garnets, most of them set this way.',
+        ref: 'https://www.britishmuseum.org/exhibitions/silk-roads/sri-lanka-suffolk-sutton-hoo-and-silk-roads',
       },
       {
         name: 'Maya blue',

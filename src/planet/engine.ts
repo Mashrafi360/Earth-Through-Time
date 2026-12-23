@@ -24,7 +24,7 @@ const order: Material[] = [
   'plaster',
   'gloss',
   'fresco',
-  'mosaic',
+  'enamel',
   'celadon',
   'porcelain',
   'engraving',

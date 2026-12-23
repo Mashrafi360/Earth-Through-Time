@@ -44,7 +44,7 @@ Hex values are chosen by eye to suggest the material. They are not measurements.
 | Cinnabar and Han purple | Han purple | Zhou to Han China | [source](https://collections.asianart.org/han-purple/) |
 | Cinnabar and Han purple | Verdigris | classical onward | [source](https://www.webexhibits.org/pigments/indiv/overview/verdigris.html) |
 | Lapis and gold | Ultramarine | Bamiyan murals, 5th to 10th centuries | [source](https://journals.ub.uni-heidelberg.de/index.php/monsites/article/view/22986/16753) |
-| Lapis and gold | Gold tesserae | Ravenna, 6th century | [source](https://conservation-science.unibo.it/article/download/4186/3665) |
+| Lapis and gold | Gold cloisonné | from about the early 200s | [source](https://www.britishmuseum.org/exhibitions/silk-roads/sri-lanka-suffolk-sutton-hoo-and-silk-roads) |
 | Lapis and gold | Maya blue | peak use around the 8th century | [source](https://en.wikipedia.org/wiki/Maya_blue) |
 | Celadon | Celadon glaze | Longquan, about 950 to 1550 | [source](https://en.wikipedia.org/wiki/Longquan_celadon) |
 | Celadon | Goryeo celadon | Korea, 918 to 1392 | [source](https://www.worldhistory.org/article/945/korean-celadon-pottery/) |
