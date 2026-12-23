@@ -6,12 +6,12 @@ import { covers } from './covers'
 import type { Geometry, Place } from '../planet/geometry'
 import { blank, geometry } from '../planet/geometry'
 import type { View } from '../planet/camera'
-import { ageOf } from '../time/ages'
+import { ageOf, cover, type Age } from '../time/ages'
 import { nameOf } from '../data/names'
 import type { Territory } from '../data/political'
 import { at, lastMap, read, stops, yearOf } from './route'
 import { MODERN } from '../dates'
-import { scenes } from '../world/scenes'
+import { slices } from '../world/slices'
 
 // One planet serves every page. Scenes direct it from here.
 export type State = {
@@ -34,7 +34,7 @@ export type State = {
   // The ground fills the frame, so controls need solid paper behind them.
   close: boolean
   flat: boolean
-  // The page before the map, where the Earth is seen from close by.
+  // The page before the map, where the Earth carries every age at once.
   opening: boolean
   // A page lies over all of the planet, so nothing can touch it.
   covered: boolean
@@ -64,7 +64,7 @@ export const wantedBy = ({ scene, parts }: ReturnType<typeof read>) => {
         (Number.isFinite(asked) ? nearest(asked) : undefined))
 }
 const first = wantedBy(read()),
-  begin = first ?? scenes[0].year
+  begin = first ?? slices[0].year
 let state: State = {
   year: begin,
   paint: begin,
@@ -129,7 +129,7 @@ export function mount(
   overlay = new Overlay(letters, globe as Planet)
   overlay.name = label
   overlay.cover = covers
-  dress(state.year)
+  dress(state.year, undefined, state.opening ? cover : undefined)
   let late = 0
   const watch = globe.on(() => {
     // This picture is the first one after a page has said where it stands.
@@ -154,7 +154,7 @@ export function mount(
       flat = globe.view.flat > 0.25
     if (close !== state.close || flat !== state.flat) set({ close, flat })
   })
-  void go(state.year)
+  void (state.opening ? gather() : go(state.year))
   return () => {
     watch()
     clearTimeout(late)
@@ -179,22 +179,20 @@ const colours = [
 ] as const
 // The colours of an age, as custom properties. The letters are the same in all of
 // them.
-export function wear(year: number) {
-  const a = ageOf(year)
+export function wear(year: number, a = ageOf(year)) {
   return Object.fromEntries(
     colours.map((k) => ['--' + k, a[k]]),
   ) as React.CSSProperties
 }
 // Put the whole page in them.
-function dress(year: number, ground = ageOf(year).ground) {
-  const a = ageOf(year),
-    root = document.documentElement
+function dress(year: number, ground?: string, a: Age = ageOf(year)) {
+  const root = document.documentElement
   root.dataset.age = a.id
-  for (const [k, v] of Object.entries(wear(year)))
+  for (const [k, v] of Object.entries(wear(year, a)))
     root.style.setProperty(k, String(v))
   document
     .querySelector('meta[name=theme-color]')
-    ?.setAttribute('content', ground)
+    ?.setAttribute('content', ground ?? a.ground)
 }
 // Pages that cover the planet only borrow the colours of an age. The map below
 // them stays as it was, so there is nothing to load and nothing to fail.
@@ -213,7 +211,7 @@ export async function go(
   paint = year,
 ) {
   const mine = ++ticket
-  borrowed = false
+  borrowed = fanned = false
   set({ year, paint, loading: true, failed: undefined })
   const g = await geometry(year).catch(() => undefined)
   if (mine !== ticket) return false
@@ -232,10 +230,32 @@ export async function go(
     if (stops[n] !== undefined) void geometry(stops[n]).catch(() => {})
   return true
 }
+// Every age on one planet, each on its own slice. The surveys come one by one,
+// the small ones first, and the globe paints them as they come.
+let fanned = false
+export const gathered = () => fanned
+// The colours of the front page. The page before it may have left its own.
+export const bare = () => dress(state.year, undefined, cover)
+export async function gather(origin?: { x: number; y: number }) {
+  const mine = ++ticket
+  // No map is on show, so every address asks for its own again.
+  borrowed = fanned = true
+  set({ loading: false, failed: undefined })
+  planet?.fan(blank(state.year), cover, slices, origin)
+  bare()
+  let failed: number | undefined
+  for (const { year } of slices) {
+    const g = await geometry(year).catch(() => undefined)
+    if (mine !== ticket) return
+    if (g) planet?.unfold(g)
+    else failed = year
+  }
+  set({ failed })
+}
 // Two surveys on one planet, met at a divider.
 export async function face(a: number, b: number) {
   const mine = ++ticket
-  borrowed = false
+  borrowed = fanned = false
   set({ year: b, paint: b, loading: true, failed: undefined })
   const [A, B] = await Promise.all(
     [a, b].map((y) => geometry(y).catch(() => undefined)),

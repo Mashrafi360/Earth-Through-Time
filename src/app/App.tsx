@@ -5,6 +5,7 @@ import { Stage } from './Stage'
 import { go, nearest, useDirector } from './director'
 import { Lost } from './Lost'
 import { Numeral } from './Numeral'
+import { Name } from '../world/Opening'
 import { ahead, page } from './page'
 import { Safe } from './Safe'
 import { Versus, mapping } from '../compare/Versus'
@@ -26,7 +27,7 @@ const About = page(() => import('../about/About'))
 
 export default function App() {
   const route = useRoute(),
-    { year, told, ready, broken, failed, covered } = useDirector(),
+    { year, told, ready, broken, failed, covered, opening } = useDirector(),
     [searching, search] = useState(false)
   // The first page is there, so the others can come. Without the planet in
   // sight nobody waits for it.
@@ -76,9 +77,14 @@ export default function App() {
         Skip to content
       </a>
       <Stage
-        live={!covered && (world || duel || game || route.scene === 'measure')}
+        live={
+          !covered &&
+          ((world && !opening) || duel || game || route.scene === 'measure')
+        }
         behind={
-          world ? (
+          world && opening ? (
+            <Name />
+          ) : world ? (
             <Numeral year={told ?? year} map={year} world />
           ) : (
             duel && <Versus />

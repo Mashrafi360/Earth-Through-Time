@@ -13,7 +13,7 @@ A single globe stays on stage. Scenes do not own it. They ask the director (`src
 - `dress(year)` changes the page's age without changing the map.
 - `veil(0–1)` fades the planet behind full pages, and its paper with it.
 
-The planet stays out of sight until the page has said where it stands, and the year and the traveller wait until it can be seen. So say it as soon as the page is there, with `pose`. The first place is taken at once, and only later ones are flown to.
+The planet stays out of sight until the page has said where it stands, and the year waits until it can be seen. So say it as soon as the page is there, with `pose`. The first place is taken at once, and only later ones are flown to.
 
 ## Ten ages
 
@@ -24,7 +24,7 @@ The planet stays out of sight until the page has said where it stands, and the y
 | Egyptian blue | earliest | plaster |
 | Fired iron | 1200 BCE | gloss |
 | Cinnabar and Han purple | 250 BCE | fresco |
-| Lapis and gold | 250 | cloisonné enamel |
+| Lapis and gold | 250 | wall painting |
 | Celadon | 700 | glaze |
 | Blue and white | 1300 | porcelain |
 | Cochineal | 1500 | engraving |
@@ -34,7 +34,7 @@ The planet stays out of sight until the page has said where it stands, and the y
 
 Each pigment has a date and a source, shown on the Sources page and nowhere else. The names of the ages are for us. A visitor sees the colours, not the labels. **Colour on a historical map only tells neighbours apart.** It never says anything about a people. In World in numbers it shows a number and the scale is always visible.
 
-Lapis and gold is the jewel among them: a sea of polished lapis with flecks of pyrite that glint as the globe turns, land in chased gold, and every realm in coloured glass held by a gold wire. The wire follows the recorded border and nothing else. Where the source calls a frontier uncertain it is fainter, as in every age, and the flecks and clouds in the sea are kept too fine and too soft to read as routes. No surface may be built from squares.
+All ten are drawn the same way: flat washes on pale ground, thin ink for borders, soft relief. An age differs in its colours and in one quiet trait of its surface, never in a special effect. Lapis and gold was once a mosaic and then gold and glass, and both looked like another atlas. No surface may be built from squares or shine like metal.
 
 `scripts/palette.mjs` fails if an age's text is hard to read or its painted land looks like bare ground.
 
@@ -62,7 +62,7 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 - The planet sits right of the year on wide screens and under it on phones.
 - A phone on its side is a small, low window, not a phone: words beside the planet, never under it. `phone()` and `stacked()` in `src/app/director.ts` draw the same line as the media queries.
 - Words never run over the planet or the year. Where the room depends on the text, the planet measures what the words leave.
-- On phones the address bar slides away while someone scrolls. Pages that scroll are laid out for the window with the bar in it: `svh` in styles, `low()` and `settle()` in scripts. The opening and the map follow the window as it is: `dvh`, `useWindow` and `useResize`. Never use `vh`, which is the window without the bar.
+- On phones the address bar slides away while someone scrolls. Pages that scroll are laid out for the window with the bar in it: `svh` in styles, `low()` and `settle()` in scripts. The front page and the map follow the window as it is: `dvh`, `useWindow` and `useResize`. Never use `vh`, which is the window without the bar.
 - Keep the room of what is still loading: sizes on pictures, `.blank` for a picture whose size is not known yet, and no footer before the page is there.
 - Panels slide over the stage. The planet moves aside and stays in view.
 - Full-width sections use `--plate` or `--ground` at 99.5% opacity. Fully opaque sections over the canvas can crop it in Chromium.
@@ -86,20 +86,21 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 - Names of places come before names of events when both want the same spot on the map.
 - A picture beside an event says what it is and when it was made right below it, so a later picture is never taken for a view of the event.
 
-## The opening
+## The front page
 
-The first page is a poster that moves (`src/world/Opening.tsx`). The same globe stands close, so its edge is a horizon at a little under half the height. The year is set behind it and rises like a sun. Someone small crosses the edge of the Earth in front of it: a Nile boat, a camel, a train, a satellite.
+A poster that turns (`src/world/Opening.tsx`). The name of the atlas stands in letters as large as the page allows, and in front of it one Earth that carries every age at once, in slices from pole to pole. The sign of the site is a small picture of it.
 
-- Three things to do: Start exploring, pick an age, pause. A click anywhere else starts the map, and on touch screens a sideways swipe turns to the next age. Keep it to that.
-- Nothing else to read. No object, no label, no names on the map, no second sentence. The empty sky is part of the picture.
-- The travellers (`src/world/Traveller.tsx`) are drawings and make no claim, so they have no name and no date. There are fourteen, one for each scene in `src/world/scenes.ts`. Each is at most a sixth of the width of the window and keeps moving, so it never covers a figure of the year for long.
-- They wear only the accent and the ink of their age. An outline in the colour of the page keeps them clear of the year. Draw a new one on a sheet of 160 by 110, facing right, standing on the line at 100.
-- They ride on the same circle as the edge of the globe (`brim()` in `src/world/seat.ts`) and on the sheet behind it, so they rise and sink behind the Earth together with the year. Pause stops them. With reduced motion they stand still in the middle.
-- The year must stay readable. On tall windows it stands higher, because small figures cannot hide much of themselves.
-- White words stand on a dark shade over the near side of the Earth, so they can be read over any land.
+- Each slice is the real survey of its own date in the colours of its own age, and a small tag names that date. `src/world/slices.ts` says which date lies where. A slice shows its borders as they are in that survey, cut at the slice's edge. Never move or join them.
+- One name, one line, one button. No play button, no timeline, no object, no traveller, no list. If something new wants to be there, it belongs on another page.
+- Whatever is touched opens. A click on a slice leads to the map of its date, which spreads from that spot. The wheel, two fingers and a swipe upwards do the same. Start begins at the first slice, 1500 BCE.
+- A hand spins the Earth, but only sideways: the pole stays near the upper edge, where all the slices meet.
+- It turns by itself, slowly and eastward, so later dates come round. It stands still with reduced motion and on hardware that cannot keep the picture sharp.
+- The surveys come one after another and are painted as they arrive. A slice whose survey does not come stays bare and has no tag, and the page says so.
+- The name stands behind the Earth, which covers the feet of a few letters and no more. `tests/looks.spec.ts` measures it. Upright pages set the name in three lines, wide ones in one.
+- Its colours (`cover` in `src/time/ages.ts`) belong to no age: a night sky, so that ten sets of colours can shine in front of it.
+- The keyboard goes from tag to tag, and the Earth turns to each.
 - `src/world/seat.ts` says where the globe stands, here and on the map. The media queries in `src/world/world.css` draw the same lines between wide, tall and low windows. Change them together.
-- The next turn waits until the Earth has arrived. On slow hardware the globe rests between turns, because it is sharper at rest.
-- Without WebGL the flat map lies in the lower half and its upper edge is the horizon.
+- Without WebGL the flat map carries the same slices.
 
 ## The map
 
@@ -115,7 +116,7 @@ The globe has the middle of the page to itself. A small year and one headline st
 
 ## Things of the time
 
-The front page shows what the atlas holds instead of naming its sources. One real object made around the date stands beside the globe, and dots or a swipe lead to up to four others (`src/world/Finds.tsx`).
+The map shows what the atlas holds instead of naming its sources. One real object made around the date stands beside the globe, and dots or a swipe lead to up to four others (`src/world/Finds.tsx`).
 
 - They are the things people know a time by, or should: what it invented, wrote, built and believed. The best known comes first, because it is the one that shows. Fame alone is not enough. Each date mixes parts of the world where free pictures allow it.
 - A model or type that was made for years says so in its date (“2011 model”). A copy, a test unit or a later portrait says so in its text.
@@ -123,7 +124,7 @@ The front page shows what the atlas holds instead of naming its sources. One rea
 - Each has a plain short name and its own date. It never takes the date of the map.
 - Opening one turns the globe to the part of the world it comes from. Nothing is marked there, because the museums often name only a country.
 - They change with the date. While history plays they make room for its events.
-- Sources, licences and links to data sets stay off the front page. They are one click away, under "How the maps were made" in the list of places, at the foot of the other pages and on the Sources page.
+- Sources, licences and links to data sets stay off the front page and the map. They are one click away, under "How the maps were made" in the list of places, at the foot of the other pages and on the Sources page.
 
 ## Games
 
@@ -138,7 +139,7 @@ Four short games live in `src/play`. They are for fun and they also teach.
 
 ## Motion
 
-Motion explains something: which way time moved, where a place is, what changed. The opening plays by itself, can be paused and stops the moment someone starts. Things travel to their new place instead of disappearing and coming back. With reduced motion nothing plays, turns or slides by itself, and changes are immediate. No sound.
+Motion explains something: which way time moved, where a place is, what changed. On the front page the Earth turns by itself until someone touches it. Things travel to their new place instead of disappearing and coming back. With reduced motion nothing plays, turns or slides by itself, and changes are immediate. No sound.
 
 On slow hardware the globe lowers its resolution while moving and sharpens when it rests.
 

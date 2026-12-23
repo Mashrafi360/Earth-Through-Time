@@ -47,6 +47,22 @@ export function zoomAt(factor: number, x?: number, y?: number) {
     })
   }
 }
+// Turns the ground under a hand by so many pixels.
+export function drag(dx: number, dy: number) {
+  const p = planet
+  if (!p) return
+  const s = p.stage,
+    // Degrees under one pixel near the centre of the view.
+    a = p.locate(s.w * (0.5 + p.view.x), s.h * (0.5 + p.view.y)),
+    b = p.locate(s.w * (0.5 + p.view.x), s.h * (0.5 + p.view.y) + 8),
+    per = a && b ? Math.min(0.6, Math.abs(a[1] - b[1]) / 8) : 0.25
+  p.move({
+    lon:
+      p.view.lon -
+      (dx * per) / Math.max(0.35, Math.cos((p.view.lat * Math.PI) / 180)),
+    lat: clamp(p.view.lat + dy * per, -84, 84),
+  })
+}
 export function Stage({
   live,
   behind,
@@ -93,21 +109,6 @@ export function Stage({
     const local = (e: PointerEvent | WheelEvent | MouseEvent) => {
       const r = el.getBoundingClientRect()
       return { x: e.clientX - r.left, y: e.clientY - r.top }
-    }
-    const drag = (dx: number, dy: number) => {
-      const p = planet
-      if (!p) return
-      const s = p.stage,
-        // Degrees under one pixel near the centre of the view.
-        a = p.locate(s.w * (0.5 + p.view.x), s.h * (0.5 + p.view.y)),
-        b = p.locate(s.w * (0.5 + p.view.x), s.h * (0.5 + p.view.y) + 8),
-        per = a && b ? Math.min(0.6, Math.abs(a[1] - b[1]) / 8) : 0.25
-      p.move({
-        lon:
-          p.view.lon -
-          (dx * per) / Math.max(0.35, Math.cos((p.view.lat * Math.PI) / 180)),
-        lat: clamp(p.view.lat + dy * per, -84, 84),
-      })
     }
     const say = (text: string, at: { x: number; y: number }) => {
       setName(text)

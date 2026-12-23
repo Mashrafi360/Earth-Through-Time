@@ -1,9 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { MODERN } from '../dates'
 import { clamp, mix } from '../planet/camera'
 import { digits, era, say } from '../time/words'
 import { still, useDirector } from './director'
-import { useSize } from './size'
 
 // How long the years between two events take to go by, in milliseconds.
 const PASS = 1300
@@ -33,10 +32,9 @@ function usePassing(year: number, on: boolean) {
   return runs ? shown : year
 }
 
-// The year in the letters of its age. In the opening it rises behind the Earth.
-// On the map it stands small in the corner, so nothing covers the globe. While an
-// event is told it is the year of that event, and the date of the map stands
-// under it.
+// The year. On the map it stands small in the corner, so nothing covers the globe.
+// While an event is told it is the year of that event, and the date of the map
+// stands under it.
 export function Numeral({
   year: wanted,
   map = wanted,
@@ -48,39 +46,17 @@ export function Numeral({
   faint?: boolean
   world?: boolean
 }) {
-  const { close, flat, opening, told } = useDirector(),
+  const { close, flat, told } = useDirector(),
     telling = !!world && told !== undefined,
     year = usePassing(wanted, telling),
-    text = digits(year),
-    size = useSize(),
-    dawn = world && opening,
-    el = useRef<HTMLParagraphElement>(null),
-    was = useRef<{ dawn?: boolean; box: DOMRect }>(undefined)
-  // It travels between the two places instead of jumping.
-  useLayoutEffect(() => {
-    const e = el.current!,
-      box = e.getBoundingClientRect(),
-      from = was.current
-    was.current = { dawn, box }
-    if (!from || from.dawn === dawn || !box.height || still.matches) return
-    e.animate(
-      [
-        {
-          transform: `translate(${from.box.x - box.x}px, ${from.box.y - box.y}px) scale(${from.box.height / box.height})`,
-        },
-        { transform: 'none' },
-      ],
-      { duration: 1100, easing: 'cubic-bezier(0.2, 0.75, 0.2, 1)' },
-    )
-  }, [dawn, year, size])
+    text = digits(year)
   return (
     <p
-      ref={el}
       className={
         'numeral' +
         (year === MODERN ? ' word' : '') +
         (telling ? ' told' : '') +
-        (world ? (dawn ? ' dawn' : ' corner') : '') +
+        (world ? ' corner' : '') +
         (close || (flat && !world) ? ' away' : '') +
         (faint ? ' faint' : '')
       }

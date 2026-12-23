@@ -2,22 +2,22 @@
 @property --ground {
   syntax: '<color>';
   inherits: true;
-  initial-value: #1b67a6;
+  initial-value: #101b33;
 }
 @property --deep {
   syntax: '<color>';
   inherits: true;
-  initial-value: #0f4478;
+  initial-value: #070c19;
 }
 @property --ink {
   syntax: '<color>';
   inherits: true;
-  initial-value: #fbf3e0;
+  initial-value: #f8f1e2;
 }
 @property --soft {
   syntax: '<color>';
   inherits: true;
-  initial-value: #dbe7ee;
+  initial-value: #c9d0de;
 }
 @property --plate {
   syntax: '<color>';
@@ -42,22 +42,22 @@
 @property --on {
   syntax: '<color>';
   inherits: true;
-  initial-value: #1d2a3a;
+  initial-value: #1a1f33;
 }
 @property --land {
   syntax: '<color>';
   inherits: true;
-  initial-value: #e8d3a2;
+  initial-value: #e6dcc4;
 }
 @property --line {
   syntax: '<color>';
   inherits: true;
-  initial-value: #3a1f18;
+  initial-value: #141a2c;
 }
 @property --sea {
   syntax: '<color>';
   inherits: true;
-  initial-value: #1a5f9e;
+  initial-value: #1d3a63;
 }
 
 :root {
@@ -384,7 +384,7 @@ svg.icon {
     'FLAR' var(--flar),
     'VOLM' var(--volm);
 }
-.numeral.word:not(.dawn, .corner) {
+.numeral.word:not(.corner) {
   font-size: clamp(90px, min(15vw, 34svh), 300px);
 }
 .numeral.away {
@@ -1080,7 +1080,7 @@ svg.icon {
       justify-self: start;
     }
   }
-  .numeral:not(.dawn, .corner) {
+  .numeral:not(.corner) {
     /* The heaviest year, 3000 BCE, still fits with its era. */
     font-size: min(33vw, 25svh) !important;
     bottom: auto;
@@ -1090,7 +1090,7 @@ svg.icon {
   .popover {
     width: min(280px, calc(100vw - 80px));
   }
-  .numeral.word:not(.dawn, .corner) {
+  .numeral.word:not(.corner) {
     font-size: min(29vw, 25svh) !important;
   }
   .panel .art {

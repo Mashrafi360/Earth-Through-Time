@@ -15,7 +15,7 @@ import {
   type Trip,
   type View,
 } from './camera'
-import type { Frame, Ink, Options, Planet } from './engine'
+import type { Frame, Ink, Options, Planet, Slice } from './engine'
 
 // A plain equal-area map for browsers without WebGL 2. Same data, same colours.
 export class Sheet {
@@ -32,7 +32,7 @@ export class Sheet {
   stage: Stage = { w: 1, h: 1 }
   busy = false
   ready = false
-  sides: { year: number; age: Age; geometry?: Geometry }[]
+  sides: Frame['sides']
   // The land under the mapped areas, as today's coasts have it.
   private land?: Geometry
   private canvas: HTMLCanvasElement
@@ -122,6 +122,22 @@ export class Sheet {
   }
   under(x: number) {
     return this.split >= 0 && x < this.split ? this.sides[0] : this.side
+  }
+  fan(g: Geometry, age: Age, slices: Slice[]) {
+    this.sides[0] = {
+      year: g.year,
+      age,
+      geometry: g,
+      fan: slices.map((s) => ({ ...s, grown: 1 })),
+    }
+    this.ready = true
+    this.wake()
+  }
+  unfold(g: Geometry) {
+    for (const c of this.sides[0].fan ?? [])
+      if (c.year === g.year)
+        c.side = { year: g.year, age: ageOf(g.year), geometry: g }
+    this.wake()
   }
   compare(a: Geometry, b: Geometry) {
     this.sides = [a, b].map((g) => ({
@@ -272,23 +288,45 @@ export class Sheet {
             { s: this.sides[1], x: this.split, w: w - this.split },
           ]
         : [{ s: this.sides[0], x: 0, w }]
-    for (const part of parts) {
-      const { age, geometry: g, year } = part.s
-      back.fillStyle = age.ground
-      back.fillRect(part.x, 0, part.w, h)
-      ctx.save()
-      ctx.beginPath()
-      ctx.rect(part.x, 0, part.w, h)
-      ctx.clip()
+    // From pole to pole between two meridians.
+    const gore = (west: number, east: number) => {
       ctx.beginPath()
       for (let i = -90; i <= 90; i += 3) {
-        const p = this.project(-180, i)
+        const p = this.project(west, i)
         ctx.lineTo(p.x, p.y)
       }
       for (let i = 90; i >= -90; i -= 3) {
-        const p = this.project(180, i)
+        const p = this.project(east, i)
         ctx.lineTo(p.x, p.y)
       }
+    }
+    for (const part of parts) {
+      back.fillStyle = part.s.age.ground
+      back.fillRect(part.x, 0, part.w, h)
+    }
+    const { fan } = this.sides[0]
+    for (const part of fan
+      ? fan.flatMap((c) =>
+          // One that crosses the edge of the map has a piece at each end.
+          [0, 360].map((d) => ({
+            s: c.side ?? this.sides[0],
+            x: 0,
+            w,
+            cut: [Math.max(-180, c.west + d), Math.min(180, c.east + d)],
+          })),
+        )
+      : parts.map((p) => ({ ...p, cut: undefined }))) {
+      const { age, geometry: g, year } = part.s,
+        { cut } = part
+      if (cut && cut[1] <= cut[0]) continue
+      ctx.save()
+      if (cut) gore(cut[0], cut[1])
+      else {
+        ctx.beginPath()
+        ctx.rect(part.x, 0, part.w, h)
+      }
+      ctx.clip()
+      gore(-180, 180)
       ctx.fillStyle = age.sea
       ctx.fill()
       const slots = (tints as Record<string, string>)[year] ?? ''

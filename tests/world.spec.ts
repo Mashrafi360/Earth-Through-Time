@@ -1,92 +1,183 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import moments from '../src/time/moments.json' with { type: 'json' }
+import { ageOf } from '../src/time/ages.ts'
+import { timeline } from '../src/dates.ts'
+import { slices, sliceAt } from '../src/world/slices.ts'
 import { mapped, open, risen, tools, watch } from './open.ts'
 
-test('the Earth turns from age to age until someone starts', async ({
+const front = 'Five thousand years of history on one globe'
+test('every slice of the first Earth is a survey of its own date', () => {
+  expect(slices.every((s) => timeline.includes(s.year))).toBe(true)
+  // Time goes one way round, and the slices leave no gap.
+  slices.forEach((s, i) => {
+    const next = slices[(i + 1) % slices.length]
+    expect(s.west).toBeLessThan(s.east)
+    if (i < slices.length - 1) {
+      expect(next.year).toBeGreaterThan(s.year)
+      expect(next.east).toBe(s.west)
+    } else expect(next.east).toBe(s.west + 360)
+    expect(sliceAt((s.west + s.east) / 2)).toBe(s)
+    expect(sliceAt((s.west + s.east) / 2 + 360)).toBe(s)
+  })
+  // Every slice wears another age.
+  expect(new Set(slices.map((s) => ageOf(s.year))).size).toBe(slices.length)
+})
+test('the front page has a name, a line, a door and nothing to play', async ({
   page,
 }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const bad = watch(page)
   await open(page)
   await risen(page)
-  const year = page.locator('.numeral')
-  await expect(year).toHaveText('1500BCE')
-  await expect(year).not.toHaveText('1500BCE', { timeout: 30_000 })
-  await page.getByRole('button', { name: 'Start exploring' }).click()
-  await expect(page).toHaveURL(/#\/at\/-?\d+$/)
-  await expect(page.getByRole('button', { name: 'Play history' })).toBeVisible()
-  await expect(page.locator('.horizon')).toHaveCount(0)
-  // Whoever crossed the horizon has gone behind it.
-  await expect(page.locator('.rider:not(.down)')).toHaveCount(0)
-})
-test('nothing moves on its own when motion is reduced', async ({ page }) => {
-  await open(page)
-  await risen(page)
-  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
-  const rider = page.locator('.rider svg'),
-    before = await rider.boundingBox()
-  await page.waitForTimeout(6500)
-  await expect(page.locator('.numeral')).toHaveText('1500BCE')
-  expect(await rider.boundingBox()).toEqual(before)
-})
-test('pausing stops whoever crosses the horizon', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await open(page)
-  await risen(page)
-  const orbit = page.locator('.orbit'),
-    at = () => orbit.evaluate((e) => getComputedStyle(e).transform),
-    first = await at()
-  await expect.poll(at).not.toBe(first)
-  await page.getByRole('button', { name: 'Pause' }).click()
-  const held = await at()
-  await page.waitForTimeout(700)
-  expect(await at()).toBe(held)
-})
-// Fourteen turns of the globe are a lot for a machine without a graphics card.
-for (const part of [
-  [0, 1],
-  [2, 3],
-  [4, 5, 6],
-])
-  test(`the ages ${part} of the opening have two scenes each`, async ({
-    page,
-  }) => {
-    const bad = watch(page)
-    await open(page)
-    await risen(page)
-    const ages = page.locator('.reel li button'),
-      years = new Set<string>(),
-      riders = new Set<string>()
-    for (const i of part)
-      for (const again of [false, true]) {
-        if (i || again) await ages.nth(i).click()
-        await expect
-          .poll(async () => {
-            await risen(page)
-            return years.has(await page.locator('.numeral').innerText())
-          })
-          .toBe(false)
-        years.add(await page.locator('.numeral').innerText())
-        await expect(ages.nth(i)).toHaveAttribute('aria-current', 'true')
-        // Small, on the page and above the edge of the Earth.
-        const rider = page.locator('.rider:not(.down) svg')
-        riders.add(await rider.innerHTML())
-        const box = (await rider.boundingBox())!
-        expect(box.width).toBeLessThan(1280 / 6)
-        expect(box.x).toBeGreaterThan(0)
-        expect(box.x + box.width).toBeLessThan(1280)
-        expect(box.y).toBeGreaterThan(80)
-        expect(box.y + box.height).toBeLessThan(800 / 2)
-      }
-    expect(years.size).toBe(part.length * 2)
-    expect(riders.size).toBe(part.length * 2)
-    expect(bad).toEqual([])
-  })
-test('a click anywhere on the Earth starts the map too', async ({ page }) => {
-  await open(page)
-  await risen(page)
-  await page.mouse.click(500, 420)
+  const main = page.locator('main')
+  await expect(main.locator('h1')).toHaveText('Earth Through Time')
+  await expect(main.getByText(front)).toBeVisible()
+  await expect(main.getByRole('button')).toHaveText(['Start exploring'])
+  await expect(main.locator('svg, img')).toHaveCount(0)
+  await expect(page.locator('.numeral')).toHaveCount(0)
+  await main.getByRole('button').click()
   await expect(page).toHaveURL(/#\/at\/-1500$/)
-  // The door in the menu leads back to the map as it was left.
+  await mapped(page)
+  await expect(page.locator('.horizon, .banner, .halo')).toHaveCount(0)
+  await expect(page.locator('.numeral')).toHaveText('1500BCE')
+  await expect(page.getByRole('button', { name: 'Play history' })).toBeVisible()
+  expect(bad).toEqual([])
+})
+// Where the year of a slice stands, once it has come to rest.
+const tag = async (page: Page, name: string) => {
+  const box = (await page
+    .getByRole('link', { name, exact: true })
+    .boundingBox())!
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+}
+test('a click on a slice opens the map of its time', async ({ page }) => {
+  await open(page)
+  for (const [name, year] of [
+    ['800 CE', 800],
+    ['450 CE', 450],
+    ['117 CE', 117],
+  ] as const)
+    for (const up of [0, 90]) {
+      await risen(page)
+      const { x, y } = await tag(page, name)
+      // Slices narrow towards the pole above the middle of the page.
+      await page.mouse.click(x + (640 - x) * (up / 700), y - up)
+      await expect(page).toHaveURL(new RegExp(`#/at/${year}$`))
+      await mapped(page)
+      await page.goBack()
+    }
+})
+test('a hand turns the first Earth and opens nothing by it', async ({
+  page,
+}) => {
+  await open(page)
+  await risen(page)
+  const before = await tag(page, '800 CE')
+  await page.mouse.move(before.x, before.y)
+  await page.mouse.down()
+  await page.mouse.move(before.x + 120, before.y + 5, { steps: 6 })
+  await page.mouse.up()
+  await expect
+    .poll(async () => (await tag(page, '800 CE')).x - before.x)
+    .toBeGreaterThan(60)
+  await page.waitForTimeout(300)
+  await expect(page.locator('.horizon')).toBeAttached()
+  // A swipe upwards wants to go on.
+  const now = await tag(page, '800 CE')
+  await page.mouse.move(now.x, now.y)
+  await page.mouse.down()
+  await page.mouse.move(now.x + 6, now.y - 160, { steps: 6 })
+  await page.mouse.up()
+  await expect(page).toHaveURL(/#\/at\/800$/)
+})
+test('the line on the front page keeps clear of the Earth', async ({
+  page,
+}) => {
+  await open(page)
+  for (const [width, height] of [
+    [1920, 1080],
+    [1280, 720],
+    [1199, 900],
+    [1024, 768],
+    [844, 390],
+    [667, 375],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await risen(page)
+    const far = await page.evaluate(() => {
+      const range = document.createRange()
+      range.selectNodeContents(document.querySelector('.lead p')!)
+      const words = range.getBoundingClientRect(),
+        // The light behind the Earth is 3.4 times as wide as half of it.
+        light = document.querySelector('.halo')!.getBoundingClientRect(),
+        x = light.x + light.width / 2,
+        y = light.y + light.height / 2,
+        near = Math.min(words.bottom, Math.max(words.top, y))
+      return Math.hypot(x - words.right, y - near) - light.width / 3.4
+    })
+    expect(far, `${width} by ${height}`).toBeGreaterThan(3)
+  }
+})
+test('the first Earth stands still when motion is reduced', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await open(page)
+  await risen(page)
+  const at = () =>
+      page
+        .locator('.years li')
+        .evaluateAll((all) =>
+          all.map((e) => (e as HTMLElement).style.transform),
+        ),
+    rest = await at()
+  await page.waitForTimeout(1500)
+  expect(await at()).toEqual(rest)
+})
+test('the keyboard brings every slice to the front', async ({ page }) => {
+  await open(page)
+  await risen(page)
+  const years = page.locator('.years a')
+  await expect(years).toHaveCount(slices.length)
+  await page
+    .getByRole('link', { name: 'Search' })
+    .or(page.getByRole('button', { name: 'Search' }))
+    .focus()
+  for (const { year } of slices) {
+    await page.keyboard.press('Tab')
+    const here = page.locator('.years a:focus')
+    await expect(here).toHaveAttribute('href', `#/at/${year}`)
+    await expect
+      .poll(async () => {
+        const b = (await here.boundingBox())!
+        return Math.abs(b.x + b.width / 2 - 640)
+      })
+      .toBeLessThan(8)
+    await expect(page.locator('.years li.there a:focus')).toBeVisible()
+  }
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/#\/at\/2000$/)
+})
+test('a slice without its map says so and can be asked for again', async ({
+  page,
+}) => {
+  await page.route(/\/maps\/clio-800-/, (r) => r.abort())
+  await open(page)
+  await risen(page)
+  const missing = page.locator('.years li', { hasText: '800 CE' })
+  await expect(page.getByRole('alert')).toContainText(
+    'The map for 800 CE did not load',
+  )
+  await expect(missing).not.toHaveClass(/there/)
+  await page.unroute(/\/maps\/clio-800-/)
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await expect(missing).toHaveClass(/there/)
+  await expect(page.getByRole('alert')).toBeHidden()
+})
+test('the door in the menu leads back to the map as it was left', async ({
+  page,
+}) => {
+  await open(page, '#/at/1500')
+  await mapped(page)
   const doors = page.getByRole('navigation', { name: 'Main' })
   await page.getByRole('slider', { name: 'Year' }).press('End')
   await doors.getByRole('link', { name: 'Explore' }).click()

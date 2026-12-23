@@ -1,195 +1,313 @@
 import { useEffect, useRef, useState } from 'react'
 import {
+  bare,
   current,
-  go,
+  gather,
+  gathered,
   planet,
   pose,
   seat,
   still,
   useDirector,
+  wear,
 } from '../app/director'
-import { Icon } from '../app/Icon'
-import { useResize } from '../app/size'
-import { periodOf, periods, type Period } from '../time/periods'
-import { scenes, type Scene } from './scenes'
-import { horizon } from './seat'
+import { at } from '../app/route'
+import { useResize, useSize } from '../app/size'
+import { drag } from '../app/Stage'
+import { say } from '../time/words'
+import { clamp } from '../planet/camera'
+import { earth, front, poster, tall } from './seat'
+import { sliceAt, slices } from './slices'
 
-// How long the globe rests on one age, and how long the page takes to clear.
-const HOLD = 5600,
-  LEAVE = 340,
-  FLIGHT = 2100
-const inside = (p: Period) =>
-  scenes.flatMap((s, i) => (periodOf(s.year) === p ? [i] : []))
+// Degrees a second. The Earth turns east, so the next age comes round from the
+// west and time goes forward.
+const TURN = -2.4
 
-// The Earth from close by. The year rises behind it like a sun, and someone
-// small crosses the horizon. The globe then turns to the next age.
+// The name of the atlas in letters as large as the page allows. It stands behind
+// the Earth.
+export function Name() {
+  const { opening, placed, sheet } = useDirector(),
+    [here, stay] = useState(opening)
+  useSize()
+  // It fades when the map comes.
+  if (opening && !here) stay(true)
+  useEffect(() => {
+    if (opening) return
+    const t = setTimeout(() => stay(false), 400)
+    return () => clearTimeout(t)
+  }, [opening])
+  if (!here) return null
+  const { size, top } = poster(),
+    { x, y, r } = earth()
+  let n = 0
+  return (
+    <>
+      {/* Light behind the Earth, or its darker seas would be lost in the night. */}
+      {placed && !sheet && (
+        <div
+          className={'halo' + (opening ? '' : ' gone')}
+          style={{ left: x, top: y, width: r * 3.4 }}
+        />
+      )}
+      <p
+        className={'banner display' + (opening ? '' : ' gone')}
+        style={{ fontSize: size, top }}
+        aria-hidden="true"
+      >
+        {['Earth', 'Through', 'Time'].map((word) => (
+          <span key={word}>
+            {[...word].map((c, i) => (
+              <i key={i} style={{ '--i': n++ } as React.CSSProperties}>
+                {c}
+              </i>
+            ))}
+          </span>
+        ))}
+      </p>
+    </>
+  )
+}
+
+// Every age of the atlas on one Earth, in slices from pole to pole. It turns
+// slowly, a hand can spin it, and a slice opens the map of its time.
 export function Opening({
   start,
-  show,
-  playing,
-  play,
 }: {
-  // Goes on to the map.
-  start: () => void
-  // Says which scene is on, and whether its traveller is in sight.
-  show: (scene: Scene, up: boolean) => void
-  playing: boolean
-  play: (on: boolean) => void
+  // Goes on to the map of a year, from the spot that was touched.
+  start: (year: number, from?: { x: number; y: number }) => void
 }) {
-  const { ready, seen, sheet, year } = useDirector(),
-    // Whoever comes back from the map begins in the age they were in.
-    [n, set] = useState(() => inside(periodOf(current().year))[0] ?? 0),
-    // The globe has arrived.
+  const { ready, placed, sheet } = useDirector(),
+    // The globe has come to its place.
     [here, arrive] = useState(false),
-    // It has arrived once, so its edge stays where it is from now on.
-    [settled, settle] = useState(false),
-    [next, leave] = useState<number>(),
-    first = useRef(!ready),
-    finger = useRef<{ id: number; x: number }>(undefined),
-    s = scenes[n],
-    // The old year stays down until the new one is there to rise.
-    gone = next !== undefined || (settled && year !== s.year),
-    up = settled && seen && !gone
-  useEffect(() => show(s, up), [s, up, show])
-  // Turn to the scene, change the map on the way, then rest.
+    years = useRef<HTMLUListElement>(null),
+    words = useRef<HTMLDivElement>(null),
+    hand = useRef<{
+      id: number
+      // Where it came down, and on which year.
+      from: { x: number; y: number }
+      link?: Element | null
+      x: number
+      y: number
+      far: number
+      speed: number
+      last: number
+    }>(undefined),
+    // The last touch turned the globe, so it is no click on what lies below.
+    spun = useRef(false),
+    // The slow turn is on.
+    going = useRef(false),
+    // Turns the globe on after a hand has let go of it.
+    roll = useRef(0),
+    // Opens the slice below a spot. A year may reach over the edge of its slice.
+    open = (from: { x: number; y: number }, link?: Element | null) => {
+      const i = link
+          ? [...years.current!.children].findIndex((li) => li.contains(link))
+          : -1,
+        on = planet?.locate(from.x, from.y),
+        slice = slices[i] ?? (on && sliceAt(on[0]))
+      if (slice) start(slice.year, from)
+      return !!slice
+    },
+    turn = () => {
+      // A slow device shows a still globe, which is sharper than a moving one.
+      going.current = !still.matches && !!planet?.swift
+      planet?.rotate(going.current ? TURN : 0)
+    }
+  useEffect(() => () => cancelAnimationFrame(roll.current), [])
   useEffect(() => {
     if (!ready) return
+    if (gathered()) bare()
+    else void gather({ x: innerWidth / 2, y: innerHeight * 0.7 })
+    // Nobody has seen it yet, so it can come in with a turn.
+    if (!current().placed && !still.matches && !sheet)
+      void pose({ ...front(), lon: front().lon + 120 })
+    else if (!current().placed) void pose(front(sheet))
+  }, [ready, sheet])
+  useEffect(() => {
+    if (!ready || !placed) return
     let live = true
+    const land = () => pose(front(sheet), 2600)
     planet?.rotate(0)
-    const land = () => pose(horizon(s, sheet), first.current ? 0 : FLIGHT)
-    void Promise.all([
-      go(
-        s.year,
-        first.current ? undefined : { x: innerWidth / 2, y: innerHeight / 2 },
-      ),
-      // If something else moves the globe on its way, it sets out once more.
-      land().then((there) => there || (live && land())),
-    ]).then(([, there]) => {
-      if (!live) return
-      first.current = false
-      // Without its horizon in place nobody can cross it.
-      if (!there) return
-      arrive(true)
-      settle(true)
-    })
+    // If something else moves the globe on its way, it sets out once more.
+    void land()
+      .then((there) => there || (live && land()))
+      .then((there) => {
+        if (!live || !there) return
+        arrive(true)
+        if (!hand.current) turn()
+      })
     return () => {
       live = false
+      planet?.rotate(0)
     }
-  }, [s, ready, sheet])
-  // In a window of another size the horizon stands elsewhere. The slow turn
-  // goes on from where it is.
+  }, [ready, placed, sheet])
   useResize(() => {
-    const { x, y, fit, flat } = horizon(s, sheet)
+    const { x, y, fit, flat } = front(sheet)
     if (ready) seat({ x, y, fit, flat })
   })
   useEffect(() => {
-    // A slow device shows a still globe, which is sharper than a moving one.
-    planet?.rotate(playing && here && planet.swift ? 0.8 : 0)
-  }, [playing, here])
+    // Whoever asks for less movement while it turns gets it at once.
+    const calm = () => here && turn()
+    still.addEventListener('change', calm)
+    return () => still.removeEventListener('change', calm)
+  }, [here])
+  // Each year goes round with its slice.
   useEffect(() => {
-    if (next === undefined) return
-    const t = setTimeout(
-      () => {
-        arrive(false)
-        leave(undefined)
-        set(next)
-      },
-      still.matches ? 0 : LEAVE,
-    )
-    return () => clearTimeout(t)
-  }, [next])
-  useEffect(() => {
-    if (!playing || !here || next !== undefined) return
-    const t = setTimeout(() => leave((n + 1) % scenes.length), HOLD)
-    return () => clearTimeout(t)
-  }, [playing, here, n, next])
-  // The scene on show, or the one that is about to be.
-  const now = next ?? n
-  const turn = (to: number) => {
-    const i = (to + scenes.length) % scenes.length
-    // Back to the one that was just leaving, so it stays.
-    leave(i === n ? undefined : i)
-  }
-  const pick = (p: Period) => {
-    const all = inside(p)
-    // A second press on the same age shows its other scene.
-    turn(
-      all.includes(now)
-        ? all[(all.indexOf(now) + 1) % all.length]
-        : (all[now < periods.length ? 0 : 1] ?? all[0]),
-    )
-  }
+    if (!ready) return
+    return planet?.on((f) => {
+      if (going.current && f.moving && !planet!.swift) turn()
+      const fan = f.sides.find((s) => s.fan)?.fan,
+        // The years stand on one ring of latitude, close above the words.
+        low = tall()
+          ? words.current!.offsetTop - 34
+          : f.stage.h - (f.stage.h <= 560 ? 40 : 66),
+        ring = planet!.locate(f.stage.w * (0.5 + f.view.x), low),
+        lat = clamp(ring?.[1] ?? 0, 2, 46)
+      slices.forEach((s, i) => {
+        const el = years.current?.children[i] as HTMLElement | undefined
+        if (!el) return
+        const lon = (s.west + s.east) / 2,
+          p = f.project(lon, lat),
+          a = f.project(lon - 2, lat),
+          b = f.project(lon + 2, lat),
+          // It comes with the survey and goes before the edge of the globe, or of
+          // a phone, could cut it.
+          grown = fan?.[i].grown === 1 && fan[i].side ? 1 : 0,
+          // The flat map shows every slice at once, so the years take three rows.
+          row = f.view.flat ? (i % 3) * 36 - 36 : 0
+        el.style.transform = `translate(${p.x.toFixed(1)}px, ${(p.y + row).toFixed(1)}px) rotate(${Math.atan2(b.y - a.y, b.x - a.x).toFixed(3)}rad) scale(${(0.72 + 0.28 * Math.min(1, p.face)).toFixed(3)})`
+        el.classList.toggle('there', !!grown && p.face > 0.56)
+      })
+    })
+  }, [ready])
   return (
-    <div
-      className={
-        'horizon' + (here && !gone ? ' here' : '') + (gone ? ' leaving' : '')
-      }
-    >
-      {/* A sideways swipe turns to another age. Any other touch goes on. */}
+    <div className={'horizon' + (here ? ' here' : '')}>
+      {/* A hand turns the Earth. A tap opens the slice below it. */}
       <div
         className="sky"
         onPointerDown={(e) => {
-          if (e.button) return
+          if (e.button || e.ctrlKey || e.metaKey) return
+          const from = { x: e.clientX, y: e.clientY }
           // Two fingers want to come closer, and that is what the map is for.
-          if (finger.current) return start()
-          finger.current = { id: e.pointerId, x: e.clientX }
+          if (hand.current) return void open(from)
+          cancelAnimationFrame(roll.current)
+          planet?.rotate(0)
+          spun.current = false
+          hand.current = {
+            id: e.pointerId,
+            from,
+            link: (e.target as Element).closest('a'),
+            ...from,
+            far: 0,
+            speed: 0,
+            last: e.timeStamp,
+          }
           e.currentTarget.setPointerCapture(e.pointerId)
         }}
-        onPointerUp={(e) => {
-          if (finger.current?.id !== e.pointerId) return
-          const by = e.clientX - finger.current.x
-          finger.current = undefined
-          if (e.pointerType === 'mouse' || Math.abs(by) < 36) start()
-          else turn(now + (by < 0 ? 1 : -1))
+        onPointerMove={(e) => {
+          const h = hand.current
+          if (h?.id !== e.pointerId) return
+          const dx = e.clientX - h.x,
+            was = planet?.view.lon ?? 0
+          h.far += Math.abs(dx) + Math.abs(e.clientY - h.y)
+          h.x = e.clientX
+          h.y = e.clientY
+          // On its way to its place the Earth follows nobody.
+          if (h.far < 6 || !here) return
+          spun.current = true
+          // The pole stays where it is, or the slices would lose their shape.
+          drag(dx, 0)
+          const by = (((planet?.view.lon ?? 0) - was + 540) % 360) - 180,
+            t = Math.max(8, e.timeStamp - h.last)
+          h.speed = h.speed * 0.6 + ((by * 1000) / t) * 0.4
+          h.last = e.timeStamp
         }}
-        onPointerCancel={() => (finger.current = undefined)}
-        onWheel={start}
-      />
-      <div className="dusk" />
-      <div className="lead">
-        <p className="display">Earth Through Time</p>
-        <h1>Five thousand years of history on one globe</h1>
-        <button className="solid" onClick={start}>
+        onPointerUp={(e) => {
+          const h = hand.current
+          if (h?.id !== e.pointerId) return
+          hand.current = undefined
+          const up = h.from.y - h.y
+          // A tap, or a swipe upwards as if to scroll on.
+          if (h.far < 6 || (up > 60 && up > 2 * Math.abs(h.x - h.from.x))) {
+            if (!open(h.from, h.link)) turn()
+            return
+          }
+          if (still.matches) return
+          // A flick carries on and settles into the slow turn.
+          let v = e.timeStamp - h.last > 80 ? 0 : clamp(h.speed, -220, 220),
+            then = performance.now()
+          const go = (now: number) => {
+            v *= Math.exp((then - now) / 700)
+            then = now
+            if (Math.abs(v) < 3) return turn()
+            planet?.rotate(v)
+            roll.current = requestAnimationFrame(go)
+          }
+          roll.current = requestAnimationFrame(go)
+        }}
+        onPointerCancel={() => {
+          hand.current = undefined
+          turn()
+        }}
+        onWheel={(e) => {
+          if (e.deltaY) open({ x: e.clientX, y: e.clientY })
+        }}
+        onClickCapture={(e) => {
+          if (spun.current) {
+            e.preventDefault()
+            e.stopPropagation()
+          }
+          spun.current = false
+        }}
+      >
+        <ul className="years" ref={years} aria-label="Maps to begin with">
+          {slices.map((s) => (
+            <li key={s.year} style={wear(s.year)}>
+              <a
+                href={at(s.year)}
+                aria-label={say(s.year)}
+                draggable={false}
+                onClick={(e) => {
+                  // A new tab is the browser's business.
+                  if (e.ctrlKey || e.metaKey || e.shiftKey) return
+                  e.preventDefault()
+                  const r = e.currentTarget.getBoundingClientRect()
+                  start(s.year, {
+                    x: r.x + r.width / 2,
+                    y: r.y + r.height / 2,
+                  })
+                }}
+                onFocus={(e) => {
+                  // The globe turns to the year that the keyboard has reached.
+                  if (sheet || !e.target.matches(':focus-visible')) return
+                  cancelAnimationFrame(roll.current)
+                  planet?.rotate(0)
+                  void pose({ ...front(), lon: (s.west + s.east) / 2 }, 700)
+                }}
+              >
+                {/* Without the era where nobody would miss it. */}
+                {s.year < 1000 ? say(s.year) : s.year}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="lead" ref={words}>
+        <h1 className="hidden">Earth Through Time</h1>
+        <p>Five thousand years of history on one globe</p>
+        <button
+          className="solid"
+          onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect()
+            // It begins at the beginning.
+            start(slices[0].year, {
+              x: r.x + r.width / 2,
+              y: r.y + r.height / 2,
+            })
+          }}
+        >
           Start exploring
         </button>
-      </div>
-      <div className="reel">
-        <button
-          className="square"
-          onClick={() => play(!playing)}
-          aria-label={playing ? 'Pause' : 'Play'}
-        >
-          <Icon name={playing ? 'pause' : 'play'} />
-        </button>
-        <ul>
-          {periods.map((p) => {
-            const on = p === periodOf(scenes[now].year)
-            return (
-              <li key={p.id}>
-                <button
-                  aria-label={p.name}
-                  aria-current={on || undefined}
-                  onClick={() => pick(p)}
-                >
-                  <i
-                    key={now}
-                    className={
-                      !on
-                        ? ''
-                        : !playing
-                          ? 'full'
-                          : here && next === undefined
-                            ? 'fills'
-                            : ''
-                    }
-                    style={{ animationDuration: HOLD + 'ms' }}
-                  />
-                  <span>{p.name}</span>
-                </button>
-              </li>
-            )
-          })}
-        </ul>
       </div>
     </div>
   )

@@ -8,7 +8,7 @@
 - **Facts.** A photograph is not evidence for what it shows. Each of the 35 records has a `facts` link to the museum, maker, paper or reference work where the object's date and story were checked, through search results. The gallery and the panel show it.
 - **AI.** No free picture of a present-day AI machine was found. The graphics card shown is a GeForce GTX 590 of 2011. It carries two of the chips of the GTX 580, the card on which AlexNet was trained in 2012 ([paper](https://cacm.acm.org/research/imagenet-classification-with-deep-convolutional-neural-networks), [maker](https://nvidianews.nvidia.com/news/nvidia-geforce-gtx-590-is-world-s-fastest-graphics-card)). It is not said to be the card that was used.
 - The cut-outs in `public/finds` were made from the archive's own pictures with [rembg](https://github.com/danielgatis/rembg) (MIT) and its general model, [IS-Net](https://github.com/xuebinqin/DIS) (Apache 2.0). Where it left something out or in, the outline was corrected by hand. Reflections on the glass in front of the Rosetta Stone were toned down, and its record says so. Every one was compared with its original. The tool is not part of the site.
-- The fourteen small travellers of the opening were drawn for this site. They are ornaments, not records. The kinds of boats, animals and machines were chosen from general knowledge and not checked one by one against a source, so the page gives them no name, place or date.
+- The front page shows ten surveys at once, each cut to a slice and named after its date: 1500 BCE, 500 BCE, 117, 450, 800, 1450, 1600 and 1750 from Cliopatria, 1900 and 2000 from CShapes 2.0. The borders are the same as on the maps of those dates. Only the choice of the slices is ours.
 - The front page no longer names the map sources. The credits and licences for the maps are unchanged on the Sources page, at the foot of the other pages, in the event panel and in the list of places.
 
 ## The focused atlas · December 2026
@@ -44,7 +44,7 @@ Hex values are chosen by eye to suggest the material. They are not measurements.
 | Cinnabar and Han purple | Han purple | Zhou to Han China | [source](https://collections.asianart.org/han-purple/) |
 | Cinnabar and Han purple | Verdigris | classical onward | [source](https://www.webexhibits.org/pigments/indiv/overview/verdigris.html) |
 | Lapis and gold | Ultramarine | Bamiyan murals, 5th to 10th centuries | [source](https://journals.ub.uni-heidelberg.de/index.php/monsites/article/view/22986/16753) |
-| Lapis and gold | Gold cloisonné | from about the early 200s | [source](https://www.britishmuseum.org/exhibitions/silk-roads/sri-lanka-suffolk-sutton-hoo-and-silk-roads) |
+| Lapis and gold | Gold tesserae | Ravenna, 6th century | [source](https://conservation-science.unibo.it/article/download/4186/3665) |
 | Lapis and gold | Maya blue | peak use around the 8th century | [source](https://en.wikipedia.org/wiki/Maya_blue) |
 | Celadon | Celadon glaze | Longquan, about 950 to 1550 | [source](https://en.wikipedia.org/wiki/Longquan_celadon) |
 | Celadon | Goryeo celadon | Korea, 918 to 1392 | [source](https://www.worldhistory.org/article/945/korean-celadon-pottery/) |

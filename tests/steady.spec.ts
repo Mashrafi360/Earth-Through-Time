@@ -24,15 +24,26 @@ async function unlike(a: Buffer, b: Buffer) {
   return n / (x.length / 3)
 }
 
-test('every way back to the opening finds the Earth at its horizon', async ({
+test('every way back to the front page finds the same Earth', async ({
   page,
 }) => {
   await open(page)
   await risen(page)
-  const first = await page.screenshot(),
-    start = page.getByRole('button', { name: 'Start exploring' }),
+  await page.waitForLoadState('networkidle')
+  // The slices beyond the pole come last.
+  let first = await page.screenshot()
+  await expect
+    .poll(async () => {
+      const was = first
+      await page.waitForTimeout(400)
+      first = await page.screenshot()
+      return unlike(was, first)
+    })
+    .toBeLessThan(1e-4)
+  const start = page.getByRole('button', { name: 'Start exploring' }),
     same = async () => {
       await risen(page)
+      await expect(page.locator('html')).toHaveAttribute('data-age', 'cover')
       await expect
         .poll(async () => unlike(first, await page.screenshot()))
         .toBeLessThan(0.01)
@@ -52,7 +63,7 @@ test('every way back to the opening finds the Earth at its horizon', async ({
   await page.goBack()
   await same()
 })
-test('the Earth and its traveller follow the height of the window', async ({
+test('the front page follows the height of the window', async ({
   page,
   browser,
   baseURL,
@@ -75,29 +86,18 @@ test('the Earth and its traveller follow the height of the window', async ({
     .toBeLessThan(0.01)
   await fresh.close()
 })
-test('a year that has left the opening does not come back up', async ({
+test('someone in a hurry can start while the Earth still comes in', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await open(page, '')
-  await page.waitForSelector('.horizon.here', { state: 'attached' })
-  const back = await page.evaluate(
-    () =>
-      new Promise<boolean>((done) => {
-        const horizon = document.querySelector('.horizon')!,
-          year = () => document.querySelector('.numeral')!.textContent,
-          old = year()
-        let left = false
-        new MutationObserver(() => {
-          if (horizon.classList.contains('leaving')) left = true
-          else if (left) done(year() === old)
-        }).observe(horizon, { attributes: true })
-        document
-          .querySelector<HTMLElement>('.reel li:nth-child(4) button')!
-          .click()
-      }),
-  )
-  expect(back).toBe(false)
+  await open(page)
+  await page.getByRole('button', { name: 'Start exploring' }).click()
+  await mapped(page)
+  await expect(page.locator('.horizon, .banner, .halo')).toHaveCount(0)
+  await expect(page.locator('html')).toHaveAttribute('data-age', 'blue')
+  // No slice comes late and covers the map.
+  await page.waitForTimeout(800)
+  await expect(page.locator('html')).toHaveAttribute('data-age', 'blue')
 })
 test('the door to the map leads on from the opening', async ({ page }) => {
   await open(page)
@@ -111,10 +111,11 @@ test('the wheel that starts the map does not zoom it as well', async ({
 }) => {
   await open(page)
   await risen(page)
-  await page.mouse.move(640, 500)
+  // The slice of 450 lies under the pointer.
+  await page.mouse.move(700, 500)
   // One turn of a real wheel sends many events, however busy the page is.
   await Promise.all(Array.from({ length: 6 }, () => page.mouse.wheel(0, -300)))
-  await expect(page).toHaveURL(/#\/at\/-1500$/)
+  await expect(page).toHaveURL(/#\/at\/450$/)
   await mapped(page)
   await page.waitForTimeout(500)
   await expect(page.locator('.world.close')).toHaveCount(0)

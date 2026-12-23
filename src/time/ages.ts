@@ -11,7 +11,7 @@ export type Material =
   | 'plaster'
   | 'gloss'
   | 'fresco'
-  | 'enamel'
+  | 'mural'
   | 'celadon'
   | 'porcelain'
   | 'engraving'
@@ -230,34 +230,34 @@ export const ages: Age[] = [
     id: 'lapis',
     name: 'Lapis and gold',
     from: 250,
-    material: 'enamel',
-    ground: '#1c2663',
-    deep: '#10163f',
-    ink: '#fbeccb',
-    soft: '#cfd2ea',
-    plate: '#e7bf5b',
-    pen: '#171b40',
-    dim: '#3d3a3b',
-    accent: '#f0c65f',
-    on: '#171b40',
-    sea: '#2440a6',
-    abyss: '#0f1857',
-    land: '#ddbc78',
-    grass: '#cbaa68',
-    shade: '#623d1e',
-    line: '#1a1436',
-    glow: '#ffe0a0',
-    mark: '#fff2cf',
-    gloss: 0.8,
+    material: 'mural',
+    ground: '#d6a245',
+    deep: '#b07c2a',
+    ink: '#1b1d42',
+    soft: '#383351',
+    plate: '#222c62',
+    pen: '#f7ecd4',
+    dim: '#bfc3dc',
+    accent: '#25317a',
+    on: '#fbf1da',
+    sea: '#34508f',
+    abyss: '#1b2a5a',
+    land: '#f0e5cb',
+    grass: '#d9d2a9',
+    shade: '#6a5040',
+    line: '#26203c',
+    glow: '#fff3d2',
+    mark: '#25317a',
+    gloss: 0.12,
     washes: [
-      '#c9433f',
-      '#3aacb0',
-      '#3f9d6d',
-      '#a3c04c',
-      '#a67acb',
-      '#7f9ff0',
-      '#e27440',
-      '#e890a8',
+      '#cf6a55',
+      '#62b0b0',
+      '#e6b03e',
+      '#8ab16c',
+      '#a892cc',
+      '#88abdb',
+      '#dd9050',
+      '#dc9aac',
     ],
     pigments: [
       {
@@ -268,11 +268,11 @@ export const ages: Age[] = [
         ref: 'https://journals.ub.uni-heidelberg.de/index.php/monsites/article/view/22986/16753',
       },
       {
-        name: 'Gold cloisonné',
-        hex: '#e7bf5b',
-        date: 'from about the early 200s',
-        text: 'Narrow strips of gold, set on edge, make small cells for garnets. It probably began around the Black Sea, the Caucasus or West Asia. The ship burial at Sutton Hoo in England, from around 600, held more than 4,000 garnets, most of them set this way.',
-        ref: 'https://www.britishmuseum.org/exhibitions/silk-roads/sri-lanka-suffolk-sutton-hoo-and-silk-roads',
+        name: 'Gold tesserae',
+        hex: '#d6a245',
+        date: 'Ravenna, 6th century',
+        text: 'Gold leaf sealed under a skin of glass, then set by hand at slightly different angles so walls shimmer.',
+        ref: 'https://conservation-science.unibo.it/article/download/4186/3665',
       },
       {
         name: 'Maya blue',
@@ -612,6 +612,26 @@ export const ages: Age[] = [
     ],
   },
 ]
+// The front page belongs to all ages, so it wears none of them.
+export const cover: Age = {
+  ...ages.find((a) => a.id === 'prussian')!,
+  id: 'cover',
+  name: 'Every age',
+  material: 'plaster',
+  ground: '#101b33',
+  deep: '#070c19',
+  ink: '#f8f1e2',
+  soft: '#c9d0de',
+  accent: '#f4c54a',
+  on: '#1a1f33',
+  sea: '#1d3a63',
+  abyss: '#10203f',
+  land: '#e6dcc4',
+  grass: '#d2cca9',
+  line: '#141a2c',
+  glow: '#fff4dc',
+  mark: '#f4c54a',
+}
 export const ageOf = (year: number) =>
   ages.findLast((a) => year >= a.from) ?? ages[0]
 export const until = (age: Age) => ages[ages.indexOf(age) + 1]?.from

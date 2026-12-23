@@ -48,9 +48,12 @@ export async function mapped(page: Page) {
     /, \d+ mapped areas$/,
   )
 }
-// The Earth has turned to its first age and rests there.
+// The Earth of the front page has come to its place and its slices are painted.
 export async function risen(page: Page) {
   await expect(page.locator('.horizon.here')).toBeAttached()
+  await expect
+    .poll(() => page.locator('.years li.there').count())
+    .toBeGreaterThan(2)
 }
 // Everything about the map waits behind one button.
 export async function tools(page: Page, name: string | RegExp) {

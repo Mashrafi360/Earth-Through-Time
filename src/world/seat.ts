@@ -147,32 +147,52 @@ export function rest(open = false): Room {
 }
 export const home = (open = false) => seat(rest(open))
 
-// The opening stands close by, so the Earth fills the page below its horizon.
-// The same shares are set for the year in world.css.
-const edge = () => (tall() ? 0.43 : 0.475)
 // Width over height of the flat map.
 const SHAPE = 2.056
-// The circle whose top is the horizon. Whoever crosses it rides on this.
-export function brim(sheet = false): Rest {
+// The name on the front page: the size of its letters and where they begin.
+// Upright pages set it in three lines and wide ones in one.
+export function poster() {
   const w = innerWidth,
     h = innerHeight,
-    r = Math.max(Math.min(1.02 * h, 1.1 * w), 0.6 * w)
-  // Without WebGL there is a flat map, and its upper edge is straight.
-  return sheet
-    ? { x: w / 2, y: h * (edge() - 0.03) + 40 * w, r: 40 * w }
-    : { x: w / 2, y: h * edge() + r, r }
+    three = tall(),
+    size = three
+      ? Math.min(w * 0.238, h * 0.128)
+      : Math.min(w * 0.103, h * 0.25),
+    top = bar('--top') + (three ? 6 : 0)
+  return { size, top, foot: top + size * (three ? 0.86 * 3 : 1) }
 }
-export function horizon(at: { lon: number; lat: number }, sheet = false): View {
+// The Earth on the front page. Its upper edge covers the feet of the letters, and
+// it is so large that the page ends before it does.
+export function earth(): Rest {
   const w = innerWidth,
-    h = innerHeight
+    h = innerHeight,
+    { size, foot } = poster(),
+    top = foot - size * (tall() ? 0.17 : 0.28),
+    r = tall()
+      ? Math.max(w * 0.6, (h - top) * 0.44)
+      : Math.min(
+          w * 0.36,
+          (h - top) * 0.66,
+          // The line on the left keeps clear of it.
+          w / 2 - gap() - (w < 1200 || h <= 560 ? 162 : 222),
+        )
+  return { x: w / 2, y: top + r, r }
+}
+export function front(sheet = false): View {
+  const w = innerWidth,
+    h = innerHeight,
+    { foot } = poster()
   if (sheet) {
-    const up = tall(),
-      wide = Math.max(up ? 2 * w : 1.04 * w, h)
+    // Wide pages end before the map does. Upright ones have it between the words.
+    const top = foot + 8,
+      wide = Math.min(w * 1.04, (h - top) * 1.3 * SHAPE),
+      high = wide / SHAPE,
+      down = tall() ? Math.max(0, (h - 150 - top - high) / 2) : 0
     return {
       x: 0,
-      y: edge() - 0.03 + wide / SHAPE / 2 / h - 0.5,
+      y: (top + down + high / 2) / h - 0.5,
       fit: wide / Math.min(w * 0.94, h * 0.8 * SHAPE),
-      lon: up ? clamp(at.lon, -88, 88) : 0,
+      lon: 0,
       lat: 0,
       zoom: 1,
       tilt: 0,
@@ -180,11 +200,9 @@ export function horizon(at: { lon: number; lat: number }, sheet = false): View {
     }
   }
   return {
-    ...seat(brim()),
-    lon: at.lon,
-    // The place lies between the horizon and the words, and never so far south
-    // that Antarctica fills the page.
-    lat: Math.max(at.lat - 56, -46),
+    ...seat(earth()),
+    lon: 24,
+    lat: 38,
     zoom: 1,
     tilt: 0,
   }

@@ -1,5 +1,5 @@
 // Every age must keep its text readable and its mapped land unlike bare ground.
-import { ages } from '../src/time/ages.ts'
+import { ages, cover } from '../src/time/ages.ts'
 const part = (h) =>
   [1, 3, 5]
     .map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
@@ -26,7 +26,7 @@ function lab(h) {
 const apart = (a, b) => Math.hypot(...lab(a).map((n, i) => n - lab(b)[i]))
 const problems = []
 const need = (ok, text) => ok || problems.push(text)
-for (const a of ages) {
+for (const a of [...ages, cover]) {
   for (const [x, y, min] of [
     ['ink', 'ground', 4.5],
     ['soft', 'ground', 4.5],
@@ -60,5 +60,5 @@ for (const a of ages) {
 }
 if (problems.length) throw Error(problems.join('\n'))
 console.log(
-  `Checked ${ages.length} ages: text contrast, map ink and wash separation`,
+  `Checked ${ages.length} ages and the front page: text contrast, map ink and wash separation`,
 )

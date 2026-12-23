@@ -157,7 +157,7 @@ async function layer(
 }
 const far = (a: Buffer, b: Buffer, i: number) =>
   Math.max(...[0, 1, 2].map((c) => Math.abs(a[i + c] - b[i + c])))
-const REST = '.stage>canvas:first-child,.letters,.rider,main,main *,header,'
+const REST = '.stage>canvas:first-child,.letters,.halo,main,main *,header,'
 // The planet alone, once it stands still.
 async function standing(page: Page, clip?: Parameters<typeof layer>[2]) {
   let now = await layer(page, REST + '.none', clip)
@@ -226,7 +226,7 @@ for (const [width, height, list] of starts)
         held.splice(0).forEach((f) => real(f))
       }
       new MutationObserver(() => {
-        // The year belongs behind the horizon here, never into the corner.
+        // The front page names no year.
         if (location.hash === '' && document.querySelector('.numeral.corner'))
           own.strayed = true
         const stage = document.querySelector('.stage')
@@ -310,13 +310,14 @@ test('the planet stays with the words while the address bar comes and goes', asy
     expect(Math.abs(first.left - last.left), to).toBeLessThan(4)
   }
 })
-// The maps from 250 to 699 were once cut into small squares, with a dark joint
-// around each, and it looked like a grid of pixels.
-test('the maps from 250 to 699 are smooth, not cut into squares', async ({
+// The maps from 250 to 699 were once cut into small squares, and then set in
+// gold and glass. They looked like a different atlas. They are painted like the
+// ages beside them now, in colours of their own.
+test('the maps from 250 to 699 are painted like their neighbours', async ({
   page,
 }) => {
   const clip = { x: 490, y: 230, width: 300, height: 260 }
-  for (const year of [300, 450, 650]) {
+  const busy = async (year: number) => {
     await page.goto('/#/at/' + year)
     await expect(page.locator('.numeral').first()).toContainText(String(year))
     await expect(page.locator('.stage')).toHaveClass(/live/)
@@ -330,9 +331,11 @@ test('the maps from 250 to 699 are smooth, not cut into squares', async ({
         )
         if (step > 36) sharply++
       }
-    // Squares gave 35 in a hundred. Smooth glass and gold give about 14.
-    expect(sharply / (clip.width * clip.height)).toBeLessThan(0.24)
+    return sharply / (clip.width * clip.height)
   }
+  const beside = Math.max(await busy(117), await busy(800))
+  for (const year of [300, 450, 650])
+    expect(await busy(year), String(year)).toBeLessThan(beside * 1.15)
 })
 test('a picture that does not come leaves its room empty', async ({ page }) => {
   await page.route(/\/visual\/.*\.webp$/, (r) => r.abort())
@@ -457,7 +460,8 @@ test('no page is wider than a narrow phone', async ({ page }) => {
   }
 })
 
-// The big year stands behind the planet, which must leave it readable.
+// The big year, or the name on the front page, stands behind the planet, which must
+// leave it readable.
 const years: [string, number, number][] = [
   ['#/', 1280, 800],
   ['#/', 411, 777],
@@ -476,7 +480,8 @@ for (const [to, width, height] of years)
     await page.setViewportSize({ width, height })
     await open(page, to)
     if (to === '#/') await risen(page)
-    const year = page.locator('.numeral')
+    const word = to === '#/' ? '.banner' : '.numeral',
+      year = page.locator(word)
     await expect(year).toBeVisible()
     await page.waitForLoadState('networkidle')
     const { x, y, ...size } = (await year.boundingBox())!,
@@ -490,7 +495,7 @@ for (const [to, width, height] of years)
       },
       still = await standing(page, clip),
       bare = await layer(page, REST + '.sphere', clip),
-      none = await layer(page, REST + '.sphere,.numeral,.numeral *', clip)
+      none = await layer(page, REST + `.sphere,${word},${word} *`, clip)
     let ink = 0,
       gone = 0
     for (let i = 0; i < bare.length; i += 3)
@@ -499,8 +504,8 @@ for (const [to, width, height] of years)
         if (far(bare, still, i) > 60) gone++
       }
     expect(ink).toBeGreaterThan(500)
-    // On the horizon the round feet of the figures may sink in a little.
-    expect(gone / ink).toBeLessThan(to === '#/' ? 0.06 : 0.01)
+    // The Earth covers the feet of a few letters of the name, and no more.
+    expect(gone / ink).toBeLessThan(to === '#/' ? 0.12 : 0.01)
   })
 test('the names of the stops on a tour never overlap', async ({ page }) => {
   await open(page, '#/tours?path=wonders&item=marble')

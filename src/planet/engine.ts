@@ -24,7 +24,7 @@ const order: Material[] = [
   'plaster',
   'gloss',
   'fresco',
-  'enamel',
+  'mural',
   'celadon',
   'porcelain',
   'engraving',
@@ -39,6 +39,8 @@ type Window = {
   h: number
   world: boolean
 }
+// A piece of the globe from pole to pole, in degrees, and the survey on it.
+export type Slice = { year: number; west: number; east: number }
 type Side = {
   year: number
   age: Age
@@ -54,6 +56,9 @@ type Side = {
   edge?: WebGLTexture
   tint?: WebGLTexture
   drawn?: Window
+  // Many surveys on one globe. They share the images of this side, because each
+  // needs only its own part of them.
+  fan?: (Slice & { side?: Side; grown: number })[]
 }
 export type Ink = Map<number, RGB | null>
 export type Frame = {
@@ -62,7 +67,7 @@ export type Frame = {
   side: { year: number; age: Age; geometry?: Geometry }
   // Two surveys share the stage when the split is zero or more.
   split: number
-  sides: { year: number; age: Age; geometry?: Geometry }[]
+  sides: Pick<Side, 'year' | 'age' | 'geometry' | 'fan'>[]
   // Set when a measure, not a pigment, colours the land.
   ink?: Ink
   project: ReturnType<typeof projector>
@@ -134,6 +139,8 @@ export class Planet {
     Program
   >
   private grid!: { vao: WebGLVertexArrayObject; count: number }
+  // The same with fewer steps from west to east, for a slice.
+  private strip!: { vao: WebGLVertexArrayObject; count: number }
   private images = new Map<string, WebGLTexture>()
   private wanted = new Set<string>()
   private relief?: WebGLTexture
@@ -224,7 +231,7 @@ export class Planet {
     this.wanted.clear()
     this.relief = this.water = undefined
     this.size = [0, 0]
-    for (const s of this.sides)
+    for (const s of this.all())
       s.mesh = s.owner = s.edge = s.tint = s.drawn = undefined
     this.stale = true
     this.setup()
@@ -246,9 +253,14 @@ export class Planet {
       gl.getParameter(gl.MAX_TEXTURE_SIZE),
       small ? 2048 : 4096,
     )
-    // Grid of the visible patch. Relief is displaced in the vertex shader.
-    const nx = small ? 200 : 300,
-      ny = small ? 120 : 180,
+    this.grid = this.net(small ? 200 : 300, small ? 120 : 180)
+    this.strip = this.net(30, small ? 120 : 180)
+    for (const name of ['grain', 'ground', 'relief-s', 'water-s'])
+      void this.image(name)
+  }
+  // Grid of the visible patch. Relief is displaced in the vertex shader.
+  private net(nx: number, ny: number) {
+    const gl = this.gl,
       p = new Float32Array((nx + 1) * (ny + 1) * 2),
       idx = new Uint32Array(nx * ny * 6)
     for (let y = 0, i = 0; y <= ny; y++)
@@ -272,9 +284,7 @@ export class Planet {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer())
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW)
     gl.bindVertexArray(null)
-    this.grid = { vao, count: idx.length }
-    for (const name of ['grain', 'ground', 'relief-s', 'water-s'])
-      void this.image(name)
+    return { vao, count: idx.length }
   }
   // Images arrive in tiers. The planet draws with whatever is ready.
   private async image(name: string) {
@@ -365,13 +375,44 @@ export class Planet {
   // Only the borders are new. The land and sea below them stay as painted.
   // Another year's paint can be lent to a map whose date is still a question.
   show(g: Geometry, origin?: { x: number; y: number }, paint = g.year) {
-    const next: Side = { year: g.year, age: ageOf(paint), geometry: g }
+    this.put({ year: g.year, age: ageOf(paint), geometry: g }, origin)
+  }
+  // Every age on one globe. The land is bare until a survey comes for its slice.
+  fan(
+    g: Geometry,
+    age: Age,
+    slices: Slice[],
+    origin?: { x: number; y: number },
+  ) {
+    const fan = slices.map((s) => ({ ...s, grown: 0 }))
+    this.put({ year: g.year, age, geometry: g, fan }, origin)
+  }
+  // The survey for a slice has come.
+  unfold(g: Geometry) {
+    for (const s of this.sides)
+      for (const c of s.fan ?? [])
+        if (c.year === g.year && !c.side)
+          c.side = { year: g.year, age: ageOf(g.year), geometry: g }
+    this.wake()
+  }
+  // Both sides and every survey in their slices.
+  private all() {
+    return this.sides.flatMap((s) => [
+      s,
+      ...(s.fan ?? []).flatMap((c) => c.side ?? []),
+    ])
+  }
+  private put(next: Side, origin?: { x: number; y: number }) {
     this.settle()
     const [current] = this.sides
     if (!current.geometry || this.options.reduced) {
       this.release(current)
       this.sides[0] = next
-    } else if (current.geometry !== g || current.age !== next.age) {
+    } else if (
+      current.geometry !== next.geometry ||
+      current.age !== next.age ||
+      next.fan
+    ) {
       this.release(this.sides[1])
       this.sides[1] = next
       const flood = current.age !== next.age
@@ -426,6 +467,7 @@ export class Planet {
     }
     for (const t of [s.owner, s.edge, s.tint]) if (t) gl.deleteTexture(t)
     s.mesh = s.owner = s.edge = s.tint = s.drawn = undefined
+    for (const c of s.fan ?? []) if (c.side) this.release(c.side)
   }
   select(code?: number, solo = true) {
     this.chosen = code
@@ -442,9 +484,10 @@ export class Planet {
     for (const s of this.sides) if (s.tint) this.colour(s)
     this.wake()
   }
-  // Fast enough to stay sharp while it moves.
+  // Fast enough to look good while it moves on and on. A busy start may cost it
+  // a step or two, which it wins back on the way.
   get swift() {
-    return this.quality > 0.9
+    return this.quality > 0.6
   }
   rotate(speed: number) {
     this.spin = speed
@@ -557,6 +600,7 @@ export class Planet {
       } else active = true
     }
     if (this.ease(dt)) active = true
+    if (this.grow(dt)) active = true
     // A drag counts as motion until the hand has paused.
     if (now - this.touched < 140) active = true
     this.busy = active
@@ -595,6 +639,23 @@ export class Planet {
       if (!this.covered && this.ratio < Math.min(devicePixelRatio || 1, 2))
         this.wake()
     }
+  }
+  // Paint the slices one after another. The next one begins before the last is
+  // done.
+  private grow(dt: number) {
+    let active = false
+    for (const s of this.sides) {
+      let free = true
+      for (const c of s.fan ?? []) {
+        if (!c.side || c.grown === 1) continue
+        if (this.options.reduced) c.grown = 1
+        else if (free && c.side.drawn) c.grown = Math.min(1, c.grown + dt / 850)
+        // Without the images there is nothing to paint on yet.
+        if (this.relief) active = true
+        if (c.grown < 0.3) free = false
+      }
+    }
+    return active
   }
   // Ease highlight states so selection never snaps.
   private ease(dt: number) {
@@ -790,10 +851,11 @@ export class Planet {
   private plan(): Window {
     const l = lens(this.view, this.stage),
       full = { west: -180, south: -90, w: 360, h: 180, world: true }
-    // Stay with one world-sized window until it would look soft.
+    // Stay with one world-sized window until it would look soft. Slices always
+    // need all of it.
     if (
-      l.scale * Math.min(devicePixelRatio || 1, 2) <
-      (this.atlas / 6.283) * 1.5
+      this.sides.some((s) => s.fan) ||
+      l.scale * Math.min(devicePixelRatio || 1, 2) < (this.atlas / 6.283) * 1.5
     )
       return full
     const x = this.extent()
@@ -870,14 +932,18 @@ export class Planet {
       this.water ??= texture(gl, { w, h, mip: true, repeat })
       this.compose('relief', this.relief, base)
       this.compose('water', this.water, wet)
-      for (const s of this.sides) s.drawn = undefined
+      for (const s of this.all()) s.drawn = undefined
       this.stale = false
     }
     for (const s of this.sides) {
-      if (!s.geometry || s.drawn) continue
-      if (!s.mesh) this.upload(s)
-      this.trace(s)
-      s.drawn = this.window
+      if (!s.geometry) continue
+      for (const c of [undefined, ...(s.fan ?? [])]) {
+        const it = c ? c.side : s
+        if (!it || it.drawn) continue
+        if (!it.mesh) this.upload(it)
+        this.trace(it, s, c)
+        it.drawn = this.window
+      }
     }
   }
   private bind(t: WebGLTexture) {
@@ -953,21 +1019,35 @@ export class Planet {
     gl.bindTexture(gl.TEXTURE_2D, to)
     gl.generateMipmap(gl.TEXTURE_2D)
   }
-  private trace(s: Side) {
+  // Draw a survey into the images of a side, all of it or only one slice.
+  private trace(s: Side, to: Side, slice?: Slice) {
     const gl = this.gl,
       a = this.window,
       [w, h] = this.size,
       { area, shore, edge } = this.programs,
       near = true
     const rough = texture(gl, { w, h, format: 'pair', near })
-    s.owner ??= texture(gl, { w, h, format: 'pair', near, repeat: 'x' })
-    s.edge ??= texture(gl, { w, h, format: 'red', mip: true, repeat: 'x' })
+    to.owner ??= texture(gl, { w, h, format: 'pair', near, repeat: 'x' })
+    to.edge ??= texture(gl, { w, h, format: 'red', mip: true, repeat: 'x' })
     const shifts = [-360, 0, 360].filter(
       (d) => a.west < d + 180 && a.west + a.w > d - 180,
     )
     const clear = () => {
       gl.clearColor(0, 0, 0, 1)
       gl.clear(gl.COLOR_BUFFER_BIT)
+    }
+    // A slice may cross the line where the image begins again.
+    const part = (paint: () => void) => {
+      if (!slice) return paint()
+      gl.enable(gl.SCISSOR_TEST)
+      for (const d of [0, 360]) {
+        const x = Math.max(0, Math.round(((slice.west + 180 + d) / 360) * w)),
+          e = Math.min(w, Math.round(((slice.east + 180 + d) / 360) * w))
+        if (e <= x) continue
+        gl.scissor(x, 0, e - x, h)
+        paint()
+      }
+      gl.disable(gl.SCISSOR_TEST)
     }
     gl.disable(gl.DEPTH_TEST)
     gl.disable(gl.CULL_FACE)
@@ -981,7 +1061,7 @@ export class Planet {
       gl.uniform1f(area.at.uShift, d)
       gl.drawElements(gl.TRIANGLES, s.mesh!.count, gl.UNSIGNED_INT, 0)
     }
-    this.bind(s.owner)
+    this.bind(to.owner)
     shore.use()
     gl.activeTexture(gl.TEXTURE0)
     gl.bindTexture(gl.TEXTURE_2D, rough)
@@ -992,10 +1072,10 @@ export class Planet {
     gl.uniform2f(shore.at.uTexel, 0.0439 / a.w, 0.0439 / a.h)
     gl.uniform1f(shore.at.uReach, 10)
     gl.bindVertexArray(null)
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+    part(() => gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4))
     gl.deleteTexture(rough)
-    this.bind(s.edge)
-    clear()
+    this.bind(to.edge)
+    part(clear)
     edge.use()
     gl.enable(gl.BLEND)
     gl.blendEquation(gl.MAX)
@@ -1004,15 +1084,17 @@ export class Planet {
     const density = (h / a.h / (lens(this.view, this.stage).scale * RAD)) * 1
     gl.uniform1f(edge.at.uWide, clamp(0.62 * density, 0.55, 2.4))
     gl.bindVertexArray(s.mesh!.edge)
-    for (const d of shifts) {
-      gl.uniform1f(edge.at.uShift, d)
-      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, s.mesh!.edges)
-    }
+    part(() => {
+      for (const d of shifts) {
+        gl.uniform1f(edge.at.uShift, d)
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, s.mesh!.edges)
+      }
+    })
     gl.blendEquation(gl.FUNC_ADD)
     gl.disable(gl.BLEND)
     gl.bindVertexArray(null)
     gl.activeTexture(gl.TEXTURE0)
-    gl.bindTexture(gl.TEXTURE_2D, s.edge)
+    gl.bindTexture(gl.TEXTURE_2D, to.edge)
     gl.generateMipmap(gl.TEXTURE_2D)
   }
   private looks(p: Program) {
@@ -1132,8 +1214,50 @@ export class Planet {
     gl.enable(gl.DEPTH_TEST)
     gl.enable(gl.CULL_FACE)
     gl.cullFace(gl.BACK)
-    gl.bindVertexArray(this.grid.vao)
-    gl.drawElements(gl.TRIANGLES, this.grid.count, gl.UNSIGNED_INT, 0)
+    const whole = [-9, 9, 1]
+    gl.uniform3fv(u.uSlice, [...whole, ...whole])
+    const cut = A.fan ? 0 : second.fan ? 1 : undefined
+    if (cut === undefined) {
+      gl.bindVertexArray(this.grid.vao)
+      gl.drawElements(gl.TRIANGLES, this.grid.count, gl.UNSIGNED_INT, 0)
+    } else {
+      const base = [A, second][cut]
+      gl.bindVertexArray(this.strip.vao)
+      gl.activeTexture(gl.TEXTURE8 + cut)
+      for (const c of base.fan!) {
+        // It is painted from east to west, the way the sun goes.
+        const t = 1 - (1 - (c.side?.drawn ? c.grown : 0)) ** 3,
+          to = c.east - (c.east - c.west) * t
+        for (const [west, east, on] of [
+          [c.west, to, 0],
+          [to, c.east, 1],
+        ]) {
+          if (east - west < 1e-3) continue
+          const s = on ? c.side! : base,
+            pair = [A.age, second.age],
+            edges = [whole, whole]
+          pair[cut] = s.age
+          // Half a texel stays free, so nothing is read from the next slice.
+          edges[cut] = [
+            (c.west + 180) / 360 + 0.6 / this.size[0],
+            (c.east + 180) / 360 - 0.6 / this.size[0],
+            on,
+          ]
+          looks(gl, planet, pair[0], pair[1])
+          gl.uniform3fv(u.uSlice, edges.flat())
+          gl.bindTexture(gl.TEXTURE_2D, s.tint!)
+          // A little wider than it is, so no gap shows between two of them.
+          gl.uniform4f(
+            u.uMesh,
+            (west - lon) * RAD,
+            -Math.PI / 2,
+            (east - west + 0.01) * RAD,
+            Math.PI,
+          )
+          gl.drawElements(gl.TRIANGLES, this.strip.count, gl.UNSIGNED_INT, 0)
+        }
+      }
+    }
     gl.bindVertexArray(null)
   }
 }

@@ -12,6 +12,7 @@ import {
   current,
   curtain,
   frame,
+  gather,
   go,
   label,
   lean,
@@ -48,8 +49,6 @@ import { Opening } from './Opening'
 import { Polity, Roster } from './Plate'
 import { Gist, Teller } from './Teller'
 import './world.css'
-import type { Scene } from './scenes'
-import { Traveller } from './Traveller'
 import { CLOSER, home, rest, roomy, sheet as spread, unrolled } from './seat'
 import { findsAt, thingAt } from './things'
 
@@ -121,7 +120,7 @@ export function World() {
     event = intro ? undefined : moment(route.query.get('event')),
     tour = event && tourOf(route.query.get('tour')),
     { year, geometry, loading, failed, sheet, ready, close } = useDirector(),
-    [playing, play] = useState(intro && !still.matches),
+    [playing, play] = useState(false),
     // What history tells right now. It stays when it is paused.
     [step, tell] = useState<number>(),
     // The globe has come to it.
@@ -135,8 +134,6 @@ export function World() {
     [on, setOn] = useState<Set<Extra>>(new Set(['cities'])),
     [missing, setMissing] = useState<string[]>([]),
     [fresh, setFresh] = useState(() => !learned()),
-    scene = useRef<Scene>(undefined),
-    [rider, ride] = useState<{ by: string; up: boolean; n: number }>(),
     tools = useRef<HTMLDivElement>(null),
     {
       value: cities,
@@ -202,14 +199,10 @@ export function World() {
   if (was.intro !== intro || was.open !== open) {
     setWas({ intro, open })
     if (was.intro !== intro) {
-      play(intro && !still.matches)
+      play(false)
       setMenu(false)
       tell(undefined)
-      if (intro) {
-        setFlat(false)
-        // The next traveller begins its own way.
-        ride(undefined)
-      }
+      if (intro) setFlat(false)
     } else if (open) {
       // History waits for whoever reads.
       play(false)
@@ -231,9 +224,11 @@ export function World() {
   useEffect(() => {
     document.title = (intro ? '' : say(year) + ' · ') + 'Earth Through Time'
   }, [year, intro])
-  const start = useCallback(() => {
+  // From the front page to a map. Its age spreads from the spot that was touched.
+  const start = useCallback((year: number, from?: { x: number; y: number }) => {
     hush()
-    enter(at(current().year))
+    void go(year, from)
+    enter(at(year))
     document.getElementById('main')?.focus({ preventScroll: true })
   }, [])
   // Opening something from the bare map is a step that Back takes again. From
@@ -243,17 +238,6 @@ export function World() {
       [intro, open],
     ),
     dismiss = useCallback(() => shut(at(current().year)), [])
-  const show = useCallback((s: Scene, up: boolean) => {
-    scene.current = s
-    // It keeps going while it sinks, and the next one comes up in its place.
-    ride((r) => (up ? { by: s.by, up, n: (r?.n ?? 0) + 1 } : r && { ...r, up }))
-  }, [])
-  // Under the map nobody rides. Its last traveller sinks first.
-  useEffect(() => {
-    if (intro) return
-    const t = setTimeout(() => ride(undefined), 400)
-    return () => clearTimeout(t)
-  }, [intro])
   const travel = useCallback(
     (y: number, x?: number, c?: number) => {
       // Whoever moves along the timeline while history plays stays with it.
@@ -439,10 +423,10 @@ export function World() {
   // Leaving the opening pulls back until the whole globe is in sight.
   const near = useRef(intro)
   useEffect(() => {
-    const s = scene.current
-    if (near.current && !intro && s && !place && !event && !thing)
+    planet?.rotate(0)
+    if (near.current && !intro && !place && !event && !thing)
       void pose(
-        flat ? world() : { ...world(), lon: s.lon, lat: clamp(s.lat, -8, 24) },
+        flat ? world() : { ...world(), lon: planet?.view.lon ?? 42 },
         1900,
       )
     near.current = intro
@@ -522,7 +506,6 @@ export function World() {
       else if (!pin) choose(p)
     }
     bridge.touch = () => {
-      if (intro) return start()
       // A hand on the globe takes over.
       play(false)
       if (!fresh) return
@@ -538,7 +521,7 @@ export function World() {
       // Leaving the opening must not turn the globe back to its last scene.
       near.current = false
       play(false)
-      if (intro) start()
+      if (intro) start(current().year)
       else dismiss()
       planet?.rotate(0)
       void pose({
@@ -603,16 +586,8 @@ export function World() {
       tabIndex={-1}
     >
       {!intro && <div className="sill" aria-hidden="true" />}
-      {rider && (
-        <Traveller
-          key={rider.n}
-          by={rider.by}
-          up={rider.up && intro}
-          halt={!playing}
-        />
-      )}
       {intro ? (
-        <Opening start={start} show={show} playing={playing} play={play} />
+        <Opening start={start} />
       ) : (
         <div className="around">
           <h1 className="hidden">The world, {say(year)}</h1>
@@ -640,7 +615,6 @@ export function World() {
         </div>
       )}
       <p className="hidden" role="status">
-        {/* The opening changes by itself, so it stays quiet here. */}
         {intro
           ? ''
           : loading
@@ -892,7 +866,10 @@ export function World() {
       {failed !== undefined && (
         <div className="alert plate" role="alert">
           The map for {say(failed)} did not load.
-          <button className="text" onClick={() => void go(failed)}>
+          <button
+            className="text"
+            onClick={() => void (intro ? gather() : go(failed))}
+          >
             Try again
           </button>
         </div>

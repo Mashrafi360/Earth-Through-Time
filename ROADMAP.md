@@ -2,6 +2,19 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Every age on one Earth · December 2026
+
+**Done**
+
+- A new front page. Ten dates lie side by side on one turning Earth, each a slice of its real map in its own colours, before the name of the atlas in large letters.
+- The play button, the line of ages, the big year and the small travellers are gone. One line and one button are left.
+- Touch a slice and its map opens from that spot. A hand spins the Earth. The keyboard and the flat map can do the same.
+
+**Open**
+
+- The front page loads ten maps, about one megabyte, after it has appeared.
+- Real phones, Safari and Firefox have not been tried.
+
 ## Slower history, exact dates, one lettering · December 2026
 
 **Done**
@@ -18,17 +31,13 @@ Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) w
 - The sources of the new days could only be read through a search engine from here.
 - Real phones, Safari and Firefox have not been tried.
 
-## Lapis, gold and glass · December 2026
+## Lapis and gold, calmer · December 2026
 
 **Done**
 
-- The maps from 250 to 699 no longer look like a grid of cubes. The sea is polished lapis with gold flecks, the land is chased gold, and the realms are glass held by gold wire, after the garnet cloisonné of the time.
-- The eight colours of that age are now jewel colours, with no white that could pass for ice. The borders, dates and names are the same.
+- The maps from 250 to 699 are painted like the ages beside them: flat washes, ink borders, soft relief. The mosaic and the gold and glass that followed it are gone.
+- The age keeps a look of its own, a gold page and a lapis sea.
 - The grain of all ages had a faint line at every 45th degree, where the pattern turned. It is blended now, and the grain costs less to paint.
-
-**Open**
-
-- The museum page behind the new source card could only be read through a search engine from here. Open it once in a browser.
 
 ## A round of repairs · December 2026
 
