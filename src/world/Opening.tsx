@@ -36,7 +36,7 @@ export function Opening({
   playing: boolean
   play: (on: boolean) => void
 }) {
-  const { ready, seen, sheet } = useDirector(),
+  const { ready, seen, sheet, year } = useDirector(),
     // Whoever comes back from the map begins in the age they were in.
     [n, set] = useState(() => inside(periodOf(current().year))[0] ?? 0),
     // The globe has arrived.
@@ -47,7 +47,9 @@ export function Opening({
     first = useRef(!ready),
     finger = useRef<{ id: number; x: number }>(undefined),
     s = scenes[n],
-    up = settled && seen && next === undefined
+    // The old year stays down until the new one is there to rise.
+    gone = next !== undefined || (settled && year !== s.year),
+    up = settled && seen && !gone
   useEffect(() => show(s, up), [s, up, show])
   // Turn to the scene, change the map on the way, then rest.
   useEffect(() => {
@@ -120,9 +122,7 @@ export function Opening({
   return (
     <div
       className={
-        'horizon' +
-        (here && next === undefined ? ' here' : '') +
-        (next === undefined ? '' : ' leaving')
+        'horizon' + (here && !gone ? ' here' : '') + (gone ? ' leaving' : '')
       }
     >
       {/* A sideways swipe turns to another age. Any other touch goes on. */}

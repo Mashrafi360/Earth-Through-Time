@@ -75,6 +75,30 @@ test('the Earth and its traveller follow the height of the window', async ({
     .toBeLessThan(0.01)
   await fresh.close()
 })
+test('a year that has left the opening does not come back up', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await open(page, '')
+  await page.waitForSelector('.horizon.here', { state: 'attached' })
+  const back = await page.evaluate(
+    () =>
+      new Promise<boolean>((done) => {
+        const horizon = document.querySelector('.horizon')!,
+          year = () => document.querySelector('.numeral')!.textContent,
+          old = year()
+        let left = false
+        new MutationObserver(() => {
+          if (horizon.classList.contains('leaving')) left = true
+          else if (left) done(year() === old)
+        }).observe(horizon, { attributes: true })
+        document
+          .querySelector<HTMLElement>('.reel li:nth-child(4) button')!
+          .click()
+      }),
+  )
+  expect(back).toBe(false)
+})
 test('the door to the map leads on from the opening', async ({ page }) => {
   await open(page)
   await risen(page)
