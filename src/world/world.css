@@ -123,6 +123,10 @@
   transform: translateY(var(--deep));
   transition: transform 340ms cubic-bezier(0.5, 0, 0.9, 0.4);
 }
+/* The accent of this age is as dark as the year. */
+:root[data-age='terracotta'] .rider {
+  --accent: var(--on);
+}
 .rider .a {
   fill: var(--accent);
 }
