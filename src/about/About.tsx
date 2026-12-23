@@ -1,10 +1,12 @@
-import { useEffect } from 'react'
-import { clear, dress, go, pose, wear } from '../app/director'
+import { useEffect, useRef } from 'react'
+import { clear, go, pose, suit, wear } from '../app/director'
 import { Foot } from '../app/Foot'
-import { useSize } from '../app/size'
+import { low, useSize } from '../app/size'
 import { at } from '../app/route'
+import type { View } from '../planet/camera'
 import { ages, until, ageOf } from '../time/ages'
 import { say, survey } from '../time/words'
+import { bar, settle, tall } from '../world/seat'
 import cover from './cover.json'
 import './about.css'
 
@@ -191,7 +193,7 @@ const limits = [
   ],
   [
     'Colour is paint',
-    'Colours on historical maps only tell neighbours apart. In Data they show a number.',
+    'Colours on historical maps only tell neighbours apart. On the page World in numbers they show a figure.',
   ],
   [
     'Pictures have two dates',
@@ -199,7 +201,7 @@ const limits = [
   ],
   [
     'The things beside the globe are real',
-    'They are museum objects, cut out of the museums’ own photographs. Each stands next to a date close to when it was made, with its own date below. They are not to scale.',
+    'They are museum objects and machines of our own time, cut out of photographs. Each stands next to a date close to when it was made, with its own date below. They are not to scale.',
   ],
 ]
 function Coverage() {
@@ -244,7 +246,7 @@ function Coverage() {
       </ol>
       <div className="marks" aria-hidden="true">
         {(cover as [number, number, number][]).map(([y], i) =>
-          [-500, 1, 800, 1400, 1700, 1886, 1960].includes(y) ||
+          [-500, 1, 800, 1400, 1700, 1886].includes(y) ||
           !i ||
           i === cover.length - 1 ? (
             <span key={y} style={{ '--n': i } as React.CSSProperties}>
@@ -261,44 +263,53 @@ function Coverage() {
     </section>
   )
 }
+// The planet stands beside the words. On upright screens it rises below them.
+function clearOf(words: HTMLElement): Partial<View> {
+  const all = [...words.children].map((e) => e.getBoundingClientRect()),
+    w = innerWidth,
+    h = low(),
+    seat = (x: number, y: number, r: number) =>
+      settle({
+        x: x / w - 0.5,
+        y: y / h - 0.5,
+        fit: r / (0.41 * Math.min(w, h)),
+      })
+  if (tall()) {
+    const top = Math.max(...all.map((e) => e.bottom)) + scrollY + 18,
+      r = Math.max(70, Math.min(w * 0.46, (h - top) * 0.62))
+    return seat(w / 2, top + r, r)
+  }
+  const left = Math.max(...all.map((e) => e.right)) + 24,
+    top = bar('--top') - 4,
+    r = Math.max(60, Math.min((w - left - 14) / 2, (h - top - 14) / 2))
+  return seat(Math.max(left + r, (left + w) / 2), (top + h - 14) / 2, r)
+}
 export default function About() {
   useEffect(() => {
     document.title = 'Sources and methods · Earth Through Time'
     clear()
-    dress(HERE)
+    suit(HERE)
     void go(HERE)
     return clear
   }, [])
-  const size = useSize()
+  const size = useSize(),
+    head = useRef<HTMLElement>(null)
   useEffect(() => {
     void pose(
-      innerWidth > 720
-        ? {
-            lon: 62,
-            lat: 26,
-            zoom: 1,
-            tilt: 0,
-            flat: 0,
-            x: 0.24,
-            y: 0.03,
-            fit: 1.08,
-          }
-        : {
-            lon: 62,
-            lat: 26,
-            zoom: 1,
-            tilt: 0,
-            flat: 0,
-            x: 0.18,
-            y: 0.15,
-            fit: 0.94,
-          },
+      {
+        lon: 62,
+        lat: 26,
+        zoom: 1,
+        tilt: 0,
+        flat: 0,
+        ...clearOf(head.current!),
+      },
       1500,
     )
   }, [size])
   return (
     <main id="main" tabIndex={-1} className="about">
-      <header className="opening">
+      <header className="opening" ref={head}>
         <h1>
           Where it
           <br />

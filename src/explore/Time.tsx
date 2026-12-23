@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { clear, dress, go, nearest, veil } from '../app/director'
+import { useMemo, useState } from 'react'
+import { nearest, useCover } from '../app/director'
 import { Crumb } from '../app/Crumb'
 import { Foot } from '../app/Foot'
 import { Icon } from '../app/Icon'
@@ -98,15 +98,7 @@ function Told({ p }: { p: Period }) {
     i = periods.indexOf(p),
     map = nearest(Math.min(2019, events[Math.floor(events.length / 2)].year)),
     few = 12
-  useEffect(() => {
-    document.title = p.name + ' · Earth Through Time'
-    clear()
-    veil(1)
-    void go(map).then((ok) => {
-      if (ok) dress(map)
-    })
-    return () => veil(0)
-  }, [p, map])
+  useCover(p.name, map)
   return (
     <main id="main" tabIndex={-1} className="period" style={paint(p)}>
       <header className="stand">

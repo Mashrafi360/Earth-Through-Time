@@ -5,14 +5,15 @@ import {
   go,
   overlay,
   phone,
-  planet,
   pose,
+  seat,
   useDirector,
 } from '../app/director'
 import { Icon } from '../app/Icon'
 import { Numeral } from '../app/Numeral'
 import { at as address, stops } from '../app/route'
-import { useSize } from '../app/size'
+import { useResize } from '../app/size'
+import { Step } from '../app/Step'
 import { link, onMap } from '../time/moments'
 import { River } from '../time/River'
 import { say } from '../time/words'
@@ -37,17 +38,18 @@ const deal = () =>
 const gap = (a: number, b: number) =>
   Math.abs(stops.indexOf(a) - stops.indexOf(b))
 
-// The globe stands right of the question, and on phones above it.
-function seat() {
+// The globe stands right of the question, and on phones above it. The big year
+// has the room left of the globe, as set in play.css. Phones have none for it.
+function place() {
   const w = innerWidth,
     h = innerHeight,
     slim = phone(),
-    top = slim ? Math.min(190, h * 0.24) : 66,
-    foot = h - (slim ? 236 : 98),
-    r = Math.max(60, Math.min((foot - top) / 2, w * (slim ? 0.56 : 0.36))),
+    top = slim ? 112 : 66,
+    foot = h - (slim ? 290 : 98),
+    r = Math.max(60, Math.min((foot - top) / 2, w * (slim ? 0.44 : 0.36))),
     middle = Math.min(w * 0.625, Math.max(r + 390, w - r - 224))
   return {
-    x: slim ? 0 : w > 1100 ? middle / w - 0.5 : 0.1,
+    x: slim ? 0 : w > 1100 ? middle / w - 0.5 : h > 560 ? 0.1 : 0.08,
     y: (top + foot) / 2 / h - 0.5,
     fit: r / (0.41 * Math.min(w, h)),
   }
@@ -59,7 +61,6 @@ export default function Year() {
 function Rounds({ again }: { again: () => void }) {
   const [deck] = useState(deal),
     { ready, failed, close } = useDirector(),
-    size = useSize(),
     [at, setAt] = useState(0),
     [guess, setGuess] = useState(START),
     [helped, help] = useState(false),
@@ -87,11 +88,15 @@ function Rounds({ again }: { again: () => void }) {
     clear()
     overlay?.set({ names: true, pins: [], chain: [] })
     void go(year, undefined, PAINT)
-    void pose({ lon: 42, lat: 24, zoom: 1, tilt: 0, flat: 0, ...seat() }, 900)
+    void pose({ lon: 42, lat: 24, zoom: 1, tilt: 0, flat: 0, ...place() }, 900)
   }, [ready, year, at, over])
+  useResize(() => {
+    if (ready && !over) seat(place())
+  })
+  // The next map takes the keyboard along.
   useEffect(() => {
-    if (ready && !over) planet?.seat(seat())
-  }, [size, ready, over])
+    if (at) title.current?.focus({ preventScroll: true })
+  }, [at])
   if (over)
     return (
       <End
@@ -227,22 +232,20 @@ function Rounds({ again }: { again: () => void }) {
       <div className="sill" />
       <div className="river" inert={!!result}>
         <div className="keys">
-          <button
-            className="square step"
-            onClick={() => step(-1)}
-            disabled={guess === stops[0]}
-            aria-label="Earlier"
-          >
-            <Icon name="left" />
-          </button>
-          <button
-            className="square step"
-            onClick={() => step(1)}
-            disabled={guess === stops.at(-1)}
-            aria-label="Later"
-          >
-            <Icon name="right" />
-          </button>
+          <Step
+            className="step"
+            way="left"
+            label="Earlier"
+            end={guess === stops[0]}
+            go={() => step(-1)}
+          />
+          <Step
+            className="step"
+            way="right"
+            label="Later"
+            end={guess === stops.at(-1)}
+            go={() => step(1)}
+          />
         </div>
         <River year={result ? year : guess} go={setGuess} />
       </div>

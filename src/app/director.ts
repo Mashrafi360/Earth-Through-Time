@@ -1,25 +1,32 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
 import { Planet } from '../planet/engine'
 import { Sheet, type Globe } from '../planet/flat'
 import { Overlay, empty } from '../planet/overlay'
 import { covers } from './covers'
 import type { Geometry, Place } from '../planet/geometry'
-import { geometry } from '../planet/geometry'
+import { blank, geometry } from '../planet/geometry'
 import type { View } from '../planet/camera'
 import { ageOf } from '../time/ages'
 import { nameOf } from '../data/names'
 import type { Territory } from '../data/political'
-import { read, stops, yearOf } from './route'
+import { at, lastMap, read, stops, yearOf } from './route'
 import { MODERN } from '../dates'
 import { scenes } from '../world/scenes'
 
 // One planet serves every page. Scenes direct it from here.
 export type State = {
   year: number
+  // The year whose age the map is painted in. The games lend it another one.
+  paint: number
   geometry?: Geometry
   loading: boolean
   failed?: number
+  // It is loaded. The page can now say where it stands.
   ready: boolean
+  // It stands there, so it may come into sight.
+  placed: boolean
+  // It has come into sight.
+  seen: boolean
   sheet: boolean
   broken: boolean
   // The ground fills the frame, so controls need solid paper behind them.
@@ -27,6 +34,8 @@ export type State = {
   flat: boolean
   // The page before the map, where the Earth is seen from close by.
   opening: boolean
+  // A page lies over all of the planet, so nothing can touch it.
+  covered: boolean
 }
 export const still = matchMedia('(prefers-reduced-motion: reduce)')
 // An upright phone. On its side it is laid out like a small, low window.
@@ -37,17 +46,40 @@ export const phone = () =>
 // beside but none under.
 export const stacked = () =>
   innerWidth < 560 || (innerWidth <= 960 && innerHeight > 560)
-const opening = () => yearOf(read().parts[0]) ?? scenes[0].year
+export const nearest = (year: number) =>
+  year === MODERN
+    ? MODERN
+    : stops.reduce((a, b) =>
+        b !== MODERN && Math.abs(b - year) < Math.abs(a - year) ? b : a,
+      )
+// The map that an address asks for. A year without a survey of its own opens the
+// closest one. Without a year it is the page before the map.
+export const wantedBy = ({ scene, parts }: ReturnType<typeof read>) => {
+  const asked = Number(parts[0] || NaN)
+  return scene !== 'world'
+    ? undefined
+    : (yearOf(parts[0]) ??
+        (Number.isFinite(asked) ? nearest(asked) : undefined))
+}
+const first = wantedBy(read()),
+  begin = first ?? scenes[0].year
 let state: State = {
-  year: opening(),
+  year: begin,
+  paint: begin,
   loading: true,
   ready: false,
+  placed: false,
+  seen: false,
   sheet: false,
   broken: false,
   close: false,
   flat: false,
-  opening: false,
+  // Known from the start, or the year would stand in the corner for a moment.
+  opening: read().scene === 'world' && first === undefined,
+  covered: false,
 }
+// A change of the setting counts at once.
+still.addEventListener('change', () => planet?.wake())
 const listeners = new Set<() => void>()
 function set(change: Partial<State>) {
   state = { ...state, ...change }
@@ -79,7 +111,7 @@ export function mount(
       return still.matches
     },
     onError: () => set({ broken: true }),
-    onLost: () => set({ ready: false }),
+    onLost: () => set({ ready: false, placed: false, seen: false }),
   }
   try {
     planet = new Planet(canvas, page, options, state.year)
@@ -93,7 +125,16 @@ export function mount(
   overlay.name = label
   overlay.cover = covers
   dress(state.year)
+  let late = 0
   const watch = globe.on(() => {
+    // This picture is the first one after a page has said where it stands.
+    if (state.ready && told && !state.placed) {
+      set({ placed: true })
+      late = window.setTimeout(
+        () => set({ seen: state.placed }),
+        still.matches ? 0 : FADE,
+      )
+    }
     if (globe.ready && !state.ready) {
       set({ ready: true, broken: false })
       globe.fade(
@@ -111,6 +152,7 @@ export function mount(
   void go(state.year)
   return () => {
     watch()
+    clearTimeout(late)
     overlay?.destroy()
     planet?.destroy()
     planet = overlay = undefined
@@ -142,7 +184,7 @@ export function wear(year: number) {
   } as React.CSSProperties
 }
 // Put the whole page in them.
-export function dress(year: number) {
+function dress(year: number, ground = ageOf(year).ground) {
   const a = ageOf(year),
     root = document.documentElement
   root.dataset.age = a.id
@@ -150,8 +192,18 @@ export function dress(year: number) {
     root.style.setProperty(k, String(v))
   document
     .querySelector('meta[name=theme-color]')
-    ?.setAttribute('content', a.ground)
+    ?.setAttribute('content', ground)
 }
+// Pages that cover the planet only borrow the colours of an age. The map below
+// them stays as it was, so there is nothing to load and nothing to fail.
+let borrowed = false
+export function suit(year: number, ground?: string) {
+  borrowed = true
+  dress(year, ground)
+}
+// Whether the page and the map both wear the age of this year.
+export const worn = (year: number) =>
+  !borrowed && ageOf(state.paint) === ageOf(year)
 let ticket = 0
 export async function go(
   year: number,
@@ -159,48 +211,47 @@ export async function go(
   paint = year,
 ) {
   const mine = ++ticket
-  set({ year, loading: true, failed: undefined })
-  try {
-    const g = await geometry(year)
-    if (mine !== ticket) return false
-    if (planet) await planet.show(year, origin, paint)
-    if (mine !== ticket) return false
-    dress(paint)
-    set({ geometry: g, loading: false })
-    // Have the neighbours ready, so scrubbing and playback never wait.
-    const i = stops.indexOf(year)
-    for (const n of [i + 1, i - 1])
-      if (stops[n] !== undefined) void geometry(stops[n]).catch(() => {})
-    return true
-  } catch {
-    if (mine === ticket) set({ loading: false, failed: year })
+  borrowed = false
+  set({ year, paint, loading: true, failed: undefined })
+  const g = await geometry(year).catch(() => undefined)
+  if (mine !== ticket) return false
+  // The page says this date from now on, so another date's borders have to go
+  // even when the right ones did not come.
+  planet?.show(g ?? blank(year), origin, paint)
+  if (!borrowed) dress(paint)
+  if (!g) {
+    set({ loading: false, failed: year })
     return false
   }
+  set({ geometry: g, loading: false })
+  // Have the neighbours ready, so scrubbing and playback never wait.
+  const i = stops.indexOf(year)
+  for (const n of [i + 1, i - 1])
+    if (stops[n] !== undefined) void geometry(stops[n]).catch(() => {})
+  return true
 }
 // Two surveys on one planet, met at a divider.
 export async function face(a: number, b: number) {
   const mine = ++ticket
-  set({ year: b, loading: true, failed: undefined })
-  try {
-    const g = await geometry(b)
-    if (mine !== ticket) return false
-    if (planet) await planet.compare(a, b)
-    if (mine !== ticket) return false
-    dress(b)
-    set({ geometry: g, loading: false })
-    return true
-  } catch {
-    if (mine === ticket) set({ loading: false, failed: b })
-    return false
-  }
+  borrowed = false
+  set({ year: b, paint: b, loading: true, failed: undefined })
+  const [A, B] = await Promise.all(
+    [a, b].map((y) => geometry(y).catch(() => undefined)),
+  )
+  if (mine !== ticket) return false
+  planet?.compare(A ?? blank(a), B ?? blank(b))
+  if (!borrowed) dress(b)
+  set({
+    loading: false,
+    failed: A ? (B ? undefined : b) : a,
+    ...(B && { geometry: B }),
+  })
+  return !!(A && B)
 }
-export const nearest = (year: number) =>
-  year === MODERN
-    ? MODERN
-    : stops.reduce((a, b) =>
-        b !== MODERN && Math.abs(b - year) < Math.abs(a - year) ? b : a,
-      )
-
+// The way to the map as it was left, or at the date this page shows. The games
+// keep theirs to themselves.
+export const mapped = () =>
+  lastMap ?? (read().scene === 'play' ? '#/' : at(state.year))
 // The survey to show for a moment in history, today's units included.
 export const mapOf = (year: number) => {
   const y = nearest(year)
@@ -210,16 +261,66 @@ export const mapOf = (year: number) => {
 let shown = 1
 export function veil(amount: number) {
   shown = 1 - amount
-  document.documentElement.style.setProperty('--veil', String(1 - amount))
-  planet?.fade(1 - amount)
+  document.documentElement.style.setProperty('--veil', String(shown))
+  planet?.fade(shown)
+  if (state.covered !== !shown) set({ covered: !shown })
 }
-let base: Partial<View> = {}
-// Where a scene rests the planet. Pages call this once when they open.
+// What every page that covers the planet does when it opens. All pages begin
+// with a clear planet, so the cover stays until the next one is there.
+export function useCover(title: string, year?: number, ground?: string) {
+  // It wears its own colours from the first moment.
+  useLayoutEffect(() => veil(1), [])
+  useLayoutEffect(() => {
+    if (year !== undefined) suit(year, ground)
+  }, [year, ground])
+  useEffect(() => {
+    // The page before it has cleared up by now, and lifted the cover.
+    clear()
+    veil(1)
+  }, [])
+  useEffect(() => {
+    document.title = title + ' · Earth Through Time'
+  }, [title])
+}
+let base: Partial<View> = {},
+  told = false
+// It takes this long to come into sight, as in app.css.
+const FADE = 500
+// Nobody has seen the planet yet, so it begins where it should be.
+const pace = (time?: number) => (state.placed ? time : 0)
+// Where a scene rests the planet. Says whether it got there.
 export function pose(view: Partial<View>, time?: number) {
   base = view
-  return planet?.fly(view, time) ?? Promise.resolve()
+  told = true
+  return planet?.fly(view, pace(time)) ?? Promise.resolve(false)
+}
+// The same view at another place on the page, because a panel opened or closed.
+export function shift(to: Partial<View>, time?: number) {
+  base = { ...base, ...to }
+  void planet?.fly(to, pace(time))
+}
+// And because the window changed, which nothing should lag behind.
+export function seat(to: Partial<View>) {
+  base = { ...base, ...to }
+  planet?.seat(to)
 }
 export const rest = () => base
+// The address bar of a phone came or went. What scrolls stays where it was, and
+// so does the planet. Pages that follow the window seat it again after this.
+let wide = innerWidth,
+  high = innerHeight
+addEventListener('resize', () => {
+  const w = innerWidth,
+    h = innerHeight,
+    v = { ...planet?.view, ...base }
+  if (w === wide && h !== high && v.y !== undefined && v.fit !== undefined)
+    seat({
+      y: ((0.5 + v.y) * high) / h - 0.5,
+      fit: (v.fit * Math.min(w, high)) / Math.min(w, h),
+    })
+  wide = w
+  high = h
+})
 export function clear() {
   overlay?.set({ ...empty })
   planet?.paint()

@@ -72,6 +72,25 @@ export function geometry(year: number) {
   queueMicrotask(next)
   return job
 }
+// Stands in for a map that did not load: the land is there and no border is
+// claimed for that date.
+export const blank = (year: number): Geometry => ({
+  year,
+  snapshot: {
+    id: '',
+    date: '',
+    source: '',
+    version: '',
+    license: '',
+    scope: '',
+  },
+  places: [],
+  points: new Float32Array(),
+  vertices: new Float32Array(),
+  owners: new Uint16Array(),
+  indices: new Uint32Array(),
+  edges: new Float32Array(),
+})
 export function inside(g: Geometry, p: Place, lon: number, lat: number) {
   const [w, s, e, n] = p.bounds
   if (lon < w || lon > e || lat < s || lat > n) return false

@@ -1,33 +1,39 @@
-import { Suspense, lazy, useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useRoute, visit, at } from './route'
 import { Header } from './Header'
 import { Stage } from './Stage'
 import { go, nearest, useDirector } from './director'
 import { Lost } from './Lost'
 import { Numeral } from './Numeral'
+import { ahead, page } from './page'
 import { Safe } from './Safe'
 import { Versus, mapping } from '../compare/Versus'
 import { World, bridge } from '../world/World'
 import { say } from '../time/words'
 import './app.css'
-const Search = lazy(() =>
-  import('./Search').then((m) => ({ default: m.Search })),
-)
-const Explore = lazy(() => import('../explore/Explore'))
-const Time = lazy(() => import('../explore/Time'))
-const People = lazy(() => import('../explore/People'))
-const Play = lazy(() => import('../play/Play'))
-const Gallery = lazy(() => import('../gallery/Gallery'))
-const Journeys = lazy(() => import('../journeys/Journeys'))
-const Compare = lazy(() => import('../compare/Compare'))
-const Measure = lazy(() => import('../measure/Measure'))
-const About = lazy(() => import('../about/About'))
-const Story = lazy(() => import('../story/Story'))
+// The three words at the top come first, then what they lead to.
+const Explore = page(() => import('../explore/Explore'))
+const Play = page(() => import('../play/Play'))
+const Search = page(() => import('./Search'))
+const Time = page(() => import('../explore/Time'))
+const People = page(() => import('../explore/People'))
+const Journeys = page(() => import('../journeys/Journeys'))
+const Story = page(() => import('../story/Story'))
+const Gallery = page(() => import('../gallery/Gallery'))
+const Compare = page(() => import('../compare/Compare'))
+const Measure = page(() => import('../measure/Measure'))
+const About = page(() => import('../about/About'))
 
 export default function App() {
   const route = useRoute(),
-    { year, broken, failed } = useDirector(),
+    { year, ready, broken, failed, covered } = useDirector(),
     [searching, search] = useState(false)
+  // The first page is there, so the others can come. Without the planet in
+  // sight nobody waits for it.
+  const first = ready || broken || covered
+  useEffect(() => {
+    if (first) void ahead()
+  }, [first])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement
@@ -70,7 +76,7 @@ export default function App() {
         Skip to content
       </a>
       <Stage
-        live={world || duel || game || route.scene === 'measure'}
+        live={!covered && (world || duel || game || route.scene === 'measure')}
         behind={world ? <Numeral year={year} world /> : duel && <Versus />}
         description={`The world${game ? '' : ', ' + say(year)}. Arrow keys turn the planet, plus and minus zoom, 0 resets. ${game ? '' : route.scene === 'measure' ? 'The All figures button lists every value.' : 'Map tools has a list of every place.'}`}
         onPick={(p, pin, at) => bridge.pick?.(p, pin, at)}
@@ -124,7 +130,13 @@ export default function App() {
             </div>
           }
         >
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={
+              <div className="alert plate late" role="status">
+                Loading search
+              </div>
+            }
+          >
             <Search
               close={() => search(false)}
               jump={(y) => {
@@ -141,7 +153,7 @@ export default function App() {
           </Suspense>
         </Safe>
       )}
-      {failed !== undefined && planet && (
+      {failed !== undefined && planet && !covered && (
         <div className="alert plate" role="alert">
           The map for {say(failed)} did not load.
           <button className="text" onClick={() => void go(failed)}>

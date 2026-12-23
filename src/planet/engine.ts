@@ -1,6 +1,6 @@
 import { ageOf, type Age, type Material } from '../time/ages'
 import tints from './tints.json'
-import { geometry, hit, type Geometry, type Place } from './geometry'
+import { hit, type Geometry, type Place } from './geometry'
 import {
   clamp,
   equal,
@@ -8,8 +8,10 @@ import {
   lens,
   locate,
   projector,
+  redirect,
   wrap,
   type Stage,
+  type Trip,
   type View,
 } from './camera'
 import { program, texture, type Program } from './gl'
@@ -155,13 +157,7 @@ export class Planet {
   private due?: Pick<View, 'x' | 'y' | 'fit'>
   private frame = 0
   private last = 0
-  private trip?: {
-    from: number
-    time: number
-    at: (t: number) => View
-    done: () => void
-    goal: Partial<View>
-  }
+  private trip?: Trip
   private wave?: {
     from: number
     time: number
@@ -179,7 +175,6 @@ export class Planet {
   private focus = [0, 0]
   private ink?: Ink
   private glow = new Map<number, [number, number]>()
-  private request = 0
   private dead = false
   private late?: ReturnType<typeof setTimeout>
   private atlas = 4096
@@ -340,10 +335,11 @@ export class Planet {
   }
   resize(w: number, h: number) {
     this.stage = { w, h }
-    this.measure()
-    this.wake()
+    // A canvas loses its picture with its size. Drawn at once, nothing blinks.
+    cancelAnimationFrame(this.frame)
+    if (!this.dead) this.tick(performance.now())
   }
-  private measure(settled = true) {
+  private measure(settled: boolean) {
     const base = Math.min(devicePixelRatio || 1, 2)
     this.ratio = Math.max(0.5, base * (settled ? 1 : this.quality))
     const w = Math.round(this.stage.w * this.ratio),
@@ -368,17 +364,14 @@ export class Planet {
   }
   // Only the borders are new. The land and sea below them stay as painted.
   // Another year's paint can be lent to a map whose date is still a question.
-  async show(year: number, origin?: { x: number; y: number }, paint = year) {
-    const ticket = ++this.request
-    const g = await geometry(year)
-    if (ticket !== this.request) return false
-    const next: Side = { year, age: ageOf(paint), geometry: g }
+  show(g: Geometry, origin?: { x: number; y: number }, paint = g.year) {
+    const next: Side = { year: g.year, age: ageOf(paint), geometry: g }
     this.settle()
     const [current] = this.sides
     if (!current.geometry || this.options.reduced) {
       this.release(current)
       this.sides[0] = next
-    } else if (current.year !== year || current.age !== next.age) {
+    } else if (current.geometry !== g || current.age !== next.age) {
       this.release(this.sides[1])
       this.sides[1] = next
       const flood = current.age !== next.age
@@ -391,7 +384,6 @@ export class Planet {
       }
     }
     this.wake()
-    return true
   }
   private settle() {
     if (!this.wave) return
@@ -402,22 +394,16 @@ export class Planet {
     ]
     this.wave = undefined
   }
-  async compare(a: number, b: number) {
-    const ticket = ++this.request
-    const [A, B] = await Promise.all([geometry(a), geometry(b)])
-    if (ticket !== this.request) return false
+  compare(a: Geometry, b: Geometry) {
     this.settle()
-    if (this.sides[0].year !== a || !this.sides[0].geometry) {
-      this.release(this.sides[0])
-      this.sides[0] = { year: a, age: ageOf(a), geometry: A }
-    }
-    if (this.sides[1].year !== b || !this.sides[1].geometry) {
-      this.release(this.sides[1])
-      this.sides[1] = { year: b, age: ageOf(b), geometry: B }
+    for (const [i, g] of [a, b].entries()) {
+      const age = ageOf(g.year)
+      if (this.sides[i].geometry === g && this.sides[i].age === age) continue
+      this.release(this.sides[i])
+      this.sides[i] = { year: g.year, age, geometry: g }
     }
     if (this.split < 0) this.split = this.stage.w / 2
     this.wake()
-    return true
   }
   divide(x: number) {
     if (x < 0 && this.split >= 0) {
@@ -461,7 +447,7 @@ export class Planet {
     return this.quality > 0.9
   }
   rotate(speed: number) {
-    this.spin = this.options.reduced ? 0 : speed
+    this.spin = speed
     this.wake()
   }
   // Opacity of the planet's shadow and halo on the page.
@@ -482,23 +468,22 @@ export class Planet {
       },
       f = flight(this.view, goal)
     this.due = undefined
-    this.trip?.done()
-    return new Promise<void>((done) => {
+    this.trip?.done(false)
+    return new Promise<boolean>((done) => {
       if (this.options.reduced || time === 0) {
         this.trip = undefined
         this.view = f.at(1)
-        this.wake()
-        done()
-      } else {
+        done(true)
+      } else
         this.trip = {
           from: 0,
           time: Math.max(time ?? 0, under || time === undefined ? f.time : 0),
+          t: 0,
           at: f.at,
-          done,
           goal,
+          done,
         }
-        this.wake()
-      }
+      this.wake()
     })
   }
   move(change: Partial<View>) {
@@ -506,7 +491,7 @@ export class Planet {
     if (this.trip) {
       const { x, y, fit } = { ...this.view, ...this.trip.goal }
       this.due = { x, y, fit }
-      this.trip.done()
+      this.trip.done(false)
       this.trip = undefined
     }
     if (change.x !== undefined || change.fit !== undefined) this.due = undefined
@@ -516,9 +501,9 @@ export class Planet {
     this.touched = performance.now()
     this.wake()
   }
-  // Take a new place on a resized stage without cutting a flight short.
+  // Take a new place on a resized stage. A flight goes on and ends there.
   seat(to: Partial<View>) {
-    if (this.trip) void this.fly(to)
+    if (this.trip) redirect(this.trip, this.view, to)
     else this.move(to)
   }
   locate(x: number, y: number) {
@@ -547,13 +532,14 @@ export class Planet {
     if (this.trip) {
       this.trip.from ||= now
       const t = clamp((now - this.trip.from) / this.trip.time, 0, 1)
-      this.view = this.trip.at(t)
+      this.trip.t = t
+      this.view = { ...this.trip.at(t), ...this.trip.seat?.(t) }
       if (t === 1) {
         const { done } = this.trip
         this.trip = undefined
-        done()
+        done(true)
       } else active = true
-    } else if (this.spin) {
+    } else if (this.spin && !this.options.reduced) {
       this.view = {
         ...this.view,
         lon: wrap(this.view.lon + (this.spin * dt) / 1000),
@@ -606,7 +592,7 @@ export class Planet {
     if (active) this.wake()
     else {
       this.last = 0
-      if (this.quality < 1 && this.ratio < Math.min(devicePixelRatio || 1, 2))
+      if (!this.covered && this.ratio < Math.min(devicePixelRatio || 1, 2))
         this.wake()
     }
   }

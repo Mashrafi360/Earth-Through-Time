@@ -1,6 +1,15 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
-import { current, go, planet, pose, still, useDirector } from '../app/director'
+import { useEffect, useRef, useState } from 'react'
+import {
+  current,
+  go,
+  planet,
+  pose,
+  seat,
+  still,
+  useDirector,
+} from '../app/director'
 import { Icon } from '../app/Icon'
+import { useResize } from '../app/size'
 import { periodOf, periods, type Period } from '../time/periods'
 import { scenes, type Scene } from './scenes'
 import { horizon } from './seat'
@@ -16,21 +25,18 @@ const inside = (p: Period) =>
 // small crosses the horizon. The globe then turns to the next age.
 export function Opening({
   start,
-  begun,
   show,
   playing,
   play,
 }: {
   // Goes on to the map.
   start: () => void
-  // The page is on its way to the map, so nothing may turn any more.
-  begun: RefObject<boolean>
   // Says which scene is on, and whether its traveller is in sight.
   show: (scene: Scene, up: boolean) => void
   playing: boolean
   play: (on: boolean) => void
 }) {
-  const { ready, sheet } = useDirector(),
+  const { ready, seen, sheet } = useDirector(),
     // Whoever comes back from the map begins in the age they were in.
     [n, set] = useState(() => inside(periodOf(current().year))[0] ?? 0),
     // The globe has arrived.
@@ -39,40 +45,41 @@ export function Opening({
     [settled, settle] = useState(false),
     [next, leave] = useState<number>(),
     first = useRef(!ready),
-    from = useRef<number>(undefined),
+    finger = useRef<{ id: number; x: number }>(undefined),
     s = scenes[n],
-    up = settled && next === undefined
+    up = settled && seen && next === undefined
   useEffect(() => show(s, up), [s, up, show])
   // Turn to the scene, change the map on the way, then rest.
   useEffect(() => {
-    if (!ready || begun.current) return
+    if (!ready) return
     let live = true
     planet?.rotate(0)
+    const land = () => pose(horizon(s, sheet), first.current ? 0 : FLIGHT)
     void Promise.all([
       go(
         s.year,
         first.current ? undefined : { x: innerWidth / 2, y: innerHeight / 2 },
       ),
-      pose(horizon(s, sheet), first.current ? 0 : FLIGHT),
-    ]).then(() => {
+      // If something else moves the globe on its way, it sets out once more.
+      land().then((there) => there || (live && land())),
+    ]).then(([, there]) => {
       if (!live) return
+      first.current = false
+      // Without its horizon in place nobody can cross it.
+      if (!there) return
       arrive(true)
       settle(true)
     })
-    first.current = false
     return () => {
       live = false
     }
-  }, [s, ready, begun, sheet])
-  useEffect(() => {
-    const seat = () => {
-      const { lon, ...rest } = horizon(s, sheet)
-      // The slow turn goes on from where it is.
-      planet?.seat(playing ? rest : { lon, ...rest })
-    }
-    addEventListener('resize', seat)
-    return () => removeEventListener('resize', seat)
-  }, [s, sheet, playing])
+  }, [s, ready, sheet])
+  // In a window of another size the horizon stands elsewhere. The slow turn
+  // goes on from where it is.
+  useResize(() => {
+    const { x, y, fit, flat } = horizon(s, sheet)
+    if (ready) seat({ x, y, fit, flat })
+  })
   useEffect(() => {
     // A slow device shows a still globe, which is sharper than a moving one.
     planet?.rotate(playing && here && planet.swift ? 0.8 : 0)
@@ -81,7 +88,6 @@ export function Opening({
     if (next === undefined) return
     const t = setTimeout(
       () => {
-        if (begun.current) return
         arrive(false)
         leave(undefined)
         set(next)
@@ -89,24 +95,26 @@ export function Opening({
       still.matches ? 0 : LEAVE,
     )
     return () => clearTimeout(t)
-  }, [next, begun])
+  }, [next])
   useEffect(() => {
-    const then = (n + 1) % scenes.length
-    if (!playing || !here) return
-    const t = setTimeout(() => leave(then), HOLD)
+    if (!playing || !here || next !== undefined) return
+    const t = setTimeout(() => leave((n + 1) % scenes.length), HOLD)
     return () => clearTimeout(t)
-  }, [playing, here, n])
+  }, [playing, here, n, next])
+  // The scene on show, or the one that is about to be.
+  const now = next ?? n
   const turn = (to: number) => {
     const i = (to + scenes.length) % scenes.length
-    if (i !== n) leave(i)
+    // Back to the one that was just leaving, so it stays.
+    leave(i === n ? undefined : i)
   }
   const pick = (p: Period) => {
     const all = inside(p)
     // A second press on the same age shows its other scene.
     turn(
-      all.includes(n)
-        ? all[(all.indexOf(n) + 1) % all.length]
-        : (all[n < periods.length ? 0 : 1] ?? all[0]),
+      all.includes(now)
+        ? all[(all.indexOf(now) + 1) % all.length]
+        : (all[now < periods.length ? 0 : 1] ?? all[0]),
     )
   }
   return (
@@ -121,14 +129,20 @@ export function Opening({
       <div
         className="sky"
         onPointerDown={(e) => {
-          from.current = e.clientX
+          if (e.button) return
+          // Two fingers want to come closer, and that is what the map is for.
+          if (finger.current) return start()
+          finger.current = { id: e.pointerId, x: e.clientX }
           e.currentTarget.setPointerCapture(e.pointerId)
         }}
         onPointerUp={(e) => {
-          const by = e.clientX - (from.current ?? e.clientX)
+          if (finger.current?.id !== e.pointerId) return
+          const by = e.clientX - finger.current.x
+          finger.current = undefined
           if (e.pointerType === 'mouse' || Math.abs(by) < 36) start()
-          else turn(n + (by < 0 ? 1 : -1))
+          else turn(now + (by < 0 ? 1 : -1))
         }}
+        onPointerCancel={() => (finger.current = undefined)}
         onWheel={start}
       />
       <div className="dusk" />
@@ -149,7 +163,7 @@ export function Opening({
         </button>
         <ul>
           {periods.map((p) => {
-            const on = p === periodOf(scenes[next ?? n].year)
+            const on = p === periodOf(scenes[now].year)
             return (
               <li key={p.id}>
                 <button
@@ -158,7 +172,7 @@ export function Opening({
                   onClick={() => pick(p)}
                 >
                   <i
-                    key={next ?? n}
+                    key={now}
                     className={
                       !on
                         ? ''

@@ -2,6 +2,28 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## A round of repairs · December 2026
+
+Every page was used, resized, interrupted and compared on phones, tablets and desktops, with slow and broken connections, and what went wrong was repaired.
+
+**Done**
+
+- The opening: the Earth, the year and the traveller stay together. Coming back with the name in the corner, with Back or after the window had changed could leave the whole globe in the middle, with the year behind it and the train at its edge.
+- The first seconds: the planet stays out of sight until its page has said where it stands. Before, it appeared whole in the middle and then jumped, and the year showed for a moment in the wrong corner.
+- Phones: the address bar that comes and goes no longer moves the globe over the words. The year, the traveller and the Earth follow the height of the window together.
+- Back takes the last step again everywhere. A panel, a picture and a country each open as one step, and closing one leaves none behind. Start leads on from the opening, so Back returns there instead of leaving the site.
+- A map that does not load takes the old borders away and says so. Pages that cover the planet ask for no map and wear their own colours from the start.
+- The styles of one page no longer change another one that was opened before it.
+- Games fit into low and narrow windows, keep the keyboard's place after each question and no longer ask for a date without a map.
+- Words stay where they are while pictures, figures and outlines load. A picture that does not come leaves its room empty, and a large one says so.
+- An event opened while history plays stays open. The wheel that starts the map no longer zooms it as well. Quick steps through time no longer stop the address from changing.
+- Names keep out from under bars, panels and buttons, and the names of tour stops do not overlap.
+- Two new test files, `tests/steady.spec.ts` and `tests/looks.spec.ts`, watch over all this.
+
+**Open**
+
+- All checks ran in Chromium with software graphics, with the address bar of a phone imitated. Real phones, Safari and Firefox have not been tried.
+
 ## A calmer front page · December 2026
 
 **Done**

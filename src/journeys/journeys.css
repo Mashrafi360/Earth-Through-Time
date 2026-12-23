@@ -4,7 +4,7 @@
 }
 .trips > header {
   min-height: min(82svh, 760px);
-  padding: calc(var(--top) + 4vh) var(--gap) 6vh;
+  padding: calc(var(--top) + 4svh) var(--gap) 6svh;
   width: min(52vw, 860px);
   display: flex;
   flex-direction: column;
@@ -58,23 +58,31 @@
   grid-column: 2;
   grid-row: 1 / 3;
   align-self: end;
-  padding: calc(min(33vw, 53vh) + 24px) 0 12px;
+  /* The globe stands above the words. The page says how large it is. */
+  padding: calc(var(--globe, 40svh) + 15px) 0 12px;
 }
 .frame {
   margin: 0;
   min-width: 0;
 }
 .frame button {
+  --tall: calc(100svh - var(--top) - min(11vw, 190px) - 172px);
   display: block;
+  /* The room is there before the picture is. */
+  width: min(100%, calc(var(--tall) * var(--ratio)));
   cursor: zoom-in;
 }
 .frame img {
   display: block;
-  width: auto;
+  width: 100%;
   height: auto;
-  max-width: 100%;
-  max-height: calc(100svh - var(--top) - min(11vw, 190px) - 172px);
   animation: unveil 1100ms var(--ease);
+}
+/* The room of a picture that is still on its way. */
+.frame .blank {
+  aspect-ratio: 3 / 2;
+  max-height: 60svh;
+  background: color-mix(in srgb, currentColor 8%, transparent);
 }
 .frame figcaption {
   font-size: 13px;
@@ -92,6 +100,10 @@
 .trip .year small {
   font-size: clamp(17px, 1.7vw, 27px);
   letter-spacing: 0;
+  margin-inline: 5px;
+}
+.trip .year small:first-child {
+  margin-left: 0;
 }
 .trip h1 {
   font-size: clamp(30px, 3vw, 50px);
@@ -134,27 +146,22 @@
   display: flex;
   flex: 1;
   min-width: 0;
-  gap: 4px 22px;
-}
-.track li {
-  min-width: 0;
+  gap: 2px;
 }
 .track li button {
+  position: relative;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 9px;
+  min-width: 32px;
   min-height: 44px;
-  max-width: 100%;
   font-size: 15px;
   white-space: nowrap;
-  border-bottom: 2.5px solid transparent;
-}
-.track li button:hover {
-  border-color: color-mix(in srgb, currentColor 45%, transparent);
 }
 .track li [aria-current] {
   font-weight: 680;
-  border-color: currentColor;
+  padding: 0 14px 0 10px;
 }
 .track i {
   width: 13px;
@@ -162,6 +169,35 @@
   flex: none;
   border: 1.5px solid currentColor;
   border-radius: 50%;
+  transition: transform 160ms;
+}
+.track li button:hover i {
+  transform: scale(1.3);
+}
+.track [aria-current] i {
+  background: currentColor !important;
+}
+/* There is no room for eight names, so only the stop on show has its own. The
+   others tell theirs when a pointer or the keyboard is on them. */
+.track li button:not([aria-current]) span {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 11px;
+  border-radius: 4px;
+  background: var(--plate);
+  color: var(--pen);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms;
+}
+.track li:first-child button:not([aria-current]) span {
+  left: 0;
+  transform: none;
+}
+.track li button:not([aria-current]):is(:hover, :focus-visible) span {
+  opacity: 1;
 }
 .track .moves {
   display: flex;
@@ -174,7 +210,44 @@
   margin: 0 -6px 0 6px;
 }
 
-@media (max-width: 960px) {
+/* On a phone on its side everything runs down beside the globe. */
+@media (max-height: 560px) and (min-width: 560px) {
+  .trips > header p {
+    font-size: 17px;
+    margin: 14px 0 16px;
+  }
+  .trip {
+    display: block;
+    width: min(58vw, 660px);
+    padding: calc(var(--top) + 12px) 0 84px var(--gap);
+  }
+  .trip > header {
+    gap: 8px 16px;
+  }
+  .trip .year {
+    font-size: calc(min(9.5vw, 25svh) * 5 / var(--len));
+  }
+  .trip .year small {
+    font-size: 16px;
+  }
+  .trip h1 {
+    font-size: clamp(24px, 3.4vw, 34px);
+    min-width: 9em;
+  }
+  .trip .frame {
+    padding-top: 16px;
+  }
+  .trip .frame button {
+    --tall: calc(100svh - var(--top) - 84px);
+  }
+  .trip article {
+    padding: 18px 0 0;
+  }
+  .track {
+    padding-block: 6px 8px;
+  }
+}
+@media (max-width: 559px), (max-width: 960px) and (min-height: 561px) {
   .trips > header {
     width: auto;
     min-height: 0;
@@ -216,9 +289,21 @@
     color: var(--pen);
     --soft: var(--dim);
   }
+  /* As large as the words beside it allow. */
   .trip .year {
-    font-size: calc(25vw * 5 / var(--len));
+    font-size: min(
+      calc(25vw * 5 / var(--len)),
+      calc(
+        (100vw - 2 * var(--gap) - 10px - var(--side) * 8.6px) / var(--n) / 0.53
+      )
+    );
   }
+  .trip .year small {
+    font-size: 16px;
+  }
+}
+/* On small screens the dots are enough. The name stands in the title. */
+@media (max-width: 960px) {
   .track {
     padding: 6px 12px 10px;
     gap: 8px;
@@ -227,16 +312,16 @@
     display: none;
   }
   .track li button {
-    font-size: 0;
     min-width: 24px;
-    justify-content: center;
-    border: 0;
+  }
+  .track li [aria-current] {
+    padding: 0;
+  }
+  .track [aria-current] span {
+    display: none;
   }
   .track ol {
     gap: 0;
-  }
-  .track [aria-current] i {
-    background: currentColor !important;
   }
   .track .solid {
     max-width: 62vw;

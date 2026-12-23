@@ -1,10 +1,21 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from '../app/Icon'
-import { visit } from '../app/route'
+import { enter, here, note, shut, useRoute } from '../app/route'
+import { Step } from '../app/Step'
 import { entity } from '../library/records'
 import type { Work } from '../visual/catalog'
 import { srcset } from '../world/art'
 
+// The work a page shows large. It is part of the address, so Back closes it
+// and a link can open it.
+export function useWork() {
+  const open = useRoute().query.get('work') ?? undefined
+  return {
+    open,
+    show: (id: string) => (open ? note : enter)(here({ work: id })),
+    close: () => shut(here({ work: undefined })),
+  }
+}
 // One work, as large as it goes, with who made it and when kept apart from
 // what it shows and when it was photographed.
 export function Lightbox({
@@ -19,32 +30,21 @@ export function Lightbox({
   close: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null),
-    entered = useRef(false),
-    next = useRef<string>(undefined),
-    done = useRef(close),
+    { parts } = useRoute(),
+    [broken, setBroken] = useState<string>(),
     i = list.findIndex((w) => w.id === id),
     w = list[i]
-  useEffect(() => {
-    done.current = close
-  })
-  useEffect(() => {
+  // Closing before the page forgets it hands focus back to where it was.
+  useLayoutEffect(() => {
     const d = ref.current
-    // A link to a work that is not here opens the page without it.
-    if (!d) return done.current()
-    if (!d.open) d.showModal()
-    // Back closes the picture instead of leaving the page.
-    if (!entered.current) history.pushState({ picture: true }, '')
-    entered.current = true
-    const back = () => {
-      done.current()
-      if (next.current) visit(next.current)
-    }
-    addEventListener('popstate', back)
-    return () => {
-      removeEventListener('popstate', back)
-      d.close()
-    }
+    if (d && !d.open) d.showModal()
+    return () => d?.close()
   }, [])
+  // A link to a work that is not here opens the page without it.
+  useEffect(() => {
+    if (!w) close()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [w])
   useEffect(() => {
     // Have the neighbours ready.
     for (const n of [list[i + 1], list[i - 1]])
@@ -57,8 +57,7 @@ export function Lightbox({
   if (!w) return null
   const big = w.variants.at(-1)!,
     p = entity(w.entity)
-  const step = (n: number) => list[i + n] && show(list[i + n].id),
-    leave = () => history.back()
+  const step = (n: number) => list[i + n] && show(list[i + n].id)
   return (
     <dialog
       ref={ref}
@@ -66,14 +65,37 @@ export function Lightbox({
       aria-label={w.title}
       onCancel={(e) => {
         e.preventDefault()
-        leave()
+        close()
       }}
+      // Some browsers close it without asking first.
+      onClose={close}
       onKeyDown={(e) => {
         if (e.altKey || e.ctrlKey || e.metaKey) return
         if (e.key === 'ArrowRight') step(1)
         if (e.key === 'ArrowLeft') step(-1)
       }}
     >
+      {/* First in the page, so the dialog does not open at a link far below. */}
+      <div className="flip">
+        <Step
+          way="left"
+          label="Previous work"
+          end={!list[i - 1]}
+          go={() => step(-1)}
+        />
+        <span>
+          {i + 1} of {list.length}
+        </span>
+        <Step
+          way="right"
+          label="Next work"
+          end={!list[i + 1]}
+          go={() => step(1)}
+        />
+        <button className="square" onClick={close} aria-label="Close work">
+          <Icon name="close" />
+        </button>
+      </div>
       <figure>
         <div className="view">
           <img
@@ -85,9 +107,11 @@ export function Lightbox({
             height={big.h}
             style={{ maxWidth: Math.max(big.w * 1.15, 420) }}
             alt={w.alt}
+            onError={() => setBroken(w.id)}
           />
         </div>
         <figcaption>
+          {broken === w.id && <p role="alert">The picture did not load.</p>}
           <h2>{w.title}</h2>
           <p>{w.caption}</p>
           <dl>
@@ -127,46 +151,14 @@ export function Lightbox({
             )}
           </dl>
           <p className="fine">{w.note}</p>
-          {p && (
-            <a
-              className="text"
-              href={'#/profile/' + p.id}
-              onClick={(e) => {
-                if (e.ctrlKey || e.metaKey || e.shiftKey) return
-                e.preventDefault()
-                next.current = '#/profile/' + p.id
-                leave()
-              }}
-            >
+          {/* Its own story is the page below. */}
+          {p && parts[0] !== p.id && (
+            <a className="text" href={'#/profile/' + p.id}>
               More from {p.name}
             </a>
           )}
         </figcaption>
       </figure>
-      <div className="flip">
-        <button
-          className="square"
-          onClick={() => step(-1)}
-          disabled={!list[i - 1]}
-          aria-label="Previous work"
-        >
-          <Icon name="left" />
-        </button>
-        <span>
-          {i + 1} of {list.length}
-        </span>
-        <button
-          className="square"
-          onClick={() => step(1)}
-          disabled={!list[i + 1]}
-          aria-label="Next work"
-        >
-          <Icon name="right" />
-        </button>
-        <button className="square" onClick={leave} aria-label="Close work">
-          <Icon name="close" />
-        </button>
-      </div>
     </dialog>
   )
 }

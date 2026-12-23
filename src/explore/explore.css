@@ -237,7 +237,7 @@
 .covers + h2 {
   margin-top: clamp(56px, 7vw, 100px);
 }
-.tour[href] {
+:where(.covers) .tour[href] {
   display: block;
   text-decoration: none;
   line-height: 1.42;
@@ -264,7 +264,7 @@
 .poster .cutout:nth-child(3) {
   transition-delay: 80ms;
 }
-.tour:hover .cutout {
+:where(.covers) .tour:hover .cutout {
   transform: translateY(-7px);
 }
 .poster img:not(.cutout) {
@@ -287,10 +287,10 @@
 .poster img.since {
   clip-path: inset(0 0 0 50%);
 }
-.tour:hover .poster img:not(.cutout) {
+:where(.covers) .tour:hover .poster img:not(.cutout) {
   transform: scale(1.04);
 }
-.tour b {
+:where(.covers) .tour b {
   display: block;
   margin: 13px 0 4px;
   font-size: clamp(18px, 1.55vw, 23px);
@@ -299,18 +299,18 @@
   letter-spacing: -0.012em;
   text-wrap: balance;
 }
-.tour:hover b {
+:where(.covers) .tour:hover b {
   text-decoration: underline;
   text-underline-offset: 0.14em;
 }
-.tour .text {
+:where(.covers) .tour .text {
   display: block;
   min-height: 0;
   font-weight: inherit;
   text-decoration: none;
   font-size: 15.5px;
 }
-.tour small {
+:where(.covers) .tour small {
   display: block;
   margin-top: 5px;
   font-size: 14px;
@@ -326,10 +326,10 @@
     grid-template-columns: 1fr 1fr;
     gap: 26px 12px;
   }
-  .tour .text {
+  :where(.covers) .tour .text {
     display: none;
   }
-  .tour b {
+  :where(.covers) .tour b {
     margin-top: 9px;
     font-size: 17px;
   }
@@ -415,24 +415,24 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px 14px;
   }
+  .outlined img,
   .outlined svg:not(.icon) {
     height: 70px;
   }
+  .explore .outlined b,
   .outlined b {
-    font-size: 15px;
+    font-size: min(15px, 3.75vw);
   }
   .outlined small {
     font-size: 13px;
   }
 }
-.seen {
-  display: inline-flex;
-  vertical-align: -3px;
-  margin-left: 5px;
-}
-.seen .icon {
-  width: 17px;
-  height: 17px;
+/* Long names need more than a third of the smallest phones. */
+@media (max-width: 349px) {
+  .explore .outlined,
+  .outlined {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Three doors to the rest. */

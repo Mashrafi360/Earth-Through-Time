@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { clear, go, veil, wear } from '../app/director'
+import { useCover, wear } from '../app/director'
 import { Icon } from '../app/Icon'
 import { entity } from '../library/records'
 import { useSizes, type Size as Row } from '../library/useSizes'
@@ -49,13 +49,7 @@ function Shape({ row, scale }: { row: Row; scale?: number }) {
 export default function Size() {
   const [n, again] = useState(0),
     { rows, failed, retry } = useSizes()
-  useEffect(() => {
-    document.title = 'Which was bigger? · Earth Through Time'
-    clear()
-    veil(1)
-    void go(coat.size)
-    return () => veil(0)
-  }, [])
+  useCover('Which was bigger?', coat.size)
   // Two empires lay scattered across the oceans. A flat outline bends their far
   // lands, and the map of 1860 leaves out lands Britain ruled, so neither would
   // make a fair question.
@@ -87,6 +81,7 @@ function Duel({ rows, again }: { rows: Row[]; again: () => void }) {
     [recap, setRecap] = useState<Seen[]>([]),
     [over, end] = useState<{ fresh: boolean }>(),
     next = useRef<HTMLButtonElement>(null),
+    title = useRef<HTMLHeadingElement>(null),
     big = two[0][4] > two[1][4] ? 0 : 1,
     open = chosen !== undefined,
     times = two[big][4] / two[1 - big][4],
@@ -95,6 +90,8 @@ function Duel({ rows, again }: { rows: Row[]; again: () => void }) {
     scale = Math.min(...two.map(([, , w, h]) => Math.min(W / w, H / h)))
   useEffect(() => {
     if (open) next.current?.focus({ preventScroll: true })
+    else if (recap.length) title.current?.focus({ preventScroll: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
   if (over)
     return (
@@ -125,7 +122,7 @@ function Duel({ rows, again }: { rows: Row[]; again: () => void }) {
   return (
     <main id="main" tabIndex={-1} className="game size-game">
       <Board lives={lives}>{score} right</Board>
-      <h1>
+      <h1 ref={title} tabIndex={-1}>
         {!open ? (
           'Which one was bigger?'
         ) : (
@@ -143,7 +140,7 @@ function Duel({ rows, again }: { rows: Row[]; again: () => void }) {
             style={wear(Math.min(1920, row[1]))}
             className={
               open
-                ? (i === big ? 'won' : 'lost') + (i === chosen ? ' mine' : '')
+                ? (i === big ? 'won' : 'less') + (i === chosen ? ' mine' : '')
                 : ''
             }
             aria-disabled={open || undefined}

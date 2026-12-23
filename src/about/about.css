@@ -4,13 +4,15 @@
 }
 .about .opening {
   min-height: 100svh;
-  padding: calc(var(--top) + 8vh) var(--gap) 8vh;
+  padding: calc(var(--top) + 8svh) var(--gap) 8svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   pointer-events: none;
 }
+/* No wider than its words, because the planet stands beside them. */
 .about h1 {
+  width: max-content;
   font-size: clamp(64px, 11.5vw, 210px);
   line-height: 0.86;
   letter-spacing: -0.045em;
@@ -20,7 +22,7 @@
   font-size: clamp(18px, 1.5vw, 23px);
   line-height: 1.45;
   margin: 34px 0 0;
-  max-width: 24em;
+  max-width: min(24em, 44vw);
 }
 .about .opening .fine {
   font-size: 15px;
@@ -30,7 +32,7 @@
   background: var(--paper);
 }
 .cover {
-  padding: 12vh var(--gap) 10vh;
+  padding: 12svh var(--gap) 10svh;
 }
 .cover header,
 .paints > header {
@@ -55,8 +57,8 @@
 .columns {
   display: flex;
   gap: 3px;
-  height: min(46vh, 460px);
-  margin: 9vh 0 0;
+  height: min(46svh, 460px);
+  margin: 9svh 0 0;
   padding: 0;
   list-style: none;
   border-bottom: 2px solid currentColor;
@@ -171,7 +173,7 @@
   }
 }
 .limits {
-  padding: 4vh var(--gap) 14vh;
+  padding: 4svh var(--gap) 14svh;
 }
 .limits ul {
   display: grid;
@@ -193,7 +195,7 @@
   max-width: 30em;
 }
 .paints > header {
-  padding: 10vh var(--gap) 8vh;
+  padding: 10svh var(--gap) 8svh;
 }
 .paints article {
   background: var(--ground);
@@ -253,7 +255,7 @@
   margin-top: 3px;
 }
 .origins {
-  padding: 14vh var(--gap);
+  padding: 14svh var(--gap);
 }
 .origins > div {
   display: grid;
@@ -263,7 +265,7 @@
   border-top: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 }
 .origins > h2 {
-  margin-bottom: 8vh;
+  margin-bottom: 8svh;
 }
 .origins h3 {
   font-size: 22px;
@@ -316,22 +318,46 @@
     gap: 20px;
   }
 }
-@media (max-width: 720px) {
+/* Everything fits on the first screen of a low window. */
+@media (max-height: 560px) and (min-width: 560px) {
+  .about .opening {
+    padding-block: calc(var(--top) + 6px) 10px;
+  }
+  .about h1 {
+    font-size: min(11.5vw, 15svh);
+  }
+  .about .opening p {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.35;
+    max-width: min(24em, 50vw);
+  }
+  .about .opening .fine {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+}
+/* Words above the planet instead of beside it. src/world/seat.ts draws the same line. */
+@media (max-aspect-ratio: 19/20),
+  (max-width: 559px),
+  (max-width: 720px) and (min-height: 561px) {
   .about .opening {
     justify-content: flex-start;
     padding-top: calc(var(--top) + 20px);
   }
   .about h1 {
-    font-size: 21vw;
+    font-size: min(21vw, 15svh);
   }
   .about .opening p {
     margin-top: 20px;
-    font-size: 17px;
-    max-width: 20em;
+    font-size: clamp(17px, 2.3vw, 21px);
+    max-width: 24em;
   }
   .about .opening .fine {
-    margin-top: auto;
+    margin-top: 10px;
   }
+}
+@media (max-width: 720px) {
   .cover header,
   .paints > header {
     grid-template-columns: 1fr;

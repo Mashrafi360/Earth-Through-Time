@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { wear } from '../app/director'
+import { veil, wear } from '../app/director'
 import { Crumb } from '../app/Crumb'
 import { Foot } from '../app/Foot'
 import { Icon } from '../app/Icon'
@@ -67,6 +67,7 @@ export function End({
     others = (Object.keys(games) as Game[]).filter((g) => g !== game),
     wide = crew.reduce((n, id) => n + fit(find(id).ratio, 100).width, 0)
   useEffect(() => {
+    veil(1)
     scrollTo({ top: 0, behavior: 'instant' })
     document.getElementById('result')?.focus({ preventScroll: true })
   }, [])

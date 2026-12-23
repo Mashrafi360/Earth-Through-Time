@@ -15,7 +15,8 @@ import { useShapes } from '../app/shapes'
 import { Lost } from '../app/Lost'
 import { at, useRoute } from '../app/route'
 import { mark } from '../app/opened'
-import { useSize } from '../app/size'
+import { low, useSize } from '../app/size'
+import { settle } from '../world/seat'
 import {
   entity,
   profiles,
@@ -38,7 +39,7 @@ import { pictures, useWorks } from '../world/art'
 import { Outlines } from '../world/Plate'
 import { nearest, stacked } from '../app/director'
 import { Wall } from '../gallery/Wall'
-import { Lightbox } from '../gallery/Lightbox'
+import { Lightbox, useWork } from '../gallery/Lightbox'
 import '../gallery/gallery.css'
 import sites from './sites.json'
 import './story.css'
@@ -93,13 +94,14 @@ function between(title: HTMLElement): Partial<View> {
   const [name, words] = [...title.children].map((e) =>
       e.getBoundingClientRect(),
     ),
-    top = name.bottom + scrollY,
-    foot = Math.min(innerHeight - 20, words.top + scrollY + 6),
-    r = Math.max(80, Math.min(innerWidth * 0.56, (foot - top) / 2))
+    top = name.bottom + scrollY + 12,
+    // Its lower edge goes a little behind the card.
+    foot = Math.min(low() - 12, words.top + scrollY + 14),
+    r = Math.max(84, Math.min(innerWidth * 0.56, (foot - top) / 2))
   return {
     x: 0,
-    y: (top + foot) / 2 / innerHeight - 0.5,
-    fit: r / (0.41 * Math.min(innerWidth, innerHeight)),
+    y: (top + foot) / 2 / low() - 0.5,
+    fit: r / (0.41 * Math.min(innerWidth, low())),
   }
 }
 export default function Story() {
@@ -118,14 +120,16 @@ export default function Story() {
 }
 function Told({ p }: { p: Summary }) {
   const { value: record, failed, retry } = useRecord<Profile>(p.id),
-    { geometry, year, ready } = useDirector(),
+    { geometry, year, ready, failed: noMap } = useDirector(),
     { works, failed: noArt, retry: moreArt } = useWorks(),
     shapes = useShapes(),
     size = useSize(),
     art = useMemo(() => pictures(works, p.id), [works, p.id]),
     [active, setActive] = useState(0),
+    // The next part of the page has covered the map.
+    [past, setPast] = useState(false),
     [chosen, choose] = useState<number>(),
-    [open, setOpen] = useState<string>(),
+    { open, show, close } = useWork(),
     head = useRef<HTMLElement>(null),
     box = useRef<HTMLDivElement>(null)
   const steps = useMemo<Step[]>(() => {
@@ -202,19 +206,21 @@ function Told({ p }: { p: Summary }) {
     if (!ready || year !== wanted) return
     const slim = stacked(),
       reading = active > 0,
-      least = Math.min(innerWidth, innerHeight),
-      seat = slim
-        ? reading
-          ? { x: 0, y: -0.12, fit: 1 }
-          : between(head.current!)
-        : reading
-          ? { x: 0.24, y: 0.02, fit: 1 }
-          : // Whole and inside the window. The title is sized to match.
-            {
-              x: 0.5 - (0.41 * 0.92 * least + 24) / innerWidth,
-              y: 0.02,
-              fit: 0.92,
-            }
+      least = Math.min(innerWidth, low()),
+      seat = settle(
+        slim
+          ? reading
+            ? { x: 0, y: -0.12, fit: 1 }
+            : between(head.current!)
+          : reading
+            ? { x: 0.24, y: 0.02, fit: 1 }
+            : // Whole and inside the window. The title is sized to match.
+              {
+                x: 0.5 - (0.41 * 0.92 * least + 24) / innerWidth,
+                y: 0.02,
+                fit: 0.92,
+              },
+      )
     planet?.select(place?.gwcode)
     if (place) {
       const f = frame(place, seat, 5)
@@ -254,6 +260,10 @@ function Told({ p }: { p: Summary }) {
         if (a !== n) choose(undefined)
         return n
       })
+      setPast(
+        box.current!.getBoundingClientRect().bottom <
+          (stacked() ? 130 : innerHeight),
+      )
     }
     let frame = 0
     const scroll = () => {
@@ -268,7 +278,7 @@ function Told({ p }: { p: Summary }) {
       cancelAnimationFrame(frame)
       removeEventListener('scroll', scroll)
     }
-  }, [steps])
+  }, [steps, size])
   const questions = notes.filter((n) => n.entity === p.id),
     turning = moments.filter(
       (m) =>
@@ -359,12 +369,14 @@ function Told({ p }: { p: Summary }) {
               </section>
             ))}
           </div>
-          <p className={'globe' + (active ? ' on' : '')}>
+          <p className={'globe' + (active && !past ? ' on' : '')}>
             {place ? (
               <>
                 {label(place, wanted)} in {say(wanted)}, {survey(wanted).source}
                 . <a href={at(wanted, place.gwcode)}>Open this map</a>
               </>
+            ) : noMap === wanted ? (
+              `The map of ${say(wanted)} did not load`
             ) : geometry?.year !== wanted ? (
               'Loading the map of ' + say(wanted)
             ) : (
@@ -403,7 +415,7 @@ function Told({ p }: { p: Summary }) {
                     </button>
                   </p>
                 ) : (
-                  <Wall works={art} open={setOpen} height={300} />
+                  <Wall works={art} open={show} height={300} />
                 )}
               </section>
             )}
@@ -525,13 +537,8 @@ function Told({ p }: { p: Summary }) {
           <Foot />
         </>
       )}
-      {open && (
-        <Lightbox
-          list={art}
-          id={open}
-          show={setOpen}
-          close={() => setOpen(undefined)}
-        />
+      {open && works && (
+        <Lightbox list={art} id={open} show={show} close={close} />
       )}
     </main>
   )

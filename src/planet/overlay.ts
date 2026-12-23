@@ -124,10 +124,12 @@ export class Overlay {
     this.ctx = canvas.getContext('2d')!
     this.planet = planet
     this.stop = planet.on((f) => this.draw(f))
-    void document.fonts?.ready.then(() => {
-      this.widths.clear()
-      this.redraw()
-    })
+    document.fonts?.addEventListener('loadingdone', this.letters)
+  }
+  // Names drawn before the letters came have another width.
+  private letters = () => {
+    this.widths.clear()
+    this.redraw()
   }
   set(layer: Partial<Layer>) {
     this.layer = { ...this.layer, ...layer }
@@ -135,6 +137,7 @@ export class Overlay {
   }
   destroy() {
     clearTimeout(this.again)
+    document.fonts?.removeEventListener('loadingdone', this.letters)
     this.stop()
   }
   redraw() {
@@ -197,6 +200,8 @@ export class Overlay {
     this.lines(f)
     this.chain(f)
     const shown = this.pins(f, boxes)
+    this.room(f)
+    boxes.push(...this.covers.loose)
     this.title(
       f,
       boxes,
@@ -256,7 +261,6 @@ export class Overlay {
       far = Math.min(room[2] - room[0], room[3] - room[1]) * 0.45,
       said = new Map<string, Point[]>(),
       live = new Set<string>()
-    boxes.push(...this.covers.loose)
     for (const p of g.places.toSorted((x, y) => y.area - x.area)) {
       const text = this.name(p, f.side.year),
         others = said.get(text) ?? [],
@@ -772,7 +776,7 @@ export class Overlay {
     if (!this.labelled(f)) return
     const { ctx } = this,
       age = f.side.age,
-      [left, , right] = this.room(f)
+      [left, top, right, bottom] = this.room(f)
     for (const { s, big, r, label, kind, quiet } of shown) {
       if (!label || quiet) continue
       const size = big ? 15 : kind === 'event' ? 13 : 12
@@ -792,11 +796,21 @@ export class Overlay {
           x + wide + 2,
           y + size * 0.6,
         ],
-        // Never under a panel that is open beside the map.
-        inside = ([x]: [number, number]) => x > left && x + wide < right,
+        // Never under a bar or a panel that stands over the map.
+        inside = ([x, y]: [number, number]) =>
+          x > left &&
+          x + wide < right &&
+          y - size * 0.6 > top - 10 &&
+          y + size * 0.6 < bottom + 10,
+        // The place someone chose is named even across another name, but not
+        // across the words of the page.
         spot =
           spots.find((o) => inside(o) && this.free(boxes, box(o))) ??
-          (big ? (spots.find(inside) ?? spots[0]) : undefined)
+          (big
+            ? spots.find(
+                (o) => inside(o) && this.free(this.covers.loose, box(o)),
+              )
+            : undefined)
       if (!spot) continue
       const [x, y] = spot
       boxes.push(box(spot))
@@ -821,20 +835,42 @@ export class Overlay {
         d = distance(from, to),
         steps = Math.max(8, Math.ceil(d * 40)),
         lift = Math.min(0.22, d * 0.16),
-        reach = Math.min(1, Math.max(0, chainTo - i))
+        reach = Math.min(1, Math.max(0, chainTo - i)),
+        // The line comes down to the ground towards the edge of the globe.
+        // So it goes behind the globe and never ends in the air beside it.
+        point = (t: number) => {
+          const at = between(from, to, t),
+            ground = f.project(...at),
+            arc = lift * 4 * t * (1 - t),
+            most = ground.face ** 2 / 2
+          return ground.front
+            ? f.project(...at, (arc * most) / (arc + most))
+            : ground
+        },
+        // Exactly where the line goes behind the globe or comes back.
+        edge = (seen: number, gone: number) => {
+          for (let n = 0; n < 7; n++) {
+            const t = (seen + gone) / 2
+            if (point(t).front) seen = t
+            else gone = t
+          }
+          return point(seen)
+        }
       const trace = (end: number) => {
         ctx.beginPath()
-        let pen = false
-        for (let k = 0; k <= steps * end; k++) {
-          const t = k / steps,
-            [lon, lat] = between(from, to, t),
-            s = f.project(lon, lat, lift * 4 * t * (1 - t))
-          if (!s.front) pen = false
-          else {
-            if (pen) ctx.lineTo(s.x, s.y)
-            else ctx.moveTo(s.x, s.y)
-            pen = true
-          }
+        let pen = false,
+          was = 0
+        for (let k = 0; k <= Math.ceil(steps * end); k++) {
+          const t = Math.min(end, k / steps),
+            s = point(t)
+          if (s.front !== pen && k) {
+            const e = s.front ? edge(t, was) : edge(was, t)
+            if (pen) ctx.lineTo(e.x, e.y)
+            else ctx.moveTo(e.x, e.y)
+          } else if (s.front && !k) ctx.moveTo(s.x, s.y)
+          if (s.front) ctx.lineTo(s.x, s.y)
+          pen = s.front
+          was = t
         }
       }
       trace(1)

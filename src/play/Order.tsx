@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { clear, go, still, veil } from '../app/director'
+import { still, useCover } from '../app/director'
 import { Icon } from '../app/Icon'
 import { mark } from '../app/opened'
 import { Dots } from '../time/Dots'
@@ -11,13 +11,7 @@ import { Board, End, coat } from './Parts'
 
 export default function Order() {
   const [n, again] = useState(0)
-  useEffect(() => {
-    document.title = 'Which came first? · Earth Through Time'
-    clear()
-    veil(1)
-    void go(coat.order)
-    return () => veil(0)
-  }, [])
+  useCover('Which came first?', coat.order)
   return <Line key={n} again={() => again(n + 1)} />
 }
 const Face = ({ m, art }: { m: Moment; art?: Work }) =>
@@ -41,6 +35,7 @@ function Line({ again }: { again: () => void }) {
     [last, setLast] = useState<{ m: Moment; right: boolean }>(),
     [over, end] = useState<{ fresh: boolean }>(),
     strip = useRef<HTMLOListElement>(null),
+    finish = useRef<HTMLButtonElement>(null),
     now = deck[at],
     score = at - 1 - (3 - lives),
     done = !lives || !now,
@@ -55,6 +50,10 @@ function Line({ again }: { again: () => void }) {
         behavior: still.matches ? 'auto' : 'smooth',
       })
   }, [line])
+  // The gaps are gone after the last card, so the keyboard moves on.
+  useEffect(() => {
+    if (done) finish.current?.focus({ preventScroll: true })
+  }, [done])
   if (over)
     return (
       <End
@@ -95,6 +94,7 @@ function Line({ again }: { again: () => void }) {
             </p>
             <div className="acts">
               <button
+                ref={finish}
                 className="solid"
                 onClick={() => end({ fresh: keep('order', score) })}
               >

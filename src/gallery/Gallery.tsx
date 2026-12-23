@@ -1,16 +1,16 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { clear, current, dress, go, still, veil } from '../app/director'
+import { still, suit, useCover } from '../app/director'
 import { Crumb } from '../app/Crumb'
 import { Foot } from '../app/Foot'
-import { note, stops, useRoute } from '../app/route'
+import { here, note, useRoute } from '../app/route'
 import { entity } from '../library/records'
 import { norm } from '../library/norm'
 import { ageOf, ages, until } from '../time/ages'
 import { say } from '../time/words'
 import { useWorks } from '../world/art'
 import type { Work } from '../visual/catalog'
-import { Lightbox } from './Lightbox'
+import { Lightbox, useWork } from './Lightbox'
 import { Wall } from './Wall'
 import { subjects } from './subjects'
 import tones from './tones.json'
@@ -86,12 +86,11 @@ export default function Gallery() {
   const route = useRoute(),
     { query } = route,
     by =
-      (query.get('by') as Order) in orders
-        ? (query.get('by') as Order)
-        : 'time',
+      (Object.keys(orders) as Order[]).find((o) => o === query.get('by')) ??
+      'time',
     q = query.get('q') ?? entity(query.get('entity') ?? '')?.name ?? '',
     subject = Number(query.get('category')) || 0,
-    open = query.get('work') ?? undefined,
+    { open, show, close } = useWork(),
     { works, failed, retry } = useWorks(),
     slow = useDeferredValue(q),
     page = useRef<HTMLDivElement>(null),
@@ -105,14 +104,7 @@ export default function Gallery() {
     hold(q)
     if (text.trim() !== q.trim()) type(q)
   }
-  const change = (o: Record<string, string | undefined>) => {
-    const n = new URLSearchParams(query)
-    for (const [k, v] of Object.entries(o))
-      if (v) n.set(k, v)
-      else n.delete(k)
-    const s = n.toString()
-    note('#/pictures' + (s ? '?' + s : ''))
-  }
+  const change = (o: Record<string, string | undefined>) => note(here(o))
   const groups = useMemo(() => {
       const t = norm(slow).trim().split(' ').filter(Boolean),
         found = (works ?? []).filter((w) => {
@@ -135,15 +127,11 @@ export default function Gallery() {
       return arrange(found, by)
     }, [works, slow, subject, by]),
     list = useMemo(() => groups.flatMap((g) => g.works), [groups])
+  useCover('Pictures')
+  // The page takes on the pigments of whichever age is on screen. In any other
+  // order there is no such age, and it wears the dark blue that suits them all.
   useEffect(() => {
-    document.title = 'Pictures · Earth Through Time'
-    clear()
-    veil(1)
-    return () => veil(0)
-  }, [])
-  // The page takes on the pigments of whichever age is on screen.
-  useEffect(() => {
-    if (by !== 'time') return
+    if (by !== 'time') return suit(1812)
     let frame = 0,
       shown = ''
     const read = () => {
@@ -158,10 +146,7 @@ export default function Gallery() {
         year = Number(on?.dataset.year)
       if (!on || on.dataset.year === shown) return
       shown = on.dataset.year!
-      dress(year)
-      const stop = stops.find((s) => ageOf(s) === ageOf(year))!
-      if (stop !== current().year)
-        void go(stop, { x: innerWidth * 0.1, y: innerHeight })
+      suit(year)
     }
     const scroll = () => {
       frame ||= requestAnimationFrame(read)
@@ -196,6 +181,8 @@ export default function Gallery() {
       flushSync(apply)
       tag(seen())
     })
+    // A hidden tab skips the movement. The new order still stands.
+    t.ready.catch(() => {})
     void t.finished.finally(() => {
       document.documentElement.classList.remove('sorting')
       page.current
@@ -210,8 +197,9 @@ export default function Gallery() {
         <h1>Pictures</h1>
         <div className="sort">
           <p>
-            {works ? works.length.toLocaleString('en') : 'Hundreds of'} objects,
-            buildings and photographs from museums, archives and photographers.
+            {works ? works.length.toLocaleString('en') + ' objects' : 'Objects'}
+            , buildings and photographs from museums, archives and
+            photographers.
           </p>
           <fieldset>
             <legend>Arrange by</legend>
@@ -284,7 +272,7 @@ export default function Gallery() {
               )}
               <Wall
                 works={cut ? g.works.slice(0, FEW) : g.works}
-                open={(id) => change({ work: id })}
+                open={show}
                 height={by === 'colour' ? 128 : 270}
               />
               {cut && (
@@ -321,13 +309,13 @@ export default function Gallery() {
           </div>
         )}
       </div>
-      <Foot />
+      {(works || failed) && <Foot />}
       {open && works && (
         <Lightbox
           list={list.some((w) => w.id === open) ? list : works}
           id={open}
-          show={(id) => change({ work: id })}
-          close={() => change({ work: undefined })}
+          show={show}
+          close={close}
         />
       )}
     </main>

@@ -1,15 +1,3 @@
-.lost {
-  position: relative;
-  z-index: 5;
-  padding: calc(var(--top) + 12vh) var(--gap);
-}
-.lost h1 {
-  font-size: clamp(48px, 9vw, 130px);
-}
-.lost p {
-  margin: 20px 0 28px;
-  font-size: 20px;
-}
 .story {
   position: relative;
   z-index: 5;
@@ -24,7 +12,7 @@
   /* The room left beside the planet. */
   --beside: calc(100vw - 75.5vmin - var(--gap) - 52px);
   min-height: 100svh;
-  padding: calc(var(--top) + 54px) var(--gap) 6vh;
+  padding: calc(var(--top) + 54px) var(--gap) 6svh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -37,7 +25,7 @@
     min(
       17vw,
       calc(var(--beside) / var(--n) / 0.58),
-      calc((100vh - 330px) / var(--l) / 0.88)
+      calc((100svh - 330px) / var(--l) / 0.88)
     ),
     300px
   );
@@ -63,11 +51,11 @@
   color: var(--pen);
   --soft: var(--dim);
   position: relative;
-  padding: 4vh 0;
+  padding: 4svh 0;
 }
 .telling section {
-  min-height: 74vh;
-  padding: 9vh clamp(28px, 4vw, 64px) 6vh var(--gap);
+  min-height: 74svh;
+  padding: 9svh clamp(28px, 4vw, 64px) 6svh var(--gap);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -117,7 +105,7 @@
   margin: 0 calc(-1 * clamp(28px, 4vw, 64px)) 0 -12px;
   padding: 4px 12px 12px;
 }
-.globe {
+:where(.story) .globe {
   position: fixed;
   z-index: 4;
   right: var(--gap);
@@ -135,20 +123,20 @@
     opacity 300ms,
     visibility 300ms;
 }
-.globe.on {
+:where(.story) .globe.on {
   opacity: 1;
   visibility: visible;
 }
-.after {
+:where(.story) .after {
   position: relative;
   z-index: 5;
   background: var(--card);
   padding: clamp(40px, 7vw, 96px) var(--gap);
 }
-.after > section {
+:where(.story) .after > section {
   margin-bottom: clamp(72px, 10vw, 150px);
 }
-.after h2 {
+:where(.story) .after h2 {
   font-size: clamp(36px, 5vw, 76px);
   margin-bottom: clamp(24px, 3vw, 44px);
   max-width: 15ch;
@@ -236,13 +224,20 @@
   color: var(--soft);
 }
 @media (max-width: 559px), (max-width: 960px) and (min-height: 561px) {
+  /* The gap is the least room the planet gets between the name and the words. */
   .story .title {
     justify-content: flex-start;
-    padding-bottom: 24px;
+    gap: 186px;
+    padding-bottom: 14px;
   }
+  /* The words move over the planet too, so they stand on a card like the rest. */
   .story .title > div {
-    width: min(430px, 100%);
-    margin-top: auto;
+    width: auto;
+    margin: auto calc(14px - var(--gap)) 0;
+    padding: 18px 20px 20px;
+    background: var(--card);
+    color: var(--pen);
+    border-radius: 6px;
   }
   .story h1 {
     font-size: clamp(44px, min(calc(150vw / var(--n)), 21vw), 130px);
@@ -252,27 +247,27 @@
   .telling {
     width: auto;
     background: none;
-    padding: 0 14px 40vh;
+    padding: 0 14px 40svh;
   }
   .telling section {
     min-height: 0;
-    margin: 62vh 0 0;
+    margin: 62svh 0 0;
     background: var(--card);
     padding: 24px 20px 26px;
     border-radius: 6px;
   }
   .telling section:first-child {
-    margin-top: 40vh;
+    margin-top: 40svh;
   }
   .telling .year {
-    font-size: 76px;
+    font-size: min(76px, 21vw);
     margin-bottom: 12px;
   }
   .telling .outlines {
     margin: 0 -20px;
     padding: 4px 20px 10px;
   }
-  .globe {
+  :where(.story) .globe {
     left: 0;
     right: 0;
     bottom: auto;

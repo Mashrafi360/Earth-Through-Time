@@ -11,13 +11,16 @@
   pointer-events: auto;
 }
 
-/* The opening: the Earth from close by, with the year behind it. */
+/* The opening: the Earth from close by, with the year behind it. It rises from
+   behind the horizon and then stands on it. More of it below the horizon would
+   be hard to read. */
 .numeral.dawn {
   left: 0;
   right: 0;
-  bottom: calc(52.5% - 0.2em);
+  bottom: calc(52.5% - 0.05em);
   text-align: center;
-  font-size: min(33vw, 60vh);
+  /* The last limit keeps its era below the menu. */
+  font-size: min(31vw, 52svh, calc(60svh - 78px));
 }
 .numeral.dawn > span {
   position: relative;
@@ -41,8 +44,12 @@
     transform: translateY(1.05em);
   }
 }
+/* The era stands above the year, so it comes after it and goes before it. */
+.numeral.dawn small.digit {
+  animation: late 500ms 900ms backwards;
+}
 /* It waits for the Earth, so that there is something to rise behind. */
-.stage.waiting .numeral.dawn .digit {
+.stage.unseen .numeral.dawn .digit {
   opacity: 0;
   animation: appear 400ms 5s forwards;
 }
@@ -53,13 +60,18 @@
 }
 /* A message stands above the words here, never on the button. */
 :root:has(.horizon) .alert {
-  top: 24vh;
+  top: 24svh;
   bottom: auto;
 }
 :root:has(.horizon.leaving) .numeral.dawn .digit {
   transform: translateY(1.05em);
   transition: transform 340ms calc(var(--i) * 20ms)
     cubic-bezier(0.5, 0, 0.9, 0.4);
+}
+:root:has(.horizon.leaving) .numeral.dawn small.digit {
+  transform: none;
+  opacity: 0;
+  transition: opacity 200ms;
 }
 .sky {
   position: fixed;
@@ -71,7 +83,7 @@
 .dusk {
   position: fixed;
   inset: auto 0 0;
-  height: min(44vh, 400px);
+  height: min(44svh, 400px);
   pointer-events: none;
   background: linear-gradient(
     transparent,
@@ -119,9 +131,13 @@
     transform: translateY(var(--deep));
   }
 }
+/* Once it has sunk it is gone, wherever the globe goes next. */
 .rider.down svg {
+  visibility: hidden;
   transform: translateY(var(--deep));
-  transition: transform 340ms cubic-bezier(0.5, 0, 0.9, 0.4);
+  transition:
+    transform 340ms cubic-bezier(0.5, 0, 0.9, 0.4),
+    visibility 0s 340ms;
 }
 /* The accent of this age is as dark as the year. */
 :root[data-age='terracotta'] .rider {
@@ -419,14 +435,14 @@
   left: calc(var(--gap) - 0.03em);
   top: calc(var(--top) + 18px);
   bottom: auto;
-  font-size: min(9.2vw, 17vh);
+  font-size: min(9.2vw, 17svh);
   transform-origin: 0 0;
   transition:
     opacity 300ms,
     transform 600ms var(--ease);
 }
 .numeral.corner.word {
-  font-size: min(6.6vw, 13vh);
+  font-size: min(6.6vw, 13svh);
 }
 :root:has(.world.open) .numeral.corner {
   transform: scale(0.62);
@@ -434,7 +450,7 @@
 .around {
   position: absolute;
   left: var(--gap);
-  top: calc(var(--top) + 18px + min(6.7vw, 12.4vh) + 20px);
+  top: calc(var(--top) + 18px + min(6.7vw, 12.4svh) + 20px);
   width: 262px;
   transition:
     opacity 300ms,
@@ -490,28 +506,40 @@
   pointer-events: none;
   animation: land 620ms 1500ms var(--ease) backwards;
 }
+/* A message stands in the same place. */
+:root:has(.alert) .hint {
+  visibility: hidden;
+}
 
 /* One thing people made around this date. */
 .relic {
   position: absolute;
+  display: flex;
+  flex-direction: column;
   text-align: center;
   touch-action: pan-y;
   user-select: none;
 }
 .relic .one {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   width: 100%;
   text-align: center;
   line-height: 1.25;
 }
 .relic .thing {
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: end center;
-  height: var(--box);
+  flex: 0 1 var(--box);
+  min-height: 34px;
   animation: land 620ms var(--ease) backwards;
 }
 .relic img {
   max-width: none;
+  max-height: 100%;
+  object-fit: contain;
   filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink) 60%, transparent))
     drop-shadow(0 12px 9px rgb(0 0 0 / 0.28));
   transition: transform 420ms var(--ease);
@@ -521,6 +549,10 @@
 }
 .relic .said {
   display: block;
+  flex: none;
+  align-self: center;
+  /* src/world/seat.ts leaves this much beside the globe. */
+  max-width: 150px;
   margin-top: 10px;
 }
 .relic b {
@@ -538,6 +570,7 @@
 }
 .beads {
   display: flex;
+  flex: none;
   justify-content: center;
 }
 .beads button {
@@ -835,12 +868,39 @@
   }
 }
 
-/* A flat map leaves one row above it. */
-@media (min-aspect-ratio: 19/20) and (min-width: 721px) {
+/* The timeline of a low window is less tall. Nothing of it may reach above --river,
+   where the button for the map tools stands. */
+@media (max-height: 560px) and (min-width: 560px) {
+  .flow {
+    padding-bottom: 2px;
+  }
+  .bed {
+    height: 40px;
+  }
+  .eras button {
+    height: 42px;
+  }
+  .river .keys {
+    padding-bottom: 18px;
+  }
+  /* The words stand beside a flat map. src/world/seat.ts keeps the space free. */
   .world.flat .around {
-    left: calc(var(--gap) + 210px);
+    width: 168px;
+  }
+  /* It may stand on a corner of the map. */
+  .world.flat .tools .open {
+    background: var(--ground);
+    border-radius: 3px;
+    box-shadow: 0 0 0 5px var(--ground);
+  }
+}
+/* In higher ones there is a row for them above it. */
+@media (min-aspect-ratio: 19/20) and (min-width: 721px) and (min-height: 480px) {
+  .world.flat .around {
+    left: calc(var(--gap) + max(210px, min(16.6vw, 30.6svh)));
     top: calc(var(--top) + 14px);
-    width: 420px;
+    /* The object with its words needs 230 px on the right. */
+    width: min(420px, calc(100vw - 2 * var(--gap) - 460px));
   }
   :root:has(.world.flat:not(.open)) .numeral.corner {
     transform: scale(calc(70 / 132));
@@ -848,8 +908,18 @@
   .world.flat .around .text {
     margin-top: 0;
   }
+  /* A narrower headline takes two lines, so the place gives way. */
+  @media (max-width: 900px) {
+    .world.flat .around a span {
+      display: none;
+    }
+  }
+  .world.flat:not(.close) .tools .open {
+    background: none;
+    box-shadow: none;
+  }
   .relic.row .one {
-    display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: flex-end;
     gap: 12px;
@@ -857,8 +927,11 @@
   }
   .relic.row .thing {
     order: 1;
+    flex: none;
+    height: var(--box);
   }
   .relic.row .said {
+    max-width: none;
     margin: 0;
   }
   .relic.row .beads {
@@ -871,7 +944,7 @@
   (max-width: 720px) and (min-height: 561px) {
   .numeral.dawn {
     /* Four figures fill the width, and three take what is left. */
-    font-size: min(calc(152vw / var(--long)), 27vh);
+    font-size: min(calc(152vw / var(--long)), 27svh);
     /* It stands higher, because small figures cannot hide much of themselves. */
     bottom: calc(57% - 0.03em);
   }
@@ -969,8 +1042,11 @@
   :root:has(.world.open) .numeral.corner {
     transform: scale(0.5);
   }
+  /* The panel comes up over the strip, so the keyboard skips it from then on. */
   .world.open .river {
     right: 0;
+    visibility: hidden;
+    transition: visibility 0s 500ms;
   }
   .world.open .sill {
     height: 0;
@@ -1013,11 +1089,8 @@
   }
 }
 @media (max-height: 560px) and (min-width: 560px) {
-  .numeral.dawn {
-    font-size: min(30vw, 50vh);
-  }
   .dusk {
-    height: 54vh;
+    height: 54svh;
   }
   .lead {
     bottom: 62px;
@@ -1046,11 +1119,25 @@
     top: calc(var(--top) + 8px);
   }
   .around {
-    top: calc(var(--top) + 8px + 12.4vh + 10px);
+    top: calc(var(--top) + 8px + 12.4svh + 10px);
     width: 220px;
   }
   .hint {
     display: none;
+  }
+}
+/* Beside a panel only the date itself still fits, and one of them is enough. */
+@media (min-width: 560px) and (max-width: 720px) and (max-height: 560px) {
+  .world.open .eras,
+  .world.open .age:not(.lit),
+  .world.open .stop:not(.now) {
+    display: none;
+  }
+  .world.open .flow {
+    padding-bottom: 44px;
+  }
+  :root:has(.world.open) .numeral.corner {
+    opacity: 0;
   }
 }
 @media (max-height: 639px) and (max-width: 559px) {
@@ -1067,8 +1154,20 @@
   .lead .solid {
     min-height: 48px;
   }
+}
+/* The list of events waits behind the map tools here. */
+@media (max-height: 639px) and (max-width: 559px), (max-width: 343px) {
   .around .text {
     display: none;
+  }
+  .around b {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
+@media (max-width: 359px) {
+  .around b {
+    font-size: 15.5px;
   }
 }
 @media (forced-colors: active) {

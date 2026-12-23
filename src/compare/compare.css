@@ -61,42 +61,6 @@
 .duel > * {
   pointer-events: auto;
 }
-.versus {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  color: var(--ink);
-  font-variation-settings:
-    'wght' var(--wght),
-    'FLAR' var(--flar),
-    'VOLM' var(--volm);
-}
-.versus.before {
-  clip-path: inset(0 calc(100% - var(--split, 100%)) 0 0);
-}
-.versus.after {
-  clip-path: inset(0 0 0 var(--split, 100%));
-}
-.versus span {
-  position: absolute;
-  bottom: 104px;
-  font-size: clamp(64px, 12.4vw, 230px);
-  line-height: 0.76;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-  animation: rise 900ms var(--ease) backwards;
-}
-.versus.before span {
-  left: calc(var(--gap) - 0.04em);
-}
-.versus.after span {
-  right: var(--gap);
-}
-.versus small {
-  font-size: 0.14em;
-  letter-spacing: 0;
-  margin-left: 0.4em;
-}
 .duel .looks {
   position: fixed;
   z-index: 19;
@@ -149,7 +113,13 @@
   border-radius: 50%;
   background: var(--plate);
   color: var(--pen);
-  transition: transform 260ms var(--ease);
+  transition:
+    transform 260ms var(--ease),
+    top 260ms var(--ease);
+}
+/* The handle stays above the open list. */
+.duel:has(.differ) .cut span {
+  top: 76px;
 }
 .cut:is(:hover, :active) span {
   transform: scale(1.14);
@@ -208,10 +178,8 @@
   z-index: 8;
   bottom: 18px;
   left: 50%;
-  transform: translateX(-50%);
-}
-.changes:active {
-  transform: translateX(-50%) scale(0.97);
+  /* Not a transform, which every button changes under a pointer. */
+  translate: -50% 0;
 }
 .differ {
   position: fixed;
@@ -220,7 +188,8 @@
   bottom: 84px;
   transform: translateX(-50%);
   width: min(760px, calc(100vw - 32px));
-  max-height: 56vh;
+  /* Never up to the bar with the way back. */
+  max-height: min(56svh, calc(100svh - var(--top) - var(--bar) - 92px));
   overflow: auto;
   padding: 24px 28px 28px;
   border-radius: 4px;
@@ -260,7 +229,7 @@
 /* Then and now */
 .then {
   min-height: 88svh;
-  padding: calc(var(--top) + var(--bar) + 30px) var(--gap) 7vh;
+  padding: calc(var(--top) + var(--bar) + 30px) var(--gap) 7svh;
   display: grid;
   grid-template-columns: minmax(260px, 25vw) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 72px);
@@ -309,24 +278,24 @@
   justify-self: end;
   min-width: min(100%, 560px);
 }
-.over {
+.laid {
   position: relative;
   overflow: hidden;
 }
-.over img {
+.laid img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 78vh;
+  max-height: 78svh;
   object-fit: cover;
 }
-.over img + img {
+.laid img + img {
   position: absolute;
   inset: 0;
   height: 100%;
   clip-path: inset(0 calc(100% - var(--cut, 100%)) 0 0);
 }
-.over i {
+.laid i {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -336,7 +305,7 @@
   background: #fff;
   pointer-events: none;
 }
-.over i::after {
+.laid i::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -350,7 +319,7 @@
     inset 0 0 0 15px #fff,
     inset 0 0 0 30px #1b1f27;
 }
-.over input {
+.laid input {
   position: absolute;
   inset: 0 -23px;
   width: calc(100% + 46px);
@@ -359,11 +328,11 @@
   opacity: 0;
   cursor: ew-resize;
 }
-.over:has(input:focus-visible) i::after {
+.laid:has(input:focus-visible) i::after {
   outline: 3px solid #1b1f27;
   outline-offset: 3px;
 }
-.over:has(input:focus-visible) {
+.laid:has(input:focus-visible) {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
@@ -449,7 +418,7 @@
 
 /* Two societies */
 .spans {
-  padding: calc(var(--top) + var(--bar) + 4vh) var(--gap) 34px;
+  padding: calc(var(--top) + var(--bar) + 4svh) var(--gap) 34px;
 }
 .spans h1 {
   font-size: clamp(40px, 6.8vw, 116px);
@@ -470,9 +439,9 @@
   position: absolute;
   inset: 0 auto 0 0;
   background: var(--ink);
-  animation: grow 1200ms var(--ease) backwards;
+  animation: span 1200ms var(--ease) backwards;
 }
-@keyframes grow {
+@keyframes span {
   from {
     clip-path: inset(0 100% 0 0);
   }
@@ -515,7 +484,7 @@
   align-content: start;
   background: var(--ground);
   color: var(--ink);
-  padding: 30px clamp(20px, 3.4vw, 56px) 10vh;
+  padding: 30px clamp(20px, 3.4vw, 56px) 10svh;
 }
 .half:first-child {
   padding-left: var(--gap);
@@ -553,15 +522,15 @@
   margin-bottom: 18px;
   min-width: 3px;
 }
-.fact {
+:where(.half) .fact {
   padding-top: 34px;
   min-width: 0;
 }
-.fact h3 {
+:where(.half) .fact h3 {
   font-size: clamp(21px, 1.9vw, 30px);
   margin-bottom: 8px;
 }
-.fact > p {
+:where(.half) .fact > p {
   font-size: 17px;
   line-height: 1.5;
   max-width: 38em;
@@ -668,7 +637,7 @@
     align-items: stretch;
   }
   .both img {
-    max-height: 70vh;
+    max-height: 70svh;
   }
   .more ul {
     grid-template-columns: 1fr 1fr;
@@ -687,7 +656,7 @@
     font-size: min(calc(76vw / var(--n)), 9vw);
   }
   .half .kind,
-  .fact > p,
+  :where(.half) .fact > p,
   .extent p {
     font-size: 15.5px;
     line-height: 1.42;
@@ -696,7 +665,7 @@
   .compare .half .lede {
     font-size: 16.5px;
   }
-  .fact h3 {
+  :where(.half) .fact h3 {
     font-size: 19px;
   }
   .half .choose select {
@@ -758,14 +727,6 @@
   }
 }
 @media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
-  .versus span {
-    bottom: 142px;
-    font-size: 21vw;
-  }
-  .versus small {
-    font-size: 0.2em;
-    margin-left: 0.2em;
-  }
   .when {
     bottom: 74px;
     width: calc(50vw - 7px);
@@ -798,7 +759,31 @@
     bottom: 74px;
     padding: 20px 18px;
   }
+  .duel:has(.differ) .when {
+    visibility: hidden;
+  }
   .differ > div {
     gap: 14px;
+  }
+}
+/* The button fits between the two dates of the smallest phones on their side. */
+/* The open list takes the place of the dates. */
+@media (max-height: 560px) and (min-width: 560px) {
+  .differ {
+    bottom: 8px;
+    max-height: calc(100svh - var(--top) - var(--bar) - 14px);
+    padding: 16px 22px 18px;
+  }
+  .duel:has(.differ) :is(.when, .changes, .cut) {
+    visibility: hidden;
+  }
+}
+@media (max-height: 560px) and (min-width: 560px) and (max-width: 660px) {
+  .changes {
+    padding-inline: 9px;
+    font-size: 14.5px;
+  }
+  .when select {
+    font-size: 21px;
   }
 }

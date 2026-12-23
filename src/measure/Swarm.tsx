@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { nameOf, show, type Metric, type Scale } from './model'
 
 export type Dot = { id: string; value: number }
+// The height of a tag, as set in measure.css.
+const TAG = 26
 // Every country is one dot. They stack where values repeat, so the pile is
 // also the shape of the world's distribution.
 export function Swarm({
@@ -52,7 +54,11 @@ export function Swarm({
           return { ...o, x: Math.max(r, Math.min(size.w - r, col * d)), n }
         }),
       tall = Math.max(1, ...stacks.values()),
-      pitch = Math.min(d, (size.h - foot - head) / tall)
+      // The highest dot stays below the label.
+      pitch = Math.min(
+        d,
+        (size.h - foot - head - 2 * r - 3) / Math.max(1, tall - 1),
+      )
     return list.map((o) => ({ ...o, y: size.h - foot - r - 3 - o.n * pitch }))
   }, [dots, size, s, r, foot, head])
   const near = (e: React.PointerEvent | React.MouseEvent) => {
@@ -69,17 +75,52 @@ export function Swarm({
     }
     return best
   }
-  const tagged = [...new Set([...marked, ...(over ? [over] : [])])].flatMap(
-    (id) => placed.find((p) => p.id === id) ?? [],
-  )
+  // A tag that would lie on another one goes above it.
+  const taken: { l: number; r: number; t: number; b: number }[] = [],
+    tagged = [...new Set([...marked, ...(over ? [over] : [])])].flatMap(
+      (id) => {
+        const p = placed.find((p) => p.id === id)
+        if (!p) return []
+        const wide = (show(m, p.value) + nameOf(id)).length * 8 + 26,
+          side = p.x > size.w - 110 ? 1 : p.x < 110 ? 0 : 0.5,
+          l = p.x - wide * side
+        let b = p.y - r - 8
+        for (const q of taken.toSorted((a, z) => z.b - a.b))
+          if (l < q.r && l + wide > q.l && b > q.t && b - TAG < q.b) b = q.t - 3
+        taken.push({ l, r: l + wide, t: b - TAG, b })
+        return [{ ...p, side, y: b }]
+      },
+    )
   const marks = [
-    s.low,
-    ...s.cuts.filter((c) => c > s.low && c < s.high),
-    s.high,
-  ]
-  let last = -99
-  const beyond = dots.some((d) => d.value > s.high * 1.0001),
-    under = dots.some((d) => d.value < s.low)
+      s.low,
+      ...s.cuts.filter((c) => c > s.low && c < s.high),
+      s.high,
+    ],
+    beyond = dots.some((d) => d.value > s.high * 1.0001),
+    under = dots.some((d) => d.value < s.low),
+    words = marks.map(
+      (c, i) =>
+        show(m, c) +
+        (!i && under
+          ? ' or less'
+          : i === marks.length - 1 && beyond
+            ? ' or more'
+            : ''),
+    ),
+    // About how wide a figure on the axis is, with a gap beside it.
+    broad = (i: number) => words[i].length * 7.6 + 10,
+    end = marks.length - 1,
+    // Both ends are always named. Between them stands what has room.
+    named = [0]
+  let last = broad(0)
+  for (let i = 1; i < end; i++) {
+    const half = broad(i) / 2,
+      px = x(marks[i])
+    if (px - half < last || px + half > size.w - broad(end)) continue
+    named.push(i)
+    last = px + half
+  }
+  named.push(end)
   return (
     <div
       ref={box}
@@ -125,28 +166,16 @@ export function Swarm({
               />
             ))}
         {size.w > 0 &&
-          marks.map((c, i) => {
-            const end = i === marks.length - 1,
-              px = x(c)
-            if (!end && (px - last < 52 || (size.w - px < 64 && i > 0)))
-              return null
-            last = px
-            return (
-              <text
-                key={c}
-                x={px}
-                y={size.h - (foot > 30 ? 8 : 5)}
-                textAnchor={i === 0 ? 'start' : end ? 'end' : 'middle'}
-              >
-                {show(m, c)}
-                {i === 0 && under
-                  ? ' or less'
-                  : end && beyond
-                    ? ' or more'
-                    : ''}
-              </text>
-            )
-          })}
+          named.map((i) => (
+            <text
+              key={i}
+              x={x(marks[i])}
+              y={size.h - (foot > 30 ? 8 : 5)}
+              textAnchor={!i ? 'start' : i === end ? 'end' : 'middle'}
+            >
+              {words[i]}
+            </text>
+          ))}
       </svg>
       {world !== undefined && size.w > 0 && (
         <p
@@ -163,7 +192,7 @@ export function Swarm({
           key={p.id}
           className="tag"
           style={{
-            transform: `translate(${p.x}px, ${p.y - r - 8}px) translate(${p.x > size.w - 110 ? '-100%' : p.x < 110 ? '0' : '-50%'}, -100%)`,
+            transform: `translate(${p.x}px, ${p.y}px) translate(${-100 * p.side}%, -100%)`,
           }}
         >
           <b>{show(m, p.value)}</b> {nameOf(p.id)}

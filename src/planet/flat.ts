@@ -8,8 +8,11 @@ import {
   equal,
   flight,
   HEIGHT,
+  mix,
+  redirect,
   WIDTH,
   type Stage,
+  type Trip,
   type View,
 } from './camera'
 import type { Frame, Ink, Options, Planet } from './engine'
@@ -37,18 +40,13 @@ export class Sheet {
   private options: Options
   private frame = 0
   private listeners = new Set<(f: Frame) => void>()
-  private request = 0
   private split = -1
+  // How close the last scene wanted to be.
+  private near = 1
   private chosen?: number
   private hovered?: number
   private ink?: Ink
-  private trip?: {
-    from: number
-    time: number
-    at: (t: number) => View
-    done: () => void
-    goal: Partial<View>
-  }
+  private trip?: Trip
   constructor(
     canvas: HTMLCanvasElement,
     page: HTMLCanvasElement,
@@ -109,37 +107,31 @@ export class Sheet {
   }
   resize(w: number, h: number) {
     this.stage = { w, h }
-    this.wake()
+    cancelAnimationFrame(this.frame)
+    this.tick(performance.now())
   }
   on(f: (f: Frame) => void) {
     this.listeners.add(f)
     this.wake()
     return () => void this.listeners.delete(f)
   }
-  async show(year: number, _?: { x: number; y: number }, paint = year) {
-    const ticket = ++this.request,
-      g = await geometry(year)
-    if (ticket !== this.request) return false
-    this.sides[0] = { year, age: ageOf(paint), geometry: g }
+  show(g: Geometry, _?: { x: number; y: number }, paint = g.year) {
+    this.sides[0] = { year: g.year, age: ageOf(paint), geometry: g }
     this.ready = true
     this.wake()
-    return true
   }
   under(x: number) {
     return this.split >= 0 && x < this.split ? this.sides[0] : this.side
   }
-  async compare(a: number, b: number) {
-    const ticket = ++this.request,
-      [A, B] = await Promise.all([geometry(a), geometry(b)])
-    if (ticket !== this.request) return false
-    this.sides = [
-      { year: a, age: ageOf(a), geometry: A },
-      { year: b, age: ageOf(b), geometry: B },
-    ]
+  compare(a: Geometry, b: Geometry) {
+    this.sides = [a, b].map((g) => ({
+      year: g.year,
+      age: ageOf(g.year),
+      geometry: g,
+    }))
     if (this.split < 0) this.split = this.stage.w / 2
     this.ready = true
     this.wake()
-    return true
   }
   divide(x: number) {
     if (x < 0 && this.split >= 0) this.sides[0] = this.sides[1]
@@ -162,22 +154,35 @@ export class Sheet {
   swift = false
   rotate() {}
   fade() {}
-  fly(to: Partial<View>, time?: number) {
-    const under = !!this.trip,
+  // Most scenes ask for a globe of some size. This map gets as wide as that, so
+  // it keeps clear of the words beside it. Closer views may fill the page.
+  private fitted(to: Partial<View>): Partial<View> {
+    if (to.fit === undefined || to.flat) return to
+    this.near = to.zoom ?? this.near
+    const { w, h } = this.stage,
+      wide =
+        (0.82 * Math.min(w, h)) / Math.min(w * 0.94, (h * 0.8 * WIDTH) / HEIGHT)
+    return { ...to, fit: to.fit * mix(wide, 1, clamp(this.near - 1, 0, 1)) }
+  }
+  fly(view: Partial<View>, time?: number) {
+    const to = this.fitted(view),
+      under = !!this.trip,
       goal = { ...this.trip?.goal, ...to, flat: 1, tilt: 0 },
       f = flight(this.view, goal)
-    this.trip?.done()
-    return new Promise<void>((done) => {
+    this.trip?.done(false)
+    return new Promise<boolean>((done) => {
       if (this.options.reduced || time === 0) {
+        this.trip = undefined
         this.view = f.at(1)
-        done()
+        done(true)
       } else
         this.trip = {
           from: 0,
           time: Math.max(time ?? 0, under || time === undefined ? f.time : 0),
+          t: 0,
           at: f.at,
-          done,
           goal,
+          done,
         }
       this.wake()
     })
@@ -187,7 +192,7 @@ export class Sheet {
       // The map still goes to its place on the page.
       const { x, y, fit } = { ...this.view, ...this.trip.goal }
       this.view = { ...this.view, x, y, fit }
-      this.trip.done()
+      this.trip.done(false)
       this.trip = undefined
     }
     const v = { ...this.view, ...change, flat: 1, tilt: 0 }
@@ -198,8 +203,9 @@ export class Sheet {
     }
     this.wake()
   }
-  seat(to: Partial<View>) {
-    if (this.trip) void this.fly(to)
+  seat(view: Partial<View>) {
+    const to = this.fitted(view)
+    if (this.trip) redirect(this.trip, this.view, to)
     else this.move(to)
   }
   wake() {
@@ -214,11 +220,12 @@ export class Sheet {
     if (this.trip) {
       this.trip.from ||= now
       const t = clamp((now - this.trip.from) / this.trip.time, 0, 1)
-      this.view = this.trip.at(t)
+      this.trip.t = t
+      this.view = { ...this.trip.at(t), ...this.trip.seat?.(t) }
       if (t === 1) {
         const { done } = this.trip
         this.trip = undefined
-        done()
+        done(true)
       } else this.wake()
     }
     this.busy = !!this.trip

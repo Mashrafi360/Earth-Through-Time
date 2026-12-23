@@ -25,6 +25,11 @@ type Props = {
   tell?: (place: Place) => string | undefined
 }
 const MAX = 14
+// Whoever uses a wheel or a tap for something else keeps the rest of it from
+// the planet: a wheel goes on turning for a while, and a click may be double.
+// All of this goes by the time an event was made. A busy page may read it later.
+let quiet = 0
+export const hush = () => (quiet = performance.now() + 400)
 export function zoomAt(factor: number, x?: number, y?: number) {
   const p = planet
   if (!p) return
@@ -56,7 +61,7 @@ export function Stage({
     page = useRef<HTMLCanvasElement>(null),
     letters = useRef<HTMLCanvasElement>(null),
     tip = useRef<HTMLDivElement>(null)
-  const { ready, sheet, year } = useDirector()
+  const { placed, seen, sheet, year } = useDirector()
   const [name, setName] = useState('')
   useEffect(() => () => setName(''), [year])
   useEffect(() => {
@@ -107,8 +112,10 @@ export function Stage({
     const say = (text: string, at: { x: number; y: number }) => {
       setName(text)
       if (!tip.current) return
-      const flip = at.x > el.clientWidth - 220
-      tip.current.style.transform = `translate(${at.x + (flip ? -14 : 16)}px, ${at.y + 18}px) translateX(${flip ? '-100%' : '0'})`
+      // It stays inside the window.
+      const flip = at.x > el.clientWidth - 220,
+        rise = at.y > el.clientHeight - 64
+      tip.current.style.transform = `translate(${at.x + (flip ? -14 : 16)}px, ${at.y + (rise ? -14 : 18)}px) translate(${flip ? '-100%' : '0'}, ${rise ? '-100%' : '0'})`
     }
     const down = (e: PointerEvent) => {
       if (e.button) return
@@ -157,7 +164,7 @@ export function Stage({
       if (moved < 5) return
       handlers.current.onTouch?.()
       drag(dx, dy)
-      const t = performance.now(),
+      const t = e.timeStamp,
         k = Math.max(8, t - last)
       speed = {
         x: speed.x * 0.6 + (dx / k) * 0.4,
@@ -167,11 +174,13 @@ export function Stage({
     }
     const up = (e: PointerEvent) => {
       if (!points.delete(e.pointerId)) return
-      frame.classList.remove('held')
+      if (!points.size) frame.classList.remove('held')
       gap = 0
-      if (moved < 6 && e.type === 'pointerup') {
+      // The browser took the finger away, so nothing was meant by it.
+      if (e.type === 'pointercancel' || e.timeStamp < quiet) return
+      if (moved < 6) {
         const at = local(e),
-          t = performance.now(),
+          t = e.timeStamp,
           again = t - tap.t < 350 && Math.hypot(at.x - tap.x, at.y - tap.y) < 12
         tap = { ...at, t }
         // The planet is already on its way, so a second click would miss.
@@ -187,7 +196,7 @@ export function Stage({
         if (touch && pin?.label) say(pin.label, at)
         return
       }
-      if (still.matches || performance.now() - last > 60 || points.size) return
+      if (still.matches || e.timeStamp - last > 60 || points.size) return
       // Let a flick carry on and settle.
       let then = performance.now()
       const roll = (now: number) => {
@@ -203,6 +212,11 @@ export function Stage({
     }
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
+      const now = e.timeStamp
+      if (now < quiet) {
+        quiet = Math.max(quiet, now + 240)
+        return
+      }
       cancelAnimationFrame(glide)
       handlers.current.onTouch?.()
       planet?.rotate(0)
@@ -227,7 +241,7 @@ export function Stage({
       const { x, y } = local(e),
         // A territory opens on the first click, which already moves closer.
         at = planet?.pick(tap.x, tap.y) ? undefined : planet?.locate(x, y)
-      if (at)
+      if (at && e.timeStamp > quiet)
         void planet?.fly(
           {
             lon: at[0],
@@ -282,7 +296,12 @@ export function Stage({
   return (
     <div
       ref={box}
-      className={'stage' + (live ? ' live' : '') + (ready ? '' : ' waiting')}
+      className={
+        'stage' +
+        (live ? ' live' : '') +
+        (placed ? '' : ' waiting') +
+        (seen ? '' : ' unseen')
+      }
     >
       <canvas ref={page} aria-hidden="true" />
       <div id="behind">{behind}</div>

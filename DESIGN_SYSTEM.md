@@ -11,7 +11,9 @@ A single globe stays on stage. Scenes do not own it. They ask the director (`src
 - `go(year, from)` changes the survey. The new age spreads out from a point.
 - `pose(view)` moves the camera. Anything a move leaves out keeps heading where it was going.
 - `dress(year)` changes the page's age without changing the map.
-- `veil(0–1)` fades the planet behind full pages.
+- `veil(0–1)` fades the planet behind full pages, and its paper with it.
+
+The planet stays out of sight until the page has said where it stands, and the year and the traveller wait until it can be seen. So say it as soon as the page is there, with `pose`. The first place is taken at once, and only later ones are flown to.
 
 ## Ten ages
 
@@ -43,10 +45,13 @@ One family, Commissioner, with three axes: weight, flare and volume. Each age se
 - The planet sits right of the year on wide screens and under it on phones.
 - A phone on its side is a small, low window, not a phone: words beside the planet, never under it. `phone()` and `stacked()` in `src/app/director.ts` draw the same line as the media queries.
 - Words never run over the planet or the year. Where the room depends on the text, the planet measures what the words leave.
+- On phones the address bar slides away while someone scrolls. Pages that scroll are laid out for the window with the bar in it: `svh` in styles, `low()` and `settle()` in scripts. The opening and the map follow the window as it is: `dvh`, `useWindow` and `useResize`. Never use `vh`, which is the window without the bar.
+- Keep the room of what is still loading: sizes on pictures, `.blank` for a picture whose size is not known yet, and no footer before the page is there.
 - Panels slide over the stage. The planet moves aside and stays in view.
 - Full-width sections use `--plate` or `--ground` at 99.5% opacity. Fully opaque sections over the canvas can crop it in Chromium.
 - Names on the map keep out from under whatever `src/app/covers.ts` lists. Add a new bar, card or button over the map there.
-- Class names are global. Check for an existing one before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate`, `.tools`, `.ask`, `.relic`, `.horizon`, `.stand` or `.pair`.
+- Class names and names of animations are global, and the styles of a page stay when someone moves on. Limit the rules of one page with `:where(.story)` and the like, and put what two pages share into `src/app/app.css`. Check for an existing name before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate`, `.tools`, `.ask`, `.relic`, `.horizon`, `.stand`, `.pair`, `.blank`, `.over` or `.held`. `tests/looks.spec.ts` compares the pages.
+- A `.solid` button moves under the pointer with `transform`. Centre one with `translate`.
 
 ## Finding your way
 
@@ -117,7 +122,7 @@ On slow hardware the globe lowers its resolution while moving and sharpens when 
 - Everything on the globe is also in a list, a table or a link.
 - Words keep full contrast. Pictures may dim.
 - Targets are at least 24px. On the chart of civilizations a short life keeps a full-size link, wider than its bar.
-- Every loading, empty and failed state says what happened and offers a way on.
+- Every loading, empty and failed state says what happened and offers a way on. A small picture that does not come leaves its room empty (`data-gone` in `src/main.tsx`), a large one says so.
 - Without WebGL the atlas draws the same surveys on a flat map.
 
 ## Words

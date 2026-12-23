@@ -1,8 +1,8 @@
-import { lazy, useEffect } from 'react'
-import { clear, go, veil, wear } from '../app/director'
+import { useCover, wear } from '../app/director'
 import { Foot } from '../app/Foot'
 import { Lost } from '../app/Lost'
 import { Outline } from '../app/Outline'
+import { page } from '../app/page'
 import { useRoute } from '../app/route'
 import { useSizes } from '../library/useSizes'
 import { ageOf } from '../time/ages'
@@ -15,12 +15,12 @@ import { dressed } from './Parts'
 import '../explore/explore.css'
 import './play.css'
 
-const Where = lazy(() => import('./Where')),
-  Year = lazy(() => import('./Year')),
-  Order = lazy(() => import('./Order')),
-  Size = lazy(() => import('./Size')),
-  Alive = lazy(() => import('./Alive')),
-  Scale = lazy(() => import('./Scale'))
+const Where = page(() => import('./Where')),
+  Year = page(() => import('./Year')),
+  Order = page(() => import('./Order')),
+  Size = page(() => import('./Size')),
+  Alive = page(() => import('./Alive')),
+  Scale = page(() => import('./Scale'))
 
 // A small moving picture of how each game works.
 const pictures: Record<Game, React.ReactNode> = {
@@ -81,13 +81,7 @@ function Kin() {
   )
 }
 function Hub() {
-  useEffect(() => {
-    document.title = 'Play · Earth Through Time'
-    clear()
-    veil(1)
-    void go(1812)
-    return () => veil(0)
-  }, [])
+  useCover('Play', 1812)
   return (
     <main id="main" tabIndex={-1} className="play">
       <header className="opening">

@@ -7,12 +7,15 @@ import {
   phone,
   planet,
   pose,
+  seat,
   still,
   useDirector,
   wear,
 } from '../app/director'
 import { Icon } from '../app/Icon'
 import { note, stops, useRoute } from '../app/route'
+import { useResize } from '../app/size'
+import { Step } from '../app/Step'
 import { clamp, wrap } from '../planet/camera'
 import { geometry, type Geometry, type Place } from '../planet/geometry'
 import { bridge } from '../world/World'
@@ -26,7 +29,7 @@ const looks: [string, number, number, number, number, number][] = [
   ['Africa, 1886 and 1960', 1886, 1960, 18, 4, 1.7],
   ['South Asia, 1700 and 1800', 1700, 1800, 79, 22, 3.4],
 ]
-const seat = () => ({
+const place = () => ({
   x: 0,
   y: phone() ? -0.03 : 0.035,
   fit: phone()
@@ -58,7 +61,9 @@ export function Dates() {
       B: Geometry
     }>(),
     line = useRef<HTMLDivElement>(null),
-    cut = useRef(0.5)
+    toggle = useRef<HTMLButtonElement>(null),
+    cut = useRef(0.5),
+    sliding = useRef(0)
   const change = (o: Record<string, string>) => {
     const n = new URLSearchParams(query)
     n.set('tab', 'maps')
@@ -77,6 +82,20 @@ export function Dates() {
       String(Math.round(cut.current * 100)),
     )
   }
+  // A hand on the divider stops this.
+  const slide = (to: number, ms: number) => {
+    cancelAnimationFrame(sliding.current)
+    if (still.matches) return divide(to)
+    const from = cut.current,
+      start = performance.now(),
+      step = (now: number) => {
+        const t = clamp((now - start) / ms, 0, 1)
+        divide(from + (to - from) * (1 - (1 - t) ** 4))
+        if (t < 1) sliding.current = requestAnimationFrame(step)
+      }
+    sliding.current = requestAnimationFrame(step)
+  }
+  const hold = () => cancelAnimationFrame(sliding.current)
   useEffect(() => {
     document.title = 'Two dates · Earth Through Time'
     clear()
@@ -90,54 +109,39 @@ export function Dates() {
             zoom: clamp(c[2], 1, 12),
           }
         : { lon: looks[0][3], lat: looks[0][4], zoom: looks[0][5] }
-    void pose({ ...start, tilt: 0, flat: 0, ...seat() }, 1600)
+    void pose({ ...start, tilt: 0, flat: 0, ...place() }, 1600)
     cut.current = s > 0 && s < 100 ? s / 100 : 0.5
     bridge.pick = (p) => {
-      if (p) void planet?.fly({ ...frame(p, seat(), 6), tilt: 0 })
+      if (p) void planet?.fly({ ...frame(p, place(), 6), tilt: 0 })
     }
-    const size = () => {
-      divide(cut.current)
-      planet?.seat(seat())
-    }
-    addEventListener('resize', size)
     return () => {
       bridge.pick = undefined
-      removeEventListener('resize', size)
+      hold()
       clear()
       document.documentElement.style.removeProperty('--split')
     }
     // The address is read once. After that the reader's hand leads.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+  useResize(() => {
+    divide(cut.current)
+    seat(place())
+  })
   // Open the comparison like a curtain, once.
   const opened = useRef(false)
   useEffect(() => {
     if (!ready) return
-    let raf = 0,
-      on = true
+    let on = true
     void face(a, b).then((ok) => {
       if (!ok || !on) return
-      if (opened.current || still.matches) {
-        divide(cut.current)
-        opened.current = true
-        return
-      }
-      const end = cut.current,
-        from = performance.now(),
-        step = (now: number) => {
-          // A hand on the divider takes over.
-          if (opened.current) return
-          const t = Math.min(1, (now - from) / 1700),
-            e = 1 - (1 - t) ** 4
-          divide(0.98 + (end - 0.98) * e)
-          if (t < 1) raf = requestAnimationFrame(step)
-          else opened.current = true
-        }
-      raf = requestAnimationFrame(step)
+      const end = cut.current
+      if (!opened.current && !still.matches) cut.current = 0.98
+      divide(cut.current)
+      if (!opened.current) slide(end, 1700)
+      opened.current = true
     })
     return () => {
       on = false
-      cancelAnimationFrame(raf)
     }
   }, [a, b, ready])
   useEffect(() => {
@@ -167,11 +171,31 @@ export function Dates() {
         })
     }
   const pick = (k: 'x' | 'y', y: number) => change({ [k]: String(y) })
-  const show = (p: Place) => {
-    void planet?.fly({ ...frame(p, seat(), 5), tilt: 0 })
+  // Whoever closes the list goes on from the button that opened it.
+  const listed = useRef(false)
+  useEffect(() => {
+    if (listed.current && !listing) toggle.current?.focus()
+    listed.current = listing
+  }, [listing])
+  // The list covers the planet, so it closes, and the side with the name opens.
+  const show = (p: Place, side: number) => {
+    const to = frame(p, place(), 5),
+      s = side ? 0.22 : 0.78
+    list(false)
+    slide(s, 1100)
+    void planet?.fly({ ...to, tilt: 0 })
+    change({
+      s: String(s * 100),
+      c: [to.lon!, to.lat!, to.zoom!].map((n) => +n.toFixed(2)).join(','),
+    })
   }
   return (
-    <div className="duel">
+    <div
+      className="duel"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') list(false)
+      }}
+    >
       <h1 className="hidden">
         The world in {say(a)} and {say(b)}
       </h1>
@@ -186,7 +210,7 @@ export function Dates() {
                 y: String(y),
                 c: [lon, lat, zoom].join(','),
               })
-              void pose({ lon, lat, zoom, tilt: 0, flat: 0, ...seat() }, 1600)
+              void pose({ lon, lat, zoom, tilt: 0, flat: 0, ...place() }, 1600)
             }}
           >
             {text}
@@ -205,6 +229,7 @@ export function Dates() {
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId)
           opened.current = true
+          hold()
         }}
         onPointerMove={(e) => {
           if (e.currentTarget.hasPointerCapture(e.pointerId))
@@ -218,6 +243,7 @@ export function Dates() {
           if (!d) return
           e.preventDefault()
           opened.current = true
+          hold()
           divide(cut.current + d)
         }}
         onKeyUp={save}
@@ -241,14 +267,12 @@ export function Dates() {
             style={wear(y)}
           >
             <div>
-              <button
-                className="square"
-                disabled={!i}
-                onClick={() => pick(k, stops[i - 1])}
-                aria-label={word + ' map: previous date'}
-              >
-                <Icon name="left" />
-              </button>
+              <Step
+                way="left"
+                label={word + ' map: previous date'}
+                end={!i}
+                go={() => pick(k, stops[i - 1])}
+              />
               <select
                 value={y}
                 onChange={(e) => pick(k, Number(e.target.value))}
@@ -260,20 +284,19 @@ export function Dates() {
                   </option>
                 ))}
               </select>
-              <button
-                className="square"
-                disabled={i === stops.length - 1}
-                onClick={() => pick(k, stops[i + 1])}
-                aria-label={word + ' map: next date'}
-              >
-                <Icon name="right" />
-              </button>
+              <Step
+                way="right"
+                label={word + ' map: next date'}
+                end={i === stops.length - 1}
+                go={() => pick(k, stops[i + 1])}
+              />
             </div>
             <a href={s.url}>{s.source}</a>
           </div>
         )
       })}
       <button
+        ref={toggle}
         className="solid changes"
         aria-expanded={listing}
         onClick={() => list(!listing)}
@@ -303,7 +326,7 @@ export function Dates() {
                   <ul>
                     {l.slice(0, 60).map((p) => (
                       <li key={p.gwcode}>
-                        <button onClick={() => show(p)}>
+                        <button onClick={() => show(p, i)}>
                           {label(p, i ? b : a)}
                         </button>
                       </li>

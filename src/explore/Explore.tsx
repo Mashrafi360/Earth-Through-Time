@@ -1,5 +1,4 @@
-import { useEffect } from 'react'
-import { clear, go, veil } from '../app/director'
+import { useCover } from '../app/director'
 import { Foot } from '../app/Foot'
 import { Icon } from '../app/Icon'
 import { Outline } from '../app/Outline'
@@ -124,13 +123,7 @@ function Found() {
 }
 export default function Explore({ search }: { search: () => void }) {
   const { works } = useWorks()
-  useEffect(() => {
-    document.title = 'Explore · Earth Through Time'
-    clear()
-    veil(1)
-    void go(-1500)
-    return () => veil(0)
-  }, [])
+  useCover('Explore', -1500)
   return (
     <main id="main" tabIndex={-1} className="explore">
       <header className="opening">

@@ -6,13 +6,14 @@ import {
   phone,
   planet,
   pose,
+  seat,
   still,
   useDirector,
 } from '../app/director'
 import { Crumb } from '../app/Crumb'
 import { Icon } from '../app/Icon'
-import { note, useRoute } from '../app/route'
-import { useSize } from '../app/size'
+import { enter, note, shut, useRoute } from '../app/route'
+import { useResize } from '../app/size'
 import { zoomAt } from '../app/Stage'
 import { MODERN } from '../dates'
 import { country, subject } from '../studies/model'
@@ -41,13 +42,16 @@ import {
 import './measure.css'
 
 const FIRST = 'SP.DYN.LE00.IN'
-function seat(open: boolean): Partial<View> {
+function seatOf(open: boolean): Partial<View> {
   const w = innerWidth,
     h = innerHeight
   if (phone()) {
-    // The shortest phones have a lower floor, as in measure.css.
+    // The globe ends above the year, whose place and size are in measure.css.
+    // The shortest phones have a lower floor there.
     const top = open ? 118 : 208,
-      foot = open ? h * 0.38 - 10 : h - (h < 620 ? 250 : 290),
+      foot = open
+        ? h * 0.38 - 10
+        : h - (h < 620 ? 202 + w * 0.151 : 240 + w * 0.137),
       r = Math.max(54, Math.min((foot - top) / 2, w * 0.46))
     return {
       x: 0,
@@ -56,13 +60,17 @@ function seat(open: boolean): Partial<View> {
     }
   }
   const plate = open ? Math.min(440, Math.max(330, w * 0.34)) : 0,
-    // Matches the lower floor in measure.css for phones on their side.
+    // Matches the lower floor in measure.css for phones on their side. The
+    // smallest have no chart beside an open panel, so the globe goes below
+    // the title there.
     low = h <= 560,
-    top = low ? 56 : 70,
-    foot = h - (low ? 150 : 226),
-    left = w * (open ? 0.3 : 0.27),
-    right = w - plate - 20,
-    r = Math.max(80, Math.min((foot - top) / 2, (right - left) / 2))
+    slim = low && open && w < 720,
+    top = slim ? 128 : low ? 58 : 70,
+    foot = h - (slim ? 58 : low ? 146 : 226),
+    left = slim ? 10 : w * (open ? 0.3 : 0.27),
+    // On a low window the year stands at the right, beside the globe.
+    right = w - plate - 20 - (low && !open ? Math.min(h * 0.5, w * 0.26) : 0),
+    r = Math.max(low ? 50 : 80, Math.min((foot - top) / 2, (right - left) / 2))
   return {
     x: (left + right) / 2 / w - 0.5,
     y: (top + foot) / 2 / h - 0.5,
@@ -71,6 +79,8 @@ function seat(open: boolean): Partial<View> {
 }
 const keyOf = (p: Place) =>
   codeOf((p as Place & { external?: { key: string } }).external?.key)
+const address = (m: string, own?: string, year?: number, other?: string) =>
+  `#/numbers/${m}/${own ?? 'WLD'}/${year ?? ''}${other && own ? '?with=' + other : ''}`
 
 export default function Measure() {
   const { parts, query } = useRoute(),
@@ -93,14 +103,15 @@ export default function Measure() {
           )
         : cover.best),
     own = countries.some((c) => c.id === parts[1]) ? parts[1] : undefined,
-    other = countries.some((c) => c.id === query.get('with'))
-      ? query.get('with')!
-      : undefined,
+    // Nobody is compared with themselves.
+    other = countries.find(
+      (c) => c.id === query.get('with') && c.id !== own,
+    )?.id,
     [table, setTable] = useState(false),
     [about, setAbout] = useState(false),
     [playing, play] = useState(false),
     [over, hover] = useState<string>(),
-    open = !!own || table || about,
+    open = !failed && (!!own || table || about),
     places = geometry?.year === MODERN ? geometry.places : undefined
   const move = useCallback(
     (o: {
@@ -115,17 +126,25 @@ export default function Measure() {
           o.year === null
             ? undefined
             : (o.year ?? (parts[2] ? year : undefined))
-      note(
-        `#/numbers/${o.m ?? m.id}/${a ?? 'WLD'}/${y ?? ''}${b && a ? '?with=' + b : ''}`,
-      )
+      const to = address(o.m ?? m.id, a, y, b === a ? undefined : b)
+      // A country opens over the page, so Back closes it again.
+      if (a && !own) enter(to)
+      else if (!a && own) shut(to)
+      else note(to)
     },
     [m, own, other, year, parts],
   )
+  // One view has one address, which closing a country leads back to.
+  const here = address(m.id, own, parts[2] ? year : undefined, other)
+  useEffect(() => {
+    if (!parts[2] || year !== undefined) note(here)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [here])
   useEffect(() => {
     clear()
     void go(MODERN)
     void pose(
-      { lon: 20, lat: 14, zoom: 1, tilt: 0, flat: 0, ...seat(!!own) },
+      { lon: 20, lat: 14, zoom: 1, tilt: 0, flat: 0, ...seatOf(!!own) },
       1500,
     )
     return clear
@@ -147,11 +166,7 @@ export default function Measure() {
     )
   }, [ready, places, rows, s, year])
   // Keep the reader's own zoom when the window changes size.
-  const size = useSize()
-  useEffect(() => {
-    planet?.seat(seat(open))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [size])
+  useResize(() => seat(seatOf(open)))
   const mine = places?.find((p) => keyOf(p) === own)
   useEffect(() => {
     if (!ready) return
@@ -167,7 +182,7 @@ export default function Measure() {
         zoom: 1,
         tilt: 0,
         flat: 0,
-        ...seat(open),
+        ...seatOf(open),
       },
       1100,
     )
@@ -303,6 +318,8 @@ export default function Measure() {
           </select>
         </div>
         <p className="unit">{m.unit}</p>
+        {/* The room is kept while the figures load. */}
+        {!pack && !failed && <p className="ends" />}
         {ranked.length > 1 && (
           <p className="ends">
             Highest{' '}

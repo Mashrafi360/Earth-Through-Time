@@ -3,7 +3,8 @@ import pairs from '../../research/pairs.json'
 import { clear, go, overlay, pose, useDirector } from '../app/director'
 import { Foot } from '../app/Foot'
 import { note, useRoute } from '../app/route'
-import { useSize } from '../app/size'
+import { low, useSize } from '../app/size'
+import { settle } from '../world/seat'
 import { cities, entity, type Cities } from '../library/records'
 import { useRecord } from '../library/useRecord'
 import { MODERN, timeline } from '../dates'
@@ -33,7 +34,7 @@ const chosen = [
 ].filter((id) => names.some(([k]) => k === id))
 export function City() {
   const { query } = useRoute(),
-    { ready, year, geometry } = useDirector(),
+    { ready, year, geometry, failed: noMap } = useDirector(),
     size = useSize(),
     { value: all, failed, retry } = useRecord<Cities>('cities'),
     id = names.some(([k]) => k === query.get('place'))
@@ -67,7 +68,7 @@ export function City() {
     if (!ready || lon === undefined || !row) return
     const slim = stacked()
     void pose(
-      {
+      settle({
         lon,
         lat,
         zoom: 4.2,
@@ -75,9 +76,9 @@ export function City() {
         flat: 0,
         x: slim ? 0 : 0.24,
         // The middle of the strip between the tabs and the words.
-        y: slim ? 0.28 + 81 / innerHeight - 0.5 : 0.02,
+        y: slim ? 0.28 + 81 / low() - 0.5 : 0.02,
         fit: 1,
-      },
+      }),
       1700,
     )
     overlay?.set({
@@ -162,11 +163,13 @@ export function City() {
                 </>
               )}
             </p>
-            <p className="globe on">
+            <p className="globe">
               {geometry?.year === map && year === map
                 ? `Map of ${say(map)}, ${survey(map).source}` +
                   (map === at ? '' : `, the closest survey to ${say(at)}`)
-                : 'Loading the map of ' + say(map)}
+                : noMap === map
+                  ? `The map of ${say(map)} did not load`
+                  : 'Loading the map of ' + say(map)}
             </p>
           </>
         ) : failed ? (
@@ -179,20 +182,24 @@ export function City() {
         ) : (
           <p>Loading</p>
         )}
-        <h2>More cities</h2>
-        <ul className="picks">
-          {chosen
-            .filter((k) => k !== id)
-            .map((k) => (
-              <li key={k}>
-                <button className="text" onClick={() => choose(k)}>
-                  {names.find(([n]) => n === k)![1]}
-                </button>
-              </li>
-            ))}
-        </ul>
+        {(row || failed) && (
+          <>
+            <h2>More cities</h2>
+            <ul className="picks">
+              {chosen
+                .filter((k) => k !== id)
+                .map((k) => (
+                  <li key={k}>
+                    <button className="text" onClick={() => choose(k)}>
+                      {names.find(([n]) => n === k)![1]}
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          </>
+        )}
       </section>
-      <Foot />
+      {(row || failed) && <Foot />}
     </>
   )
 }

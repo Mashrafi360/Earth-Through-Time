@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Icon } from '../app/Icon'
 import { mark, useSeen } from '../app/opened'
+import { Step } from '../app/Step'
 import { entity, span } from '../library/records'
 import {
   link,
@@ -14,8 +15,8 @@ import {
 } from '../time/moments'
 import { periodOf, periods } from '../time/periods'
 import { say, survey } from '../time/words'
-import { src, srcset, useWorks } from './art'
-import { Panel } from './Plate'
+import { useWorks } from './art'
+import { Art, Panel } from './Plate'
 import { Seen } from '../app/Seen'
 
 // An encyclopedia page goes by its title, any other source by its address.
@@ -42,27 +43,25 @@ export function Event({
 }) {
   useEffect(() => mark(`event/${m.id}`), [m])
   const { words, failed, retry } = useWords(),
-    { works } = useWorks(),
+    { works, failed: noArt } = useWorks(),
     art = m.art ? works?.find((w) => w.id === m.art) : undefined,
+    wait = !!m.art && !works && !noArt,
     list = tour ? tour.ids.map((id) => moment(id)!) : moments,
     i = list.indexOf(m),
     text = words?.[m.id],
     people = m.of.map((id) => entity(id)!).filter(Boolean)
   return (
     <Panel title={m.title} close={close} turn={m.id}>
-      {art && (
-        <img
-          key={art.id}
-          className="art"
-          src={src(art)}
-          srcSet={srcset(art)}
-          sizes="440px"
-          alt={art.alt}
-        />
-      )}
-      {art && (
+      <Art w={art} wait={wait} />
+      {(art || wait) && (
         <p className="shown">
-          <a href={'#/pictures?work=' + art.id}>{art.title}</a>, {art.date}
+          {art ? (
+            <>
+              <a href={'#/pictures?work=' + art.id}>{art.title}</a>, {art.date}
+            </>
+          ) : (
+            'Loading the picture'
+          )}
         </p>
       )}
       <div className="body event">
@@ -94,7 +93,8 @@ export function Event({
         ) : (
           <p className="fact">Loading the story…</p>
         )}
-        {people.length > 0 && (
+        {/* The rest waits for the text, which would push it down. */}
+        {(text || failed) && people.length > 0 && (
           <>
             <h3>Read more</h3>
             <ul className="list">
@@ -109,37 +109,37 @@ export function Event({
             </ul>
           </>
         )}
-        <p className="credit">
-          {text && (
-            <>
-              Sources:{' '}
-              {text.refs.map((u, n) => (
-                <span key={u}>
-                  {n > 0 && ', '}
-                  <a href={u}>{name(u)}</a>
-                </span>
-              ))}
-              .{' '}
-            </>
-          )}
-          The map shows {say(year)}, {survey(year).source}.
-          {art && (
-            <>
-              {' '}
-              Picture: {art.creator}. {art.provider}, {art.license}.
-            </>
-          )}
-        </p>
+        {(text || failed) && (
+          <p className="credit">
+            {text && (
+              <>
+                Sources:{' '}
+                {text.refs.map((u, n) => (
+                  <span key={u}>
+                    {n > 0 && ', '}
+                    <a href={u}>{name(u)}</a>
+                  </span>
+                ))}
+                .{' '}
+              </>
+            )}
+            The map shows {say(year)}, {survey(year).source}.
+            {art && (
+              <>
+                {' '}
+                Picture: {art.creator}. {art.provider}, {art.license}.
+              </>
+            )}
+          </p>
+        )}
       </div>
       <nav className="turns" aria-label={tour?.title ?? 'Turning points'}>
-        <button
-          className="square"
-          disabled={!i}
-          onClick={() => step(list[i - 1])}
-          aria-label="Previous event"
-        >
-          <Icon name="left" />
-        </button>
+        <Step
+          way="left"
+          label="Previous event"
+          end={!i}
+          go={() => step(list[i - 1])}
+        />
         {list[i + 1] ? (
           <button className="solid" onClick={() => step(list[i + 1])}>
             <span>

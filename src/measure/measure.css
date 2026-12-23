@@ -85,6 +85,7 @@
 }
 .measure .ends {
   display: block;
+  min-height: 3.2em;
   font-size: 16px;
   line-height: 1.6;
   margin: 18px 0 10px;
@@ -104,8 +105,16 @@
 .numeral.data {
   bottom: 222px;
   /* Never taller than the space the title leaves. */
-  font-size: clamp(60px, min(15vw, 30vh, calc((100vh - 592px) / 0.76)), 290px);
+  font-size: clamp(
+    60px,
+    min(var(--most, 15vw), 30svh, calc((100svh - 592px) / 0.76)),
+    290px
+  );
   font-variant-numeric: tabular-nums;
+}
+/* The globe comes nearer while a panel is open. */
+:root:has(.measure.open) {
+  --most: 13.2vw;
 }
 .measure .tools {
   bottom: 222px;
@@ -403,16 +412,19 @@
   .measure .ends {
     display: none;
   }
+  /* Measure.tsx keeps the globe above this. */
   .numeral.data {
-    font-size: 25vw !important;
+    font-size: 19vw !important;
     top: auto;
     bottom: 228px;
   }
   .measure .tools {
     display: none;
   }
+  /* The panel lies over the chart, so the keyboard skips it too. */
   .measure.open .floor {
     right: 0;
+    visibility: hidden;
   }
   .measure.open .unit,
   .measure.open .links {
@@ -453,7 +465,11 @@
     display: none;
   }
   .numeral.data {
-    font-size: clamp(60px, min(15vw, calc((100vh - 522px) / 0.76)), 290px);
+    font-size: clamp(
+      60px,
+      min(var(--most, 15vw), calc((100svh - 522px) / 0.76)),
+      290px
+    );
   }
 }
 /* A phone on its side. The figures keep the full width of the floor. */
@@ -463,11 +479,11 @@
   }
   .measure > header {
     top: calc(var(--top) - 2px);
-    width: 31vw;
+    width: max(31vw, 200px);
     right: auto;
   }
   .measure h1 {
-    font-size: 25px;
+    font-size: min(25px, 3.8vw);
   }
   .measure .unit {
     font-size: 14px;
@@ -480,14 +496,24 @@
     gap: 0 18px;
     font-size: 15px;
   }
+  /* No room for the year below the title, so it stands on the other side. */
   .numeral.data {
-    top: auto;
-    bottom: 148px;
-    font-size: 19vh !important;
+    top: calc(var(--top) + 8px);
+    bottom: auto;
+    left: auto;
+    right: var(--gap);
+    font-size: min(19svh, 10vw) !important;
+  }
+  :root:has(.measure.open) .numeral.data {
+    opacity: 0;
   }
   .measure .tools {
     display: grid;
+    grid-auto-flow: column;
     bottom: 144px;
+  }
+  .measure.open .tools {
+    display: none;
   }
   .swarm {
     height: 94px;
@@ -508,5 +534,16 @@
   }
   .measure.open .run p {
     display: none;
+  }
+}
+@media (max-height: 560px) and (min-width: 560px) and (max-width: 719px) {
+  .measure.open {
+    --floor: 50px;
+  }
+  .measure.open :is(.swarm, .unit, .links) {
+    display: none;
+  }
+  .measure.open > header {
+    width: calc(100vw - var(--side) - 2 * var(--gap));
   }
 }

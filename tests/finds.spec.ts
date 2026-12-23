@@ -28,7 +28,7 @@ test('the front page shows things of the time, not its sources', async ({
 test('the credits stay one click away', async ({ page }) => {
   await open(page, '#/at/1500')
   await mapped(page)
-  await tools(page, /^List of/)
+  await tools(page, /^List of \d+ places$/)
   await page.getByRole('link', { name: 'How the maps were made' }).click()
   await expect(page.locator('main')).toContainText('CShapes 2.0')
 })
@@ -105,6 +105,8 @@ for (const [width, height] of [
   [1024, 768],
   [820, 1180],
   [844, 390],
+  [740, 360],
+  [667, 375],
   [390, 844],
   [320, 568],
 ])
@@ -124,6 +126,9 @@ for (const [width, height] of [
       await (hash ? mapped(page) : risen(page))
       expect(await page.evaluate(touching), hash).toEqual([])
     }
+    await tools(page, 'Flat map')
+    await page.keyboard.press('Escape')
+    expect(await page.evaluate(touching), 'flat').toEqual([])
   })
 test('centuries before the common era count down', () => {
   expect(when('13th century BCE')).toBe(-1300)

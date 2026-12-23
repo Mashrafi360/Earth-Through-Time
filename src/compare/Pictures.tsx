@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import pairs from '../../research/pairs.json'
-import { clear, go, mapOf, still, veil } from '../app/director'
+import { still, useCover } from '../app/director'
 import { note, useRoute } from '../app/route'
 import { entity } from '../library/records'
 import { Foot } from '../app/Foot'
@@ -49,11 +49,13 @@ function Slide({ pair }: { pair: Pair }) {
         <b>{date(a)}</b>
         <b>{date(b)}</b>
       </p>
-      <div className="over">
+      <div className="laid">
         {[b, a].map((i) => (
           <img
             key={i.id}
             src={`/pairs/${i.id}.webp`}
+            width={i.width}
+            height={i.height}
             alt={`${pair.title}, ${date(i)}. ${i.description}`}
             onError={() => fail(true)}
           />
@@ -83,6 +85,8 @@ function Both({ pair }: { pair: Pair }) {
           <b aria-hidden="true">{date(i)}</b>
           <img
             src={`/pairs/${i.id}.webp`}
+            width={i.width}
+            height={i.height}
             alt={`${pair.title}, ${date(i)}. ${i.description}`}
             onError={() => fail(true)}
           />
@@ -97,15 +101,7 @@ export function Pictures() {
     pair = pairs.find((p) => p.id === query.get('pair')) ?? pairs[0],
     top = useRef<HTMLDivElement>(null),
     who = entity(pair.entity)
-  useEffect(() => {
-    clear()
-    veil(1)
-    return () => veil(0)
-  }, [])
-  useEffect(() => {
-    document.title = pair.title + ', then and now · Earth Through Time'
-    void go(mapOf(pair.images[1].year))
-  }, [pair])
+  useCover(pair.title + ', then and now', pair.images[1].year)
   return (
     <>
       <section className="then" ref={top} key={pair.id}>

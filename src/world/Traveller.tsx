@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useDirector } from '../app/director'
-import { useSize } from '../app/size'
+import { useWindow } from '../app/size'
 import { clamp } from '../planet/camera'
 import { brim } from './seat'
 
@@ -480,7 +480,8 @@ export function Traveller({
   up: boolean
   halt: boolean
 }) {
-  useSize()
+  // It moves with the horizon it stands on.
+  useWindow()
   const { sheet } = useDirector(),
     sky = document.getElementById('behind'),
     { x, y, r } = brim(sheet),

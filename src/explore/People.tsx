@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { clear, go, veil } from '../app/director'
+import { useMemo, useState } from 'react'
+import { useCover } from '../app/director'
 import { Crumb } from '../app/Crumb'
 import { Foot } from '../app/Foot'
 import { useSeen } from '../app/opened'
@@ -134,13 +134,7 @@ export default function People() {
           .sort((a, b) => a.start.year - b.start.year),
       }))
       .filter((g) => g.own.length)
-  useEffect(() => {
-    document.title = 'Civilizations · Earth Through Time'
-    clear()
-    veil(1)
-    void go(-1500)
-    return () => veil(0)
-  }, [])
+  useCover('Civilizations', -1500)
   return (
     <main id="main" tabIndex={-1} className="folks">
       <header className="opening">

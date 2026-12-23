@@ -36,8 +36,10 @@ async function under(page: Page, room: [number, number, number, number]) {
         t + ((k + 0.5) / 4) * (b - t),
       )
       await page.waitForTimeout(40)
-      const tip = page.locator('.tip')
-      const name = (await tip.isVisible()) ? await tip.innerText() : ''
+      // In one go, because it may leave at any moment.
+      const name = await page.evaluate(
+        () => document.querySelector<HTMLElement>('.tip')?.innerText ?? '',
+      )
       if (name) found.set(name, (found.get(name) ?? 0) + 1)
     }
   return found

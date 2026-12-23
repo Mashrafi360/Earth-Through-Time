@@ -40,11 +40,14 @@ const names: Record<string, Route['scene']> = {
   gallery: 'gallery',
   study: 'measure',
 }
+// The address as the pages go by it. While something moves quickly, such as a
+// slider, the bar of the browser follows a little later.
+let address = location.hash
 let cached = '',
   route: Route
 export function read(): Route {
-  if (cached === location.hash && route) return route
-  cached = location.hash
+  if (cached === address && route) return route
+  cached = address
   const [path, search = ''] = cached.replace(/^#\/?/, '').split('?'),
     [head = '', ...parts] = path.split('/').map((p) => {
       try {
@@ -66,7 +69,8 @@ export function read(): Route {
     if (periods.some((p) => p.id === id))
       route = { scene: 'time', parts: [id!], query }
   }
-  if (route.scene === 'world' && parts[0]) lastMap = location.hash
+  if (route.scene === 'world' && /^(today|-?\d+)$/.test(parts[0]))
+    lastMap = address
   return route
 }
 // The map as it was left, so that its door leads back to it.
@@ -85,8 +89,49 @@ export function door({ scene, query }: Route) {
 }
 const listeners = new Set<() => void>()
 const tell = () => listeners.forEach((f) => f())
+// Browsers refuse an address that changes too often, Safari from about a
+// hundred times in half a minute. Quick changes are therefore written together.
+const PACE = 320
+let written = -PACE,
+  later = 0
+function write() {
+  clearTimeout(later)
+  later = 0
+  if (address === location.hash) return
+  written = performance.now()
+  try {
+    history.replaceState(history.state, '', address || '#/')
+  } catch {
+    // Too often after all. The page goes on, and the next change tries again.
+  }
+}
+addEventListener('pagehide', write)
+// Every step in the browser's history keeps the address it was opened from. A
+// panel can then be closed by going back, and leaves no dead step behind.
+const from = () => (history.state as { from?: string } | null)?.from
+if (!history.state) history.replaceState({}, '')
+// The address on its way back, until the browser has moved there. Whatever is
+// asked for in between comes after it.
+let leaving: { hash: string; late: number; then?: () => void } | undefined
+function back() {
+  if (!leaving) return
+  const { hash, late, then } = leaving
+  clearTimeout(late)
+  leaving = undefined
+  // The step below may have moved on since this one was opened from it. A step
+  // without a state is a new one: somebody typed another address.
+  if (history.state) note(hash)
+  then?.()
+}
+addEventListener('popstate', back)
 // A link opens its page at the top. Back and Forward keep their own place.
-let fresh = false
+let fresh = 0
+const top = () => scrollTo({ top: 0, behavior: 'instant' }),
+  follow = () => {
+    clearTimeout(fresh)
+    // A link that led nowhere must not count for the next step.
+    fresh = window.setTimeout(() => (fresh = 0), 1000)
+  }
 addEventListener(
   'click',
   (e) => {
@@ -94,18 +139,25 @@ addEventListener(
       'a[href^="#/"]',
     )
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return
-    if (a.hash === location.hash) scrollTo({ top: 0, behavior: 'instant' })
-    else {
-      fresh = true
-      setTimeout(() => (fresh = false), 200)
-    }
+    write()
+    if (leaving) {
+      e.preventDefault()
+      visit(a.hash)
+    } else if (a.hash === address) top()
+    else follow()
   },
   true,
 )
-addEventListener('hashchange', () => {
+addEventListener('hashchange', (e) => {
+  // Only a step made by a link has no state yet.
+  if (!history.state) history.replaceState({ from: new URL(e.oldURL).hash }, '')
+  clearTimeout(later)
+  later = 0
+  address = location.hash
   tell()
-  if (fresh) scrollTo({ top: 0, behavior: 'instant' })
-  fresh = false
+  if (fresh) top()
+  clearTimeout(fresh)
+  fresh = 0
 })
 export function useRoute() {
   return useSyncExternalStore((f) => {
@@ -113,15 +165,51 @@ export function useRoute() {
     return () => void listeners.delete(f)
   }, read)
 }
+// This page's address with some of its settings changed.
+export function here(change: Record<string, string | undefined>) {
+  const [path, search] = (address || '#/').split('?'),
+    q = new URLSearchParams(search)
+  for (const [k, v] of Object.entries(change))
+    if (v === undefined) q.delete(k)
+    else q.set(k, v)
+  return path + (q.size ? '?' + q : '')
+}
 // Record a small change in the address without adding a history entry.
 export function note(hash: string) {
-  if (location.hash === hash) return
-  history.replaceState(history.state, '', hash)
-  tell()
+  if (leaving) leaving.hash = hash
+  else if (address !== hash) {
+    address = hash
+    const due = written + PACE - performance.now()
+    if (due <= 0) write()
+    else later ||= window.setTimeout(write, due)
+    tell()
+  }
 }
-export const visit = (hash: string) => {
-  fresh = true
-  location.hash = hash
+// Go on to something the Back button can close again.
+export function enter(hash: string) {
+  if (leaving) leaving.then = () => enter(hash)
+  else if (address !== hash) {
+    write()
+    history.pushState({ from: address }, '', hash)
+    address = hash
+    tell()
+  }
+}
+// Return to an address. If this step was opened from there, it is a step back.
+export function shut(hash: string) {
+  if (leaving || address === hash || from() !== hash) return note(hash)
+  write()
+  leaving = { hash, late: window.setTimeout(back, 800) }
+  history.back()
+}
+export function visit(hash: string) {
+  if (leaving) leaving.then = () => visit(hash)
+  else if (address === hash) top()
+  else {
+    write()
+    follow()
+    location.hash = hash
+  }
 }
 export const at = (year: number, code?: number) =>
   '#/at/' +

@@ -30,6 +30,8 @@ export function equal(lon: number, lat: number): [number, number] {
   ]
 }
 export function unequal(x: number, y: number): [number, number] | undefined {
+  // Beyond the poles the steps below do not settle, and would name some place.
+  if (Math.abs(y) > HEIGHT / 2) return
   let t = y
   for (let i = 0; i < 12; i++) {
     const t2 = t * t,
@@ -180,6 +182,36 @@ export function between(
     [x, y, z] = A.map((n, i) => n * p + B[i] * q)
   return [Math.atan2(y, x) / R, Math.atan2(z, Math.hypot(x, y)) / R]
 }
+const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2)
+// A flight under way. It ends with true once it is there, or with false when a
+// hand or another flight took over.
+export type Trip = {
+  from: number
+  time: number
+  // How far it has come, from 0 to 1.
+  t: number
+  at: (t: number) => View
+  // Its way across the page, once that has changed during the flight.
+  seat?: (t: number) => Pick<View, 'x' | 'y' | 'fit'>
+  goal: Partial<View>
+  done: (there: boolean) => void
+}
+// Give a flight another place to end on the page, without a jump on the way.
+export function redirect(trip: Trip, now: View, to: Partial<View>) {
+  const e = Math.min(0.9999, ease(trip.t)),
+    was = trip.goal,
+    goal = { ...was, ...to },
+    line = (k: 'x' | 'y' | 'fit') => {
+      const end = goal[k] ?? now[k],
+        // What stood in its place already stands in the new one at once.
+        there = Math.abs(now[k] - (was[k] ?? NaN)) < 1e-3,
+        start = there ? end : (now[k] - end * e) / (1 - e)
+      return (t: number) => mix(start, end, ease(t))
+    },
+    [x, y, fit] = [line('x'), line('y'), line('fit')]
+  trip.goal = goal
+  trip.seat = (t) => ({ x: x(t), y: y(t), fit: fit(t) })
+}
 // Travel that lifts away from the ground on long journeys.
 export function flight(from: View, to: Partial<View>) {
   const end = { ...from, ...to },
@@ -201,7 +233,7 @@ export function flight(from: View, to: Partial<View>) {
   return {
     time,
     at(t: number): View {
-      const e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2,
+      const e = ease(t),
         [lon, lat] = between(a, b, e)
       return {
         lon,

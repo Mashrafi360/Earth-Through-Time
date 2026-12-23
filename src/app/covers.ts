@@ -2,7 +2,7 @@
 const BARS =
     '.top, .river, .sill, .panel, .floor, .modes, .measure.close > header, .story .telling, .city, .question',
   LOOSE =
-    '.tools, .measure.close > header, .when, .changes, .cut span, .around, .relic, .hint, .numeral.corner, .lead h1, .lead .solid, .reel'
+    '.tools, .measure.close > header, .when, .changes, .cut span, .around, .relic, .hint, .numeral.corner, .lead h1, .lead .solid, .reel, .story .title > div, .trip header > *, .trip .frame, .trip article > *'
 // The title card in Measures has a rim of paper around it.
 const edge = (e: Element) => {
   const { left, top, right, bottom, width, height } = e.getBoundingClientRect(),
@@ -31,7 +31,9 @@ export function covers(): { room: Four; loose: Four[] } {
       if (r.bottom < h / 2) room[1] = Math.max(room[1], r.bottom)
       else if (r.top > h * 0.2) room[3] = Math.min(room[3], r.top)
     } else if (r.top < h * 0.5 && r.height > h * 0.3) {
-      if (r.left > w / 2) room[2] = Math.min(room[2], r.left)
+      // In small windows a panel takes more than half of the page.
+      if (r.right > w * 0.9 && r.left > w * 0.3)
+        room[2] = Math.min(room[2], r.left)
       else if (r.right < w * 0.7) room[0] = Math.max(room[0], r.right)
     }
   }

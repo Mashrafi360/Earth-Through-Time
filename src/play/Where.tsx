@@ -6,12 +6,13 @@ import {
   overlay,
   planet,
   pose,
+  seat,
   stacked,
   useDirector,
 } from '../app/director'
 import { Icon } from '../app/Icon'
 import { mark } from '../app/opened'
-import { useSize } from '../app/size'
+import { useResize } from '../app/size'
 import { zoomAt } from '../app/Stage'
 import { trace } from '../app/trace'
 import { get, journeys } from '../discover/routes'
@@ -114,10 +115,16 @@ const worth = (km: number, helped: boolean) =>
       (helped ? 20 : 0),
   )
 // Where the globe rests, clear of the words beside or below it.
-const seat = () =>
-  stacked()
-    ? { x: 0, y: -0.2, fit: 0.86, tilt: 0, flat: 0 }
-    : { x: 0.2, y: 0.03, fit: 1, tilt: 0, flat: 0 }
+function place() {
+  if (!stacked())
+    return innerHeight < 600
+      ? { x: 0.2, y: 0.06, fit: 0.92, tilt: 0, flat: 0 }
+      : { x: 0.2, y: 0.03, fit: 1, tilt: 0, flat: 0 }
+  // Right below the row with the points. The sheet covers some of the south.
+  const fit = 0.86,
+    r = 0.41 * fit * Math.min(innerWidth, innerHeight)
+  return { x: 0, y: (110 + r) / innerHeight - 0.5, fit, tilt: 0, flat: 0 }
+}
 
 export default function Where() {
   const [n, again] = useState(0)
@@ -126,12 +133,12 @@ export default function Where() {
 function Rounds({ again }: { again: () => void }) {
   const [deck] = useState(deal),
     { ready, failed, close } = useDirector(),
-    size = useSize(),
-    { works } = useWorks(),
+    { works, failed: noArt, retry: moreArt } = useWorks(),
     { words } = useWords(),
     [at, setAt] = useState(0),
     [pin, setPin] = useState<Spot>(),
     [helped, help] = useState(false),
+    [lost, lose] = useState<string>(),
     [results, setResults] = useState<{ km: number; points: number }[]>([]),
     [over, end] = useState<{ fresh: boolean }>(),
     title = useRef<HTMLHeadingElement>(null),
@@ -151,11 +158,15 @@ function Rounds({ again }: { again: () => void }) {
     clear()
     void go(year)
     overlay?.set({ names: false, pins: [], chain: [] })
-    void pose({ lon: 20, lat: 14, zoom: 1, ...seat() }, 900)
+    void pose({ lon: 20, lat: 14, zoom: 1, ...place() }, 900)
   }, [ready, year, at, over])
+  useResize(() => {
+    if (ready && !over) seat(place())
+  })
+  // The next question takes the keyboard along.
   useEffect(() => {
-    if (ready && !over) planet?.seat(seat())
-  }, [size, ready, over])
+    if (at) title.current?.focus({ preventScroll: true })
+  }, [at])
   useEffect(() => {
     if (over || result) return
     bridge.pick = (_, __, spot) => spot && setPin(spot)
@@ -235,14 +246,39 @@ function Rounds({ again }: { again: () => void }) {
         {total} points
       </Board>
       <section className={'question' + (result ? ' done' : '')} key={q.id}>
-        {art && (
+        {art && lost !== q.id ? (
           <img
             className={result || q.landmark ? 'big' : ''}
             src={src(art, 640)}
             srcSet={srcset(art)}
             sizes="(max-width: 960px) 92vw, 34vw"
+            width={art.variants[0].w}
+            height={art.variants[0].h}
             alt={result ? art.alt : 'The place in question'}
+            onError={() => lose(q.id)}
           />
+        ) : (
+          // Without its picture this question makes no sense.
+          q.landmark && (
+            <div className="big blank">
+              {noArt || lost === q.id ? (
+                <p role="alert">
+                  The picture did not load.{' '}
+                  <button
+                    className="text"
+                    onClick={() => {
+                      lose(undefined)
+                      if (noArt) moreArt()
+                    }}
+                  >
+                    Try again
+                  </button>
+                </p>
+              ) : (
+                <p>Loading the picture</p>
+              )}
+            </div>
+          )
         )}
         <div className="says">
           <h1 ref={title} tabIndex={-1}>

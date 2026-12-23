@@ -1,0 +1,509 @@
+import { expect, test, type Page } from '@playwright/test'
+import { readdirSync } from 'node:fs'
+import sharp from 'sharp'
+import { mapped, open, risen } from './open.ts'
+
+// How things look beside each other: nothing hidden, nothing written over
+// anything else, and no page that changes the looks of another one.
+
+// The place and the looks of everything on the page.
+const read = (page: Page) =>
+  page.evaluate(() => {
+    const all: Record<string, string> = {}
+    for (const e of document.querySelectorAll('#root *')) {
+      const c = getComputedStyle(e),
+        r = e.getBoundingClientRect(),
+        path: string[] = []
+      if (c.display === 'none' || !r.width) continue
+      for (let x: Element | null = e; x && x.id !== 'root'; x = x.parentElement)
+        path.unshift(
+          x.tagName.toLowerCase() +
+            [...(x.parentElement?.children ?? [])].indexOf(x),
+        )
+      all[path.join(' ')] = [
+        (typeof e.className === 'string' && e.className) || e.tagName,
+        ...[r.x, r.y, r.width, r.height].map(Math.round),
+        c.display,
+        c.color,
+        c.backgroundColor,
+        c.fontSize,
+        c.fontWeight,
+        c.opacity,
+        c.zIndex,
+      ].join(' ')
+    }
+    return all
+  })
+// Each page, a sign that it is there, and what to open on it.
+type Look = [string, string, ((page: Page) => Promise<void>)?]
+const looks: Look[] = [
+  ['#/at/1500?event=columbus', '.panel'],
+  ['#/at/-3000?event=writing&tour=big', '.panel'],
+  ['#/at/-3000?show=events', '.panel li'],
+  ['#/at/1280?thing=met-444408', '.panel img'],
+  [
+    '#/numbers',
+    '.swarm circle',
+    (page) => page.getByRole('button', { name: 'About the data' }).click(),
+  ],
+  ['#/compare?tab=maps&x=1914&y=1925', '.when'],
+  ['#/compare?tab=places', '.city'],
+  ['#/compare?tab=societies', '.lives h2'],
+  [
+    '#/play/size',
+    '.sides button',
+    (page) => page.locator('.sides button').first().click(),
+  ],
+  ['#/play', '.covers'],
+  ['#/time/never', 'h1'],
+  ['#/profile/mali', '.story h1'],
+  ['#/tours?path=wonders', '.frame img'],
+  ['#/about', 'h1'],
+  ['#/people', 'h1'],
+  ['#/explore', '.covers'],
+]
+for (const [n, part] of [looks.slice(0, 8), looks.slice(8)].entries())
+  test(`no page changes the looks of another one, part ${n + 1}`, async ({
+    page,
+  }) => {
+    test.setTimeout(180_000)
+    const styles = readdirSync('dist/assets').filter((f) => f.endsWith('.css'))
+    expect(styles.length).toBeGreaterThan(5)
+    // Someone who saves data gets the other pages only when they go there.
+    await page.addInitScript(() =>
+      Object.defineProperty(navigator, 'connection', {
+        value: { saveData: true },
+      }),
+    )
+    for (const [to, sign, act] of part) {
+      await page.goto('about:blank')
+      await open(page, to)
+      await page.locator(sign).first().waitFor()
+      await act?.(page)
+      await page.waitForLoadState('networkidle')
+      let before = await read(page)
+      await expect
+        .poll(async () => {
+          const was = before
+          before = await read(page)
+          return JSON.stringify(was) === JSON.stringify(before)
+        })
+        .toBe(true)
+      // As if the reader had been on every other page and came back.
+      const more = await page.evaluate(async (files) => {
+        const here = [
+            ...document.querySelectorAll<HTMLLinkElement>(
+              'link[rel=stylesheet]',
+            ),
+          ].map((l) => l.href.split('/').at(-1)),
+          rest = files.filter((f) => !here.includes(f))
+        await Promise.all(
+          rest.map(
+            (f) =>
+              new Promise((done) => {
+                const l = document.createElement('link')
+                l.rel = 'stylesheet'
+                l.href = './assets/' + f
+                l.onload = done
+                document.head.append(l)
+              }),
+          ),
+        )
+        return rest.length
+      }, styles)
+      expect(more).toBeGreaterThan(3)
+      const after = await read(page)
+      expect(
+        Object.keys(before)
+          .filter((k) => before[k] !== after[k])
+          .map((k) => `${before[k]} → ${after[k]}`)
+          .slice(0, 5),
+        to,
+      ).toEqual([])
+    }
+  })
+test('a wrong address says so in words that can be read', async ({ page }) => {
+  for (const to of ['#/time/never', '#/play/never', '#/profile/never']) {
+    await page.goto('about:blank')
+    await open(page, to)
+    const title = page.locator('h1')
+    await expect(title).toBeVisible()
+    // On top of the planet, and as large as other titles.
+    expect(
+      await title.evaluate((e) => {
+        const r = e.getBoundingClientRect()
+        return (
+          document.elementFromPoint(r.x + 20, r.y + r.height / 2) === e &&
+          parseFloat(getComputedStyle(e).fontSize) > 40
+        )
+      }),
+      to,
+    ).toBe(true)
+  }
+})
+
+// A part of the page without some of its layers.
+async function layer(
+  page: Page,
+  hidden: string,
+  clip?: { x: number; y: number; width: number; height: number },
+) {
+  const style = await page.addStyleTag({
+      content: `${hidden}{visibility:hidden!important}`,
+    }),
+    picture = await page.screenshot({ clip })
+  await style.evaluate((e) => (e as Element).remove())
+  return sharp(picture).removeAlpha().raw().toBuffer()
+}
+const far = (a: Buffer, b: Buffer, i: number) =>
+  Math.max(...[0, 1, 2].map((c) => Math.abs(a[i + c] - b[i + c])))
+const REST = '.stage>canvas:first-child,.letters,.rider,main,main *,header,'
+// The planet alone, once it stands still.
+async function standing(page: Page, clip?: Parameters<typeof layer>[2]) {
+  let now = await layer(page, REST + '.none', clip)
+  await expect
+    .poll(async () => {
+      const was = now
+      now = await layer(page, REST + '.none', clip)
+      return was.equals(now)
+    })
+    .toBe(true)
+  return now
+}
+
+// Where the planet is, without its shadow at the right and below.
+async function corner(page: Page) {
+  const planet = await layer(page, REST + '.none'),
+    none = await layer(page, REST + '.sphere'),
+    { width, height } = page.viewportSize()!
+  let left = width,
+    top = height
+  for (let i = 0; i < planet.length; i += 3)
+    if (far(planet, none, i) > 40) {
+      left = Math.min(left, (i / 3) % width)
+      top = Math.min(top, Math.floor(i / 3 / width))
+    }
+  return { left, top }
+}
+type Clock = Window & {
+  stopped?: boolean
+  strayed?: boolean
+  release: () => void
+}
+const starts: [number, number, string[]][] = [
+  [
+    1280,
+    800,
+    [
+      '',
+      '#/at/1500?event=columbus',
+      '#/profile/rome',
+      '#/tours?path=wonders&item=giza',
+      '#/numbers',
+      '#/play/where',
+    ],
+  ],
+  [411, 777, ['', '#/at/today?show=places', '#/profile/rome', '#/play/year']],
+]
+for (const [width, height, list] of starts)
+  test(`the planet comes into sight in its place at ${width} by ${height}`, async ({
+    page,
+  }) => {
+    test.setTimeout(240_000)
+    await page.setViewportSize({ width, height })
+    // The page stands still at the first picture that has a planet on it.
+    await page.addInitScript(() => {
+      const own = window as unknown as Clock,
+        real = requestAnimationFrame.bind(window),
+        held: FrameRequestCallback[] = []
+      let hold = false,
+        done = false
+      window.requestAnimationFrame = (f) =>
+        real((t) => (hold ? void held.push(f) : f(t)))
+      own.release = () => {
+        hold = false
+        done = true
+        held.splice(0).forEach((f) => real(f))
+      }
+      new MutationObserver(() => {
+        // The year belongs behind the horizon here, never into the corner.
+        if (location.hash === '' && document.querySelector('.numeral.corner'))
+          own.strayed = true
+        const stage = document.querySelector('.stage')
+        if (stage && !done && !stage.classList.contains('waiting'))
+          hold = own.stopped = true
+      }).observe(document, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['class'],
+      })
+    })
+    for (const to of list) {
+      await page.goto('about:blank')
+      await open(page, to)
+      await page.waitForFunction(
+        () => (window as unknown as Clock).stopped,
+        null,
+        { polling: 100 },
+      )
+      const first = await corner(page)
+      await page.evaluate(() => (window as unknown as Clock).release())
+      await page.waitForLoadState('networkidle')
+      await standing(page)
+      const last = await corner(page)
+      expect(first.left, to).toBeLessThan(width)
+      expect(Math.abs(first.left - last.left), to).toBeLessThan(4)
+      expect(Math.abs(first.top - last.top), to).toBeLessThan(4)
+      expect(
+        await page.evaluate(() => (window as unknown as Clock).strayed),
+      ).toBeFalsy()
+    }
+  })
+
+// Chrome on a phone: svh is the window with the address bar in it and vh the one
+// without. The bar changes nothing but the height of the window itself.
+test('the planet stays with the words while the address bar comes and goes', async ({
+  page,
+}) => {
+  test.setTimeout(180_000)
+  const shown = 721,
+    gone = 777
+  await page.setViewportSize({ width: 411, height: gone })
+  await page.route(/\.css$/, async (r) => {
+    const answer = await r.fetch(),
+      text = await answer.text()
+    await r.fulfill({
+      response: answer,
+      body: text.replace(
+        /(-?\d*\.?\d+)([sl]?)vh\b/g,
+        (_, n, kind) => `calc(${(n * (kind === 's' ? shown : gone)) / 100}px)`,
+      ),
+    })
+  })
+  await page.addInitScript(
+    (h) =>
+      Object.defineProperty(Element.prototype, 'clientHeight', {
+        get(this: HTMLElement) {
+          return this === document.documentElement ? h : this.offsetHeight
+        },
+      }),
+    shown,
+  )
+  for (const to of [
+    '#/profile/maya',
+    '#/tours?path=wonders&item=giza',
+    '#/about',
+  ]) {
+    await page.setViewportSize({ width: 411, height: gone })
+    await page.goto('about:blank')
+    await open(page, to)
+    await page.waitForLoadState('networkidle')
+    await standing(page)
+    const first = await corner(page)
+    await page.setViewportSize({ width: 411, height: shown })
+    await page.waitForTimeout(600)
+    await standing(page)
+    const last = await corner(page)
+    expect(first.top, to).toBeLessThan(gone)
+    expect(Math.abs(first.top - last.top), to).toBeLessThan(4)
+    expect(Math.abs(first.left - last.left), to).toBeLessThan(4)
+  }
+})
+test('a picture that does not come leaves its room empty', async ({ page }) => {
+  await page.route(/\/visual\/.*\.webp$/, (r) => r.abort())
+  await open(page, '#/tours?path=wonders&item=giza')
+  await expect(page.getByText('The picture did not load.')).toBeVisible()
+  await expect(page.locator('.frame img')).toHaveCSS('opacity', '0')
+})
+
+test('a page over the planet shows its own paper', async ({ page }) => {
+  await page.setViewportSize({ width: 411, height: 777 })
+  await open(page, '#/at/-3000')
+  await mapped(page)
+  for (const to of [
+    '#/compare?tab=photos',
+    '#/compare?tab=societies',
+    '#/tours',
+    '#/people',
+    '#/pictures',
+    '#/play/size',
+    '#/profile/never',
+  ]) {
+    await page.evaluate((to) => void (location.hash = to), to)
+    await expect(page.locator('main h1').first()).toBeVisible()
+    // Dark words have come out on the dark paper of the last map before.
+    await expect
+      .poll(async () => {
+        const paper = await page.evaluate(
+            () => getComputedStyle(document.body).backgroundColor,
+          ),
+          [r, g, b] = await layer(page, 'main,main *,header', {
+            x: 4,
+            y: 300,
+            width: 1,
+            height: 1,
+          })
+        return paper === `rgb(${r}, ${g}, ${b})`
+      }, to)
+      .toBe(true)
+  }
+})
+
+// Nothing to read lies on the planet, also at the end of the page.
+const beside: [string, number, number, string][] = [
+  ['#/about', 411, 777, '.opening > *'],
+  ['#/about', 820, 1180, '.opening > *'],
+  ['#/about', 1024, 768, '.opening > *'],
+  ['#/about', 740, 360, '.opening > *'],
+  ['#/profile/rome', 320, 568, 'h1'],
+  ['#/profile/rome', 411, 777, 'h1'],
+  ['#/tours?path=wonders&item=giza', 1280, 800, 'article > p'],
+  ['#/tours?path=wonders&item=giza', 1000, 620, 'article > p'],
+  ['#/tours?path=wonders&item=giza', 740, 360, 'article > p'],
+]
+for (const [to, width, height, words] of beside)
+  test(`the planet leaves the words free on ${to} at ${width} by ${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height })
+    await open(page, to)
+    await expect(page.locator('main h1')).toBeVisible()
+    await page.waitForLoadState('networkidle')
+    const planet = await standing(page),
+      none = await layer(page, REST + '.sphere')
+    let seen = 0
+    for (let i = 0; i < planet.length; i += 3)
+      if (far(planet, none, i) > 40) seen++
+    expect(seen / (width * height)).toBeGreaterThan(0.02)
+    for (const end of [false, true]) {
+      if (end && to.startsWith('#/profile')) continue
+      if (end && to === '#/about') continue
+      await page.evaluate((end) => scrollTo(0, end ? 1e5 : 0), end)
+      const lines = await page.locator('main').evaluate((main, words) => {
+        const g = document.createRange()
+        return [...main.querySelectorAll(words)].flatMap((e) => {
+          g.selectNodeContents(e)
+          // Without the empty rim above and below the letters.
+          return [...g.getClientRects()].map((r) =>
+            [
+              r.left,
+              r.top + r.height * 0.1,
+              r.right,
+              r.bottom - r.height * 0.1,
+            ].map(Math.round),
+          )
+        })
+      }, words)
+      expect(lines.length).toBeGreaterThan(0)
+      let on = 0
+      for (const [l, t, r, b] of lines)
+        for (let y = Math.max(0, t); y < Math.min(height, b); y++)
+          for (let x = Math.max(0, l); x < Math.min(width, r); x++)
+            if (far(planet, none, (y * width + x) * 3) > 40) on++
+      expect(on, end ? 'at the end' : 'at the top').toBeLessThan(30)
+    }
+  })
+
+test('no page is wider than a narrow phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  for (const to of [
+    '#/at/1200',
+    '#/explore',
+    '#/time/modern',
+    '#/people',
+    '#/profile/sumer',
+    '#/tours?path=wonders&item=giza',
+    '#/pictures',
+    '#/compare?tab=maps',
+    '#/compare?tab=societies',
+    '#/numbers',
+    '#/play',
+    '#/play/order',
+    '#/about',
+  ]) {
+    await page.goto('about:blank')
+    await open(page, to)
+    await expect(page.locator('main h1').first()).toBeAttached()
+    await page.waitForLoadState('networkidle')
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      to,
+    ).toBeLessThanOrEqual(320)
+  }
+})
+
+// The big year stands behind the planet, which must leave it readable.
+const years: [string, number, number][] = [
+  ['#/', 1280, 800],
+  ['#/', 411, 777],
+  ['#/', 740, 360],
+  ['#/numbers', 1280, 800],
+  ['#/numbers', 411, 777],
+  ['#/numbers', 740, 360],
+  ['#/numbers/SP.POP.TOTL/IND/1990', 1440, 900],
+  ['#/play/year', 1280, 800],
+  ['#/play/year', 1024, 768],
+]
+for (const [to, width, height] of years)
+  test(`no year hides behind the planet on ${to} at ${width} by ${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height })
+    await open(page, to)
+    if (to === '#/') await risen(page)
+    const year = page.locator('.numeral')
+    await expect(year).toBeVisible()
+    await page.waitForLoadState('networkidle')
+    const { x, y, ...size } = (await year.boundingBox())!,
+      left = Math.max(0, x),
+      top = Math.max(0, y),
+      clip = {
+        x: left,
+        y: top,
+        width: Math.min(width, x + size.width) - left,
+        height: Math.min(height, y + size.height) - top,
+      },
+      still = await standing(page, clip),
+      bare = await layer(page, REST + '.sphere', clip),
+      none = await layer(page, REST + '.sphere,.numeral,.numeral *', clip)
+    let ink = 0,
+      gone = 0
+    for (let i = 0; i < bare.length; i += 3)
+      if (far(bare, none, i) > 40) {
+        ink++
+        if (far(bare, still, i) > 60) gone++
+      }
+    expect(ink).toBeGreaterThan(500)
+    // On the horizon the round feet of the figures may sink in a little.
+    expect(gone / ink).toBeLessThan(to === '#/' ? 0.06 : 0.01)
+  })
+test('the names of the stops on a tour never overlap', async ({ page }) => {
+  await open(page, '#/tours?path=wonders&item=marble')
+  const stops = page.getByRole('navigation', { name: 'Wonders of the world' }),
+    names = () =>
+      stops.locator('li span').evaluateAll((all) =>
+        all
+          .filter((e) => +getComputedStyle(e).opacity > 0.5)
+          .map((e) => e.textContent)
+          .sort(),
+      ),
+    other = stops.getByRole('button', { name: 'Angkor Wat' })
+  await expect(page.locator('h1')).toHaveText('The Taj Mahal')
+  // There is room for the name of this stop. The others say theirs while a
+  // pointer or the keyboard is on them.
+  await expect.poll(names).toEqual(['The Taj Mahal'])
+  await other.hover()
+  await expect.poll(names).toEqual(['Angkor Wat', 'The Taj Mahal'])
+  await other.click()
+  await expect(page.locator('h1')).toHaveText('Angkor Wat')
+})
+test('a picture opens at its top in a low window', async ({ page }) => {
+  await page.setViewportSize({ width: 740, height: 360 })
+  await open(page, '#/pictures?work=wm-513206ed7ae1')
+  const box = page.getByRole('dialog'),
+    img = box.locator('img').first()
+  await expect(img).toBeVisible()
+  expect(await box.evaluate((e) => e.scrollTop)).toBe(0)
+  await expect(img).toBeInViewport({ ratio: 0.6 })
+})

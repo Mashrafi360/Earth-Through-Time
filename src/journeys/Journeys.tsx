@@ -5,8 +5,10 @@ import {
   mapOf,
   overlay,
   pose,
+  seat,
   stacked,
   still,
+  suit,
   useDirector,
   veil,
   wear,
@@ -14,7 +16,8 @@ import {
 import { Foot } from '../app/Foot'
 import { Icon } from '../app/Icon'
 import { note, useRoute, visit } from '../app/route'
-import { useSize } from '../app/size'
+import { low, useSize } from '../app/size'
+import { Step } from '../app/Step'
 import { trace } from '../app/trace'
 import {
   draw,
@@ -23,12 +26,14 @@ import {
   stops as allStops,
   type Stop,
 } from '../discover/routes'
-import { Lightbox } from '../gallery/Lightbox'
+import { Lightbox, useWork } from '../gallery/Lightbox'
 import { entity } from '../library/records'
+import type { View } from '../planet/camera'
 import { moment, tours } from '../time/moments'
 import { say, survey } from '../time/words'
 import type { Work } from '../visual/catalog'
 import { src, srcset, useWorks } from '../world/art'
+import { bar, settle } from '../world/seat'
 import '../gallery/gallery.css'
 import { dated } from './dated'
 import { Crumb } from '../app/Crumb'
@@ -66,6 +71,8 @@ const another = () => {
 function Index({ works }: { works?: Work[] }) {
   const { ready } = useDirector(),
     size = useSize(),
+    // Without room beside the globe the page lies over it and needs no map.
+    over = stacked(),
     [first, ...rest] = tours
   useEffect(() => {
     document.title = 'Tours · Earth Through Time'
@@ -73,13 +80,24 @@ function Index({ works }: { works?: Work[] }) {
     return clear
   }, [])
   useEffect(() => {
-    if (!ready) return
-    void go(1500)
+    veil(over ? 1 : 0)
+    if (over) suit(1500)
+    else void go(1500)
+  }, [over])
+  useEffect(() => {
+    if (!ready || over) return
     const places = first.ids.map((id) => moment(id)!)
-    if (stacked()) return veil(1)
-    veil(0)
     void pose(
-      { lon: 38, lat: 24, zoom: 1, tilt: 0, flat: 0, x: 0.25, y: 0.05, fit: 1 },
+      settle({
+        lon: 38,
+        lat: 24,
+        zoom: 1,
+        tilt: 0,
+        flat: 0,
+        x: 0.25,
+        y: 0.05,
+        fit: 1,
+      }),
       1500,
     )
     overlay?.set({
@@ -87,11 +105,12 @@ function Index({ works }: { works?: Work[] }) {
       pins: places.map((m) => ({
         id: m.id,
         at: m.at,
-        label: m.title,
+        // Names need room beside the words.
+        label: innerHeight > 560 ? m.title : undefined,
         kind: 'event',
       })),
     })
-  }, [ready, first, size])
+  }, [ready, over, first, size])
   return (
     <main id="main" tabIndex={-1} className="trips">
       <header>
@@ -126,15 +145,23 @@ function Index({ works }: { works?: Work[] }) {
   )
 }
 function Year({ s }: { s: Stop }) {
-  const d = dated(s.date, s.year)
+  const { pre, main, post } = dated(s.date, s.year)
   return (
     <p
       className="display year"
       key={s.id}
-      style={{ '--len': Math.max(5, d.main.length) } as React.CSSProperties}
+      style={
+        {
+          '--n': main.length,
+          '--len': Math.max(5, main.length),
+          // Letters beside the date, with their spaces.
+          '--side': (pre ? pre.length + 1 : 0) + (post ? post.length + 1 : 0),
+        } as React.CSSProperties
+      }
     >
-      {d.pre && <small>{d.pre}</small>} {d.main}{' '}
-      {d.post && <small>{d.post}</small>}
+      {pre && <small>{pre} </small>}
+      {main}
+      {post && <small> {post}</small>}
     </p>
   )
 }
@@ -176,17 +203,25 @@ function Words({ s, works }: { s: Stop; works: Works }) {
 function Picture({
   s,
   works,
+  wait,
   open,
 }: {
   s: Stop
   works: Works
+  // The list of pictures is still on its way.
+  wait: boolean
   open: (id: string) => void
 }) {
-  const w = works.get(s.art)
-  if (!w) return <div className="frame" />
+  const w = works.get(s.art),
+    [bad, fail] = useState<string>()
+  if (!w)
+    return <div className="frame">{wait && <div className="blank" />}</div>
   const v = w.variants.at(-1)!
   return (
-    <figure className="frame">
+    <figure
+      className="frame"
+      style={{ '--ratio': v.w / v.h } as React.CSSProperties}
+    >
       <button onClick={() => open(w.id)} aria-label={'Enlarge ' + w.title}>
         <img
           key={w.id}
@@ -196,8 +231,10 @@ function Picture({
           width={v.w}
           height={v.h}
           alt={w.alt}
+          onError={() => fail(w.id)}
         />
       </button>
+      {bad === w.id && <p role="alert">The picture did not load.</p>}
       <figcaption>
         {w.creator || w.provider}, <a href={w.terms}>{w.license}</a>
       </figcaption>
@@ -205,22 +242,46 @@ function Picture({
   )
 }
 
+// Where the globe stands, clear of the words.
+function above(words: HTMLElement): Partial<View> {
+  const w = innerWidth,
+    h = low(),
+    put = (x: number, y: number, r: number) =>
+      settle({ x, y, fit: r / (0.41 * Math.min(w, h)) })
+  if (stacked()) return put(0, -0.225, Math.min(w * 0.42, h * 0.17))
+  // The words run down beside it. The style sheet has the same line.
+  if (h <= 560) return put(0.29, 0, Math.min(w * 0.17, (h - 124) / 2.25))
+  // It takes the room above the words, so that a stop fits into the window.
+  const { left, right } = words.getBoundingClientRect(),
+    rows = [...words.children].map((e) => e.getBoundingClientRect()),
+    long = rows.at(-1)!.bottom - rows[0].top,
+    top = bar('--top') + 9,
+    r = Math.max(
+      60,
+      Math.min((right - left) / 2, h * 0.265, (h - top - 120 - long) / 2),
+    )
+  words.style.setProperty('--globe', 2 * r + 'px')
+  return put((left + right) / 2 / w - 0.5, (top + r) / h - 0.5, r)
+}
 function Reader({
   path,
   list,
   at,
   works,
+  wait,
 }: {
   path?: Path
   list: Stop[]
   at: number
   works: Works
+  wait: boolean
 }) {
-  const { ready, year, geometry } = useDirector(),
+  const { ready, year, geometry, failed } = useDirector(),
     size = useSize(),
     s = list[at],
-    [open, setOpen] = useState<string>(),
+    { open, show, close } = useWork(),
     title = useRef<HTMLHeadingElement>(null),
+    words = useRef<HTMLElement>(null),
     last = useRef(at),
     placed = useMemo(() => list.filter(spotOf), [list]),
     here = spotOf(s),
@@ -250,30 +311,25 @@ function Reader({
     }
   }, [s, at, list, path, works])
   useEffect(() => {
-    if (!ready) return
-    const [lon, lat] = lookAt(s),
-      slim = innerWidth <= 960,
-      least = Math.min(innerWidth, innerHeight),
-      radius = slim
-        ? Math.min(innerWidth * 0.42, innerHeight * 0.17)
-        : Math.min(innerWidth * 0.165, innerHeight * 0.265)
     void go(
       mapOf(s.year),
-      slim ? undefined : { x: innerWidth * 0.8, y: innerHeight * 0.34 },
+      stacked() ? undefined : { x: innerWidth * 0.8, y: innerHeight * 0.34 },
     )
+  }, [s])
+  useEffect(() => {
+    if (!ready) return
+    const [lon, lat] = lookAt(s)
     void pose(
-      {
-        lon,
-        lat,
-        zoom: 1,
-        tilt: 0,
-        flat: 0,
-        x: slim ? 0 : 0.29,
-        y: slim ? -0.225 : -0.135,
-        fit: radius / (0.41 * least),
-      },
+      { lon, lat, zoom: 1, tilt: 0, flat: 0, ...above(words.current!) },
       1600,
     )
+  }, [s, ready])
+  // The words can take one more line once the map or the works have come.
+  useEffect(() => {
+    if (ready) seat(above(words.current!))
+  }, [ready, geometry, works, size])
+  useEffect(() => {
+    if (!ready) return
     const reach = here ? placed.indexOf(s) : -1,
       before = placed.filter((p) => list.indexOf(p) < at).length
     overlay?.set({
@@ -290,7 +346,7 @@ function Reader({
       from = last.current < at ? Math.max(0, to - (reach >= 0 ? 1 : 0)) : to
     last.current = at
     return trace(from, to, 1500)
-  }, [s, at, ready, placed, list, here, size])
+  }, [s, at, ready, placed, list, here])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (
@@ -315,13 +371,17 @@ function Reader({
           {s.title}
         </h1>
       </header>
-      <Picture s={s} works={works} open={setOpen} />
-      <article>
+      <Picture s={s} works={works} wait={wait} open={show} />
+      <article ref={words}>
         <Words s={s} works={works} />
         <p className="fine map">
-          {year === mapOf(s.year) &&
-            geometry?.year === year &&
-            `The globe shows ${say(year)}, ${survey(year).source}. `}
+          {year !== mapOf(s.year)
+            ? ''
+            : geometry?.year === year
+              ? `The globe shows ${say(year)}, ${survey(year).source}. `
+              : failed === year
+                ? ''
+                : `Loading the map of ${say(year)}. `}
           {!here && 'This stop has no single place on it. '}
           {placed.length > 1 &&
             'The line follows the reading order. It is not a route.'}
@@ -338,25 +398,24 @@ function Reader({
                 <li key={p.id}>
                   <button
                     aria-current={i === at ? 'step' : undefined}
+                    aria-label={p.title}
                     onClick={() => step(i - at)}
                   >
                     <i
                       style={{ background: wear(p.year)['--ground' as never] }}
                     />
-                    {p.title}
+                    <span>{p.title}</span>
                   </button>
                 </li>
               ))}
             </ol>
             <span className="moves">
-              <button
-                className="square"
-                onClick={() => step(-1)}
-                disabled={!at}
-                aria-label="Previous stop"
-              >
-                <Icon name="left" />
-              </button>
+              <Step
+                way="left"
+                label="Previous stop"
+                end={!at}
+                go={() => step(-1)}
+              />
               {list[at + 1] ? (
                 <button className="solid" onClick={() => step(1)}>
                   Next stop
@@ -383,12 +442,12 @@ function Reader({
           </>
         )}
       </nav>
-      {open && (
+      {open && works.size > 0 && (
         <Lightbox
           list={list.map((p) => works.get(p.art)!).filter(Boolean)}
           id={open}
-          show={setOpen}
-          close={() => setOpen(undefined)}
+          show={show}
+          close={close}
         />
       )}
     </main>
@@ -413,6 +472,7 @@ export default function Journeys() {
           list={list}
           at={path ? Math.max(0, list.indexOf(item!)) : 0}
           works={map}
+          wait={!works && !failed}
         />
       ) : (
         <Index works={works} />

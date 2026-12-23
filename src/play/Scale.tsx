@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Crumb } from '../app/Crumb'
-import { clear, go, veil } from '../app/director'
+import { useCover } from '../app/director'
 import { Foot } from '../app/Foot'
 import { entity, profiles, span } from '../library/records'
 import { say } from '../time/words'
@@ -18,13 +18,7 @@ export default function Scale() {
     [all, setAll] = useState(false)
   const have = new Set(rows?.map((r) => r[0])),
     rest = profiles.filter((p) => !have.has(p.id))
-  useEffect(() => {
-    document.title = 'One scale for all · Earth Through Time'
-    clear()
-    veil(1)
-    void go(1960)
-    return () => veil(0)
-  }, [])
+  useCover('One scale for all', 1960)
   return (
     <main id="main" tabIndex={-1} className="sizes">
       <Crumb to="Play" />
@@ -90,7 +84,7 @@ export default function Scale() {
           </ul>
         </>
       )}
-      <Foot />
+      {(rows || failed) && <Foot />}
     </main>
   )
 }

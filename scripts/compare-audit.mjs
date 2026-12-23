@@ -63,6 +63,8 @@ for (const pair of pairs) {
     const { width, height, format } = await sharp(img).metadata()
     assert.equal(format, 'webp')
     dims.push([width, height])
+    // The page keeps the room for a picture that has not come yet.
+    assert.deepEqual([i.width, i.height], [width, height])
     summary.bytes += img.length
     summary.images++
     assert.equal(createHash('sha256').update(img).digest('hex'), i.outputHash)

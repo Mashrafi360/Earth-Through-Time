@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { clear, go, mapOf, veil, wear } from '../app/director'
+import { useMemo, type ReactNode } from 'react'
+import { useCover, wear } from '../app/director'
 import { Foot } from '../app/Foot'
 import { note, useRoute } from '../app/route'
 import { useSizes, type Size } from '../library/useSizes'
-import { Lightbox } from '../gallery/Lightbox'
+import { Lightbox, useWork } from '../gallery/Lightbox'
 import { Wall } from '../gallery/Wall'
 import {
   entity,
@@ -67,7 +67,7 @@ function Half({
   const { value: r, failed, retry } = useRecord<Profile>(p.id),
     { works, failed: noArt, retry: moreArt } = useWorks(),
     art = useMemo(() => pictures(works, p.id).slice(0, 5), [works, p.id]),
-    [open, setOpen] = useState<string>(),
+    { open, show, close: closeWork } = useWork(),
     q = notes.find((n) => n.entity === p.id)
   return (
     <section className="half" style={wear(heart(p))} aria-label={p.name}>
@@ -174,7 +174,7 @@ function Half({
       <div className="fact">
         <h3>What survives</h3>
         {art.length ? (
-          <Wall works={art} open={setOpen} height={150} />
+          <Wall works={art} open={show} height={150} />
         ) : noArt ? (
           <p role="alert">
             The pictures did not load.{' '}
@@ -189,13 +189,9 @@ function Half({
       <a className="solid" href={'#/profile/' + p.id}>
         Read the whole story
       </a>
-      {open && (
-        <Lightbox
-          list={art}
-          id={open}
-          show={setOpen}
-          close={() => setOpen(undefined)}
-        />
+      {/* Each side shows its own pictures. */}
+      {open && art.some((w) => w.id === open) && (
+        <Lightbox list={art} id={open} show={show} close={closeWork} />
       )}
     </section>
   )
@@ -221,15 +217,7 @@ export function Lives() {
     scale = Math.max(
       ...[A, B].map((s) => (s ? Math.max(s[2], s[3] * 1.35) : 1)),
     )
-  useEffect(() => {
-    clear()
-    veil(1)
-    return () => veil(0)
-  }, [])
-  useEffect(() => {
-    document.title = `${a.name} and ${b.name} · Earth Through Time`
-    void go(mapOf(heart(a)))
-  }, [a, b])
+  useCover(`${a.name} and ${b.name}`, heart(a))
   return (
     <>
       <section className="spans" aria-label="When they lived">
@@ -270,7 +258,7 @@ export function Lives() {
           ))}
         </p>
       </section>
-      <div className="lives" key={a.id + b.id}>
+      <div className="lives">
         <Half p={a} other={b} side="a" size={A} scale={scale} sizing={sizing} />
         <Half p={b} other={a} side="b" size={B} scale={scale} sizing={sizing} />
       </div>

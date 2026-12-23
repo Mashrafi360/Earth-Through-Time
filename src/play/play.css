@@ -232,7 +232,6 @@ a:hover .dots .way {
 .game {
   position: relative;
   z-index: 5;
-  min-height: 100vh;
   min-height: 100svh;
 }
 .where-game,
@@ -288,14 +287,25 @@ a:hover .dots .way {
   top: calc(var(--top) + 62px);
   width: min(34vw, 480px);
 }
-.question img.big,
+.question .big,
 .question > img {
   display: block;
   width: 100%;
-  max-height: min(38svh, 380px);
+  /* In a lower window the picture gives way to the words and buttons. */
+  height: auto;
+  max-height: min(38svh, 380px, max(96px, 100svh - 470px));
   object-fit: cover;
   border-radius: 3px;
   margin-bottom: 20px;
+}
+/* The place of a picture that is on its way or did not come. */
+.question .blank {
+  aspect-ratio: 3 / 2;
+  display: grid;
+  place-content: center;
+  padding: 12px;
+  text-align: center;
+  background: color-mix(in srgb, currentColor 10%, transparent);
 }
 .says h1 {
   font-size: clamp(30px, 3.1vw, 50px);
@@ -371,6 +381,10 @@ a:hover .dots .way {
 .numeral.faint {
   opacity: 0.42;
 }
+/* The room left of the globe, whose place is set in Year.tsx. */
+:root:has(.year-game) .numeral {
+  font-size: min(13.5vw, 26svh);
+}
 .year-game .question {
   width: min(27vw, 380px);
 }
@@ -423,6 +437,10 @@ a:hover .dots .way {
   }
   .where-game .question > img:not(.big) {
     display: none;
+  }
+  .where-game .question .blank {
+    aspect-ratio: auto;
+    height: 21svh;
   }
   .where-game .tools {
     bottom: auto;
@@ -480,7 +498,7 @@ a:hover .dots .way {
   }
   .year-game .tools {
     bottom: auto;
-    top: calc(var(--top) + 150px);
+    top: calc(var(--top) + 44px);
   }
 }
 
@@ -598,6 +616,44 @@ a:hover .dots .way {
     height: 24svh;
   }
 }
+@media (max-height: 640px) and (min-width: 560px) {
+  .order-game .question {
+    padding: calc(var(--top) + 46px) var(--gap) 14px;
+  }
+  .order-game .says h1 {
+    font-size: min(4.8vw, 44px);
+  }
+  .line {
+    padding-block: 14px 16px;
+  }
+}
+/* On a small phone the picture stands beside the title, so the line below
+   still shows whole cards. */
+@media (max-width: 559px) and (max-height: 720px) {
+  .order-game .question {
+    display: block;
+    padding-top: calc(var(--top) + 52px);
+    padding-bottom: 14px;
+  }
+  .card-new {
+    float: right;
+    width: 32vw;
+    margin: 6px 0 10px 16px;
+  }
+  .card-new img,
+  .card-new svg {
+    height: 30vw;
+  }
+  .order-game .says h1 {
+    font-size: min(30px, 8.4vw);
+  }
+  .order-game .verdict {
+    clear: right;
+  }
+  .line {
+    padding-block: 14px 16px;
+  }
+}
 
 /* Which was bigger */
 .size-game > h1 {
@@ -629,9 +685,10 @@ a:hover .dots .way {
   background: var(--deep);
 }
 .sides svg {
-  flex: 1;
+  /* The outlines take the room that the words leave. */
+  flex: 1 1 0px;
   width: 100%;
-  min-height: 150px;
+  min-height: 110px;
   max-height: 46svh;
   margin-bottom: 14px;
   fill: currentColor;
@@ -646,7 +703,7 @@ a:hover .dots .way {
 .sides .won svg {
   fill: var(--accent);
 }
-.sides .lost > * {
+.sides .less > * {
   opacity: 0.62;
 }
 .sides .display {
@@ -684,7 +741,7 @@ a:hover .dots .way {
     padding: 16px 14px 18px;
   }
   .sides svg {
-    min-height: 120px;
+    min-height: 90px;
   }
   .sides .display {
     font-size: 6.4vw;
@@ -750,7 +807,7 @@ a:hover .dots .way {
 }
 @keyframes plunge {
   0% {
-    transform: translateY(-100vh) rotate(-24deg);
+    transform: translateY(-100svh) rotate(-24deg);
   }
   52% {
     transform: translateY(0) rotate(0);
@@ -900,7 +957,6 @@ a:hover .dots .way {
 .crowd {
   position: relative;
   z-index: 5;
-  height: 100vh;
   height: 100svh;
   overflow: hidden;
   background: #0e131f;
@@ -924,7 +980,7 @@ a:hover .dots .way {
 .crowd .count {
   position: absolute;
   left: var(--gap);
-  top: calc(var(--top) + 5vh);
+  top: calc(var(--top) + 5svh);
 }
 .crowd h1 {
   font-size: clamp(24px, 2.4vw, 38px);
@@ -933,7 +989,7 @@ a:hover .dots .way {
   font-size: clamp(90px, 13.5vw, 240px);
   line-height: 0.86;
   letter-spacing: -0.05em;
-  margin-top: 5vh;
+  margin-top: 5svh;
   font-variant-numeric: tabular-nums;
 }
 .crowd .display small {
@@ -1019,23 +1075,47 @@ a:hover .dots .way {
   }
 }
 @media (max-height: 560px) and (min-width: 560px) {
+  /* The words run down the left side. A very low window scrolls a little. */
+  .crowd {
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: calc(var(--top) + 4px) 0 6px var(--gap);
+  }
+  .crowd :is(.count, .key, .slide-years) {
+    position: static;
+  }
+  /* The number of people stands beside the year. */
   .crowd .count {
-    top: calc(var(--top) + 4px);
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    align-items: baseline;
+    column-gap: 16px;
+  }
+  .crowd .count > :not(.display, .many) {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
   .crowd h1 {
     font-size: 20px;
   }
   .crowd .display {
-    font-size: 25vh;
-    margin-top: 2vh;
+    font-size: min(23svh, 14vw);
+    margin-top: 2svh;
   }
   .crowd .many {
-    font-size: 21px;
-    margin-top: 8px;
+    font-size: 19px;
+    margin-top: 0;
   }
   .crowd .key {
-    bottom: 56px;
-    width: 44vw;
+    /* Up to the crowd, whose size is set below. */
+    width: calc(100vw - 2 * var(--gap) - min(50vw, 100svh - var(--top) - 26px));
+    max-width: 440px;
+    margin-top: auto;
+    padding-top: 8px;
     font-size: 13px;
     line-height: 1.35;
   }
@@ -1043,9 +1123,9 @@ a:hover .dots .way {
     font-size: 12.5px;
     margin-top: 4px;
   }
-  .slide-years {
-    bottom: 6px;
+  .crowd .slide-years {
     width: 44vw;
+    margin-left: -12px;
   }
   .crowd canvas {
     right: 0;
@@ -1055,24 +1135,117 @@ a:hover .dots .way {
 
 /* A phone on its side. The words and the globe share one low screen. */
 @media (max-height: 560px) and (min-width: 560px) {
-  .crowd .many {
+  /* Up to the globe, whose place is set in Where.tsx. */
+  .where-game .question {
+    top: calc(var(--top) + 46px);
+    width: calc(70vw - 38svh - 2 * var(--gap));
+  }
+  .where-game::before {
+    width: calc(70vw - 38svh);
+  }
+  /* The words run around the picture, and the buttons keep below it. */
+  .where-game .question :is(img, .blank) {
+    float: left;
+    width: 42%;
+    height: 25svh;
+    max-height: none;
+    aspect-ratio: auto;
+    margin: 0 16px 10px 0;
+  }
+  .where-game .acts {
+    clear: left;
+    margin-top: 0;
+    padding-top: 8px;
+    gap: 0 20px;
+  }
+  .cue {
+    min-height: 44px;
+  }
+  .order-game .question {
+    grid-template-columns: 36vw minmax(0, 1fr);
+    gap: 24px;
+    padding: calc(var(--top) + 42px) var(--gap) 12px;
+  }
+  .card-new img,
+  .card-new svg {
+    height: 29svh;
+  }
+  .order-game .says h1 {
     margin-top: 2px;
   }
-  .where-game .question img {
-    max-height: 24svh;
-    width: auto;
-    max-width: 100%;
+  .order-game .says h1 + p {
+    font-size: 16px;
+  }
+  .order-game .verdict {
+    min-height: 2.7em;
+  }
+  .line {
+    padding-block: 10px 12px;
+  }
+  .line li > div {
+    width: 132px;
+    font-size: 13.5px;
+    line-height: 1.2;
+  }
+  .line li img,
+  .line li svg:not(.icon) {
+    height: 12svh;
+    margin-bottom: 6px;
+  }
+  .line .happened {
+    font-size: 17px;
+  }
+  /* The question stands beside the way back, right above the outlines. */
+  .size-game > h1 {
+    display: flex;
+    align-items: center;
+    min-height: calc(var(--top) + 46px);
+    margin-left: 250px;
+    padding: var(--top) var(--gap) 0 0;
+    font-size: 21px;
+  }
+  .sides button {
+    padding-block: 12px;
+  }
+  .sides svg {
+    min-height: 70px;
+    margin-bottom: 8px;
+  }
+  .sides .display {
+    font-size: 24px;
+  }
+  .sides .display + span {
+    margin-top: 3px;
+    font-size: 15px;
+  }
+  .foot-note {
+    min-height: 56px;
+    padding-block: 4px;
+    gap: 0 26px;
+    font-size: 15px;
+    line-height: 1.3;
   }
   .game .question h1 {
     font-size: 24px;
   }
-  :root:has(.year-game) .numeral,
   .year-game .then-too li + li {
     display: none;
   }
   .year-game .question {
     top: calc(var(--top) + 42px);
-    width: 34vw;
+    width: 38vw;
+  }
+  .year-game .question h1 {
+    font-size: min(24px, 3.5vw);
+  }
+  /* The answer goes to the other side of the globe. */
+  .year-game .settle {
+    left: auto;
+    right: var(--gap);
+  }
+  .year-game .tools {
+    bottom: auto;
+    top: calc(var(--top) + 6px);
   }
   .says p,
   .then-too {
@@ -1082,5 +1255,11 @@ a:hover .dots .way {
   }
   .clue {
     --box: 46px;
+  }
+}
+/* No room for the big year. The button and the timeline both show it. */
+@media (max-width: 720px), (max-height: 640px) {
+  :root:has(.year-game) .numeral {
+    display: none;
   }
 }

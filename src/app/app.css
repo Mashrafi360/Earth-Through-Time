@@ -177,13 +177,18 @@ button {
   text-align: inherit;
   touch-action: manipulation;
 }
-button:disabled {
+button:disabled,
+.square[aria-disabled='true'] {
   cursor: default;
   opacity: 0.4;
 }
 img {
   display: block;
   max-width: 100%;
+}
+/* It did not load. Its room stays empty. */
+img[data-gone] {
+  opacity: 0 !important;
 }
 svg.icon {
   width: 22px;
@@ -194,6 +199,10 @@ svg.icon {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
+}
+/* These take the focus so that their words are read out. Nobody can press them. */
+[tabindex='-1']:focus-visible {
+  outline: none;
 }
 ::selection {
   background: var(--accent);
@@ -298,6 +307,9 @@ svg.icon {
   font-weight: 560;
   animation: late 300ms 700ms both;
 }
+.alert.late {
+  animation: late 300ms 400ms both;
+}
 @keyframes late {
   from {
     opacity: 0;
@@ -317,9 +329,8 @@ svg.icon {
   width: 100%;
   height: 100%;
   display: block;
-}
-.stage .sphere,
-.stage .letters {
+  /* The paper under the planet has the colour of the map. A page that covers
+     the planet has a colour of its own, so the paper goes too. */
   opacity: var(--veil, 1);
   transition: opacity 500ms;
 }
@@ -343,9 +354,6 @@ svg.icon {
   outline: 3px solid var(--accent);
   outline-offset: -6px;
 }
-.stage .sphere {
-  transition: opacity 500ms;
-}
 .stage.waiting .sphere,
 .stage.waiting .letters {
   opacity: 0;
@@ -358,7 +366,7 @@ svg.icon {
   transition: opacity 300ms;
   pointer-events: none;
   user-select: none;
-  font-size: clamp(120px, min(24vw, 50vh), 460px);
+  font-size: clamp(120px, min(24vw, 50svh), 460px);
   line-height: 0.72;
   letter-spacing: -0.055em;
   color: var(--ink);
@@ -369,7 +377,7 @@ svg.icon {
     'VOLM' var(--volm);
 }
 .numeral.word {
-  font-size: clamp(90px, min(15vw, 34vh), 300px);
+  font-size: clamp(90px, min(15vw, 34svh), 300px);
 }
 .numeral.away {
   opacity: 0;
@@ -651,7 +659,7 @@ svg.icon {
   margin-top: 2px;
 }
 .finds {
-  max-height: 34vh;
+  max-height: 34svh;
   overflow: auto;
   margin: 0 0 8px;
   padding-left: 34px;
@@ -710,10 +718,16 @@ svg.icon {
 }
 .panel .art {
   width: 100%;
-  max-height: 46vh;
+  height: auto;
+  max-height: 46svh;
   object-fit: cover;
   /* Tall pictures keep their upper part, where the faces are. */
   object-position: 50% 15%;
+}
+/* The room of a picture that is still on its way. */
+.panel .blank {
+  aspect-ratio: 4 / 3;
+  background: color-mix(in srgb, currentColor 8%, transparent);
 }
 .panel .art + .body {
   padding-top: 24px;
@@ -912,6 +926,71 @@ svg.icon {
   max-width: calc(100vw - 32px);
 }
 
+/* These stand on several pages, so their looks cannot come with one of them.
+   tests/looks.spec.ts finds rules of one page that reach into another. */
+.lost {
+  position: relative;
+  z-index: 5;
+  padding: calc(var(--top) + 12svh) var(--gap);
+}
+.lost h1 {
+  font-size: clamp(48px, 9vw, 130px);
+}
+.lost p {
+  margin: 20px 0 28px;
+  font-size: 20px;
+}
+.seen {
+  display: inline-flex;
+  vertical-align: -3px;
+  margin-left: 5px;
+}
+.seen .icon {
+  width: 17px;
+  height: 17px;
+}
+/* The two years of a comparison, behind the planet. */
+.versus {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  color: var(--ink);
+  transition: opacity 300ms;
+  font-variation-settings:
+    'wght' var(--wght),
+    'FLAR' var(--flar),
+    'VOLM' var(--volm);
+}
+.versus.away {
+  opacity: 0;
+}
+.versus.before {
+  clip-path: inset(0 calc(100% - var(--split, 100%)) 0 0);
+}
+.versus.after {
+  clip-path: inset(0 0 0 var(--split, 100%));
+}
+.versus span {
+  position: absolute;
+  bottom: 104px;
+  font-size: clamp(64px, 11vw, 210px);
+  line-height: 0.76;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  animation: rise 900ms var(--ease) backwards;
+}
+.versus.before span {
+  left: calc(var(--gap) - 0.04em);
+}
+.versus.after span {
+  right: var(--gap);
+}
+.versus small {
+  font-size: 0.14em;
+  letter-spacing: 0;
+  margin-left: 0.4em;
+}
+
 .foot {
   background: var(--card);
 }
@@ -936,7 +1015,20 @@ svg.icon {
   padding: 8px 0;
   min-height: 40px;
 }
+@media (max-width: 720px) {
+  .top .find .word {
+    display: none;
+  }
+}
 @media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
+  .versus span {
+    bottom: 142px;
+    font-size: 21vw;
+  }
+  /* No room for an era beside each one. It stands right below, with the date. */
+  .versus small {
+    display: none;
+  }
   :root {
     --top: 60px;
   }
@@ -944,8 +1036,7 @@ svg.icon {
     grid-template-columns: auto 1fr auto;
     padding: 0 10px 0 var(--gap);
   }
-  .mark span,
-  .top .find .word {
+  .mark span {
     display: none;
   }
   .mark svg {
@@ -953,7 +1044,7 @@ svg.icon {
   }
   .top nav {
     justify-self: center;
-    gap: clamp(13px, 5vw, 26px);
+    gap: clamp(9px, calc(8vw - 14px), 26px);
   }
   .top nav a {
     font-size: 17px;
@@ -965,9 +1056,18 @@ svg.icon {
     justify-content: center;
     min-width: 44px;
   }
+  /* A folded phone has no room for the small globe. "Map" leads there too. */
+  @media (max-width: 305px) {
+    .top .mark {
+      display: none;
+    }
+    .top nav {
+      justify-self: start;
+    }
+  }
   .numeral:not(.dawn, .corner) {
     /* The heaviest year, 3000 BCE, still fits with its era. */
-    font-size: min(33vw, 25vh) !important;
+    font-size: min(33vw, 25svh) !important;
     bottom: auto;
     top: calc(var(--top) + 4px);
     line-height: 0.86;
@@ -976,7 +1076,7 @@ svg.icon {
     width: min(280px, calc(100vw - 80px));
   }
   .numeral.word:not(.dawn, .corner) {
-    font-size: min(29vw, 25vh) !important;
+    font-size: min(29vw, 25svh) !important;
   }
   .panel .art {
     max-height: 24dvh;
@@ -1018,14 +1118,14 @@ svg.icon {
 }
 @media (max-height: 560px) and (min-width: 560px) {
   :root {
-    --river: 78px;
+    --river: 84px;
     --top: 60px;
   }
   .numeral {
-    font-size: 32vh;
+    font-size: 32svh;
   }
   .panel .art {
-    max-height: 30vh;
+    max-height: 30svh;
   }
 }
 @media (prefers-reduced-motion: reduce) {

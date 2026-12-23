@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useRoute } from '../app/route'
+import { note, useRoute } from '../app/route'
 import { Crumb } from '../app/Crumb'
 import { City } from './City'
 import { Dates } from './Dates'
@@ -30,7 +30,7 @@ export default function Compare() {
     asked = query.get('tab') ?? '',
     tab = Object.hasOwn(tabs, asked) ? asked : 'maps'
   useEffect(() => {
-    if (to) location.replace(to)
+    if (to) note(to)
   }, [to])
   if (to) return null
   return (

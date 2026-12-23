@@ -2,38 +2,76 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Icon } from '../app/Icon'
 import { stops } from '../app/route'
 import { mark } from '../app/opened'
+import { Step } from '../app/Step'
 import { entity, span } from '../library/records'
 import { say } from '../time/words'
-import { src, srcset, useWorks } from './art'
-import { Fact, Panel } from './Plate'
-import { rest, tall } from './seat'
+import { useWorks } from './art'
+import { Art, Fact, Panel } from './Plate'
+import { bar, rest, row, sheet, tall } from './seat'
 import { findsAt, fit, picture } from './things'
 
-type Spot = { left: number; top: number; width: number; box: number }
+type Spot = {
+  left: number
+  top: number
+  width: number
+  // The picture, and all of it with the words. If they need a second line the
+  // picture gives way, so nothing reaches down to the globe.
+  box: number
+  height?: number
+}
 // Below the picture stand a name, a date and the row of dots.
 const WORDS = 92
 // One thing at a time. It stands at the middle of the right side, or as far up
 // in the corner as the curve of the globe asks for.
-function spot(flat: boolean): Spot {
+function spot(flat: boolean): Spot | undefined {
   const w = innerWidth,
     h = innerHeight,
     gap = Math.min(40, Math.max(16, w * 0.028)),
     head = w < 560 || h < 560 || (w <= 720 && h > 560) ? 60 : 72,
-    { x, y, r } = rest()
+    { x, y, r, aside } = rest()
   if (tall()) {
     const box = w <= 720 ? Math.min(104, Math.max(60, h * 0.115)) : 128,
-      width = Math.max(124, box + 24)
-    return { left: w - gap - width, top: head + 8, width, box }
+      width = Math.max(140, box + 24),
+      left = w - gap - width,
+      top = head + 8,
+      // The first dot is the closest to the middle of the globe.
+      dot = left + width / 2 - 48,
+      edge = flat ? y - r : y - Math.sqrt(Math.max(0, r * r - (dot - x) ** 2))
+    return {
+      left,
+      top,
+      width,
+      box,
+      height: Math.min(box + 100, edge + 4 - top),
+    }
   }
-  if (flat) return { left: w - gap - 230, top: head + 6, width: 230, box: 66 }
+  if (flat && row())
+    return { left: w - gap - 230, top: head + 6, width: 230, box: 66 }
+  if (flat)
+    return sheet().aside
+      ? { left: w - gap - 132, top: head + 8, width: 132, box: 60, height: 152 }
+      : undefined
+  if (!aside) return
   const width = 168,
-    left = w - gap - width
+    left = w - gap - width,
+    // The button for the map tools stands below it.
+    low = h - bar('--river') - 52
   for (let box = Math.min(200, h * 0.26); ; box -= 6) {
     const tallness = box + WORDS,
       near = Math.sqrt(Math.max(0, (r + 14) ** 2 - (left - x) ** 2)),
-      top = Math.min(y - tallness / 2, near ? y - near - tallness : Infinity)
+      top = Math.min(
+        y - tallness / 2,
+        near ? y - near - tallness : Infinity,
+        low - tallness,
+      )
     if (top >= head + 8 || box < 72)
-      return { left, top: Math.max(top, head + 8), width, box }
+      return {
+        left,
+        top: Math.max(top, head + 8),
+        width,
+        box,
+        height: tallness,
+      }
   }
 }
 export function Finds({
@@ -50,10 +88,7 @@ export function Finds({
     // Every date starts with its best known thing.
     i = seen.year === year ? seen.i : 0,
     f = now[i],
-    { left, top, width, box } = spot(flat),
-    // Wide things stay within their column.
-    size = f && fit(f.ratio, box),
-    scale = size ? Math.min(1, width / size.width) : 1,
+    where = spot(flat),
     down = useRef<number>(undefined),
     swiped = useRef(false),
     turn = (to: number) => see({ year, i: (to + now.length) % now.length })
@@ -70,18 +105,30 @@ export function Finds({
     return () => clearTimeout(wait)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [year])
-  if (!f) return null
+  if (!f || !where) return null
+  const { left, top, width, height, box } = where,
+    // Wide things stay within their column.
+    size = fit(f.ratio, box),
+    scale = Math.min(1, width / size.width)
   return (
     <section
-      className={'relic' + (flat && !tall() ? ' row' : '')}
+      className={'relic' + (flat && row() ? ' row' : '')}
       aria-label="Things made around this time"
-      style={{ left, top, width, '--box': box + 'px' } as CSSProperties}
+      style={{ left, top, width, height, '--box': box + 'px' } as CSSProperties}
       onPointerDown={(e) => {
         down.current = e.clientX
         swiped.current = false
       }}
+      onPointerMove={(e) => {
+        // A swipe may end outside of this box.
+        if (!e.buttons) down.current = undefined
+        else if (Math.abs(e.clientX - (down.current ?? e.clientX)) >= 30)
+          e.currentTarget.setPointerCapture(e.pointerId)
+      }}
+      onPointerCancel={() => (down.current = undefined)}
       onPointerUp={(e) => {
         const by = e.clientX - (down.current ?? e.clientX)
+        down.current = undefined
         if (Math.abs(by) < 30) return
         swiped.current = true
         turn(i + (by < 0 ? 1 : -1))
@@ -136,21 +183,10 @@ export function Thing({
     f = list[i],
     { works, failed, retry } = useWorks(),
     w = works?.find((w) => w.id === id),
-    p = w && entity(w.entity),
-    [broken, setBroken] = useState<string>()
+    p = w && entity(w.entity)
   return (
     <Panel title={f.name} close={close} turn={id}>
-      {w && broken !== id && (
-        <img
-          key={id}
-          className="art"
-          src={src(w)}
-          srcSet={srcset(w)}
-          sizes="440px"
-          alt={w.alt}
-          onError={() => setBroken(id)}
-        />
-      )}
+      <Art w={w} wait={!works && !failed} />
       <div className="body">
         <p className="display happened">{f.date}</p>
         <h2>{f.name}</h2>
@@ -208,14 +244,12 @@ export function Thing({
         )}
       </div>
       <nav className="turns" aria-label={'Things made around ' + say(year)}>
-        <button
-          className="square"
-          disabled={!i}
-          onClick={() => step(list[i - 1].id)}
-          aria-label="Previous object"
-        >
-          <Icon name="left" />
-        </button>
+        <Step
+          way="left"
+          label="Previous object"
+          end={!i}
+          go={() => step(list[i - 1].id)}
+        />
         <button
           className="solid"
           onClick={() => step(list[(i + 1) % list.length].id)}

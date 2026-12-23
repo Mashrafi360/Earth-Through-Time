@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Icon } from './Icon'
-import { door, lastMap, useRoute } from './route'
+import { mapped, useDirector } from './director'
+import { door, useRoute } from './route'
 import { surprise } from './surprise'
 
 // Three words hold the whole atlas, so they fit on every screen and nothing
 // has to hide behind a menu button.
 const doors = [
-  ['Map', '#/'],
+  ['Map', ''],
   ['Explore', '#/explore'],
   ['Play', '#/play'],
 ]
@@ -28,6 +29,8 @@ export function Header({ search }: { search: () => void }) {
   const here = door(useRoute()),
     [scrolled, set] = useState(false),
     [rolls, roll] = useState(0)
+  // The way to the map follows its date.
+  useDirector()
   useEffect(() => {
     const f = () => set(scrollY > 24)
     f()
@@ -49,7 +52,7 @@ export function Header({ search }: { search: () => void }) {
           {doors.map(([name, href]) => (
             <a
               key={name}
-              href={name === 'Map' ? (lastMap ?? href) : href}
+              href={href || mapped()}
               aria-current={name === here ? 'page' : undefined}
             >
               {name}

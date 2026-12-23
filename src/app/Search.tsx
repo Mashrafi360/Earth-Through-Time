@@ -6,7 +6,7 @@ import { libraryMatches, type Item } from '../library/search'
 import { entity } from '../library/records'
 import { findHistory } from '../searchHistory'
 import { regions, type Region } from './regions'
-import { nearest } from './director'
+import { mapped, nearest } from './director'
 import { at, visit } from './route'
 import { format } from '../dates'
 import {
@@ -53,7 +53,7 @@ const starters = [
 ]
 // Pages and games, with the words people may use for them.
 const pages: [name: string, detail: string, href: string, words: string][] = [
-  ['Map', 'The globe and its timeline', '#/', 'home globe timeline'],
+  ['Map', 'The globe and its timeline', '', 'home globe timeline'],
   ['Explore', 'Times, tours, civilizations and more', '#/explore', 'menu'],
   ['Play', 'Four games and four things to try', '#/play', 'games quiz fun'],
   ...Object.values(games).map((g): [string, string, string, string] => [
@@ -236,7 +236,13 @@ function hits(q: string): Hit[] {
   if (words[0]) {
     for (const [name, detail, href, more] of pages)
       if (words.every((w) => (' ' + norm(name + ' ' + more)).includes(' ' + w)))
-        add({ key: 'p' + href, name, detail, href, mark: 'right' })
+        add({
+          key: 'p' + href,
+          name,
+          detail,
+          href: href || mapped(),
+          mark: 'right',
+        })
     for (const id of allFinds) {
       const f = find(id)
       if (words.every((w) => (' ' + norm(f.name)).includes(' ' + w)))
@@ -264,7 +270,7 @@ function hits(q: string): Hit[] {
         detail: r.ocean
           ? 'Turn the globe to this ocean'
           : 'Turn the globe here',
-        href: '#/',
+        href: mapped(),
         region: r,
       })
   for (const i of libraryMatches(q)) {
@@ -329,7 +335,7 @@ function profile(i: Item): Hit {
     also: p.aliases,
   }
 }
-export function Search({
+export default function Search({
   close,
   jump,
   turn,

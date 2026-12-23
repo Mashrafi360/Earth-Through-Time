@@ -10,6 +10,8 @@
       {
         "id": "shanghai0",
         "year": 1984,
+        "width": 720,
+        "height": 480,
         "description": "Built-up land clusters along the river.",
         "creator": "NASA Earth Observatory · Landsat",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/shanghai/",
@@ -22,6 +24,8 @@
       {
         "id": "shanghai1",
         "year": 2019,
+        "width": 720,
+        "height": 480,
         "description": "The urban footprint reaches much farther east.",
         "creator": "NASA Earth Observatory · Landsat",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/shanghai/",
@@ -44,6 +48,8 @@
       {
         "id": "aral-sea0",
         "year": 2000,
+        "width": 720,
+        "height": 720,
         "description": "Two lobes of water occupy the southern basin.",
         "creator": "NASA Earth Observatory · Terra MODIS",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
@@ -56,6 +62,8 @@
       {
         "id": "aral-sea1",
         "year": 2018,
+        "width": 720,
+        "height": 720,
         "description": "Much of the former eastern lobe is exposed.",
         "creator": "NASA Earth Observatory · Terra MODIS",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
@@ -78,6 +86,8 @@
       {
         "id": "padma-river0",
         "year": 1988,
+        "width": 720,
+        "height": 480,
         "description": "Several channels split around islands.",
         "creator": "NASA Earth Observatory · Landsat",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/padma-river/",
@@ -90,6 +100,8 @@
       {
         "id": "padma-river1",
         "year": 2018,
+        "width": 720,
+        "height": 480,
         "description": "The main channel shifts around exposed sediment.",
         "creator": "NASA Earth Observatory · Landsat",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/padma-river/",
@@ -112,6 +124,8 @@
       {
         "id": "amazon-deforestation0",
         "year": 2000,
+        "width": 720,
+        "height": 480,
         "description": "Thin clearings branch into dense forest.",
         "creator": "NASA Earth Observatory · Terra MODIS",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/amazon-deforestation/",
@@ -124,6 +138,8 @@
       {
         "id": "amazon-deforestation1",
         "year": 2012,
+        "width": 720,
+        "height": 480,
         "description": "Pale branching clearings have widened.",
         "creator": "NASA Earth Observatory · Terra MODIS",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/amazon-deforestation/",
@@ -146,6 +162,8 @@
       {
         "id": "london0",
         "year": 1892,
+        "width": 1024,
+        "height": 766,
         "description": "Scaffolding surrounds the unfinished crossing.",
         "creator": "Unknown photographer",
         "source": "https://commons.wikimedia.org/wiki/File:Tower_bridge_works_1892.jpg",
@@ -158,6 +176,8 @@
       {
         "id": "london1",
         "year": 2014,
+        "width": 1120,
+        "height": 747,
         "description": "The complete span lit before dawn.",
         "creator": "Fuzzypiggy",
         "source": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg",
@@ -180,6 +200,8 @@
       {
         "id": "sydney0",
         "year": 1933,
+        "width": 1120,
+        "height": 777,
         "description": "Toll gates frame the road onto the bridge.",
         "creator": "Hall and Co. · State Library of New South Wales, hall_35256",
         "source": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge_toll_gates,_1933.jpg",
@@ -192,6 +214,8 @@
       {
         "id": "sydney1",
         "year": 2025,
+        "width": 1120,
+        "height": 630,
         "description": "The steel arch seen from McMahons Point.",
         "creator": "Servite et contribuere",
         "source": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge-16_October_2025.jpg",
@@ -214,6 +238,8 @@
       {
         "id": "new-york0",
         "year": 1985,
+        "width": 1120,
+        "height": 753,
         "description": "Sunlight falls across travelers near the central clock.",
         "creator": "Metropolitan Transportation Authority · MTA Archive",
         "source": "https://commons.wikimedia.org/wiki/File:Historical_Photos_of_Grand_Central_Terminal_(52664179665).jpg",
@@ -226,6 +252,8 @@
       {
         "id": "new-york1",
         "year": 2025,
+        "width": 960,
+        "height": 241,
         "description": "A panoramic view of people crossing the main concourse on 14 June.",
         "creator": "Mholanzi",
         "source": "https://commons.wikimedia.org/wiki/File:Grand_Central_Terminal_Panorama.jpg",
@@ -248,6 +276,8 @@
       {
         "id": "athabasca-oil-sands0",
         "year": 1984,
+        "width": 720,
+        "height": 480,
         "description": "Early surface mining",
         "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/athabasca-oil-sands/",
@@ -260,6 +290,8 @@
       {
         "id": "athabasca-oil-sands1",
         "year": 2016,
+        "width": 720,
+        "height": 480,
         "description": "A wider industrial footprint",
         "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/athabasca-oil-sands/",
@@ -282,6 +314,8 @@
       {
         "id": "columbia-glacier0",
         "year": 1986,
+        "width": 720,
+        "height": 480,
         "description": "Ice extends down the fjord",
         "creator": "NASA Earth Observatory · Landsat · NASA / USGS · Jesse Allen and Robert Simmon",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/",
@@ -294,6 +328,8 @@
       {
         "id": "columbia-glacier1",
         "year": 2024,
+        "width": 720,
+        "height": 480,
         "description": "Retreat reveals more open water",
         "creator": "NASA Earth Observatory · Landsat · NASA / USGS · Jesse Allen and Robert Simmon",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/",
@@ -316,6 +352,8 @@
       {
         "id": "mesopotamia-marshes0",
         "year": 2000,
+        "width": 720,
+        "height": 480,
         "description": "Marshes after extensive drainage",
         "creator": "NASA Earth Observatory · Terra MODIS",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/mesopotamia-marshes/",
@@ -328,6 +366,8 @@
       {
         "id": "mesopotamia-marshes1",
         "year": 2010,
+        "width": 720,
+        "height": 480,
         "description": "Water and vegetation return in places",
         "creator": "NASA Earth Observatory · Terra MODIS",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/mesopotamia-marshes/",
@@ -350,6 +390,8 @@
       {
         "id": "mt-st-helens0",
         "year": 1979,
+        "width": 720,
+        "height": 480,
         "description": "Summit before the eruption",
         "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/mt-st-helens/",
@@ -362,6 +404,8 @@
       {
         "id": "mt-st-helens1",
         "year": 2016,
+        "width": 720,
+        "height": 480,
         "description": "Crater and recovering vegetation",
         "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/mt-st-helens/",
@@ -384,6 +428,8 @@
       {
         "id": "yellow-river-delta0",
         "year": 1989,
+        "width": 720,
+        "height": 600,
         "description": "Earlier river mouth",
         "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/yellow-river-delta/",
@@ -396,6 +442,8 @@
       {
         "id": "yellow-river-delta1",
         "year": 2020,
+        "width": 720,
+        "height": 600,
         "description": "A shifting coastline",
         "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
         "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/yellow-river-delta/",
@@ -416,6 +464,8 @@
       {
         "id": "dubai0",
         "year": 2000,
+        "width": 720,
+        "height": 480,
         "observed": "2000",
         "description": "November • beach and harbour",
         "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
@@ -429,6 +479,8 @@
       {
         "id": "dubai1",
         "year": 2011,
+        "width": 720,
+        "height": 480,
         "observed": "2011",
         "description": "April • artificial islands",
         "creator": "NASA Earth Observatory · Landsat · NASA / USGS",
@@ -452,6 +504,8 @@
       {
         "id": "larsen-b0",
         "year": 2002,
+        "width": 720,
+        "height": 480,
         "observed": "2002-01-31",
         "description": "31 January • continuous shelf",
         "creator": "NASA Earth Observatory · Terra MODIS",
@@ -465,6 +519,8 @@
       {
         "id": "larsen-b1",
         "year": 2002,
+        "width": 720,
+        "height": 480,
         "observed": "2002-04-13",
         "description": "13 April • open embayment",
         "creator": "NASA Earth Observatory · Terra MODIS",
@@ -488,6 +544,8 @@
       {
         "id": "paris-tower0",
         "year": 1887,
+        "width": 512,
+        "height": 377,
         "observed": "1887",
         "description": "Masonry for the foundations",
         "creator": "Pierre Petit",
@@ -501,6 +559,8 @@
       {
         "id": "paris-tower1",
         "year": 2009,
+        "width": 1120,
+        "height": 1865,
         "observed": "2009",
         "description": "the lattice tower",
         "creator": "Benh LIEU SONG",

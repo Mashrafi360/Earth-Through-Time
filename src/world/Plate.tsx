@@ -19,6 +19,7 @@ import { MODERN } from '../dates'
 import { say, survey } from '../time/words'
 import { link, moments, onMap, when } from '../time/moments'
 import packs from '../library/maps.json'
+import type { Work } from '../visual/catalog'
 import { pictures, src, srcset, useWorks } from './art'
 
 export function Panel({
@@ -40,7 +41,12 @@ export function Panel({
     const before = document.activeElement as HTMLElement | null
     if (focus) ref.current?.focus({ preventScroll: true })
     return () => {
-      if (before?.isConnected) before.focus({ preventScroll: true })
+      // What opened it may be gone by now, such as the thing beside the globe.
+      const to =
+        before?.isConnected && before !== document.body
+          ? before
+          : document.getElementById('main')
+      to?.focus({ preventScroll: true })
     }
   }, [focus])
   useEffect(() => {
@@ -65,6 +71,27 @@ export function Panel({
       </button>
       {children}
     </aside>
+  )
+}
+// The picture at the top of a panel. Its room is kept from the start, so the
+// words below do not jump when it comes.
+export function Art({ w, wait }: { w?: Work; wait: boolean }) {
+  const [broken, fail] = useState<string>()
+  if (!w) return wait ? <div className="art blank" /> : null
+  if (broken === w.id) return null
+  const big = w.variants.at(-1)!
+  return (
+    <img
+      key={w.id}
+      className="art"
+      src={src(w)}
+      srcSet={srcset(w)}
+      sizes="440px"
+      width={big.w}
+      height={big.h}
+      alt={w.alt}
+      onError={() => fail(w.id)}
+    />
   )
 }
 const compact = new Intl.NumberFormat('en', {
@@ -126,13 +153,15 @@ export function Polity({
   const p = mapped(year, place.gwcode),
     name = label(place, year),
     { value: record, failed, retry } = useRecord<Profile>(p?.id),
-    { works } = useWorks(),
+    { works, failed: noArt } = useWorks(),
     art = p && pictures(works, p.id)[0],
     ruler =
       place.status !== 'external' && place.status !== 'independent'
         ? geometry.places.find((o) => String(o.gwcode) === String(place.owner))
         : undefined,
     capital = record?.capitals.filter((c) => c.year <= year).at(-1),
+    // The rest waits for the record, which would push it down.
+    here = !p || !!record || failed,
     // Events tied to this society, and those on this map that lie inside it.
     happened = p
       ? moments
@@ -151,16 +180,8 @@ export function Polity({
   }, [p])
   return (
     <Panel title={name} close={close}>
-      {art && (
-        <img
-          key={art.id}
-          className="art"
-          src={src(art)}
-          srcSet={srcset(art)}
-          sizes="440px"
-          alt={art.alt}
-        />
-      )}
+      {/* Every society with a page of its own has a picture. */}
+      <Art w={art} wait={!!p && !works && !noArt} />
       <div className="body">
         <h2>{name}</h2>
         {p ? (
@@ -189,10 +210,12 @@ export function Polity({
             ) : (
               <p className="fact">Loading the record…</p>
             )}
-            <a className="solid" href={'#/profile/' + p.id}>
-              Read its story
-            </a>
-            {p.maps.length > 1 && (
+            {here && (
+              <a className="solid" href={'#/profile/' + p.id}>
+                Read its story
+              </a>
+            )}
+            {here && p.maps.length > 1 && (
               <>
                 <h3>Its outline over time</h3>
                 <Outlines
@@ -214,7 +237,7 @@ export function Polity({
             </a>
           </>
         )}
-        {happened.length > 0 && (
+        {here && happened.length > 0 && (
           <>
             <h3>What happened there</h3>
             <ul className="list dated">
@@ -229,19 +252,23 @@ export function Polity({
             </ul>
           </>
         )}
-        <h3>About this outline</h3>
-        <p className="fact">
-          {place.status === 'external'
-            ? place.external?.note || survey(year).note
-            : statuses[place.status] +
-              (ruler ? ' of ' + label(ruler, year) : '') +
-              ' in the CShapes record for 1 January ' +
-              year +
-              '.'}
-          {place.b_def === 0 &&
-            ' The source marks this frontier as uncertain, so its edge is drawn softer.'}
-        </p>
-        {art && (
+        {here && (
+          <>
+            <h3>About this outline</h3>
+            <p className="fact">
+              {place.status === 'external'
+                ? place.external?.note || survey(year).note
+                : statuses[place.status] +
+                  (ruler ? ' of ' + label(ruler, year) : '') +
+                  ' in the CShapes record for 1 January ' +
+                  year +
+                  '.'}
+              {place.b_def === 0 &&
+                ' The source marks this frontier as uncertain, so its edge is drawn softer.'}
+            </p>
+          </>
+        )}
+        {here && art && (
           <p className="credit">
             Picture: <a href={'#/pictures?work=' + art.id}>{art.title}</a>,{' '}
             {art.date}. {art.creator}. {art.license}.

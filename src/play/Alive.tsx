@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Crumb } from '../app/Crumb'
-import { clear, still, veil } from '../app/director'
+import { still, useCover } from '../app/director'
 import { Icon } from '../app/Icon'
 import { ageOf, ages } from '../time/ages'
 import { digits, era, say } from '../time/words'
@@ -112,13 +112,9 @@ export default function Alive() {
       cancelAnimationFrame(frame)
     }
   }, [])
+  // The one dark page. Its own ground is set in play.css.
+  useCover('Everyone alive', 1812, '#0e131f')
   // It runs once by itself, unless someone asked for less motion.
-  useEffect(() => {
-    document.title = 'Everyone alive · Earth Through Time'
-    clear()
-    veil(1)
-    return () => veil(0)
-  }, [])
   useEffect(() => {
     want.current = rows[i]
     wake.current()

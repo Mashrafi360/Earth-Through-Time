@@ -47,7 +47,7 @@ The indicator view uses one of 49 definitions at a time. It excludes aggregates 
 
 ## Then & now image registry
 
-[Individual records](../../research/pairs.json) pin dates, subjects, descriptions, creators, source pages, license links, download URLs and SHA-256 hashes for inputs and outputs. Reviewed 12 December 2026. These are separate from the 259-work public archive. The following satellite sequences use two outputs with the same frame from each NASA Earth Observatory World of Change page. Seasonal differences, spectral processing, water levels and sensor changes matter. They support a swipe for visual comparison, without pixel-level registration claims or measurement. Use the original science pages for interpretation.
+[Individual records](../../research/pairs.json) pin dates, subjects, descriptions, creators, source pages, license links, download URLs, the size of each picture and SHA-256 hashes for inputs and outputs. `npm run coverage` measures the sizes again. Reviewed 12 December 2026. These are separate from the 259-work public archive. The following satellite sequences use two outputs with the same frame from each NASA Earth Observatory World of Change page. Seasonal differences, spectral processing, water levels and sensor changes matter. They support a swipe for visual comparison, without pixel-level registration claims or measurement. Use the original science pages for interpretation.
 
 | Shared frame | Observations |
 |---|---|
