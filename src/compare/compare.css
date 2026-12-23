@@ -789,3 +789,90 @@
     font-size: var(--head);
   }
 }
+
+/* The six doors. Each shows a little of what is behind it. */
+.is-photos .motif,
+.is-maps .motif {
+  display: flex;
+  gap: 4px;
+  top: 46%;
+}
+.is-photos img {
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+}
+.is-maps .motif {
+  gap: 0;
+}
+.is-maps span {
+  position: absolute;
+  inset: 0;
+  background: var(--ground);
+}
+.is-maps span + span {
+  clip-path: inset(0 0 0 50%);
+}
+.is-maps .dots {
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+.is-maps circle {
+  display: none;
+}
+.is-societies .motif {
+  --box: min(15.5vw, 25svh);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 5%;
+  inset: auto 6% 0;
+}
+.is-societies .cutout {
+  margin-bottom: -4%;
+}
+.is-scale .motif {
+  inset: 44% 7% 9%;
+}
+.is-scale svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--accent);
+}
+.is-alive i {
+  position: absolute;
+  right: 6%;
+  bottom: -16%;
+  height: 86%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 34%, transparent 38%) 0 0 /
+    11px 11px;
+}
+.is-numbers .motif {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  inset: 40% clamp(16px, 2vw, 30px) 0;
+}
+.is-numbers i {
+  flex: 1;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+}
+.tile a:hover .motif {
+  transform: scale(1.03);
+}
+@media (max-width: 720px) {
+  .is-societies .motif {
+    --box: min(25vw, 14.5svh);
+  }
+  .is-alive i {
+    height: 64%;
+  }
+  .is-numbers .motif {
+    top: 48%;
+    gap: 2px;
+  }
+}

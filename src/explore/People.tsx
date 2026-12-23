@@ -1,18 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useCover } from '../app/director'
-import { Crumb } from '../app/Crumb'
-import { Foot } from '../app/Foot'
-import { useSeen } from '../app/opened'
 import { note, useRoute } from '../app/route'
-import { Seen } from '../app/Seen'
-import { norm } from '../library/norm'
-import { profiles, span } from '../library/records'
-import { ageOf } from '../time/ages'
+import { entity, profiles, span, type Summary } from '../library/records'
 import { periods } from '../time/periods'
 import { place } from '../time/scale'
 import { useWorks } from '../world/art'
-import { Sign } from './Sign'
-import { endOf } from './spans'
+import { Choices, Hall } from './Frame'
+import { Signs } from './Sign'
+import { dawn, endOf, light } from './spans'
 import './explore.css'
 
 const regions = [
@@ -27,6 +22,33 @@ const regions = [
   'South America',
   'Oceania',
 ]
+// A first dozen that most people have heard of, from every inhabited part of
+// the world. The choice is ours.
+const known = [
+  'egypt',
+  'greece',
+  'persia',
+  'rome',
+  'han',
+  'maya',
+  'rapa',
+  'mongol',
+  'mali',
+  'ottoman',
+  'inca',
+  'mughal',
+]
+const views = [
+  ['known', 'Best known'],
+  ...regions.map((r) => [r, r] as const),
+  ['all', 'All ' + profiles.length],
+] as const
+const pickFrom = (view: string): Summary[] =>
+  view === 'known'
+    ? known.map((id) => entity(id)!)
+    : profiles
+        .filter((p) => view === 'all' || p.region === view)
+        .sort((a, b) => a.start.year - b.start.year)
 // Lay every lifespan in the first free row of its region. Names need room too,
 // so a short life still keeps a readable line to itself.
 function rows(name: string) {
@@ -37,15 +59,17 @@ function rows(name: string) {
     .map((p) => {
       const from = place(p.start.year),
         to = place(endOf(p)),
-        // Close to today a name has no room on the right.
+        // A short life carries its name on its right, or on its left where the
+        // chart ends.
         text = p.name.length * 0.0066 + 0.014,
-        left = to - from < text && from + text > 1,
-        head = left ? Math.min(from, to - text) : from,
-        tail = left ? to : Math.max(to, from + text)
+        beside = to - from < text,
+        left = beside && to + text > 1,
+        head = left ? from - text : from,
+        tail = beside && !left ? to + text : to
       let lane = ends.findIndex((e) => e + 0.004 < head)
       if (lane < 0) lane = ends.length
       ends[lane] = tail
-      return { p, from, to, lane, left, head, tail }
+      return { p, from, to, lane, left, beside, head, tail }
     })
   return { name, bars, lanes: ends.length }
 }
@@ -55,8 +79,9 @@ function Chart() {
     <section className="lifelines" aria-labelledby="lives">
       <h2 id="lives">Who lived when</h2>
       <p>
-        Each bar is the lifetime of one civilization. Recent centuries get more
-        room, because more is known about them.
+        Each bar is the lifetime of one civilization, in the colour of the time
+        it began. Recent centuries get more room, because more is known about
+        them.
       </p>
       <div className="scroll" tabIndex={0} aria-label="Chart of civilizations">
         <div className="sheetlike">
@@ -64,7 +89,10 @@ function Chart() {
             {periods.map((p) => (
               <span
                 key={p.id}
-                style={{ left: place(Math.max(p.from, -3150)) * 100 + '%' }}
+                style={{
+                  left: place(Math.max(p.from, -3150)) * 100 + '%',
+                  color: light(p),
+                }}
               >
                 {p.name}
               </span>
@@ -77,23 +105,24 @@ function Chart() {
                 {g.bars.map((b) => (
                   <li
                     key={b.p.id}
-                    className={b.left ? 'left' : ''}
+                    className={b.left ? 'left' : b.beside ? 'beside' : ''}
                     style={
                       {
                         left: b.head * 100 + '%',
                         width: (b.tail - b.head) * 100 + '%',
                         '--lane': b.lane,
+                        '--bar':
+                          ((b.to - b.from) / (b.tail - b.head)) * 100 + '%',
                       } as React.CSSProperties
                     }
                   >
                     <a href={'#/profile/' + b.p.id} title={span(b.p)}>
                       <i
                         style={{
-                          background: ageOf(b.p.start.year).washes[1],
+                          background: dawn(b.p),
                           left:
                             ((b.from - b.head) / (b.tail - b.head)) * 100 + '%',
-                          width:
-                            ((b.to - b.from) / (b.tail - b.head)) * 100 + '%',
+                          width: 'var(--bar)',
                         }}
                       />
                       <span>{b.p.name}</span>
@@ -105,118 +134,48 @@ function Chart() {
           ))}
         </div>
       </div>
+      <p className="onward">
+        <a className="text" href="#/compare?tab=societies">
+          Compare two civilizations
+        </a>
+        <a className="text" href="#/compare?tab=places">
+          Cities and the names they had
+        </a>
+      </p>
     </section>
   )
 }
 export default function People() {
   const { query } = useRoute(),
     { works } = useWorks(),
-    seen = useSeen(),
-    [q, type] = useState(''),
-    where = regions.includes(query.get('in') ?? '')
-      ? query.get('in')!
-      : undefined,
-    words = norm(q).trim().split(' ').filter(Boolean),
-    list = profiles.filter(
-      (p) =>
-        (!where || p.region === where) &&
-        words.every((w) =>
-          (' ' + norm([p.name, p.region, ...p.aliases].join(' '))).includes(
-            ' ' + w,
-          ),
-        ),
-    ),
-    groups = regions
-      .map((name) => ({
-        name,
-        own: list
-          .filter((p) => p.region === name)
-          .sort((a, b) => a.start.year - b.start.year),
-      }))
-      .filter((g) => g.own.length)
-  useCover('Civilizations', -1500)
+    asked = query.get('in') ?? 'known',
+    view = views.some(([k]) => k === asked) ? asked : 'known',
+    list = pickFrom(view)
+  useCover('Civilizations', 'night')
   return (
-    <main id="main" tabIndex={-1} className="folks">
-      <header className="opening">
-        <Crumb to="Explore" />
-        <h1>Civilizations</h1>
-        <p>
-          {profiles.length} empires, kingdoms and countries. Each one has its
-          story, its maps and what survives of it.
-        </p>
-      </header>
-      <div className="sift">
-        <input
-          className="filter"
-          type="search"
-          value={q}
-          onChange={(e) => type(e.target.value)}
-          placeholder="Find a name"
-          aria-label="Find a civilization by name"
+    <Hall
+      here="Civilizations"
+      choices={
+        <Choices
+          label="Which civilizations"
+          list={views}
+          now={view}
+          pick={(k) =>
+            note(
+              '#/people' +
+                (k === 'known' ? '' : '?in=' + encodeURIComponent(k)),
+            )
+          }
         />
-        <ul aria-label="Part of the world">
-          {[undefined, ...regions].map((r) => (
-            <li key={r ?? 'all'}>
-              <button
-                aria-pressed={r === where}
-                onClick={() =>
-                  note('#/people' + (r ? '?in=' + encodeURIComponent(r) : ''))
-                }
-              >
-                {r ?? 'Everywhere'}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
+      }
+      after={<Chart />}
+    >
       <p className="hidden" role="status">
         {list.length} civilizations shown
       </p>
-      {groups.map((g) => (
-        <section key={g.name} className="folk" aria-label={g.name}>
-          <h2>{g.name}</h2>
-          <ul className="outlined">
-            {g.own.map((o) => (
-              <li key={o.id}>
-                <a href={'#/profile/' + o.id}>
-                  <Sign id={o.id} works={works} />
-                  <b>
-                    {o.name}
-                    {seen.has(`people/${o.id}`) && <Seen />}
-                  </b>
-                  <small>{span(o)}</small>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      {!list.length && (
-        <div className="empty">
-          <p>No civilization here matches that.</p>
-          <button
-            className="solid"
-            onClick={() => {
-              type('')
-              note('#/people')
-            }}
-          >
-            Show all of them
-          </button>
-        </div>
-      )}
-      <Chart />
-      <section className="two" aria-labelledby="two">
-        <h2 id="two">Put two side by side</h2>
-        <p>
-          When they lived, how large they grew, how they were ruled and what
-          they left.
-        </p>
-        <a className="solid" href="#/compare?tab=societies">
-          Compare two civilizations
-        </a>
-      </section>
-      <Foot />
-    </main>
+      <div className="folk">
+        <Signs key={view} of={list} works={works} lit />
+      </div>
+    </Hall>
   )
 }

@@ -208,6 +208,34 @@ test('pages that cover the planet ask for no map and keep their colours', async 
   await mapped(page)
   await expect.poll(age).not.toBe(own['#/time/medieval'])
 })
+test('a page opened by its link does not flash the colours of the map', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const worn: string[] = [],
+      set = CSSStyleDeclaration.prototype.setProperty
+    CSSStyleDeclaration.prototype.setProperty = function (k, v, p) {
+      if (k === '--ground' && worn.at(-1) !== v) worn.push(v!)
+      set.call(this, k, v, p)
+    }
+    Object.assign(window, { worn })
+  })
+  for (const [to, steps] of [
+    ['#/people', 1],
+    ['#/play/today', 1],
+    ['#/surprise/event/hannibal', 2],
+  ] as const) {
+    await page.goto('about:blank')
+    await open(page, to)
+    await expect(page.locator('main h1')).toBeVisible()
+    await page.waitForTimeout(600)
+    const worn = await page.evaluate(
+      () => (window as unknown as { worn: string[] }).worn,
+    )
+    expect(worn[0]).toBe('#101b33')
+    expect(worn, to).toHaveLength(steps)
+  }
+})
 test('a picture leads to its story in one step', async ({ page }) => {
   await open(page, '#/pictures?q=giza')
   await page.locator('[data-work="wm-513206ed7ae1"]').click()

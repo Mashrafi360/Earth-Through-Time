@@ -289,7 +289,7 @@ export default function Measure() {
           behind,
         )}
       <header>
-        <Crumb to="Explore" />
+        <Crumb to="Compare" />
         <div className="title">
           <h1>
             {title(m)} <Icon name="down" />

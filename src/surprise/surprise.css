@@ -1,0 +1,167 @@
+/* One event, object or civilization on a sheet of its own colours. */
+.surprise {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 100svh;
+  color: var(--ink);
+  background: var(--ground);
+}
+.found {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 90px);
+  padding: calc(var(--top) + 10px) var(--gap) 20px;
+  color: var(--ink);
+  background: var(--ground);
+  animation: flood 620ms var(--ease);
+}
+.shown-large {
+  --box: min(42vw, 62svh);
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+.shown-large > * {
+  animation: settle 900ms 120ms var(--ease) backwards;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+}
+.shown-large > img:not(.cutout) {
+  max-width: 100%;
+  max-height: calc(100svh - var(--top) - 130px);
+  object-fit: contain;
+  border-radius: 3px;
+}
+.shown-large svg {
+  width: 100%;
+  height: min(60svh, 44vw);
+  fill: var(--ink);
+}
+.shown-large .dots {
+  height: auto;
+  max-height: calc(100svh - var(--top) - 150px);
+  fill: none;
+}
+.is-people .shown-large .cutout {
+  --box: min(38vw, 56svh);
+}
+.tale .happened {
+  font-size: var(--title);
+  color: var(--ink);
+}
+.tale .happened small {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--head);
+}
+.tale h1 {
+  margin: 10px 0 12px;
+  font-size: var(--section);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.tale .fact {
+  min-height: 1.5em;
+  font-weight: var(--strong);
+}
+.tale .retold {
+  min-height: 9em;
+  max-width: 54ch;
+  margin-top: 18px;
+  font-size: var(--large);
+  line-height: 1.5;
+}
+.tale .retold p + p {
+  margin-top: 12px;
+}
+.tale .retold .credit {
+  margin-top: 18px;
+  font-size: var(--fine);
+  line-height: 1.45;
+  color: var(--soft);
+}
+.again {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  padding: 14px var(--gap) 22px;
+  color: var(--ink);
+  background: var(--ground);
+}
+.again .solid {
+  gap: 10px;
+}
+.again p {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+  font-size: var(--small);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  .surprise {
+    align-content: start;
+  }
+  .found {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 16px;
+    padding: calc(var(--top) + 4px) var(--gap) 16px;
+  }
+  .shown-large {
+    --box: 33svh;
+    height: 34svh;
+  }
+  .is-people .shown-large .cutout {
+    --box: 33svh;
+  }
+  .shown-large > img:not(.cutout),
+  .shown-large :is(svg, .dots) {
+    height: 100%;
+    max-height: 34svh;
+  }
+  .shown-large > img:not(.cutout) {
+    height: auto;
+  }
+  .tale .happened {
+    font-size: var(--head);
+  }
+  .tale h1 {
+    margin: 4px 0 6px;
+    font-size: var(--heading);
+  }
+  .tale .retold {
+    margin-top: 10px;
+    font-size: var(--base);
+  }
+  /* The next roll is always under the thumb. */
+  .again {
+    position: sticky;
+    bottom: 0;
+    gap: 4px 20px;
+    padding: 10px var(--gap) calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  .again .solid {
+    flex: 1 0 100%;
+    justify-content: center;
+  }
+  .again p {
+    margin-left: auto;
+    font-size: var(--fine);
+  }
+}

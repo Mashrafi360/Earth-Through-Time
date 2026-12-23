@@ -34,22 +34,21 @@ for (const [name, width, height] of [
     }
     for (const s of seen) expect([...s]).toHaveLength(1)
   })
-test('the title of every page has the same size', async ({ page }) => {
-  const seen = new Set<string>()
-  for (const hash of [
-    '#/explore',
-    '#/time/medieval',
-    '#/people',
-    '#/tours',
-    '#/pictures',
-    '#/play',
-    '#/play/scale',
-    '#/about',
+test('the titles of pages of one kind have the same size', async ({ page }) => {
+  for (const kind of [
+    // The pages with the row of words on top.
+    ['explore', 'people', 'tours', 'pictures', 'compare', 'play'],
+    // The pages below them.
+    ['time/medieval', 'compare?tab=scale', 'about'],
+    ['surprise/event/hannibal', 'surprise/thing/met-544227'],
   ]) {
-    await open(page, hash)
-    seen.add(await look(page, 'h1'))
+    const seen = new Set<string>()
+    for (const hash of kind) {
+      await open(page, '#/' + hash)
+      seen.add(await look(page, 'h1'))
+    }
+    expect([...seen], kind.join()).toHaveLength(1)
   }
-  expect([...seen]).toHaveLength(1)
 })
 test('styles take their sizes and weights from one list', () => {
   const bad: string[] = []

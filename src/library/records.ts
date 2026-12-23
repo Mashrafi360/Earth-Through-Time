@@ -89,5 +89,18 @@ export const when = (d: DateMark) =>
   (d.precision === 'approximate' ? 'c. ' : '') + format(d.year)
 export const span = (p: Summary) =>
   when(p.start) + ' – ' + (p.end ? when(p.end) : 'present')
+// The same on a small card, where the era stands once if both dates share it.
+export const brief = (p: Summary) => {
+  const [a, b] = [p.start, p.end],
+    era = (y: number) => (y < 0 ? ' BCE' : y < 1000 ? ' CE' : '')
+  const say = (d: DateMark, name: string) =>
+    (d.precision === 'approximate' ? 'c. ' : '') + Math.abs(d.year) + name
+  if (!b) return say(a, era(a.year)) + ' – today'
+  return (
+    say(a, era(a.year) === era(b.year) ? '' : era(a.year)) +
+    ' – ' +
+    say(b, era(b.year))
+  )
+}
 export const url = (id: string) => '#/profile/' + id
 export const cityDate = (n: number) => (n ? format(n) : 'Modern · v5.1.2')

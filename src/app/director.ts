@@ -129,7 +129,11 @@ export function mount(
   overlay = new Overlay(letters, globe as Planet)
   overlay.name = label
   overlay.cover = covers
-  dress(state.year, undefined, state.opening ? cover : undefined)
+  // Only the map page shows the colours of its date right away. Every other one
+  // starts in the dark blue the site opens with, until it puts on its own.
+  const lent = borrowed || read().scene !== 'world'
+  if (!borrowed)
+    dress(state.year, undefined, lent || state.opening ? cover : undefined)
   let late = 0
   const watch = globe.on(() => {
     // This picture is the first one after a page has said where it stands.
@@ -155,6 +159,7 @@ export function mount(
     if (close !== state.close || flat !== state.flat) set({ close, flat })
   })
   void (state.opening ? gather() : go(state.year))
+  borrowed ||= lent
   return () => {
     watch()
     clearTimeout(late)
@@ -197,9 +202,11 @@ function dress(year: number, ground?: string, a: Age = ageOf(year)) {
 // Pages that cover the planet only borrow the colours of an age. The map below
 // them stays as it was, so there is nothing to load and nothing to fail.
 let borrowed = false
-export function suit(year: number, ground?: string) {
+// `night` is the dark blue of the front page, which suits every age.
+export function suit(year: number | 'night', ground?: string) {
   borrowed = true
-  dress(year, ground)
+  if (year === 'night') dress(state.year, ground, cover)
+  else dress(year, ground)
 }
 // Whether the page and the map both wear the age of this year.
 export const worn = (year: number) =>
@@ -289,7 +296,11 @@ export function veil(amount: number) {
 }
 // What every page that covers the planet does when it opens. All pages begin
 // with a clear planet, so the cover stays until the next one is there.
-export function useCover(title: string, year?: number, ground?: string) {
+export function useCover(
+  title: string,
+  year?: number | 'night',
+  ground?: string,
+) {
   // It wears its own colours from the first moment.
   useLayoutEffect(() => veil(1), [])
   useLayoutEffect(() => {

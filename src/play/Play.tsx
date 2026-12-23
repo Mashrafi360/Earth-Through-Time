@@ -1,16 +1,16 @@
+import { useState } from 'react'
 import { useCover, wear } from '../app/director'
-import { Foot } from '../app/Foot'
 import { Lost } from '../app/Lost'
 import { Outline } from '../app/Outline'
 import { page } from '../app/page'
 import { useRoute } from '../app/route'
-import { useSizes } from '../library/useSizes'
-import { ageOf } from '../time/ages'
+import { Hall, Tile } from '../explore/Frame'
 import { Dots } from '../time/Dots'
 import { Cut } from '../world/things'
 import { best, type Game } from './best'
 import { games } from './games'
-import { paints } from './paints'
+import { dayOf } from './daily'
+import { page as diary } from './diary'
 import { dressed } from './Parts'
 import '../explore/explore.css'
 import './play.css'
@@ -19,8 +19,7 @@ const Where = page(() => import('./Where')),
   Year = page(() => import('./Year')),
   Order = page(() => import('./Order')),
   Size = page(() => import('./Size')),
-  Alive = page(() => import('./Alive')),
-  Scale = page(() => import('./Scale'))
+  Daily = page(() => import('./Daily'))
 
 // A small moving picture of how each game works.
 const pictures: Record<Game, React.ReactNode> = {
@@ -54,141 +53,55 @@ const pictures: Record<Game, React.ReactNode> = {
     </span>
   ),
 }
-// Two hundred dots in the packing the full view uses.
-const seeds = Array.from({ length: 230 }, (_, n) => {
-  const t = n * 2.39996323,
-    d = 3.1 * Math.sqrt(n + 0.6)
-  return [50 + Math.cos(t) * d, 50 + Math.sin(t) * d, n] as const
-})
-function Kin() {
-  const { rows } = useSizes(),
-    own = ['rome', 'han', 'inca'].flatMap(
-      (id) => rows?.filter((r) => r[0] === id) ?? [],
-    ),
-    wide = own.reduce((n, r) => n + r[2], 0)
-  return (
-    <span className="kin" aria-hidden="true">
-      {own.map((r) => (
-        <svg
-          key={r[0]}
-          viewBox={`0 0 ${r[2]} ${r[3]}`}
-          style={{ width: `${(r[2] / wide) * 82}%` }}
-        >
-          <path d={r[5]} fillRule="evenodd" />
-        </svg>
-      ))}
-    </span>
+const months =
+  'January February March April May June July August September October November December'.split(
+    ' ',
   )
-}
 function Hub() {
-  useCover('Play', 1812)
+  const [now] = useState(() => new Date()),
+    { picks, row } = diary(dayOf(now)),
+    score = (g: Game) => {
+      const n = best(g)
+      return n && 'Best: ' + games[g].count(n)
+    }
+  useCover('Play', 'night')
   return (
-    <main id="main" tabIndex={-1} className="play">
-      <header className="opening">
-        <h1>Play</h1>
-        <p>Four short games. Everything in them is in the atlas.</p>
-      </header>
-      <ul className="arcade">
-        {(Object.keys(games) as Game[]).map((g) => {
-          const record = best(g)
-          return (
-            <li key={g} style={dressed(g)}>
-              <a href={'#/play/' + g}>
-                <span className={'scene is-' + g} aria-hidden="true">
-                  {pictures[g]}
-                </span>
-                <h2>{games[g].name}</h2>
-                <span className="gist">{games[g].text}</span>
-                <span className="solid">Play</span>
-                {record && <small>Your best: {games[g].count(record)}</small>}
-              </a>
-            </li>
-          )
-        })}
+    <Hall title="Play">
+      <ul className="tiles arcade">
+        <Tile
+          kind="today"
+          href="#/play/today"
+          paint={wear(1812)}
+          name="Today’s five"
+          text="Five quick questions, new every day."
+          note={
+            picks.length === 5
+              ? `Done for today${row > 1 ? `, ${row} days in a row` : ''}`
+              : picks.length
+                ? `${5 - picks.length} to go`
+                : row
+                  ? `${row} ${row === 1 ? 'day' : 'days'} in a row so far`
+                  : 'Start here'
+          }
+        >
+          <span className="display">{now.getDate()}</span>
+          <b>{months[now.getMonth()]}</b>
+        </Tile>
+        {(Object.keys(games) as Game[]).map((g) => (
+          <Tile
+            key={g}
+            kind={g}
+            href={'#/play/' + g}
+            paint={dressed(g)}
+            name={games[g].name}
+            text={games[g].short}
+            note={score(g)}
+          >
+            {pictures[g]}
+          </Tile>
+        ))}
       </ul>
-      <section className="shelf plate" aria-labelledby="try">
-        <header>
-          <h2 id="try">Things to try</h2>
-        </header>
-        <ul className="covers">
-          <li>
-            <a className="tour" href="#/compare?tab=photos">
-              <span className="poster">
-                {[0, 1].map((n) => (
-                  <img
-                    key={n}
-                    className={n ? 'since' : ''}
-                    src={`/pairs/aral-sea${n}.webp`}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ))}
-              </span>
-              <b>Then and now</b>
-              <span className="text">
-                Slide between two pictures of the same place, years apart.
-              </span>
-            </a>
-          </li>
-          <li>
-            <a className="tour" href="#/compare?tab=maps">
-              <span className="poster halves" aria-hidden="true">
-                {[1914, 1960].map((y) => (
-                  <i key={y} className="display" style={wear(y)}>
-                    {y}
-                  </i>
-                ))}
-              </span>
-              <b>Two dates</b>
-              <span className="text">
-                Cut the globe in half and see what changed between two maps.
-              </span>
-            </a>
-          </li>
-          <li>
-            <a className="tour" href="#/play/alive">
-              <span className="poster night">
-                <svg viewBox="0 0 100 100" aria-hidden="true">
-                  {seeds.map(([x, y, n]) => (
-                    <circle
-                      key={n}
-                      cx={x}
-                      cy={y}
-                      r="1.15"
-                      fill={
-                        paints[Math.min(9, Math.floor((n / 230) ** 0.7 * 10))]
-                      }
-                    />
-                  ))}
-                </svg>
-              </span>
-              <b>Everyone alive</b>
-              <span className="text">
-                Watch the number of people in the world grow, dot by dot.
-              </span>
-            </a>
-          </li>
-          <li>
-            <a className="tour" href="#/play/scale">
-              <span
-                className="poster"
-                style={
-                  { ...wear(1960), '--deep': ageOf(1960).ground } as object
-                }
-              >
-                <Kin />
-              </span>
-              <b>One scale for all</b>
-              <span className="text">
-                Every empire at its largest, side by side at the same scale.
-              </span>
-            </a>
-          </li>
-        </ul>
-      </section>
-      <Foot />
-    </main>
+    </Hall>
   )
 }
 export default function Play() {
@@ -203,10 +116,8 @@ export default function Play() {
     <Order />
   ) : which === 'size' ? (
     <Size />
-  ) : which === 'alive' ? (
-    <Alive />
-  ) : which === 'scale' ? (
-    <Scale />
+  ) : which === 'today' ? (
+    <Daily />
   ) : (
     <Lost title="No such game">
       <p>There is nothing to play under that name.</p>

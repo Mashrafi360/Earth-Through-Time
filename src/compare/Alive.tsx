@@ -6,6 +6,7 @@ import { ageOf, ages } from '../time/ages'
 import { digits, era, say } from '../time/words'
 import steps from './crowd.json'
 import { paints } from './paints'
+import './views.css'
 
 const DOT = 5,
   rows = steps as [number, number, number][],
@@ -130,7 +131,7 @@ export default function Alive() {
     <main id="main" tabIndex={-1} className="crowd">
       <canvas ref={canvas} aria-hidden="true" />
       <div className="count">
-        <Crumb to="Play" />
+        <Crumb to="Compare" />
         <h1>Everyone alive</h1>
         <p className="display" aria-hidden="true">
           {digits(year)} <small>{era(year)}</small>

@@ -17,19 +17,20 @@ const land = new Map(
 const happened = new Map(moments.map((m) => [m.title, m.year]))
 const main = (page: Page) => page.locator('main')
 
-test('the hub leads to every game and to things to try', async ({ page }) => {
+test('the first page of Play has every game on one screen', async ({
+  page,
+}) => {
   await open(page, '#/play')
   for (const to of [
     '#/play/where',
     '#/play/year',
     '#/play/order',
     '#/play/size',
-    '#/play/alive',
-    '#/play/scale',
-    '#/compare?tab=photos',
-    '#/compare?tab=maps',
+    '#/play/today',
   ])
-    await expect(main(page).locator(`a[href="${to}"]`).first()).toBeAttached()
+    await expect(main(page).locator(`a[href="${to}"]`)).toBeInViewport({
+      ratio: 0.95,
+    })
 })
 test('a pin on the globe is measured against the real place', async ({
   page,

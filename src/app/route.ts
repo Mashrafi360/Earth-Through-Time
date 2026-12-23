@@ -14,6 +14,7 @@ export type Route = {
     | 'compare'
     | 'measure'
     | 'play'
+    | 'surprise'
     | 'about'
   parts: string[]
   query: URLSearchParams
@@ -30,6 +31,7 @@ const names: Record<string, Route['scene']> = {
   compare: 'compare',
   numbers: 'measure',
   play: 'play',
+  surprise: 'surprise',
   about: 'about',
   // Names these pages had before. Saved links still open them.
   ages: 'explore',
@@ -69,6 +71,13 @@ export function read(): Route {
     if (periods.some((p) => p.id === id))
       route = { scene: 'time', parts: [id!], query }
   }
+  // Two large views stood beside the games once.
+  if (head === 'play' && ['alive', 'scale'].includes(parts[0]))
+    route = {
+      scene: 'compare',
+      parts: [],
+      query: new URLSearchParams({ tab: parts[0] }),
+    }
   if (route.scene === 'world' && /^(today|-?\d+)$/.test(parts[0]))
     lastMap = address
   return route
@@ -76,16 +85,10 @@ export function read(): Route {
 // The map as it was left, so that its door leads back to it.
 export let lastMap: string | undefined
 // Which of the three doors a page is behind.
-export function door({ scene, query }: Route) {
+export function door({ scene }: Route) {
   if (scene === 'world') return 'Map'
-  if (scene === 'about') return undefined
-  return scene === 'play' ||
-    (scene === 'compare' &&
-      !['societies', 'places', 'stats', 'empires'].includes(
-        query.get('tab') ?? '',
-      ))
-    ? 'Play'
-    : 'Explore'
+  if (scene === 'about' || scene === 'surprise') return undefined
+  return scene === 'play' ? 'Play' : 'Explore'
 }
 const listeners = new Set<() => void>()
 const tell = () => listeners.forEach((f) => f())

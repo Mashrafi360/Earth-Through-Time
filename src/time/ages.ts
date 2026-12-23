@@ -612,7 +612,7 @@ export const ages: Age[] = [
     ],
   },
 ]
-// The front page belongs to all ages, so it wears none of them.
+// The front page and the halls belong to all ages, so they wear none of them.
 export const cover: Age = {
   ...ages.find((a) => a.id === 'prussian')!,
   id: 'cover',
@@ -622,6 +622,9 @@ export const cover: Age = {
   deep: '#070c19',
   ink: '#f8f1e2',
   soft: '#c9d0de',
+  plate: '#f4ecd9',
+  pen: '#1a1f33',
+  dim: '#5a5b66',
   accent: '#f4c54a',
   on: '#1a1f33',
   sea: '#1d3a63',

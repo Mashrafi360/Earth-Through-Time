@@ -54,15 +54,27 @@ const looks: Look[] = [
     '.sides button',
     (page) => page.locator('.sides button').first().click(),
   ],
-  ['#/play', '.covers'],
+  ['#/play', '.arcade'],
+  ['#/play/today', '.answers button'],
+  ['#/compare', '.is-scale path'],
+  ['#/compare?tab=scale', '.sizes li path'],
+  ['#/surprise/event/hannibal', '.retold .credit'],
+  ['#/surprise/people/rome', '.shown-large path'],
+  ['#/time/ancient', '.told-in-order img'],
+  ['#/pictures', '.wall img'],
+  ['#/tours', '.poster'],
   ['#/time/never', 'h1'],
   ['#/profile/mali', '.story h1'],
   ['#/tours?path=wonders', '.frame img'],
   ['#/about', 'h1'],
-  ['#/people', 'h1'],
-  ['#/explore', '.covers'],
+  ['#/people', '.sign path'],
+  ['#/explore', '.times'],
 ]
-for (const [n, part] of [looks.slice(0, 8), looks.slice(8)].entries())
+for (const [n, part] of [
+  looks.slice(0, 8),
+  looks.slice(8, 17),
+  looks.slice(17),
+].entries())
   test(`no page changes the looks of another one, part ${n + 1}`, async ({
     page,
   }) => {
@@ -81,6 +93,11 @@ for (const [n, part] of [looks.slice(0, 8), looks.slice(8)].entries())
       await page.locator(sign).first().waitFor()
       await act?.(page)
       await page.waitForLoadState('networkidle')
+      // The planet arrives on its own time, unless the page covers all of it.
+      const covered = await page.evaluate(
+        () => document.documentElement.style.getPropertyValue('--veil') === '0',
+      )
+      if (!covered) await expect(page.locator('.stage.unseen')).toHaveCount(0)
       let before = await read(page)
       await expect
         .poll(async () => {
@@ -443,6 +460,9 @@ test('no page is wider than a narrow phone', async ({ page }) => {
     '#/profile/sumer',
     '#/tours?path=wonders&item=giza',
     '#/pictures',
+    '#/compare',
+    '#/surprise/event/hannibal',
+    '#/play/today',
     '#/compare?tab=maps',
     '#/compare?tab=societies',
     '#/numbers',

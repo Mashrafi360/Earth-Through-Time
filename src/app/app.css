@@ -1007,28 +1007,25 @@ svg.icon {
 }
 
 .foot {
-  background: var(--card);
-}
-.foot {
   position: relative;
   z-index: 6;
-  padding: 48px var(--gap) 56px;
-  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-  display: grid;
-  grid-template-columns: 1fr 1.4fr auto;
-  gap: 24px 48px;
-  font-size: var(--small);
-}
-.foot .display {
-  font-size: var(--title);
-}
-.foot nav {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 48px;
+  padding: 22px var(--gap) 26px;
+  font-size: var(--small);
+  color: var(--soft);
+  background: var(--paper);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
 }
-.foot nav a {
+.foot p {
+  max-width: 74ch;
+}
+.foot a {
   padding: 8px 0;
-  min-height: 40px;
+  color: var(--ink);
 }
 @media (max-width: 720px) {
   .top .find .word {
@@ -1157,10 +1154,14 @@ svg.icon {
     text-decoration: underline;
   }
 }
-@media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
-  .foot {
-    grid-template-columns: 1fr;
-  }
+/* An object cut out of its picture. The box it stands in sets its size. */
+.cutout {
+  flex: none;
+  width: calc(var(--w) * var(--box) / 100);
+  height: calc(var(--h) * var(--box) / 100);
+  max-width: none;
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink) 55%, transparent))
+    drop-shadow(0 10px 8px rgb(0 0 0 / 0.28));
 }
 
 /* Small dotted maps on the tour and event cards. */

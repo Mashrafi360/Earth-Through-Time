@@ -1,66 +1,19 @@
-/* Explore: the front page, the seven times, civilizations and covers. */
-.explore,
-.period,
-.folks {
+/* The pages of Explore: seven times, civilizations, covers, and one time. */
+.period {
   position: relative;
   z-index: 5;
+  color: var(--ink);
   background: var(--ground);
-}
-.explore .opening,
-.folks .opening {
-  padding: calc(var(--top) + 26px) var(--gap) 30px;
-  display: flex;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 14px 48px;
-}
-.explore .opening h1,
-.folks .opening h1 {
-  font-size: var(--poster);
-  letter-spacing: -0.045em;
-  line-height: 0.86;
-  margin-left: -0.03em;
-}
-.folks .opening .crumb {
-  flex-basis: 100%;
-}
-.folks .opening p {
-  font-size: var(--large);
-  max-width: 36ch;
-}
-.ask-for {
-  flex: 1 1 320px;
-  max-width: 640px;
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 60px;
-  font-size: var(--head);
-  font-weight: var(--strong);
-  border-bottom: 3px solid currentColor;
-}
-.ask-for:hover span {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-/* An object cut out of its picture. The box it stands in sets its size. */
-.cutout {
-  flex: none;
-  width: calc(var(--w) * var(--box) / 100);
-  height: calc(var(--h) * var(--box) / 100);
-  max-width: none;
-  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink) 55%, transparent))
-    drop-shadow(0 10px 8px rgb(0 0 0 / 0.28));
 }
 
 /* Seven sheets of paint. The one under the pointer opens up. */
 .times {
+  flex: 1 1 auto;
   display: flex;
-  height: clamp(430px, 64svh, 660px);
+  min-height: 420px;
 }
 .times li {
-  --box: clamp(150px, 13.4vw, 250px);
+  --box: min(270px, 17.5vw, 42svh);
   position: relative;
   flex: 1 1 0;
   min-width: 0;
@@ -73,13 +26,13 @@
   content: '';
   position: absolute;
   inset: auto 0 0;
-  height: 74px;
+  height: 13%;
   background: var(--deep);
 }
 .times a {
   position: absolute;
   inset: 0;
-  padding: 24px 0 0 20px;
+  padding: 26px 0 0 20px;
   text-decoration: none;
 }
 .when-it-was {
@@ -87,7 +40,7 @@
   font-weight: var(--strong);
   white-space: nowrap;
 }
-.times h3 {
+.times h2 {
   width: min-content;
   margin-top: 8px;
   font-size: var(--card-title);
@@ -95,8 +48,8 @@
 .times .gist {
   position: absolute;
   left: 20px;
-  top: 148px;
-  width: min(290px, 21vw);
+  top: 156px;
+  width: min(300px, 21vw);
   font-size: var(--base);
   line-height: 1.4;
   opacity: 0;
@@ -107,7 +60,7 @@
 }
 .times .cast {
   position: absolute;
-  inset: auto 0 34px;
+  inset: auto 0 6.5%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -123,131 +76,73 @@
   opacity: 0;
   transform: translateX(30%) scale(0.8);
 }
-.times li:is(:hover, :focus-within) {
-  flex-grow: 2.5;
-}
-.times li:is(:hover, :focus-within) .gist {
-  opacity: 1;
-  transform: none;
-  transition-delay: 160ms;
-}
-.times li:is(:hover, :focus-within) .cutout {
-  opacity: 1;
-  transform: none;
-}
-.times li:is(:hover, :focus-within) .cutout + .cutout {
-  margin-left: 16px;
+/* The star of each sheet is as large as the closed sheet allows. */
+.times .cutout:first-child {
+  --box: min(270px, 17.5vw, 42svh, calc(1130vw / var(--w)));
 }
 .times a:focus-visible {
   outline-offset: -6px;
   outline-color: var(--ink);
 }
-/* The turning point whose day comes next, in the colours of its own time. */
-.today {
-  display: flex;
-  align-items: center;
-  gap: 8px 26px;
-  min-height: 84px;
-  padding: 16px var(--gap);
-  text-decoration: none;
-  color: var(--ink);
-  background: var(--ground);
-}
-.today > span {
-  font-size: var(--base);
-  white-space: nowrap;
-}
-.today strong {
-  font-size: var(--title);
-  white-space: nowrap;
-}
-.today b {
-  font-size: var(--large);
-  text-wrap: balance;
-}
-.today:hover b {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-.today svg {
-  flex: none;
-  margin-left: auto;
-}
-.today:focus-visible {
-  outline-offset: -6px;
-  outline-color: var(--ink);
-}
-@media (max-width: 720px) {
-  .ask-for {
-    font-size: var(--base);
-  }
-  .today {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2px 16px;
-    padding: 20px var(--gap);
-  }
-  .today > :not(svg) {
-    grid-column: 1;
-  }
-  .today svg {
-    grid-area: 1 / 2 / span 3;
-  }
-}
-/* The star of each sheet is as large as the closed sheet allows. */
 @media (min-width: 1101px) {
-  .times .cutout:first-child {
-    --box: min(250px, 17vw, calc(1130vw / var(--w)));
+  /* The first one is open until somebody chooses another. */
+  .times li:is(:hover, :focus-within),
+  .times:not(:hover, :focus-within) li:first-child {
+    flex-grow: 2.5;
+    .gist {
+      opacity: 1;
+      transform: none;
+      transition-delay: 160ms;
+    }
+    .cutout {
+      opacity: 1;
+      transform: none;
+    }
+    .cutout + .cutout {
+      margin-left: 16px;
+    }
   }
 }
+/* Narrow screens stack the sheets, and all seven fit on one screen. */
 @media (max-width: 1100px) {
   .times {
-    display: block;
-    height: auto;
+    flex-direction: column;
+    min-height: 560px;
   }
   .times li {
-    --box: 104px;
-    height: 132px;
+    container-type: size;
   }
   .times li::before {
-    height: 30px;
+    height: 22%;
   }
   .times a {
-    padding: 18px 0 0 var(--gap);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 0 0 var(--gap);
   }
-  .times h3 {
+  .times h2 {
     width: auto;
-    margin-top: 4px;
-    font-size: clamp(28px, 5.2vw, 46px);
+    margin-top: 2px;
+    font-size: clamp(25px, 5vw, 44px);
   }
   .times .gist {
     display: none;
   }
   .times .cast {
-    inset: auto var(--gap) 12px auto;
+    inset: 0 var(--gap) 9% auto;
     gap: 14px;
   }
   .times .cutout,
+  .times .cutout:first-child,
   .times .cutout + .cutout {
-    margin: 0 !important;
+    --box: min(150px, 88cqh);
+    margin: 0;
     opacity: 1;
     transform: none;
   }
 }
 @media (max-width: 720px) {
-  .times li {
-    --box: 92px;
-    height: 112px;
-  }
-  .times li::before {
-    height: 24px;
-  }
-  .times a {
-    padding-top: 16px;
-  }
-  .times .cast {
-    bottom: 8px;
-  }
   .times .cutout:nth-child(n + 3) {
     display: none;
   }
@@ -258,54 +153,35 @@
   }
 }
 
-/* A row of covers under a heading, with the way to all of them. */
-.shelf {
-  position: relative;
-  padding: clamp(44px, 5vw, 84px) var(--gap) clamp(48px, 5.6vw, 92px);
-}
-.shelf > header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 30px;
-  margin-bottom: 26px;
-}
-.shelf h2,
-.folk h2,
-.happenings h2 {
-  font-size: var(--section);
-  letter-spacing: -0.03em;
-  line-height: 0.96;
-}
-.shelf > h2 {
-  margin-bottom: 26px;
-}
+/* Covers of the tours. */
 .covers {
+  --tall: clamp(120px, 20.5svh, 230px);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 38px clamp(14px, 1.8vw, 28px);
+  align-content: start;
+  gap: 34px clamp(14px, 1.8vw, 28px);
 }
-.covers + h2 {
-  margin-top: clamp(56px, 7vw, 100px);
+.first-screen > .covers {
+  flex: 1 1 auto;
+  padding: 0 var(--gap) 48px;
 }
 :where(.covers) .tour[href] {
   display: block;
   text-decoration: none;
-  line-height: 1.42;
+  line-height: 1.4;
 }
 .poster {
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 12px;
-  aspect-ratio: 4 / 3;
-  padding-bottom: 7%;
+  gap: 14px;
+  height: var(--tall);
+  padding-bottom: calc(var(--tall) * 0.08);
   overflow: hidden;
   border-radius: 3px;
   background: linear-gradient(var(--ground) 80%, var(--deep) 80%);
-  container-type: inline-size;
+  container-type: size;
 }
 .poster .cutout {
   transition: transform 500ms var(--ease);
@@ -344,7 +220,7 @@
 }
 :where(.covers) .tour b {
   display: block;
-  margin: 13px 0 4px;
+  margin: 12px 0 3px;
   font-size: var(--large);
   font-weight: var(--bold);
   line-height: 1.12;
@@ -360,73 +236,76 @@
   min-height: 0;
   font-weight: inherit;
   text-decoration: none;
-  font-size: var(--base);
+  font-size: var(--small);
 }
 :where(.covers) .tour small {
   display: block;
-  margin-top: 5px;
+  margin-top: 3px;
   font-size: var(--small);
   color: var(--soft);
 }
 @media (max-width: 1100px) {
   .covers {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --tall: clamp(110px, 14svh, 190px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 720px) {
   .covers {
-    grid-template-columns: 1fr 1fr;
-    gap: 26px 12px;
+    --tall: clamp(92px, 13.5svh, 130px);
+    gap: 18px 12px;
   }
   :where(.covers) .tour .text {
     display: none;
   }
   :where(.covers) .tour b {
-    margin-top: 9px;
+    margin: 8px 0 1px;
     font-size: var(--base);
+  }
+  :where(.covers) .tour small {
+    margin-top: 0;
+    font-size: var(--fine);
   }
 }
 
 /* Societies by their outline. */
-.folk {
-  padding: clamp(44px, 5vw, 84px) var(--gap) clamp(48px, 5.6vw, 92px);
-}
-.folk .gist {
-  margin: 14px 0 0;
-  max-width: 62ch;
-  font-size: var(--base);
+.first-screen > .folk {
+  flex: 1 1 auto;
+  padding: 6px var(--gap) 48px;
 }
 .outlined {
+  --box: clamp(96px, 18.5svh, 190px);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  gap: 30px 18px;
-  margin-top: 30px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 36px 24px;
 }
 .outlined a {
   display: block;
   text-decoration: none;
   line-height: 1.3;
 }
-.outlined img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: 104px;
-  margin: 0 auto 10px;
-  border-radius: 3px;
-}
-.outlined svg:not(.icon) {
-  display: block;
-  width: 100%;
-  height: 104px;
-  margin-bottom: 10px;
-  padding: 2px;
-  fill: currentColor;
-  overflow: visible;
+.sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--box);
+  margin-bottom: 12px;
   transition: transform 500ms var(--ease);
 }
-.outlined a:hover svg:not(.icon) {
-  transform: scale(1.07);
+.sign svg {
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  fill: currentColor;
+}
+.sign img:not(.cutout) {
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.outlined a:hover .sign {
+  transform: scale(1.06);
 }
 .outlined b {
   display: block;
@@ -440,176 +319,143 @@
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
-.folk .solid {
-  margin-top: 32px;
-}
-.explore .outlined {
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-}
-.explore .folk > header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 30px;
-}
-.explore .outlined b {
-  font-size: var(--small);
-}
 @media (max-width: 1100px) {
-  .explore .outlined {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  .outlined {
+    --box: clamp(90px, 13svh, 150px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (max-width: 720px) {
-  .explore .outlined,
   .outlined {
+    --box: clamp(70px, 11.5svh, 100px);
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px 14px;
+    gap: 20px 14px;
   }
-  .outlined img,
-  .outlined svg:not(.icon) {
-    height: 70px;
-  }
-  .explore .outlined b,
   .outlined b {
     font-size: min(15px, 3.75vw);
   }
   .outlined small {
     font-size: var(--fine);
   }
+  .sign {
+    margin-bottom: 8px;
+  }
 }
 /* Long names need more than a third of the smallest phones. */
 @media (max-width: 349px) {
-  .explore .outlined,
   .outlined {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Three doors to the rest. */
-.rooms {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 52px);
-  padding: clamp(44px, 5vw, 84px) var(--gap) clamp(48px, 5.6vw, 92px);
+/* Every civilization on one chart, in the lights of the seven times. */
+.lifelines {
+  padding: clamp(36px, 4vw, 60px) var(--gap) clamp(36px, 4vw, 60px);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
 }
-.rooms a {
-  display: block;
-  text-decoration: none;
+.lifelines h2,
+.period section > h2 {
+  font-size: var(--section);
+  letter-spacing: -0.03em;
+  line-height: 0.96;
 }
-.rooms h2 {
-  margin: 20px 0 8px;
-  font-size: var(--heading);
-  line-height: 1;
+.lifelines h2 + p {
+  margin: 12px 0 20px;
+  max-width: 66ch;
 }
-.rooms a:hover h2 {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.12em;
+.lifelines .scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin: 0 calc(-1 * var(--gap));
+  padding: 0 var(--gap) 8px;
 }
-.rooms a > span {
-  display: flex;
-  height: clamp(170px, 17vw, 260px);
-  overflow: hidden;
-}
-.hung {
-  gap: 4px;
-}
-.hung img {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 100%;
-  object-fit: cover;
-  transition: flex-grow 600ms var(--ease);
-}
-.rooms a:hover .hung img:nth-child(2) {
-  flex-grow: 2.4;
-}
-.sign {
-  flex-direction: column;
-  justify-content: flex-end;
-}
-.sign i {
-  font-style: normal;
-  font-weight: var(--strong);
-  font-size: clamp(30px, 3.9vw, 62px);
-  line-height: 1.14;
-  letter-spacing: -0.035em;
-  transition: font-weight 500ms var(--ease);
-}
-.rooms a:hover .sign i {
-  font-weight: var(--bold);
-}
-.rows {
+.lifelines .sheetlike {
   position: relative;
-  align-items: flex-end;
-  gap: 5px;
-  padding-top: 28px;
+  min-width: 1080px;
+  margin-top: 19px;
+  padding-top: 34px;
 }
-.rows i {
-  flex: 1;
-  background: var(--pen);
-  border-radius: 2px 2px 0 0;
-  transition: background 300ms;
-}
-.rooms a:hover .rows i {
-  background: var(--accent);
-}
-.rows small {
+.lifelines .bounds {
   position: absolute;
-  left: 0;
+  inset: 0 0 0 124px;
+}
+.lifelines .bounds span {
+  position: absolute;
   top: 0;
-  font-size: var(--small);
+  bottom: 0;
+  padding: 0 0 0 8px;
+  font-size: var(--fine);
+  font-weight: var(--bold);
+  line-height: 1.2;
+  white-space: nowrap;
+  border-left: 1px solid color-mix(in srgb, currentColor 45%, transparent);
 }
-@media (max-width: 720px) {
-  .rooms {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
+/* The world wars are a thin slice on this scale, so their name sits higher. */
+.lifelines .bounds span:nth-child(6) {
+  top: -19px;
 }
-
-/* What this reader has opened. */
-.found {
+.region {
+  position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 560px);
-  align-items: end;
-  gap: 20px clamp(30px, 6vw, 110px);
-  padding: clamp(44px, 5vw, 84px) var(--gap);
+  grid-template-columns: 124px 1fr;
+  padding: 7px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
 }
-.found .display {
-  font-size: clamp(80px, 13vw, 210px);
-  line-height: 0.8;
-  letter-spacing: -0.05em;
+.region h3 {
+  font-size: var(--small);
+  line-height: 24px;
+  letter-spacing: 0;
+  font-weight: var(--strong);
 }
-.found .display small {
-  font-size: 0.2em;
-  letter-spacing: -0.02em;
+.region ul {
+  position: relative;
+  height: calc(var(--lanes) * 27px);
 }
-.meter {
-  display: block;
-  height: 8px;
-  margin: 18px 0;
-  border-radius: 4px;
-  overflow: hidden;
-  background: color-mix(in srgb, currentColor 24%, transparent);
+.region li {
+  position: absolute;
+  top: calc(var(--lane) * 27px);
+  height: 24px;
 }
-.meter i {
-  display: block;
-  height: 100%;
-  min-width: 3px;
-  background: var(--accent);
-  transition: width 900ms var(--ease);
+.region a {
+  position: absolute;
+  inset: 0;
+  text-decoration: none;
+  font-size: var(--fine);
+  font-weight: var(--strong);
+  line-height: 24px;
+  white-space: nowrap;
 }
-.found .acts {
+.region i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 5px;
+  border-radius: 2px;
+}
+/* A name is dark on its bar. A short life carries its name beside the bar. */
+.region a span {
+  position: absolute;
+  left: 7px;
+  color: #14161c;
+}
+.region .beside a span {
+  left: calc(var(--bar) + 7px);
+  color: var(--ink);
+}
+.region .left a span {
+  left: auto;
+  right: calc(var(--bar) + 7px);
+  color: var(--ink);
+}
+.region a:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.onward {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
-}
-@media (max-width: 720px) {
-  .found {
-    grid-template-columns: 1fr;
-  }
+  gap: 6px 36px;
+  margin-top: 26px;
 }
 
 /* One time. Its things stand along the edge of the next sheet. */
@@ -622,7 +468,6 @@
   gap: 0 clamp(24px, 4vw, 70px);
   padding: calc(var(--top) + 14px) var(--gap) 0;
   min-height: min(100svh, 900px);
-  background: var(--ground);
 }
 .stand::before {
   content: '';
@@ -701,7 +546,6 @@
 .stand li small {
   max-width: 132px;
   font-size: var(--fine);
-  color: var(--soft);
 }
 .stand li a:hover b {
   text-decoration: underline;
@@ -727,72 +571,103 @@
     flex: none;
   }
 }
-.happenings {
-  padding: clamp(44px, 5vw, 84px) var(--gap) clamp(48px, 5.6vw, 92px);
+.period section {
+  padding: clamp(40px, 5vw, 80px) var(--gap) 0;
 }
-.happenings h2 {
+.period section > h2 {
   margin-bottom: 26px;
 }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(250px, 44vw), 1fr));
-  gap: 30px clamp(12px, 1.6vw, 24px);
+.period section:last-of-type {
+  padding-bottom: clamp(44px, 5.6vw, 92px);
 }
-.cards a {
-  display: block;
+.period .folk .gist {
+  margin: -12px 0 30px;
+  max-width: 66ch;
+}
+.period .folk .solid {
+  margin-top: 32px;
+}
+/* What happened, down one column and then the next. */
+.told-in-order {
+  columns: 2;
+  column-gap: clamp(28px, 4.5vw, 76px);
+}
+.told-in-order li {
+  break-inside: avoid;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
+}
+.told-in-order a {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 84px;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
   text-decoration: none;
   line-height: 1.25;
 }
-.cards img,
-.cards .dots {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  /* Tall pictures keep their upper part, where the faces are. */
-  object-position: 50% 12%;
-  border-radius: 3px;
-  background: var(--deep);
-  margin-bottom: 11px;
-}
-.cards .happened {
-  display: block;
+.told-in-order .happened {
   font-weight: var(--wght);
   font-variation-settings:
     'FLAR' var(--flar),
     'VOLM' var(--volm);
-  font-size: var(--title);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  font-size: var(--head);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
 }
-.cards b {
+.told-in-order b {
   display: block;
   font-size: var(--base);
   font-weight: var(--bold);
-  margin: 3px 0 2px;
   text-wrap: balance;
 }
-.cards small {
+.told-in-order small {
   font-size: var(--small);
-  color: var(--soft);
 }
-.cards a:hover b {
+.told-in-order img {
+  width: 84px;
+  height: 68px;
+  object-fit: cover;
+  /* Tall pictures keep their upper part, where the faces are. */
+  object-position: 50% 12%;
+  border-radius: 3px;
+}
+.told-in-order a:hover b {
   text-decoration: underline;
   text-underline-offset: 0.18em;
+}
+@media (max-width: 960px) {
+  .told-in-order {
+    columns: 1;
+  }
+}
+@media (max-width: 720px) {
+  .told-in-order a {
+    grid-template-columns: 92px minmax(0, 1fr) 58px;
+    gap: 12px;
+    min-height: 74px;
+  }
+  .told-in-order .happened {
+    font-size: var(--large);
+  }
+  .told-in-order img {
+    width: 58px;
+    height: 54px;
+  }
 }
 .next-times {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
 .next-times a {
-  --box: clamp(120px, 14vw, 210px);
+  --box: clamp(110px, 12vw, 180px);
   position: relative;
   display: grid;
   grid-template-columns: auto 1fr;
   align-content: center;
   align-items: center;
   gap: 2px 14px;
-  min-height: 236px;
-  padding: 34px var(--gap);
+  min-height: 200px;
+  padding: 30px var(--gap);
   overflow: hidden;
   color: var(--ink);
   background: var(--ground);
@@ -806,7 +681,7 @@
 .next-times .display {
   grid-column: 2;
   grid-row: 2;
-  font-size: var(--section);
+  font-size: var(--heading);
   letter-spacing: -0.03em;
   line-height: 0.96;
 }
@@ -832,199 +707,20 @@
   transform: translateX(6px);
 }
 @media (max-width: 720px) {
-  .next-times {
-    grid-template-columns: 1fr;
-  }
   .next-times a {
-    min-height: 140px;
+    --box: 84px;
+    grid-template-columns: 1fr;
+    align-content: start;
+    min-height: 172px;
+    padding: 20px 14px 20px var(--gap);
   }
-}
-
-/* Civilizations */
-.sift {
-  position: sticky;
-  z-index: 8;
-  top: var(--top);
-  display: flex;
-  align-items: center;
-  gap: 6px 34px;
-  padding: 0 var(--gap);
-  background: var(--paper);
-}
-.sift .filter {
-  flex: 0 1 230px;
-  min-width: 130px;
-  margin: 0;
-  color: inherit;
-  border-radius: 0;
-}
-.sift .filter::placeholder {
-  color: var(--soft);
-}
-.sift ul {
-  display: flex;
-  gap: clamp(14px, 1.7vw, 26px);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.sift button {
-  min-height: 48px;
-  font-weight: var(--strong);
-  white-space: nowrap;
-  border-bottom: 3px solid transparent;
-}
-.sift button:hover {
-  border-color: color-mix(in srgb, currentColor 45%, transparent);
-}
-.sift [aria-pressed='true'] {
-  border-color: currentColor;
-}
-.folks .folk {
-  padding: 34px var(--gap) 26px;
-}
-.folks .folk h2 {
-  font-size: var(--card-title);
-}
-.folks .outlined {
-  margin-top: 20px;
-}
-@media (min-width: 961px) {
-  .folks .folk {
-    display: grid;
-    grid-template-columns: 15vw minmax(0, 1fr);
-    gap: 24px;
+  .next-times :is(small, .display) {
+    grid-column: 1;
   }
-  .folks .outlined {
-    margin-top: 0;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  .next-times .display {
+    font-size: var(--head);
   }
-}
-.folks .empty {
-  padding: 60px var(--gap) 120px;
-}
-.folks .empty p {
-  margin-bottom: 20px;
-  font-size: var(--head);
-}
-.folks .lifelines {
-  margin-top: 50px;
-}
-.two {
-  padding: clamp(44px, 5vw, 84px) var(--gap);
-}
-.two h2 {
-  font-size: var(--section);
-  letter-spacing: -0.03em;
-  line-height: 0.96;
-}
-.two p {
-  margin: 12px 0 22px;
-  max-width: 52ch;
-  font-size: var(--large);
-}
-
-/* Every civilization on one sheet. */
-.lifelines {
-  background: var(--card);
-  color: var(--pen);
-  --soft: var(--dim);
-  padding: clamp(30px, 4vw, 56px) var(--gap) clamp(36px, 5vw, 70px);
-}
-.lifelines h2 {
-  font-size: var(--section);
-  letter-spacing: -0.03em;
-  line-height: 0.96;
-}
-.lifelines h2 + p {
-  margin: 10px 0 20px;
-  max-width: 62ch;
-}
-.lifelines .scroll {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  margin: 0 calc(-1 * var(--gap));
-  padding: 0 var(--gap) 8px;
-}
-.lifelines .sheetlike {
-  position: relative;
-  min-width: 1080px;
-  margin-top: 19px;
-  padding-top: 30px;
-}
-.lifelines .bounds {
-  position: absolute;
-  inset: 0 0 0 124px;
-}
-.lifelines .bounds span {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  padding: 0 0 0 7px;
-  font-size: var(--fine);
-  font-weight: var(--strong);
-  line-height: 1.2;
-  white-space: nowrap;
-  border-left: 1px solid color-mix(in srgb, currentColor 26%, transparent);
-}
-/* The world wars are a thin slice on this scale, so their name sits higher. */
-.lifelines .bounds span:nth-child(6) {
-  top: -19px;
-}
-.region {
-  position: relative;
-  display: grid;
-  grid-template-columns: 124px 1fr;
-  padding: 7px 0;
-  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-}
-.region h3 {
-  font-size: var(--small);
-  line-height: 24px;
-  letter-spacing: 0;
-  font-weight: var(--strong);
-}
-.region ul {
-  position: relative;
-  height: calc(var(--lanes) * 27px);
-}
-.region li {
-  position: absolute;
-  top: calc(var(--lane) * 27px);
-  height: 24px;
-}
-.region a {
-  position: absolute;
-  inset: 0;
-  text-decoration: none;
-  font-size: var(--fine);
-  font-weight: var(--strong);
-  line-height: 24px;
-  white-space: nowrap;
-  color: #14161c;
-}
-.region i {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  min-width: 5px;
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.3);
-}
-.region a span {
-  position: absolute;
-  left: 7px;
-  padding-right: 6px;
-}
-/* A short life carries its name beside the bar, on the paper itself. */
-.region .left a span {
-  left: auto;
-  right: 7px;
-}
-.region a:hover span,
-.region a:focus-visible span {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-.region a:hover i {
-  box-shadow: inset 0 0 0 2px #14161c;
+  .next-times .icon {
+    display: none;
+  }
 }

@@ -68,14 +68,19 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 - Full-width sections use `--plate` or `--ground` at 99.5% opacity. Fully opaque sections over the canvas can crop it in Chromium.
 - Names on the map keep out from under whatever `src/app/covers.ts` lists. Add a new bar, card or button over the map there.
 - Class names and names of animations are global, and the styles of a page stay when someone moves on. Limit the rules of one page with `:where(.story)` and the like, and put what two pages share into `src/app/app.css`. Check for an existing name before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate`, `.tools`, `.ask`, `.relic`, `.horizon`, `.stand`, `.pair`, `.blank`, `.over` or `.held`. `tests/looks.spec.ts` compares the pages.
+- Only the map puts on the colours of its date at once. Any other page begins in the dark blue of the front page and changes once to its own (`suit` and `useCover` in `src/app/director.ts`), so no colour of a map flashes by.
 - A `.solid` button moves under the pointer with `transform`. Centre one with `translate`.
 
 ## Finding your way
 
 - Three doors: Map, Explore, Play. Everything else is behind one of them and says so with a link back at the top (`src/app/Crumb.tsx`). Do not add a fourth word to the header. Give a new page a place on Explore or Play.
-- Beside the doors stand Surprise me, which opens something this reader has not seen, and Search, which also finds pages, games and objects.
+- Explore is five pages under one row of words: Times, Civilizations, Tours, Pictures and Compare (`src/explore/Frame.tsx`). The word of the page is lit and is its title. A sixth word would not fit a phone. All five and Play are on the dark blue of the front page, so the objects, outlines and pictures carry the colour.
+- One page, one kind of thing. Where there is more than fits, a row of choices under the words shows one part at a time and keeps it in the address. The first choice is the best of all, picked by hand, and the last one is everything.
+- What fits on one screen stays on one screen: the seven times, the six ways to compare, the games, a question and a surprise. Only the smallest phones and phones on their side scroll there.
+- No introductions above a page. A tile says in one line what is behind it.
+- Beside the doors stand Surprise me (see below) and Search, which also finds pages, games and objects.
 - A page shows its best things first and says how many more there are. Long lists open on request.
-- Explore and Play are made of posters: a flat sheet in the colours of its time with real objects standing on it (`src/explore/cast.ts` names them). No icons where an object, an outline or a number can stand.
+- Pictures of a time, a tour or a game are flat sheets in the colours of an age with real objects standing on them (`src/explore/cast.ts` names them). No icons where an object, an outline or a number can stand. Where the outline of a people says little, something they made stands there (`src/explore/shapes.ts`).
 - A link opens a page at its top. Back returns to the same place.
 - Seven periods (`src/time/periods.ts`) run through the whole atlas. They are signposts, not claims that every region changed at once.
 - The timeline under the map (`src/time/River.tsx`) shows the seven ages. The age in view opens and gives each of its dates the same room. The others fold to a short line. The date is always written over the marker, also when the map is close, flat or beside a panel. While a finger drags, the line holds still, and it opens the new age afterwards.
@@ -132,15 +137,25 @@ The map shows what the atlas holds instead of naming its sources. One real objec
 - They change with the date. While history plays they make room for its events.
 - Sources, licences and links to data sets stay off the front page and the map. They are one click away, under "How the maps were made" in the list of places, at the foot of the other pages and on the Sources page.
 
+## Surprise me
+
+One click, one thing, one screen (`src/surprise`). An event, an object or a people fills the page in the colours of its own time: its picture on one side, its date, name and short story on the other, the sources below. The button for the next one stays in the same place, so it can be pressed again and again. The arrow key and a swipe do the same.
+
+- It gives what this reader has not seen first. On the day of an event that event comes first.
+- An event without a picture shows its place on a dotted map, never a picture that only looks right.
+- A count says how many of all of them have been found. It is kept in this browser and can start over.
+
 ## Games
 
-Four short games live in `src/play`. They are for fun and they also teach.
+Today's five and four short games live in `src/play`. They are for fun and they also teach. Play holds games only. Whatever shows something without asking belongs on Compare.
+
+- Today's five is one question of each kind a day, the same for everybody (`src/play/daily.ts`). It is dealt by rules from the records, not written by hand. The answers are far enough apart to be told apart, nearby times come first among the wrong ones, and `tests/daily.spec.ts` deals three years of days to check it. After an answer the page puts on the colours of the time it was about.
 
 - Every question and answer comes from the atlas. Nothing is made up to fill a game.
 - A question must be fair. Names that would answer it are hidden. Pairs that a flat outline or a thin map would misjudge stay out. The date of the map is always shown, unless the date is the question.
 - After each answer the game says what is true, how far off the guess was and where to read more. A wrong answer is never mocked.
 - The last page lists everything that came up, with links.
-- No clock, no account, no ads. The best result is kept in this browser only (`src/play/best.ts`).
+- No clock, no account, no ads. The best result, today's answers and the days in a row are kept in this browser only (`src/play/best.ts`, `diary.ts`). A missed day is not mentioned.
 - Everything works from the keyboard. The globe can be turned with the arrow keys and a button drops the pin in its middle.
 
 ## Motion

@@ -23,6 +23,7 @@ const Story = page(() => import('../story/Story'))
 const Gallery = page(() => import('../gallery/Gallery'))
 const Compare = page(() => import('../compare/Compare'))
 const Measure = page(() => import('../measure/Measure'))
+const Surprise = page(() => import('../surprise/Surprise'))
 const About = page(() => import('../about/About'))
 
 export default function App() {
@@ -119,7 +120,7 @@ export default function App() {
             </p>
           }
         >
-          {route.scene === 'explore' && <Explore search={() => search(true)} />}
+          {route.scene === 'explore' && <Explore />}
           {route.scene === 'time' && <Time />}
           {route.scene === 'people' && <People />}
           {route.scene === 'play' && <Play />}
@@ -128,6 +129,7 @@ export default function App() {
           {route.scene === 'compare' && <Compare />}
           {route.scene === 'measure' && <Measure />}
           {route.scene === 'gallery' && <Gallery />}
+          {route.scene === 'surprise' && <Surprise />}
           {route.scene === 'about' && <About />}
         </Suspense>
       </Safe>

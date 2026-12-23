@@ -1,0 +1,260 @@
+/* Two large views: every empire at one scale, and everyone alive. */
+/* One scale for all */
+.sizes {
+  background: var(--ground);
+  position: relative;
+  z-index: 5;
+  padding: calc(var(--top) + 14px) var(--gap) 0;
+}
+.sizes h1 {
+  font-size: var(--poster);
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+}
+.sizes h1 + p {
+  font-size: var(--lede);
+  max-width: 44ch;
+  margin: 24px 0 60px;
+}
+.sizes ul:not(.names) {
+  --km: calc((100vw - 2 * var(--gap)) / 8100 * 0.29);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 44px 34px;
+}
+.sizes li a {
+  display: block;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.sizes li svg {
+  display: block;
+  fill: var(--ink);
+  margin-bottom: 12px;
+  min-width: 6px;
+  transition: fill 300ms;
+  overflow: visible;
+  max-width: calc(100vw - 2 * var(--gap));
+}
+.sizes li a:hover svg,
+.sizes li a:focus-visible svg {
+  fill: var(--accent);
+}
+.sizes li b {
+  display: block;
+  font-weight: var(--bold);
+  font-size: var(--base);
+}
+.sizes li a:hover b {
+  text-decoration: underline;
+}
+.sizes small {
+  font-size: var(--fine);
+  color: var(--soft);
+}
+.sizes .solid {
+  margin-top: 40px;
+}
+.sizes h2 {
+  font-size: var(--title);
+  margin: 90px 0 10px;
+}
+.sizes .names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 34px;
+  margin-top: 18px;
+}
+.sizes .names a {
+  padding: 8px 0;
+}
+.sizes .foot {
+  margin: 90px calc(-1 * var(--gap)) 0;
+}
+
+@media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
+  .sizes ul:not(.names) {
+    --km: calc((100vw - 2 * var(--gap)) / 8100 * 0.62);
+    gap: 36px 22px;
+  }
+}
+
+/* Everyone alive */
+.crowd {
+  position: relative;
+  z-index: 5;
+  height: 100svh;
+  overflow: hidden;
+  background: #0e131f;
+  color: #fff;
+}
+/* The bar on top takes the colours of the sheet below it. */
+:root:has(.crowd) {
+  --ground: #0e131f !important;
+  --ink: #fff !important;
+  --soft: #b9c2d4 !important;
+  --accent: #f4c54a !important;
+  --paper: #0e131f !important;
+}
+.crowd canvas {
+  position: absolute;
+  top: calc(var(--top) + 6px);
+  right: calc(var(--gap) - 8px);
+  width: min(62vw, calc(100svh - var(--top) - 26px));
+  height: calc(100svh - var(--top) - 26px);
+}
+.crowd .count {
+  position: absolute;
+  left: var(--gap);
+  top: calc(var(--top) + 5svh);
+}
+.crowd h1 {
+  font-size: var(--card-title);
+}
+.crowd .display {
+  font-size: clamp(90px, 13.5vw, 240px);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  margin-top: 5svh;
+  font-variant-numeric: tabular-nums;
+}
+.crowd .display small {
+  font-size: 0.2em;
+  letter-spacing: 0;
+  margin-left: -0.6em;
+}
+.crowd .many {
+  font-size: var(--card-title);
+  font-weight: var(--strong);
+  margin-top: 18px;
+}
+.crowd .key {
+  position: absolute;
+  left: var(--gap);
+  bottom: 88px;
+  width: min(32vw, 440px);
+  font-size: var(--base);
+  line-height: 1.5;
+}
+.crowd .key small {
+  display: block;
+  font-size: var(--small);
+  margin-top: 10px;
+  color: #b9c2d4;
+}
+.crowd .key a {
+  color: inherit;
+}
+.slide-years {
+  position: absolute;
+  left: calc(var(--gap) - 12px);
+  bottom: 26px;
+  width: min(36vw, 480px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.slide-years input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+@media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
+  .crowd canvas {
+    top: auto;
+    bottom: 200px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    height: min(calc(100vw - 24px), calc(100svh - 470px));
+  }
+  .crowd .count {
+    top: calc(var(--top) + 8px);
+  }
+  .crowd h1 {
+    font-size: var(--head);
+  }
+  .crowd .display {
+    font-size: 25vw;
+    margin-top: 8px;
+  }
+  .crowd .many {
+    margin-top: 8px;
+  }
+  .crowd .key {
+    bottom: 70px;
+    right: var(--gap);
+    width: auto;
+    font-size: var(--small);
+    line-height: 1.4;
+  }
+  .crowd .key small {
+    font-size: var(--fine);
+    margin-top: 5px;
+  }
+  .slide-years {
+    width: auto;
+    right: var(--gap);
+    bottom: 10px;
+  }
+}
+@media (max-height: 560px) and (min-width: 560px) {
+  /* The words run down the left side. A very low window scrolls a little. */
+  .crowd {
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: calc(var(--top) + 4px) 0 6px var(--gap);
+  }
+  .crowd :is(.count, .key, .slide-years) {
+    position: static;
+  }
+  /* The number of people stands beside the year. */
+  .crowd .count {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    align-items: baseline;
+    column-gap: 16px;
+  }
+  .crowd .count > :not(.display, .many) {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .crowd h1 {
+    font-size: var(--head);
+  }
+  .crowd .display {
+    font-size: min(23svh, 14vw);
+    margin-top: 2svh;
+  }
+  .crowd .many {
+    font-size: var(--large);
+    margin-top: 0;
+  }
+  .crowd .key {
+    /* Up to the crowd, whose size is set below. */
+    width: calc(100vw - 2 * var(--gap) - min(50vw, 100svh - var(--top) - 26px));
+    max-width: 440px;
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: var(--fine);
+    line-height: 1.35;
+  }
+  .crowd .key small {
+    font-size: var(--fine);
+    margin-top: 4px;
+  }
+  .crowd .slide-years {
+    width: 44vw;
+    margin-left: -12px;
+  }
+  .crowd canvas {
+    right: 0;
+    width: min(50vw, calc(100svh - var(--top) - 26px));
+  }
+}

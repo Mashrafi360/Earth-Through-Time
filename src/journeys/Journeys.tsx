@@ -8,12 +8,9 @@ import {
   seat,
   stacked,
   still,
-  suit,
   useDirector,
-  veil,
   wear,
 } from '../app/director'
-import { Foot } from '../app/Foot'
 import { Icon } from '../app/Icon'
 import { note, useRoute, visit } from '../app/route'
 import { low, useSize } from '../app/size'
@@ -29,16 +26,13 @@ import {
 import { Lightbox, useWork } from '../gallery/Lightbox'
 import { entity } from '../library/records'
 import type { View } from '../planet/camera'
-import { moment, tours } from '../time/moments'
 import { say, survey } from '../time/words'
 import type { Work } from '../visual/catalog'
 import { src, srcset, useWorks } from '../world/art'
 import { bar, settle } from '../world/seat'
 import '../gallery/gallery.css'
 import { dated } from './dated'
-import { Crumb } from '../app/Crumb'
-import { PictureCover, TourCover, start } from '../explore/Covers'
-import '../explore/explore.css'
+import Tours from '../explore/Tours'
 import './journeys.css'
 
 type Path = (typeof journeys)[number]
@@ -68,82 +62,6 @@ const another = () => {
   if (s) visit('#/tours?item=' + s.id)
 }
 
-function Index({ works }: { works?: Work[] }) {
-  const { ready } = useDirector(),
-    size = useSize(),
-    // Without room beside the globe the page lies over it and needs no map.
-    over = stacked(),
-    [first, ...rest] = tours
-  useEffect(() => {
-    document.title = 'Tours · Earth Through Time'
-    clear()
-    return clear
-  }, [])
-  useEffect(() => {
-    veil(over ? 1 : 0)
-    if (over) suit(1500)
-    else void go(1500)
-  }, [over])
-  useEffect(() => {
-    if (!ready || over) return
-    const places = first.ids.map((id) => moment(id)!)
-    void pose(
-      settle({
-        lon: 38,
-        lat: 24,
-        zoom: 1,
-        tilt: 0,
-        flat: 0,
-        x: 0.25,
-        y: 0.05,
-        fit: 1,
-      }),
-      1500,
-    )
-    overlay?.set({
-      names: false,
-      pins: places.map((m) => ({
-        id: m.id,
-        at: m.at,
-        // Names need room beside the words.
-        label: innerHeight > 560 ? m.title : undefined,
-        kind: 'event',
-      })),
-    })
-  }, [ready, over, first, size])
-  return (
-    <main id="main" tabIndex={-1} className="trips">
-      <header>
-        <Crumb to="Explore" />
-        <h1>Tours</h1>
-        <p>
-          Sit back and follow one idea through history. The globe turns to each
-          stop and the year changes with it.
-        </p>
-        <a className="solid" href={start(first)}>
-          Start with the big picture
-          <Icon name="right" />
-        </a>
-        <p className="fine">{first.text}</p>
-      </header>
-      <section className="shelf plate">
-        <h2>On the globe</h2>
-        <ul className="covers">
-          {rest.map((t) => (
-            <TourCover key={t.id} t={t} />
-          ))}
-        </ul>
-        <h2>In pictures</h2>
-        <ul className="covers">
-          {journeys.map((j) => (
-            <PictureCover key={j.id} j={j} works={works} />
-          ))}
-        </ul>
-      </section>
-      <Foot />
-    </main>
-  )
-}
 function Year({ s }: { s: Stop }) {
   const { pre, main, post } = dated(s.date, s.year)
   return (
@@ -475,7 +393,7 @@ export default function Journeys() {
           wait={!works && !failed}
         />
       ) : (
-        <Index works={works} />
+        <Tours />
       )}
       {failed && (
         <div className="alert plate" role="alert">

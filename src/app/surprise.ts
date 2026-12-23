@@ -1,33 +1,45 @@
-import { profiles } from '../library/records'
 import { MODERN } from '../dates'
-import { link, moments } from '../time/moments'
+import { profiles } from '../library/records'
+import { link, moment, moments } from '../time/moments'
 import { allFinds, thingAt } from '../world/things'
-import { at, visit } from './route'
+import { at } from './route'
 import { opened, type Key } from './opened'
 
-// Every event, society and object that can open on the globe.
-type Door = { key: Key; href: string }
-const doors: Door[][] = [
-  moments.map((m) => ({ key: `event/${m.id}`, href: link(m) })),
-  allFinds.map((id) => ({ key: `thing/${id}`, href: thingAt(id) })),
-  profiles
-    .filter((p) => p.maps.length)
-    .map((p) => {
-      // The map in the middle of its life usually shows it best.
-      const [y, code] = p.maps[Math.floor(p.maps.length / 2)]
-      return { key: `people/${p.id}`, href: at(y || MODERN, code) }
-    }),
+// Every event, object and civilization that can turn up.
+const doors: Key[][] = [
+  moments.map((m): Key => `event/${m.id}`),
+  allFinds.map((id): Key => `thing/${id}`),
+  profiles.map((p): Key => `people/${p.id}`),
 ]
-export const total = moments.length + allFinds.length + profiles.length
+const all = new Set(doors.flat())
+export const known = (key: string): key is Key => all.has(key as Key)
+export const total = all.size
+export const isToday = (day?: number[]) => {
+  const now = new Date()
+  return day?.[0] === now.getMonth() + 1 && day[1] === now.getDate()
+}
 const any = <T>(list: T[]) => list[Math.floor(Math.random() * list.length)]
-let last: Key | undefined
-// Something this reader has not opened yet, while there is any left.
+let last: Key | undefined,
+  greeted = false
+// The address of something this reader has not opened yet, while there is any
+// left. If a turning point fell on this day, the first roll of a visit shows it.
 export function surprise() {
   const seen = opened(),
     fresh = doors
-      .map((l) => l.filter((d) => !seen.has(d.key) && d.key !== last))
+      .map((l) => l.filter((k) => !seen.has(k) && k !== last))
       .filter((l) => l.length),
-    next = any(any(fresh.length ? fresh : doors))
-  last = next.key
-  visit(next.href)
+    today = greeted ? undefined : moments.find((m) => isToday(m.day))
+  greeted = true
+  last = today ? `event/${today.id}` : any(any(fresh.length ? fresh : doors))
+  return '#/surprise/' + last
+}
+// Where it stands on the globe. Three peoples are on none of the maps.
+export function onGlobe(kind: string, id: string) {
+  if (kind === 'event') return link(moment(id)!)
+  if (kind === 'thing') return thingAt(id)
+  const maps = profiles.find((p) => p.id === id)!.maps
+  if (!maps.length) return
+  // The map in the middle of its life usually shows it best.
+  const [y, code] = maps[Math.floor(maps.length / 2)]
+  return at(y || MODERN, code)
 }

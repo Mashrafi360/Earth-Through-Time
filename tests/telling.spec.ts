@@ -112,18 +112,6 @@ test('a phone shows the exact date beside the name of the map', async ({
     expect(await page.evaluate(touching)).toEqual([])
   }
 })
-test('Explore tells which day comes next in history', async ({ page }) => {
-  await page.clock.setFixedTime(new Date(2027, 4, 29, 12))
-  await open(page, '#/explore')
-  const today = page.locator('.today')
-  await expect(today).toContainText('On this day')
-  await expect(today).toContainText('29 May 1453')
-  await expect(today).toHaveAttribute('href', '#/at/1450?event=constantinople')
-  await page.clock.setFixedTime(new Date(2027, 11, 30, 12))
-  await page.reload()
-  await expect(today).toContainText('Tomorrow in history')
-  await expect(today).toContainText('31 December 1879')
-})
 test('days in the list exist and stand in their order', () => {
   const days = data.filter((m) => 'day' in m && m.day!.length === 2)
   expect(days.length).toBeGreaterThan(60)

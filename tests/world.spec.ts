@@ -415,10 +415,7 @@ test('an event opens on its own map and the next one follows', async ({
 })
 test('the tour starts and says how far it is', async ({ page }) => {
   await open(page, '#/tours')
-  await page
-    .getByRole('link', { name: /^Start/ })
-    .first()
-    .click()
+  await page.getByRole('link', { name: /^The big picture/ }).click()
   const panel = page.locator('.panel')
   await expect(panel).toContainText('Stop 1 of 15')
   await panel.getByRole('button', { name: /^Next/ }).click()

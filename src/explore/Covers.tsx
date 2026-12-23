@@ -8,8 +8,8 @@ import { casts, covers, mood } from './cast'
 
 export const start = (t: Tour) => link(moment(t.ids[0])!, t.id)
 // A tour of the globe: things of the time on a sheet in its colours.
-export const TourCover = ({ t }: { t: Tour }) => (
-  <li>
+export const TourCover = ({ t, i = 0 }: { t: Tour; i?: number }) => (
+  <li style={{ '--i': i } as React.CSSProperties}>
     <a className="tour" href={start(t)}>
       <span
         className="poster"
@@ -17,15 +17,13 @@ export const TourCover = ({ t }: { t: Tour }) => (
           {
             ...wear(mood(t)),
             // Wide things get a smaller box, so all of them stay on the sheet.
-            '--box':
-              Math.min(
-                38,
-                8600 /
-                  casts[t.id].reduce(
-                    (n, id) => n + fit(find(id).ratio, 100).width,
-                    0,
-                  ),
-              ) + 'cqw',
+            '--box': `min(84cqh, ${
+              9000 /
+              casts[t.id].reduce(
+                (n, id) => n + fit(find(id).ratio, 100).width,
+                0,
+              )
+            }cqw)`,
           } as React.CSSProperties
         }
       >
@@ -35,7 +33,7 @@ export const TourCover = ({ t }: { t: Tour }) => (
       </span>
       <b>{t.title}</b>
       <span className="text">{t.text}</span>
-      <small>{t.ids.length} stops on the globe</small>
+      <small>{t.ids.length} stops</small>
     </a>
   </li>
 )
@@ -43,14 +41,16 @@ export const TourCover = ({ t }: { t: Tour }) => (
 export function PictureCover({
   j,
   works,
+  i,
 }: {
   j: (typeof journeys)[number]
   works?: Work[]
+  i: number
 }) {
   const stop = get(covers[j.id]),
     w = works?.find((w) => w.id === stop?.art)
   return (
-    <li>
+    <li style={{ '--i': i } as React.CSSProperties}>
       <a className="tour" href={'#/tours?path=' + j.id}>
         <span className="poster">
           {w && (

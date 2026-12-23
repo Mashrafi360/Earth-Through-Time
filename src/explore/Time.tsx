@@ -7,43 +7,35 @@ import { Lost } from '../app/Lost'
 import { useSeen } from '../app/opened'
 import { at, useRoute } from '../app/route'
 import { Seen } from '../app/Seen'
-import { span } from '../library/records'
-import crowd from '../play/crowd.json'
-import { Dots } from '../time/Dots'
+import crowd from '../compare/crowd.json'
 import { brief, link, tours, type Moment } from '../time/moments'
 import { periods, type Period } from '../time/periods'
 import { say } from '../time/words'
 import type { Work } from '../visual/catalog'
-import { src, srcset, useWorks } from '../world/art'
+import { src, useWorks } from '../world/art'
 import { Cut, find, thingAt } from '../world/things'
 import { heroes } from './cast'
 import { TourCover } from './Covers'
-import { Sign } from './Sign'
-import { eventsOf, paint, peopleOf } from './spans'
+import { Signs } from './Sign'
+import { eventsOf, mid, paint, peopleOf } from './spans'
 import './explore.css'
 
-function Card({ m, art, seen }: { m: Moment; art?: Work; seen: boolean }) {
+// One line of the story: when, what and where, with a picture if there is one.
+function Row({ m, art, seen }: { m: Moment; art?: Work; seen: boolean }) {
   return (
     <li>
       <a href={link(m)}>
-        {art ? (
-          <img
-            src={src(art, 360)}
-            srcSet={srcset(art)}
-            sizes="(max-width: 560px) 44vw, (max-width: 960px) 30vw, 22vw"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        ) : (
-          <Dots at={[m.at]} near />
-        )}
-        <span className="happened">
-          {brief(m)}
-          {seen && <Seen />}
+        <span className="happened">{brief(m)}</span>
+        <span className="did">
+          <b>
+            {m.title}
+            {seen && <Seen />}
+          </b>
+          <small>{m.place}</small>
         </span>
-        <b>{m.title}</b>
-        <small>{m.place}</small>
+        {art && (
+          <img src={src(art, 360)} alt="" loading="lazy" decoding="async" />
+        )}
       </a>
     </li>
   )
@@ -98,11 +90,11 @@ function Told({ p }: { p: Period }) {
     i = periods.indexOf(p),
     map = nearest(Math.min(2019, events[Math.floor(events.length / 2)].year)),
     few = 12
-  useCover(p.name, map)
+  useCover(p.name, mid(p))
   return (
     <main id="main" tabIndex={-1} className="period" style={paint(p)}>
       <header className="stand">
-        <Crumb to="Explore" />
+        <Crumb to="Times" href="#/explore" />
         <p className="dates">{p.dates}</p>
         <h1>{p.name}</h1>
         <p className="gist">{p.text}</p>
@@ -126,11 +118,11 @@ function Told({ p }: { p: Period }) {
           })}
         </ul>
       </header>
-      <section className="happenings plate" aria-labelledby="happened">
+      <section className="happenings" aria-labelledby="happened">
         <h2 id="happened">What happened</h2>
-        <ol className="cards">
+        <ol className="told-in-order">
           {events.map((m) => (
-            <Card
+            <Row
               key={m.id}
               m={m}
               art={art.get(m.art ?? '')}
@@ -147,22 +139,9 @@ function Told({ p }: { p: Period }) {
             .join(', ')
             .replace(/^./, (c) => c.toUpperCase())}
           , as far as researchers can tell.{' '}
-          <a href="#/play/alive">See everyone alive</a>
+          <a href="#/compare?tab=alive">See everyone alive</a>
         </p>
-        <ul className="outlined">
-          {(all ? ordered : ordered.slice(0, few)).map((o) => (
-            <li key={o.id}>
-              <a href={'#/profile/' + o.id}>
-                <Sign id={o.id} works={works} />
-                <b>
-                  {o.name}
-                  {seen.has(`people/${o.id}`) && <Seen />}
-                </b>
-                <small>{span(o)}</small>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <Signs of={all ? ordered : ordered.slice(0, few)} works={works} />
         {folk.length > few && (
           <button
             className="solid"
@@ -174,13 +153,8 @@ function Told({ p }: { p: Period }) {
         )}
       </section>
       {walks.length > 0 && (
-        <section className="shelf plate" aria-labelledby="walks">
-          <header>
-            <h2 id="walks">Tours through this time</h2>
-            <a className="text" href="#/tours">
-              All tours
-            </a>
-          </header>
+        <section className="shelf" aria-labelledby="walks">
+          <h2 id="walks">Tours through this time</h2>
           <ul className="covers">
             {walks.slice(0, 4).map((t) => (
               <TourCover key={t.id} t={t} />

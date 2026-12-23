@@ -47,18 +47,20 @@ for (const [size, width, height] of [
   })
 test('every page behind a door shows the way back', async ({ page }) => {
   for (const [hash, to, door] of [
-    ['#/time/wars', 'Explore', 'Explore'],
-    ['#/tours', 'Explore', 'Explore'],
-    ['#/people', 'Explore', 'Explore'],
-    ['#/pictures', 'Explore', 'Explore'],
-    ['#/numbers', 'Explore', 'Explore'],
-    ['#/compare?tab=places', 'Explore', 'Explore'],
-    ['#/compare?tab=societies', 'Explore', 'Explore'],
-    ['#/compare?tab=maps', 'Play', 'Play'],
-    ['#/compare?tab=photos', 'Play', 'Play'],
-    ['#/play/alive', 'Play', 'Play'],
-    ['#/play/scale', 'Play', 'Play'],
+    ['#/time/wars', 'Times', 'Explore'],
+    ['#/numbers', 'Compare', 'Explore'],
+    ['#/compare?tab=places', 'Civilizations', 'Explore'],
+    ['#/compare?tab=societies', 'Compare', 'Explore'],
+    ['#/compare?tab=maps', 'Compare', 'Explore'],
+    ['#/compare?tab=photos', 'Compare', 'Explore'],
+    ['#/compare?tab=alive', 'Compare', 'Explore'],
+    ['#/compare?tab=scale', 'Compare', 'Explore'],
+    // Where the last two stood before.
+    ['#/play/alive', 'Compare', 'Explore'],
+    ['#/play/scale', 'Compare', 'Explore'],
     ['#/profile/rome', 'Civilizations', 'Explore'],
+    ['#/play/size', 'Play', 'Play'],
+    ['#/play/today', 'Play', 'Play'],
   ]) {
     await open(page, hash)
     await expect(

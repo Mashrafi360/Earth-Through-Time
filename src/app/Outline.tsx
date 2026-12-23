@@ -17,15 +17,31 @@ function tight(d: string) {
   }
   return box
 }
+// The largest piece of land on its own, for an empire strewn over the oceans.
+function largest(d: string) {
+  let best = d,
+    size = 0
+  for (const piece of d.match(/M[^M]+/g) ?? []) {
+    const [, , w, h] = tight(piece).split(' ').map(Number)
+    if (w * h > size) {
+      size = w * h
+      best = piece
+    }
+  }
+  return best
+}
 // The mapped outline of a polity. With a year, every date of one polity shares
 // a scale. Without one, the largest date fills the frame.
 export function Outline({
   id,
   year,
+  main,
   className,
 }: {
   id: string
   year?: number
+  // Frame the largest piece of land. The rest may lie outside.
+  main?: boolean
   className?: string
 }) {
   const s = useShapes()?.[id]
@@ -39,7 +55,7 @@ export function Outline({
       className={className}
       viewBox={
         year === undefined && path
-          ? tight(path)
+          ? tight(main ? largest(path) : path)
           : `-20 -20 ${s.w + 40} ${s.h + 40}`
       }
       preserveAspectRatio="xMidYMid meet"

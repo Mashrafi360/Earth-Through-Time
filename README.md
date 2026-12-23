@@ -20,17 +20,19 @@ Open the address Vite prints. For the finished build run `npm run build` and the
 | Place | Address | What it does |
 |---|---|---|
 | Map | `#/` | The front page shows ten dates at once, as slices of one Earth among real stars. Touch a slice to open its map, spin the Earth, or press Start. The map has 48 dates. Choose a date, a country, an event or an object. Map tools holds the flat map, the layers and the list of places. |
-| Explore | `#/explore` | The way into everything else: seven times in history, tours, civilizations, pictures, cities and numbers. |
+| Explore | `#/explore` | Seven times in history as sheets of colour. Civilizations, Tours, Pictures and Compare are one word away on every page of Explore. |
 | A time | `#/time/medieval` | What people made, what happened and who was there, for each of the seven times. |
 | Tours | `#/tours` | 17 guided tours on the globe and 13 in pictures. |
-| Civilizations | `#/people` | 74 empires, kingdoms and countries by region, and all their lifetimes on one chart. |
-| Pictures | `#/pictures` | Objects, buildings and photographs arranged by time, place or colour. |
+| Civilizations | `#/people` | 74 empires, kingdoms and countries by region, and all their lifetimes on one chart. The first twelve are the best known. |
+| Pictures | `#/pictures` | Objects, buildings and photographs arranged by time, place, subject or colour, with 24 highlights first. |
+| Compare | `#/compare` | Two photographs of one place, two dates on one map, two civilizations, every empire at one scale, everyone alive as dots, and the world in numbers. |
 | Cities | `#/compare?tab=places` | One city through its names and rulers. |
 | World in numbers | `#/numbers` | 25 measures painted onto the globe, with every published figure in a table. |
-| Play | `#/play` | Four games made from the atlas, and four things to try: two photographs of one place, two dates on one map, everyone alive as dots, and every empire at one scale. |
+| Play | `#/play` | Five new questions every day and four games, all made from the atlas. |
+| Surprise me | the die at the top | One event, object or people at a time on a page of its own, unseen ones first. |
 | Sources | `#/about` | Where everything comes from and what the atlas cannot show. |
 
-**Surprise me** opens something you have not seen. What you have opened and your best scores stay in your own browser.
+What you have opened, your best scores and your answers of the day stay in your own browser.
 
 Each society has its own page, such as `#/profile/mali`. Any year works in the address. `#/at/1234` opens the closest survey and says which one it is. Events and objects have addresses too, such as `#/at/1500?event=columbus`. Addresses from earlier versions still open.
 
@@ -61,7 +63,7 @@ Set `CHROMIUM_PATH` to use a Chromium you already have, or run `npx playwright i
 | `src/planet` | The globe: engine, shaders, camera, lettering, paper texture and the flat map used where WebGL is missing |
 | `src/app` | The stage, the director that scenes use to move the planet, addresses, header, search and Surprise me |
 | `src/time` | The ten ages, the timeline and its scale |
-| `src/world`, `explore`, `story`, `journeys`, `gallery`, `compare`, `measure`, `play`, `about` | One folder per scene |
+| `src/world`, `explore`, `story`, `journeys`, `gallery`, `compare`, `measure`, `play`, `surprise`, `about` | One folder per scene |
 | `src/data`, `library`, `studies`, `discover`, `visual`, `layers` | Records and the code that reads them |
 | `public` | Maps, series, pictures and their notices |
 | `scripts` | Imports and checks |

@@ -1,13 +1,10 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { flushSync } from 'react-dom'
-import { still, suit, useCover } from '../app/director'
-import { Crumb } from '../app/Crumb'
-import { Foot } from '../app/Foot'
+import { useDeferredValue, useMemo, useState } from 'react'
+import { useCover } from '../app/director'
 import { here, note, useRoute } from '../app/route'
+import { Choices, Hall } from '../explore/Frame'
 import { entity } from '../library/records'
 import { norm } from '../library/norm'
-import { ageOf, ages, until } from '../time/ages'
-import { say } from '../time/words'
+import { periodOf, periods } from '../time/periods'
 import { useWorks } from '../world/art'
 import type { Work } from '../visual/catalog'
 import { Lightbox, useWork } from './Lightbox'
@@ -18,274 +15,222 @@ import { when } from './when'
 import './gallery.css'
 
 // How many of a group show before someone asks for all of them.
-const FEW = 12
-const orders = { time: 'Time', place: 'Place', colour: 'Colour' }
-type Order = keyof typeof orders
-type Group = {
-  key: string
-  title: string
-  note: string
-  works: Work[]
-  year?: number
+const FEW = 24
+// The first wall, chosen by hand: famous works and places from every part of
+// the world, from the pharaohs to a laboratory in orbit.
+const best = [
+  'oi-a2e34048ebfb8377', // Nefertiti
+  'wm-21d221b1accb', // Mansa Musa in the Catalan Atlas
+  'met-45434', // The Great Wave
+  'oi-2d0e2d7d0d993306', // Terracotta warrior
+  'wm-9e6354dfe6e3', // The Taj Mahal
+  'wm-7050b3c26a72', // Nebamun’s garden
+  'cma-103244', // Sudden Shower over Shin-Ōhashi Bridge
+  'wm-10f891dc390b', // Machu Picchu
+  'met-318622', // Queen Idia
+  'wm-8699831a738d', // Angkor Wat
+  'met-436535', // Wheat Field with Cypresses
+  'cma-170835', // Nur Jahan
+  'wm-0b6ee33ccbcb', // The Monastery at Petra
+  'wm-eb7d460cbc67', // Justinian in mosaic
+  'cma-158259', // The Blanket Weaver
+  'wm-1c47aca47fd8', // Great Zimbabwe
+  'cma-147481', // Seated Buddha
+  'met-437881', // Young Woman with a Water Pitcher
+  'wm-e740b4955e4f', // The Great Wall
+  'oi-26114700c478694c', // Moai
+  'cma-155400', // Yosemite
+  'cma-153768', // Tigress and cubs
+  'si-fd540a2f7720', // A Wright aeroplane
+  'wm-798f8aced27c', // Kibō in orbit
+]
+const orders = {
+  time: 'By time',
+  place: 'By place',
+  subject: 'By subject',
+  colour: 'By colour',
 }
+type Order = keyof typeof orders
+type Group = [key: string, name: string]
 const tone = (w: Work) =>
   (tones as unknown as Record<string, [number, number, number]>)[w.id] ?? [
     0.5, 0, 0,
   ]
-function arrange(works: Work[], by: Order): Group[] {
-  if (by === 'colour') {
-    // Greys run from light to dark. Colours follow the spectrum from red.
-    const quiet = works
-        .filter((w) => tone(w)[1] < 0.032)
-        .sort((a, b) => tone(b)[0] - tone(a)[0]),
-      loud = works
-        .filter((w) => tone(w)[1] >= 0.032)
-        .sort((a, b) => {
-          const band = (w: Work) => Math.floor(((tone(w)[2] + 345) % 360) / 9)
-          return (
-            band(a) - band(b) ||
-            (band(a) % 2 ? 1 : -1) * (tone(a)[0] - tone(b)[0])
-          )
-        })
-    return [{ key: 'colour', title: '', note: '', works: [...loud, ...quiet] }]
+// Greys run from light to dark. Colours follow the spectrum from red.
+function spectrum(works: Work[]) {
+  const quiet = works
+      .filter((w) => tone(w)[1] < 0.032)
+      .sort((a, b) => tone(b)[0] - tone(a)[0]),
+    loud = works
+      .filter((w) => tone(w)[1] >= 0.032)
+      .sort((a, b) => {
+        const band = (w: Work) => Math.floor(((tone(w)[2] + 345) % 360) / 9)
+        return (
+          band(a) - band(b) ||
+          (band(a) % 2 ? 1 : -1) * (tone(a)[0] - tone(b)[0])
+        )
+      })
+  return [...loud, ...quiet]
+}
+const groupOf = (w: Work, by: Order) => {
+  if (by === 'place') return w.region
+  if (by === 'subject') return String(w.category)
+  const y = when(w.date)
+  return y === undefined ? 'undated' : periodOf(y).id
+}
+// The walls there are in each order. A wall without pictures is left out.
+function groupsOf(works: Work[], by: Order): Group[] {
+  if (by === 'colour') return []
+  const n = new Map<string, number>()
+  for (const w of works) {
+    const k = groupOf(w, by)
+    n.set(k, (n.get(k) ?? 0) + 1)
   }
-  const sorted = works
-    .map((w) => ({ w, y: when(w.date) }))
-    .sort((a, b) => (a.y ?? 1e5) - (b.y ?? 1e5))
-  if (by === 'place') {
-    const names = [...new Set(works.map((w) => w.region))].sort()
-    return names.map((r) => ({
-      key: r,
-      title: r,
-      note: '',
-      works: sorted.filter((o) => o.w.region === r).map((o) => o.w),
-    }))
-  }
+  if (by === 'place')
+    return [...n.keys()].sort().map((region) => [region, region])
+  if (by === 'subject')
+    return [...n]
+      .sort((a, b) => b[1] - a[1])
+      .map(([k]) => [k, subjects[Number(k)]])
   return [
-    ...ages.map((a) => ({
-      key: a.id,
-      title:
-        a.from < -9000
-          ? 'Before 1200 BCE'
-          : `${say(a.from)} to ${until(a) ? say(until(a)!) : 'now'}`,
-      note: '',
-      year: a.from,
-      works: sorted
-        .filter((o) => o.y !== undefined && ageOf(o.y) === a)
-        .map((o) => o.w),
-    })),
-    {
-      key: 'undated',
-      title: 'Undated',
-      note: 'The catalogue gives no date',
-      works: sorted.filter((o) => o.y === undefined).map((o) => o.w),
-    },
-  ].filter((g) => g.works.length)
+    ['best', 'Highlights'],
+    ...periods.map((p): Group => [p.id, p.name]),
+    ...(n.has('undated') ? [['undated', 'Undated'] as Group] : []),
+  ]
 }
 export default function Gallery() {
-  const route = useRoute(),
-    { query } = route,
-    by =
-      (Object.keys(orders) as Order[]).find((o) => o === query.get('by')) ??
-      'time',
+  const { query } = useRoute(),
+    subject = query.get('category'),
+    // Older links name a subject on its own.
+    by: Order = subject
+      ? 'subject'
+      : ((Object.keys(orders) as Order[]).find((o) => o === query.get('by')) ??
+        'time'),
     q = query.get('q') ?? entity(query.get('entity') ?? '')?.name ?? '',
-    subject = Number(query.get('category')) || 0,
     { open, show, close } = useWork(),
     { works, failed, retry } = useWorks(),
-    slow = useDeferredValue(q),
-    page = useRef<HTMLDivElement>(null),
+    slow = useDeferredValue(q).trim(),
     [text, type] = useState(q),
     [held, hold] = useState(q),
-    [whole, openGroup] = useState<string[]>([]),
-    // A search or a subject already makes the page short.
-    sifted = !!q.trim() || !!subject || by === 'colour'
+    [whole, openGroup] = useState('')
   // The box follows the address when a link changes it.
   if (held !== q) {
     hold(q)
     if (text.trim() !== q.trim()) type(q)
   }
-  const change = (o: Record<string, string | undefined>) => note(here(o))
-  const groups = useMemo(() => {
-      const t = norm(slow).trim().split(' ').filter(Boolean),
-        found = (works ?? []).filter((w) => {
-          if (subject && w.category !== subject) return false
-          if (!t.length) return true
-          const all = norm(
-            [
-              w.title,
-              w.caption,
-              w.location,
-              w.creator,
-              w.date,
-              w.kind,
-              w.region,
-              entity(w.entity)?.name,
-            ].join(' '),
-          )
-          return t.every((x) => all.includes(x))
-        })
-      return arrange(found, by)
-    }, [works, slow, subject, by]),
-    list = useMemo(() => groups.flatMap((g) => g.works), [groups])
-  useCover('Pictures')
-  // The page takes on the pigments of whichever age is on screen. In any other
-  // order there is no such age, and it wears the dark blue that suits them all.
-  useEffect(() => {
-    if (by !== 'time') return suit(1812)
-    let frame = 0,
-      shown = ''
-    const read = () => {
-      frame = 0
-      const parts = [
-          ...(page.current?.querySelectorAll<HTMLElement>('[data-year]') ?? []),
-        ],
-        on =
-          parts.findLast(
-            (e) => e.getBoundingClientRect().top < innerHeight * 0.55,
-          ) ?? parts[0],
-        year = Number(on?.dataset.year)
-      if (!on || on.dataset.year === shown) return
-      shown = on.dataset.year!
-      suit(year)
-    }
-    const scroll = () => {
-      frame ||= requestAnimationFrame(read)
-    }
-    read()
-    addEventListener('scroll', scroll, { passive: true })
-    return () => {
-      cancelAnimationFrame(frame)
-      removeEventListener('scroll', scroll)
-    }
-  }, [by, groups])
-  // Let each picture travel to its new place when the order changes.
-  const reorder = (to: Order) => {
-    const apply = () => change({ by: to === 'time' ? undefined : to })
-    if (!document.startViewTransition || still.matches) return apply()
-    const seen = () =>
-        [...(page.current?.querySelectorAll<HTMLElement>('[data-work]') ?? [])]
-          .filter((e) => {
-            const r = e.getBoundingClientRect()
-            return r.bottom > 0 && r.top < innerHeight
-          })
-          .slice(0, 60),
-      tag = (l: HTMLElement[]) =>
-        l.forEach(
-          (e) =>
-            (e.style.viewTransitionName =
-              'w-' + e.dataset.work!.replace(/[^\w-]/g, '')),
+  const groups = useMemo(() => groupsOf(works ?? [], by), [works, by]),
+    asked = subject ?? query.get('on'),
+    on = groups.find(([k]) => k === asked)?.[0] ?? groups[0]?.[0],
+    list = useMemo(() => {
+      const all = works ?? [],
+        t = norm(slow).split(' ').filter(Boolean),
+        inTime = (l: Work[]) =>
+          l
+            .map((w) => ({ w, y: when(w.date) ?? 1e5 }))
+            .sort((a, b) => a.y - b.y)
+            .map((o) => o.w)
+      if (t.length)
+        return inTime(
+          all.filter((w) => {
+            const words = norm(
+              [
+                w.title,
+                w.caption,
+                w.location,
+                w.creator,
+                w.date,
+                w.kind,
+                w.region,
+                entity(w.entity)?.name,
+              ].join(' '),
+            )
+            return t.every((x) => words.includes(x))
+          }),
         )
-    tag(seen())
-    document.documentElement.classList.add('sorting')
-    const t = document.startViewTransition(() => {
-      flushSync(apply)
-      tag(seen())
-    })
-    // A hidden tab skips the movement. The new order still stands.
-    t.ready.catch(() => {})
-    void t.finished.finally(() => {
-      document.documentElement.classList.remove('sorting')
-      page.current
-        ?.querySelectorAll<HTMLElement>('[data-work]')
-        .forEach((e) => (e.style.viewTransitionName = ''))
-    })
-  }
+      if (by === 'colour') return spectrum(all)
+      if (on === 'best')
+        return best
+          .map((id) => all.find((w) => w.id === id))
+          .filter((w) => w !== undefined)
+      return inTime(all.filter((w) => groupOf(w, by) === on))
+    }, [works, slow, by, on]),
+    wall = slow || by === 'colour' ? by : by + on,
+    cut = !slow && by !== 'colour' && whole !== wall && list.length > FEW + 4
+  useCover('Pictures', 'night')
+  // A choice starts a fresh wall, so whatever was searched for goes.
+  const change = (o: Record<string, string | undefined>) =>
+    note(here({ q: undefined, category: undefined, entity: undefined, ...o }))
   return (
-    <main id="main" tabIndex={-1} className="gallery">
-      <header>
-        <Crumb to="Explore" />
-        <h1>Pictures</h1>
-        <div className="sort">
-          <p>
-            {works ? works.length.toLocaleString('en') + ' objects' : 'Objects'}
-            , buildings and photographs from museums, archives and
-            photographers.
-          </p>
-          <fieldset>
-            <legend>Arrange by</legend>
-            {(Object.keys(orders) as Order[]).map((o) => (
-              <label key={o}>
-                <input
-                  type="radio"
-                  name="order"
-                  checked={by === o}
-                  onChange={() => reorder(o)}
-                />
-                <span>{orders[o]}</span>
-              </label>
-            ))}
-          </fieldset>
-          <div className="find">
-            <input
-              type="search"
-              value={text}
-              onChange={(e) => {
-                type(e.target.value)
-                change({ q: e.target.value || undefined })
-              }}
-              placeholder="Find a picture"
-              aria-label="Find a picture"
-            />
+    <Hall
+      here="Pictures"
+      choices={
+        <Choices
+          label="Which pictures"
+          list={groups}
+          now={slow ? undefined : on}
+          pick={(k) =>
+            change({
+              by: by === 'time' ? undefined : by,
+              on: k === groups[0][0] ? undefined : k,
+            })
+          }
+        >
+          <div className="tools-for-pictures">
             <select
-              value={subject}
+              value={by}
+              aria-label="Arrange the pictures"
               onChange={(e) =>
                 change({
-                  category: Number(e.target.value) ? e.target.value : undefined,
+                  by: e.target.value === 'time' ? undefined : e.target.value,
+                  on: undefined,
                 })
               }
-              aria-label="Subject"
             >
-              <option value={0}>All subjects</option>
-              {Object.entries(subjects).map(([k, v]) => (
+              {Object.entries(orders).map(([k, v]) => (
                 <option key={k} value={k}>
                   {v}
                 </option>
               ))}
             </select>
+            <input
+              type="search"
+              value={text}
+              onChange={(e) => {
+                type(e.target.value)
+                note(
+                  here({
+                    q: e.target.value || undefined,
+                    entity: undefined,
+                  }),
+                )
+              }}
+              placeholder={
+                works ? `Find in all ${works.length}` : 'Find a picture'
+              }
+              aria-label="Find a picture"
+            />
           </div>
-        </div>
-      </header>
+        </Choices>
+      }
+    >
       <p className="hidden" role="status">
         {works ? list.length + ' pictures found' : 'Loading pictures'}
       </p>
-      <div ref={page} className={'groups by-' + by}>
+      <div className={'hang' + (by === 'colour' && !slow ? ' by-colour' : '')}>
         {!works && !failed && <p className="empty">Loading pictures</p>}
-        {groups.map((g) => {
-          const cut =
-            !sifted && !whole.includes(g.key) && g.works.length > FEW + 3
-          return (
-            <section
-              key={g.key}
-              data-year={g.year}
-              aria-label={g.title || 'All pictures by colour'}
-            >
-              {g.title && (
-                <header>
-                  <h2>{g.title}</h2>
-                  <p>
-                    {g.note && g.note + ', '}
-                    {g.works.length === 1
-                      ? 'one picture'
-                      : g.works.length + ' pictures'}
-                  </p>
-                </header>
-              )}
-              <Wall
-                works={cut ? g.works.slice(0, FEW) : g.works}
-                open={show}
-                height={by === 'colour' ? 128 : 270}
-              />
-              {cut && (
-                <button
-                  className="solid"
-                  onClick={() => openGroup([...whole, g.key])}
-                >
-                  Show all {g.works.length}
-                </button>
-              )}
-            </section>
-          )
-        })}
+        {list.length > 0 && (
+          <Wall
+            key={wall}
+            works={cut ? list.slice(0, FEW) : list}
+            open={show}
+            height={by === 'colour' && !slow ? 116 : 250}
+          />
+        )}
+        {cut && (
+          <button className="solid" onClick={() => openGroup(wall)}>
+            Show all {list.length}
+          </button>
+        )}
         {works && !list.length && (
           <div className="empty">
             <p>No picture matches that search.</p>
@@ -293,10 +238,10 @@ export default function Gallery() {
               className="solid"
               onClick={() => {
                 type('')
-                change({ q: undefined, category: undefined })
+                change({ on: undefined })
               }}
             >
-              Show everything
+              Back to the highlights
             </button>
           </div>
         )}
@@ -309,7 +254,6 @@ export default function Gallery() {
           </div>
         )}
       </div>
-      {(works || failed) && <Foot />}
       {open && works && (
         <Lightbox
           list={list.some((w) => w.id === open) ? list : works}
@@ -318,6 +262,6 @@ export default function Gallery() {
           close={close}
         />
       )}
-    </main>
+    </Hall>
   )
 }

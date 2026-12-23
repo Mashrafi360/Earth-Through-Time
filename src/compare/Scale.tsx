@@ -5,6 +5,7 @@ import { Foot } from '../app/Foot'
 import { entity, profiles, span } from '../library/records'
 import { say } from '../time/words'
 import { useSizes } from '../library/useSizes'
+import './views.css'
 
 const UNIT = 4,
   FIRST = 12
@@ -21,7 +22,7 @@ export default function Scale() {
   useCover('One scale for all', 1960)
   return (
     <main id="main" tabIndex={-1} className="sizes">
-      <Crumb to="Play" />
+      <Crumb to="Compare" />
       <h1>One scale for all</h1>
       <p>
         The largest civilizations at the greatest extent this atlas has mapped,

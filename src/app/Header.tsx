@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Icon } from './Icon'
 import { mapped, useDirector } from './director'
-import { door, useRoute } from './route'
+import { door, useRoute, visit } from './route'
 import { surprise } from './surprise'
 
 // Three words hold the whole atlas, so they fit on every screen and nothing
@@ -64,10 +64,10 @@ export function Header({ search }: { search: () => void }) {
             className="find"
             onClick={() => {
               roll(rolls + 1)
-              surprise()
+              visit(surprise())
             }}
             aria-label="Surprise me"
-            title="Open something at random"
+            title="Something from history at random"
           >
             <span className="die" key={rolls} data-rolled={rolls || undefined}>
               <Icon name="die" />

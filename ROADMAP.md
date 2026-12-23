@@ -2,6 +2,23 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Explore, Play and Surprise me, set in order · December 2026
+
+**Done**
+
+- Explore is five calm pages under one row of words: Times, Civilizations, Tours, Pictures, Compare. The long page with everything on it, its strip about the day and its counter are gone.
+- Times fills one screen with seven sheets. The page of a time tells its events as a list instead of a wall of cards.
+- Civilizations starts with twelve that most people know and shows the others region by region. The chart of all lifetimes stands below on the same dark blue, each bar in the colour of the time it began.
+- Tours stand on four shelves. Pictures start with 24 highlights and hang one wall at a time, by time, place, subject or colour.
+- Compare has a first page of its own with six ways to compare. Everyone alive and One scale for all moved there from Play. Older links still open.
+- Play is games only and fits one screen. New: Today's five, one question of each of five kinds, new every day and the same for everybody, with the days in a row.
+- Surprise me has a page of its own. One event, object or people fills the screen in the colours of its time, and the next one is one click away. All 348 were opened at four window sizes to see that nothing overlaps.
+- A page that is opened by its link no longer flashes the colours of the first map.
+
+**Open**
+
+- Real phones, Safari and Firefox have not been tried.
+
 ## Titles that say why it mattered · December 2026
 
 - 85 of the 108 turning points and 144 of the 180 events in the stories have a new title. Vague ones such as “Ashoka regrets a war”, “A dated stela is carved at Tikal” or “Meroë loses its position” now say who did what and what changed.

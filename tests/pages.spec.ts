@@ -95,11 +95,15 @@ test('world population is there as text, with its ranges', async ({ page }) => {
 })
 test('each group of pictures opens in full on request', async ({ page }) => {
   await open(page, '#/pictures')
-  const group = page.locator('.groups section').first(),
+  await page
+    .getByRole('list', { name: 'Which pictures' })
+    .getByRole('button', { name: 'Modern world' })
+    .click()
+  const group = page.locator('.hang'),
     works = group.locator('[data-work]')
-  await expect(works).toHaveCount(12)
+  await expect(works).toHaveCount(24)
   await group.getByRole('button', { name: /^Show all/ }).click()
-  expect(await works.count()).toBeGreaterThan(15)
+  expect(await works.count()).toBeGreaterThan(28)
   await expect(group.getByRole('button', { name: /^Show all/ })).toHaveCount(0)
 })
 test('the sources page credits every map and its licence', async ({ page }) => {

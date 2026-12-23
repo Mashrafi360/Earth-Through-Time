@@ -40,7 +40,7 @@ test('the chapters of the old timeline open as pages', async ({ page }) => {
   for (const [from, title] of [
     ['#/ages?y=1600', 'Exploration'],
     ['#/ages?p=wars', 'World wars'],
-    ['#/ages', 'Explore'],
+    ['#/ages', 'Times'],
   ]) {
     await open(page, from)
     await expect(page.locator('h1')).toHaveText(title)

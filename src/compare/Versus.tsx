@@ -12,8 +12,7 @@ export function useDates() {
     }
   return [read('x', 1914), read('y', 1925)]
 }
-export const mapping = (q: URLSearchParams) =>
-  (q.get('tab') ?? 'maps') === 'maps'
+export const mapping = (q: URLSearchParams) => q.get('tab') === 'maps'
 // Both numerals stand behind the planet, cut by the same divider. They leave
 // before the planet would cover a part of them.
 export function Versus() {

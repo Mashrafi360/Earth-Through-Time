@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { periods } from '../src/time/periods.ts'
-import { mapped, open } from './open.ts'
+import { journeys } from '../src/discover/routes.ts'
+import tours from '../src/time/tours.json' with { type: 'json' }
+import { open } from './open.ts'
 
 test('every time is a page that leads to the next', async ({ page }) => {
   await open(page, '#/explore')
@@ -27,37 +29,102 @@ test('an object on a cover opens beside the globe', async ({ page }) => {
   await expect(page).toHaveURL(/#\/at\/.+\?thing=/)
   await expect(page.locator('.panel h2')).toHaveText('Apollo 11 capsule')
 })
-test('civilizations can be filtered by name and region', async ({ page }) => {
-  await open(page, '#/people')
-  const names = page.locator('main a[href^="#/profile/"]')
-  await expect(names.first()).toBeVisible()
-  await page.locator('main input[type=search]').fill('persia')
-  await expect(
-    page.getByRole('link', { name: /Achaemenid/ }).first(),
-  ).toBeVisible()
-  await page.locator('main input[type=search]').fill('zzzz')
-  await expect(page.locator('main')).toContainText(/No civilization|Nothing/)
-})
-test('things that were opened are counted and ticked', async ({ page }) => {
-  await open(page, '#/at/1500?event=columbus')
-  await mapped(page)
-  await expect(page.locator('.panel h2')).toHaveText(/Columbus/)
-  await page.goto('/#/explore')
-  await expect(page.locator('.found')).toContainText(/^1\s*of \d+/)
-  // Nothing about it leaves the browser, and it is still there tomorrow.
-  await page.reload()
-  await expect(page.locator('.found')).toContainText(/^1\s*of \d+/)
-})
-test('Surprise me opens something new each time', async ({ page }) => {
-  await open(page, '#/about')
-  const seen = new Set<string>()
-  for (let i = 0; i < 6; i++) {
-    const from = page.url()
-    await page.getByRole('button', { name: 'Surprise me' }).click()
-    await expect(page).not.toHaveURL(from)
-    await expect(page).toHaveURL(/#\/at\//)
-    await expect(page.locator('.panel h2')).toBeVisible()
-    seen.add(page.url())
+test('five words lead through Explore, one page at a time', async ({
+  page,
+}) => {
+  await open(page, '#/explore')
+  const words = page.getByRole('navigation', { name: 'Explore' })
+  await expect(words.getByRole('link')).toHaveText([
+    'Times',
+    'Civilizations',
+    'Tours',
+    'Pictures',
+    'Compare',
+  ])
+  for (const [name, part] of [
+    ['Civilizations', '.outlined li'],
+    ['Tours', '.covers li'],
+    ['Pictures', '.wall li'],
+    ['Compare', '.tiles li'],
+    ['Times', '.times li'],
+  ]) {
+    await words.getByRole('link', { name }).click()
+    await expect(page.locator('h1')).toHaveText(name)
+    await expect(words.locator('[aria-current]')).toHaveText(name)
+    await expect(page.locator(part).first()).toBeVisible()
   }
-  expect(seen.size).toBe(6)
+})
+test('the choices show one part of a page at a time', async ({ page }) => {
+  await open(page, '#/people')
+  const names = page.locator('.outlined b'),
+    choose = (name: string) =>
+      page
+        .locator('.choices')
+        .getByRole('button', { name, exact: true })
+        .click()
+  await expect(names).toHaveCount(12)
+  await choose('Africa')
+  await expect(page).toHaveURL(/in=Africa/)
+  await expect(names.filter({ hasText: 'Mali Empire' })).toBeVisible()
+  await expect(names.filter({ hasText: 'Ancient Rome' })).toHaveCount(0)
+  await choose('All 74')
+  await expect(names).toHaveCount(74)
+  await expect(page).toHaveURL(/in=all/)
+  await page.reload()
+  await expect(names).toHaveCount(74)
+  // Every tour stands on one of the shelves.
+  await page.goto('/#/tours')
+  const titles = new Set<string>()
+  for (const shelf of [
+    'Great events',
+    'Ideas',
+    'Around the world',
+    'In pictures',
+  ]) {
+    await choose(shelf)
+    await expect(
+      page.locator('.choices [aria-pressed=true]').first(),
+    ).toHaveText(shelf)
+    for (const t of await page.locator('.covers b').allTextContents())
+      titles.add(t)
+  }
+  expect(titles.size).toBe(tours.length + journeys.length)
+})
+test('the pictures hang by time, place, subject and colour', async ({
+  page,
+}) => {
+  await open(page, '#/pictures')
+  const wall = page.locator('.wall [data-work]'),
+    lit = page.locator('.choices [aria-pressed=true]')
+  await expect(lit).toHaveText('Highlights')
+  await expect(wall).toHaveCount(24)
+  const by = page.getByRole('combobox', { name: 'Arrange the pictures' })
+  await by.selectOption('By place')
+  await expect(lit).toHaveText('Africa')
+  await by.selectOption('By colour')
+  await expect(lit).toHaveCount(0)
+  await expect(wall).toHaveCount(427)
+  // An older link to one subject.
+  await page.goto('/#/pictures?category=8')
+  await expect(lit).toHaveText('War and diplomacy')
+  await page
+    .getByRole('searchbox', { name: 'Find a picture' })
+    .fill('nefertiti')
+  await expect(lit).toHaveCount(0)
+  await expect(wall.first()).toContainText(/Nefertiti/)
+  await page.locator('.choices').getByRole('button').nth(1).click()
+  await expect(
+    page.getByRole('searchbox', { name: 'Find a picture' }),
+  ).toHaveValue('')
+})
+test('Compare leads to six pages that lead back', async ({ page }) => {
+  await open(page, '#/compare')
+  const doors = page.locator('.tiles a')
+  await expect(doors).toHaveCount(6)
+  for (const name of await doors.locator('h2').allTextContents()) {
+    await doors.filter({ hasText: name }).click()
+    await expect(page.locator('.crumb')).toHaveText('Compare')
+    await page.locator('.crumb').click()
+    await expect(page.locator('h1')).toHaveText('Compare')
+  }
 })

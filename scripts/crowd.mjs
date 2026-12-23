@@ -1,4 +1,4 @@
-// World population by date, in millions, for the crowd on the Ages page.
+// World population by date, in millions, for the crowd in Everyone alive.
 // Before 1960 the Census Bureau's summary of lowest and highest estimates,
 // then the World Bank's yearly figure. Only published dates are used.
 // Usage: node scripts/crowd.mjs [--check]
@@ -16,7 +16,7 @@ const read = (f) => JSON.parse(readFileSync(f)),
         return [y, n, n]
       }),
     ]) + '\n',
-  file = 'src/play/crowd.json'
+  file = 'src/compare/crowd.json'
 if (process.argv.includes('--check')) {
   if (readFileSync(file, 'utf8') !== text) {
     console.error(file + ' is out of date. Run node scripts/crowd.mjs')

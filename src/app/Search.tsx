@@ -55,7 +55,19 @@ const starters = [
 const pages: [name: string, detail: string, href: string, words: string][] = [
   ['Map', 'The globe and its timeline', '', 'home globe timeline'],
   ['Explore', 'Times, tours, civilizations and more', '#/explore', 'menu'],
-  ['Play', 'Four games and four things to try', '#/play', 'games quiz fun'],
+  ['Play', 'Five questions a day and four games', '#/play', 'games quiz fun'],
+  [
+    'Today’s five',
+    'Five questions, new every day',
+    '#/play/today',
+    'daily quiz game questions today',
+  ],
+  [
+    'Surprise me',
+    'Something from history at random',
+    '#/surprise',
+    'random dice die luck',
+  ],
   ...Object.values(games).map((g): [string, string, string, string] => [
     g.name,
     'Game',
@@ -79,6 +91,12 @@ const pages: [name: string, detail: string, href: string, words: string][] = [
     'Empires, kingdoms and countries',
     '#/people',
     'library timeline empires',
+  ],
+  [
+    'Compare',
+    'Places, dates, empires and people side by side',
+    '#/compare',
+    'side by side versus',
   ],
   [
     'Cities',
@@ -113,13 +131,13 @@ const pages: [name: string, detail: string, href: string, words: string][] = [
   [
     'Everyone alive',
     'World population, dot by dot',
-    '#/play/alive',
+    '#/compare?tab=alive',
     'population people',
   ],
   [
     'One scale for all',
     'Empires at their largest',
-    '#/play/scale',
+    '#/compare?tab=scale',
     'size area largest empires',
   ],
   [
