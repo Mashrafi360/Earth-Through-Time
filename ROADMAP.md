@@ -2,6 +2,13 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Titles that say why it mattered · December 2026
+
+- 85 of the 108 turning points and 144 of the 180 events in the stories have a new title. Vague ones such as “Ashoka regrets a war”, “A dated stela is carved at Tikal” or “Meroë loses its position” now say who did what and what changed.
+- Each title was read against its own record, and nothing was added that the record does not say. Dates, places and sources are the same.
+- Search also finds these events by the names people know them by, such as the Industrial Revolution or the Cuban Missile Crisis.
+- Where was it? leaves out the events whose new title names the place.
+
 ## Every age on one Earth · December 2026
 
 **Done**

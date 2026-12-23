@@ -63,6 +63,23 @@ test('finds an event by the name people know it by', async ({ page }) => {
   await page.getByLabel(box).press('Enter')
   await expect(page).toHaveURL(/event=ww2$/)
 })
+test('finds events whose title does not carry their usual name', async ({
+  page,
+}) => {
+  const first = page.getByRole('dialog').getByRole('listitem').first()
+  for (const [word, title] of [
+    ['cuban missile', 'The world comes close to nuclear war'],
+    ['industrial revolution', 'James Watt transforms the steam engine'],
+    ['norse', 'Vikings are the first Europeans in America'],
+    ['magellan', 'A ship circles the world for the first time'],
+    ['light bulb', 'Edison lights up the night'],
+    ['simon bolivar', 'South America breaks free of Spain'],
+    ['russian revolution', 'Lenin’s Bolsheviks seize power in Russia'],
+  ]) {
+    await page.getByLabel(box).fill(word)
+    await expect(first).toContainText(title)
+  }
+})
 test('lists the events of a year', async ({ page }) => {
   await page.getByLabel(box).fill('1945')
   await expect(

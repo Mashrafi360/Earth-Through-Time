@@ -28,13 +28,13 @@ test('history plays event by event, each with its own date', async ({
   await play(page)
   await expect(card(page)).toContainText('about 1450', { timeout: 15000 })
   await expect(card(page)).toContainText('29 May 1453', { timeout: 15000 })
-  await expect(card(page)).toContainText('The Ottomans take Constantinople')
+  await expect(card(page)).toContainText('Constantinople falls to the Ottomans')
   // The large year is the one of the event. The map keeps its own date.
   await expect(page.locator('.numeral.corner')).toContainText('1453')
   await expect(page.locator('.numeral .survey')).toHaveText('Map of 1450 CE')
   await expect(page).toHaveURL(/#\/at\/1450$/)
   await expect(page.getByRole('status')).toHaveText(
-    '29 May 1453: The Ottomans take Constantinople',
+    '29 May 1453: Constantinople falls to the Ottomans',
   )
   // Nothing else asks for attention meanwhile.
   await expect(page.locator('.relic')).toHaveCount(0)

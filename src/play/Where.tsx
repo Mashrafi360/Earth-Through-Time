@@ -65,7 +65,7 @@ const landmarks: Record<string, [name: string, place: string]> = {
   },
   // Events whose titles do not give the country away.
   happenings =
-    'writing hammurabi collapse kadesh alphabet buddha confucius caesar zero charlemagne aotearoa gutenberg columbus renaissance luther magellan copernicus newton steam vaccine railway darwin electric scramble flight penicillin un dna gagarin smallpox web'.split(
+    'writing hammurabi collapse kadesh buddha confucius caesar zero charlemagne magnacarta gutenberg columbus renaissance luther magellan copernicus newton steam vaccine railway darwin electric scramble flight sarajevo penicillin un dna gagarin smallpox web'.split(
       ' ',
     ),
   ROUNDS = 5,

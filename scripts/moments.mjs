@@ -58,6 +58,8 @@ for (const r of rows('research/moments.txt')) {
   need(['', 'aside'].includes(aside), id + ' has a strange last column')
   if (!aside) told.set(mapOf(year), (told.get(mapOf(year)) ?? 0) + 1)
   need(title.length <= 44, id + ' has a long title')
+  // The order game asks when it was.
+  need(!/\d{4}/.test(title), id + ' gives its year away')
   need(
     at.length === 2 && Math.abs(at[0]) <= 180 && Math.abs(at[1]) <= 90,
     id + ' has no place',
