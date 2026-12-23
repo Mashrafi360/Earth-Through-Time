@@ -205,8 +205,10 @@ function Told({ p }: { p: Summary }) {
   useEffect(() => {
     if (!ready || year !== wanted) return
     const slim = stacked(),
-      reading = active > 0,
-      least = Math.min(innerWidth, low()),
+      reading = active > 0
+    // The card grows when its text comes, and the planet has what it leaves.
+    if (slim && !reading && !record && !failed) return
+    const least = Math.min(innerWidth, low()),
       seat = settle(
         slim
           ? reading
@@ -246,7 +248,7 @@ function Told({ p }: { p: Summary }) {
         : [],
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [place?.gwcode, wanted, year, ready, active > 0, size, !record])
+  }, [place?.gwcode, wanted, year, ready, active > 0, size, !record, !failed])
   useEffect(() => {
     const items = box.current?.querySelectorAll<HTMLElement>('[data-step]')
     if (!items?.length) return
