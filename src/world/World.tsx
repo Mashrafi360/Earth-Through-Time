@@ -470,11 +470,16 @@ export function World() {
             .map((m) => ({
               id: 'event/' + m.id,
               at: m.at,
-              // Without the day, which its page tells.
-              label: `${m.title}, ${when({ ...m, day: undefined })}`,
+              // Its panel tells the title of the open one, so the map tells the
+              // place. The others go without the day, which their page tells.
+              label:
+                m === event
+                  ? m.place.split(',')[0]
+                  : `${m.title}, ${when({ ...m, day: undefined })}`,
               kind: m === event ? ('here' as const) : ('event' as const),
-              // The headline beside the globe has a name already.
-              quiet: !close && m !== event,
+              // The headline beside the globe has a name already. While one is
+              // open the others are dots.
+              quiet: (!close || !!event) && m !== event,
             })),
           ...pins.map((p) => ({
             ...p,

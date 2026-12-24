@@ -2,6 +2,16 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## A calmer panel · December 2026
+
+- The panel of an event ended in a wide yellow bar with an underline that stayed after a tap. The way on is now a quiet row with an arrow, and “Read more” is the only gold button.
+- Panels had a paler blue than the page behind them. They now lie in the same night. The date stands small and gold above the title.
+- On the map the open event shows its place, not its whole title again, and other events are dots until it is closed.
+
+## 3000 BCE at the start · December 2026
+
+- On a phone the first date stood in the middle of the screen with an empty line before it. It now stands at the start, in line with the large year, and Today stands at the end. More dates are in view at both ends.
+
 ## A quiet step in time · December 2026
 
 - Every step along the line ran over the globe with a light edge, and the picture lost and found its sharpness on the way, so the map seemed to flash. One map now melts into the next, and names that stand on both stay where they are.

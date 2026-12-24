@@ -267,11 +267,11 @@ export function Thing({
           go={() => step(list[i - 1].id)}
         />
         <button
-          className="solid"
+          className="leads-on"
           onClick={() => step(list[(i + 1) % list.length].id)}
         >
           <span>
-            Next<small>{list[(i + 1) % list.length].name}</small>
+            <small>Next</small> {list[(i + 1) % list.length].name}
           </span>
           <Icon name="right" />
         </button>

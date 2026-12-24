@@ -151,14 +151,14 @@ export function Event({
           go={() => step(list[i - 1])}
         />
         {list[i + 1] ? (
-          <button className="solid" onClick={() => step(list[i + 1])}>
+          <button className="leads-on" onClick={() => step(list[i + 1])}>
             <span>
-              Next<small>{list[i + 1].title}</small>
+              <small>Next</small> {list[i + 1].title}
             </span>
             <Icon name="right" />
           </button>
         ) : (
-          <a className="solid" href={tour ? '#/tours' : '#/explore'}>
+          <a className="leads-on" href={tour ? '#/tours' : '#/explore'}>
             {tour ? 'Choose another tour' : 'Go to the library'}
             <Icon name="right" />
           </a>

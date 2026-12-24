@@ -1,3 +1,9 @@
+/* From the middle of the row of dates to the first or the last one. */
+@property --half {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
 @property --fade-left {
   syntax: '<color>';
   inherits: false;
@@ -853,8 +859,9 @@
 .tape {
   display: contents;
 }
-/* Too narrow for seven ages side by side. The dates slide past a mark in the
-   middle, and the names of the ages slide below them. */
+/* Too narrow for seven ages side by side. The dates slide, and so do the names
+   of the ages below them. The first date stands at the start of the screen and
+   the last one at its end. In between the mark is in the middle. */
 @container strip (max-width: 699px) {
   .bed {
     height: 50px;
@@ -866,8 +873,8 @@
     mask-image: linear-gradient(
       to right,
       var(--fade-left),
-      #000 17%,
-      #000 83%,
+      #000 min(17%, 70px),
+      #000 calc(100% - min(17%, 70px)),
       var(--fade-right)
     );
     transition:
@@ -889,10 +896,21 @@
   }
   .tape {
     --pitch: 86px;
+    /* Over so many dates the mark goes from the end to the middle. */
+    --reach: 4.25;
+    --start: max(0, 1 - var(--at) / var(--reach));
+    --end: max(0, 1 - (var(--of) - 1 - var(--at)) / var(--reach));
+    --half: calc(50cqw - var(--gap) - var(--pitch) / 2);
+    --lean: calc(var(--start) * var(--start) - var(--end) * var(--end));
     display: flex;
     width: max-content;
     height: 100%;
-    transform: translateX(calc(50cqw - (var(--at) + 0.5) * var(--pitch)));
+    transform: translateX(
+      calc(
+        50cqw - (var(--at) + 0.5) * var(--pitch) - var(--lean) * var(--half) +
+          var(--slack, 0px)
+      )
+    );
     transition: transform 460ms var(--ease);
   }
   .tape.pulled {
@@ -956,8 +974,7 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    /* Any name can come to stand in the middle. */
-    padding: 0 calc(50cqw - 40px);
+    padding: 0 calc(var(--gap) - 13px);
   }
   .eras button,
   .eras button.lit {
@@ -983,6 +1000,11 @@
     .tape .age .stop b {
       bottom: 20px;
     }
+  }
+}
+@container strip (min-width: 460px) and (max-width: 699px) {
+  .tape {
+    --reach: 8;
   }
 }
 @container strip (min-width: 700px) {

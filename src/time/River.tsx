@@ -10,10 +10,35 @@ const ages = periods.map((p) => ({
   years: stops.filter((y) => periodOf(y) === p),
 }))
 const inside = (i: number) => Math.min(stops.length - 1, Math.max(0, i))
+// How far the tape has slid at a date, and the date for so much of a slide. It
+// says the same as the transform of .tape in world.css.
+function slide(tape: HTMLElement) {
+  const css = getComputedStyle(tape),
+    pitch = tape.offsetWidth / stops.length,
+    reach = Number(css.getPropertyValue('--reach')),
+    side = parseFloat(css.getPropertyValue('--half')),
+    near = (n: number) => Math.max(0, 1 - n / reach) ** 2,
+    far = (at: number) =>
+      at * pitch + (near(at) - near(stops.length - 1 - at)) * side
+  return {
+    far,
+    at(px: number) {
+      let a = 0,
+        b = stops.length - 1
+      for (let i = 0; i < 24; i++) {
+        const m = (a + b) / 2
+        if (far(m) < px) a = m
+        else b = m
+      }
+      return (a + b) / 2
+    },
+  }
+}
 // Seven ages in a row. The one in view opens up, so each of its dates has room,
 // and the others fold away until someone goes there. A phone has no room for
-// that. There the dates are a long tape that slides past a mark in the middle,
-// and the names of the ages are a row of their own below it.
+// that. There the dates are a long tape. The first one stands at the start of the
+// screen, the last one at its end, and in between the mark is in the middle. The
+// names of the ages are a row of their own below it.
 export function River({
   year,
   go,
@@ -25,12 +50,14 @@ export function River({
     [over, setOver] = useState<number>(),
     // The row holds still under a moving finger and opens the new age after it.
     [held, hold] = useState<Period>(),
-    // Where the tape is while a finger pulls it, counted in dates.
-    [pulled, pull] = useState<number>(),
+    // Where the tape is while a finger pulls it, counted in dates, and how far
+    // it has been pulled past an end.
+    [pulled, pull] = useState<{ at: number; slack: number }>(),
     tape = useRef<HTMLSpanElement>(null),
     names = useRef<HTMLDivElement>(null),
     grip = useRef<{
       x: number
+      tape: ReturnType<typeof slide>
       from: number
       at: number
       moved: boolean
@@ -53,6 +80,14 @@ export function River({
     })
     return stops[best]
   }
+  // A row fades where more of it waits.
+  const fade = () => {
+    const row = names.current!,
+      set = (side: string, end: boolean) =>
+        row.style.setProperty('--fade-' + side, end ? '#000' : '')
+    set('left', row.scrollLeft < 8)
+    set('right', row.scrollLeft > row.scrollWidth - row.clientWidth - 8)
+  }
   // The name of the age stands below the mark.
   const centre = (behavior: ScrollBehavior) => {
       const row = names.current!,
@@ -61,6 +96,7 @@ export function River({
         left: name.offsetLeft - (row.clientWidth - name.offsetWidth) / 2,
         behavior,
       })
+      fade()
     },
     settled = useRef(false)
   useEffect(() => {
@@ -109,6 +145,7 @@ export function River({
           if (getComputedStyle(tape.current!).display !== 'contents') {
             grip.current = {
               x: e.clientX,
+              tape: slide(tape.current!),
               from: i,
               at: i,
               moved: false,
@@ -127,15 +164,14 @@ export function River({
             const far = e.clientX - g.x
             if (!g.moved && Math.abs(far) < 6) return
             g.moved = true
-            const wide = tape.current!.offsetWidth / stops.length,
-              to = g.from - far / wide,
-              // Past either end it follows with a third of the way.
-              at = inside(to) + (to - inside(to)) / 3,
+            const to = g.tape.far(g.from) - far,
+              at = g.tape.at(to),
               t = Math.max(4, e.timeStamp - g.last)
             g.speed = g.speed * 0.5 + ((at - g.at) / t) * 0.5
             g.at = at
             g.last = e.timeStamp
-            pull(at)
+            // Past either end it follows with a third of the way.
+            pull({ at, slack: (g.tape.far(at) - to) / 3 })
             const y = stops[inside(Math.round(at))]
             if (y !== year) go(y, innerWidth / 2)
             return
@@ -164,7 +200,13 @@ export function River({
           <span
             ref={tape}
             className={'tape' + (pulled === undefined ? '' : ' pulled')}
-            style={{ '--at': pulled ?? i } as CSSProperties}
+            style={
+              {
+                '--at': pulled?.at ?? i,
+                '--of': stops.length,
+                '--slack': (pulled?.slack ?? 0) + 'px',
+              } as CSSProperties
+            }
           >
             {ages.map(({ p, years }) => (
               <span
@@ -190,7 +232,7 @@ export function River({
           </span>
         </span>
       </div>
-      <div className="eras" ref={names}>
+      <div className="eras" ref={names} onScroll={fade}>
         {ages.map(({ p, years }) => (
           <button
             key={p.id}

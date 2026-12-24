@@ -45,8 +45,8 @@ const room = (a: Age, jewel: string, light: string): Age => ({
   deep: mix(deep, jewel, 0.07),
   ink,
   soft: '#bdc5d5',
-  // Panels stand a little nearer to the light than the night behind them.
-  plate: mix('#1b2845', light, 0.05),
+  // Panels are the same night, a breath nearer to the light.
+  plate: mix(mix(ground, jewel, 0.1), ink, 0.035),
   pen: ink,
   dim: '#bdc5d5',
   accent: light,
@@ -79,7 +79,7 @@ export const nights = rooms.map(bare)
 export const hall: Age = {
   ...bare(room(cover, '#1c4470', cover.accent)),
   id: 'hall',
-  plate: '#1b2845',
+  plate: mix(ground, ink, 0.035),
 }
 // The director says when the map is on show.
 let mapped = () => false

@@ -288,22 +288,32 @@ test('the door in the menu leads back to the map as it was left', async ({
   await doors.getByRole('link', { name: 'Map', exact: true }).click()
   await expect(page).toHaveURL(/#\/at\/today$/)
 })
-// On a phone the dates are a tape that slides past a mark in the middle.
+// On a phone the dates are a tape. The first one stands at the start of the
+// screen, the last one at its end, and in between the mark is in the middle.
 test('a finger slides the dates of a phone past the mark', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await open(page, '#/at/-3000')
   const bed = page.getByRole('slider', { name: 'Year' }),
-    // How far the date and its age are from the middle.
-    off = () =>
-      page.evaluate(() =>
-        ['.stop.now', '.eras .lit'].map((s) => {
-          const r = document.querySelector(s)!.getBoundingClientRect()
-          return Math.abs(Math.round(r.left + r.width / 2 - innerWidth / 2))
-        }),
-      ),
+    where = (s: string) =>
+      page.evaluate((s) => {
+        const r = document.querySelector(s)!.getBoundingClientRect()
+        return { left: r.left, right: innerWidth - r.right }
+      }, s),
+    // The date and its age keep the same margin as the year above them.
+    stands = async (side: 'left' | 'right') => {
+      for (const s of ['.stop.now b', '.eras .lit span'])
+        await expect
+          .poll(async () => Math.abs((await where(s))[side] - 16))
+          .toBeLessThan(2)
+    },
     middle = () =>
-      expect.poll(async () => Math.max(...(await off()))).toBeLessThan(5)
-  await middle()
+      expect
+        .poll(async () => {
+          const { left, right } = await where('.stop.now')
+          return Math.abs(left - right)
+        })
+        .toBeLessThan(5)
+  await stands('left')
   // At the first and the last date the line runs on to the edge.
   const ends = (which: 'first' | 'last') =>
     page.evaluate((w) => {
@@ -316,25 +326,30 @@ test('a finger slides the dates of a phone past the mark', async ({ page }) => {
     }, which)
   expect(await ends('first')).toBeLessThanOrEqual(0)
   const { y, height } = (await bed.boundingBox())!,
-    line = y + height / 2,
-    { width } = (await page.locator('.stop.now').boundingBox())!
-  // Two dates on, and held there, so that it does not roll.
+    line = y + height / 2
+  // The tape stays under the finger, also where the mark is on its way to the
+  // middle. It is held there, so that it does not roll.
+  const before = (await where('.tape')).left
   await page.mouse.move(300, line)
   await page.mouse.down()
-  await page.mouse.move(300 - 2 * width, line, { steps: 12 })
+  await page.mouse.move(230, line, { steps: 12 })
   await page.waitForTimeout(150)
+  expect(Math.abs((await where('.tape')).left - before + 70)).toBeLessThan(2)
   await page.mouse.up()
   await expect(page).toHaveURL(/#\/at\/-1500$/)
-  await middle()
   // The next date is a tap away, and so is another age.
-  await page.mouse.click(195 + width, line)
+  await page.waitForTimeout(600)
+  const next = await page.evaluate(() => {
+    const r = document.querySelector('.stop.now')!.getBoundingClientRect()
+    return r.right + r.width / 2
+  })
+  await page.mouse.click(next, line)
   await expect(page).toHaveURL(/#\/at\/-1000$/)
-  await middle()
   await page.getByRole('button', { name: 'Medieval world' }).click()
   await expect(page).toHaveURL(/#\/at\/650$/)
   await middle()
   await page.goto('/#/at/today')
-  await middle()
+  await stands('right')
   expect(await ends('last')).toBeLessThanOrEqual(0)
   // Neighbouring dates never touch.
   for (const to of ['-3000', '-500', '1650', 'today']) {
@@ -539,4 +554,29 @@ test('every event can be listed from the map', async ({ page }) => {
   await expect(panel.locator('a[href*="event="]')).toHaveCount(moments.length)
   await panel.getByRole('link', { name: /Black Death/ }).click()
   await expect(page).toHaveURL(/event=plague$/)
+})
+// The panel stands inside the window on every screen, and the way on from it is
+// a quiet row. Only one button in it is filled with gold.
+test('an open event keeps its panel in sight and its way on quiet', async ({
+  page,
+}) => {
+  for (const [width, height] of [
+    [1440, 900],
+    [820, 1180],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await open(page, '#/at/1500?event=columbus')
+    const panel = page.locator('.panel'),
+      next = panel.locator('.turns .leads-on')
+    await expect(panel.locator('.solid')).toHaveCount(1)
+    await expect(panel.locator('.solid')).toHaveText('Read more')
+    await expect(next).toContainText('Vasco da Gama')
+    const box = (await panel.boundingBox())!
+    expect(box.width).toBeGreaterThan(300)
+    expect(box.x + box.width).toBeLessThanOrEqual(width + 1)
+    await next.hover()
+    await expect(next).toHaveCSS('text-decoration-line', 'none')
+    await expect(next).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  }
 })

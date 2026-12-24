@@ -854,6 +854,9 @@ svg.icon {
   line-height: 1.35;
   color: var(--soft);
 }
+.panel .shown a {
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
 .panel .shown + .body {
   padding-top: 14px;
 }
@@ -940,9 +943,12 @@ svg.icon {
   flex: 0 0 104px;
   text-align: left !important;
 }
-/* One event, with its way on kept in reach. */
-.event .happened {
-  font-size: var(--title);
+/* One event, with its way on kept in reach. The date stands small above the
+   title, so the two do not compete. */
+.panel .happened {
+  margin-bottom: 6px !important;
+  font-size: var(--large);
+  color: var(--accent);
 }
 .event h2 {
   margin-top: 2px;
@@ -994,21 +1000,40 @@ svg.icon {
   height: auto;
   min-height: 60px;
 }
-.turns .solid {
+/* The way on: quiet words and an arrow. Gold as a fill is for one button a page. */
+.turns .leads-on {
   flex: 1;
   min-width: 0;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  border-radius: 0;
-  line-height: 1.2;
+  gap: 14px;
+  padding: 10px 18px 10px 10px;
+  text-align: left;
+  text-decoration: none;
+  font-weight: var(--bold);
+  line-height: 1.25;
 }
-.turns .solid:hover {
-  transform: none;
-  text-decoration: underline;
+.turns .leads-on svg {
+  flex: none;
+  color: var(--accent);
+  transition: transform 200ms var(--ease);
 }
 .turns small {
   display: block;
+  margin-bottom: 1px;
   font-size: var(--fine);
   font-weight: var(--book);
+  color: var(--soft);
+}
+/* A finger leaves no pointer behind, so nothing stays lit after a tap. */
+@media (hover: hover) {
+  .turns .leads-on:hover {
+    color: var(--accent);
+  }
+  .turns .leads-on:hover svg {
+    transform: translateX(3px);
+  }
 }
 .list small {
   font-weight: var(--book);
