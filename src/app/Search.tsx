@@ -557,6 +557,10 @@ export default function Search({
     if (!d.open) d.showModal()
     // Without them the search still finds every name.
     loadTexts().then(read, () => {})
+    // Back leads to another page, which the search must not cover.
+    const leave = () => d.close()
+    addEventListener('popstate', leave)
+    return () => removeEventListener('popstate', leave)
   }, [])
   // Closing the dialog hands focus back, then tells the page.
   const shut = () => ref.current?.close()

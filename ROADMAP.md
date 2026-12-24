@@ -11,6 +11,7 @@ No layouts changed, and nothing new to set.
 - Corrected: Ghana was not the first colony south of the Sahara to become independent, because Sudan was free in 1956.
 - The globe starts with small pictures of relief and water, and larger ones take their place (`scripts/first.mjs`). On a slow phone line (1.6 Mbit/s) in a test browser it came into sight after about 5.5 seconds instead of 9.3.
 - Where two lives are compared, the second bar could be as dark as the page. Both show now.
+- Back on a phone left the open search lying over the next page. It closes now.
 - The Library page would not have opened on iPhones older than iOS 16.4.
 - Checked: robot visitors on six screen sizes took 424 random steps without an error.
 - Not checked: Safari, Firefox, a real phone, and links to other sites.
