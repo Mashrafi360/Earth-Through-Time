@@ -533,7 +533,8 @@ test('a period name leads to its first map', async ({ page }) => {
 test('every event can be listed from the map', async ({ page }) => {
   await open(page, '#/at/1500')
   await mapped(page)
-  await page.getByRole('button', { name: /events/ }).click()
+  await page.getByRole('button', { name: 'Map tools' }).click()
+  await page.getByRole('button', { name: 'List of all events' }).click()
   const panel = page.locator('.panel')
   await expect(panel.locator('a[href*="event="]')).toHaveCount(moments.length)
   await panel.getByRole('link', { name: /Black Death/ }).click()
