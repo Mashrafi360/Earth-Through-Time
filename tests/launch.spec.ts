@@ -69,6 +69,10 @@ test('a shared link has a picture, and a wrong address a way back', async ({
     .locator('meta[property="og:image"]')
     .getAttribute('content')
   expect((await request.get(new URL(card!).pathname)).ok()).toBe(true)
+  // The atlas is a website. It does not offer to be installed.
+  await expect(
+    page.locator('link[rel=manifest], link[rel=apple-touch-icon]'),
+  ).toHaveCount(0)
   await page.goto('./404.html')
   await expect(page.locator('h1')).toHaveText('This page is not on the map')
   await page.getByRole('link').click()

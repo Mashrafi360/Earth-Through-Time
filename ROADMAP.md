@@ -7,7 +7,7 @@ Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) w
 No facts, maps or layouts changed.
 
 - 42 pages were checked at seven window sizes, 428 inner addresses were followed, and every page passed an accessibility check on a phone and a desktop.
-- A shared link shows a picture of the Earth with its ages. Phones have an icon, and a wrong address leads back to the atlas (`scripts/launch.mjs`, `public/404.html`).
+- A shared link shows a picture of the Earth with its ages. A wrong address leads back to the atlas (`scripts/launch.mjs`, `public/404.html`).
 - Browsers keep files that never change, so a second visit loads less (`vercel.json`).
 - On a slow line a faint ring keeps the place of the planet. The hint about turning it comes when there is something to turn.
 - Long lists scroll under their heading. Before, the close button hid words.
