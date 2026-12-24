@@ -3,6 +3,7 @@ import moments from '../src/time/moments.json' with { type: 'json' }
 import { ageOf } from '../src/time/ages.ts'
 import { timeline } from '../src/dates.ts'
 import { slices, sliceAt } from '../src/world/slices.ts'
+import { touching } from './clear.ts'
 import { mapped, open, risen, tools, watch } from './open.ts'
 
 const front = 'Five thousand years of history on one globe'
@@ -11,7 +12,8 @@ test('every slice of the first Earth is a survey of its own date', () => {
   // Time goes one way round, and the slices leave no gap.
   slices.forEach((s, i) => {
     const next = slices[(i + 1) % slices.length]
-    expect(s.west).toBeLessThan(s.east)
+    // Every date has the same room.
+    expect(s.east - s.west).toBe(360 / slices.length)
     if (i < slices.length - 1) {
       expect(next.year).toBeGreaterThan(s.year)
       expect(next.east).toBe(s.west)
@@ -66,6 +68,27 @@ test('a click on a slice opens the map of its time', async ({ page }) => {
       await mapped(page)
       await page.goBack()
     }
+})
+test('the first Earth begins with four years, also on a phone', async ({
+  page,
+}) => {
+  for (const [width, height] of [
+    [393, 751],
+    [360, 640],
+    [320, 568],
+    [820, 1180],
+    [1280, 800],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await open(page)
+    await risen(page)
+    for (const year of [117, 450, 800, 1450])
+      await expect(
+        page.locator(`.years li.there a[href="#/at/${year}"]`),
+        width + ' wide',
+      ).toBeVisible()
+    expect(await page.evaluate(touching)).toEqual([])
+  }
 })
 test('a hand turns the first Earth and opens nothing by it', async ({
   page,

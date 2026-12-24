@@ -2,6 +2,10 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Ten equal slices · December 2026
+
+- On the front page the slices were as wide as their lands. The one of 1450 CE was too thin for its year, so the year went missing. All ten are equally wide now, and four years greet the visitor on every screen.
+
 ## A dial of dates · December 2026
 
 - “Open the map” begins with the first map, 3000 BCE. It used to begin at 1500 BCE.

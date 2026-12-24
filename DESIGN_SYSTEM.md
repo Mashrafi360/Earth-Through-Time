@@ -118,9 +118,9 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 
 A poster that turns (`src/world/Opening.tsx`). The name of the atlas stands in large letters. Below it one whole Earth, larger than anything else on the page, floats in the night and carries every age at once, in slices from pole to pole. A thin golden ring goes round it with the years on it. The sign of the site is a small picture of it.
 
-- Each slice is the real survey of its own date in the colours of its own age, and a small tag on the ring names that date. `src/world/slices.ts` says which date lies where. A slice shows its borders as they are in that survey, cut at the slice's edge. Never move or join them.
+- Each slice is the real survey of its own date in the colours of its own age, and a small tag on the ring names that date. All slices are equally wide, so no year is squeezed out. `src/world/slices.ts` says which date lies where. A slice shows its borders as they are in that survey, cut at the slice's edge. Never move or join them.
 - One name, one line, one button, and room around them. No play button, no timeline, no object, no traveller, no list. If something new wants to be there, it belongs on another page.
-- Whatever is touched opens. A click on a slice leads to the map of its date, which spreads from that spot. The wheel, two fingers and a swipe upwards do the same. Open the map begins at the first slice, 1500 BCE.
+- Whatever is touched opens. A click on a slice leads to the map of its date, which spreads from that spot. The wheel, two fingers and a swipe upwards do the same. Open the map begins at the first map, 3000 BCE.
 - A hand spins the Earth, but only sideways: the pole stays near the upper edge of the globe, where all the slices meet.
 - It turns by itself, slowly and eastward, so later dates come round. It stands still with reduced motion and on hardware that cannot keep the picture sharp. That is judged again once the last survey is painted, because every device is slow until then.
 - The surveys come one after another and are painted as they arrive. A slice whose survey does not come stays bare and has no tag, and the page says so.

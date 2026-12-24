@@ -209,7 +209,8 @@ export function front(sheet = false): View {
   }
   return {
     ...seat(earth()),
-    lon: 24,
+    // Four slices stand side by side: 117, 450, 800 and 1450.
+    lon: 36,
     lat: LAT,
     zoom: 1,
     tilt: 0,
