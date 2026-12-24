@@ -20,6 +20,8 @@
 - **Seven new societies.** Their sources are in `public/library/<id>.json` and at the foot of each page.
 - **Maps before 1886.** Still [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria), CC BY 4.0, now a selection of its polities for each date. The outlines are unchanged. The three maps from the Ancient World Mapping Center and the six from CShapes Europe are no longer used. The Center's roads and aqueducts still are.
 - **New pictures.** 29 CC0 works, now 52, from [Smithsonian Open Access](https://www.si.edu/openaccess), fetched from its [public data on AWS](https://registry.opendata.aws/smithsonian-open-access/), and 7 files from Wikimedia Commons. Each keeps its museum record, author and date in [research/visuals.json](research/visuals.json).
+- **Pages to read.** The longer texts of the 74 civilizations and 108 events stand in [research/reading](research/reading), each with the English Wikipedia articles it was checked against on 24 December 2026. A script compared every date, number and name, and the doubtful ones were read again. Every page lists them under “Sources”. They are encyclopedia articles, not research literature: check the works they cite before quoting a figure.
+- **Still maps of these pages.** `scripts/grounds.mjs` draws the relief and the outlines of the surveys named under each map. The notice is in [public/ground/NOTICE.txt](public/ground/NOTICE.txt). Outlines from 1886 to 2019 come from CShapes and stay CC BY-NC-SA 4.0, noncommercial.
 - What was cut and why is in [docs/data/FOCUS.md](docs/data/FOCUS.md).
 
 ## Added in the rebuild · December 2026

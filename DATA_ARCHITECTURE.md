@@ -18,6 +18,8 @@ The rebuild of December 2026 changed the interface and kept every record. These 
 | `src/time/headlines.json` | by hand | A short headline for each of 180 recorded events. Wording only. |
 | `public/library/<id>.json` → `events[].text` | by hand | The short text under that headline. Its sources are in `events[].refs`, listed in `research/references.json`. After a change run `scripts/studies.mjs --write` and `scripts/event-layer.mjs`. |
 | `src/time/moments.json`, `moment-text.json`, `tours.json` | built by `scripts/moments.mjs` from `research/moments.txt` and `tours.txt` | 108 turning points and 17 tours. The longer text loads when an event is opened. See [FOCUS.md](docs/data/FOCUS.md). |
+| `public/read/<id>.json`, `at-<id>.json` | built by `scripts/reading.mjs` from `research/reading/people.txt` and `events.txt` | The longer texts of the pages to read. Each loads with its page. A year before 1000 must carry its era in the text. |
+| `public/ground` | built by `scripts/grounds.mjs` | One still relief map for each civilization and event, and the outlines of a civilization on its mapped dates. |
 | `src/time/periods.ts` | by hand | Seven periods used for finding your way. Not evidence. |
 | `src/play/daily.ts` | events, objects and outlines that are already loaded | Deals the five questions of a day from the records by fixed rules. Nothing about a question is stored. |
 | Browser storage | `ett-seen`, `ett-best`, `ett-daily` | What was opened, best results, and the answers of the day. Never sent anywhere. |

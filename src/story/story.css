@@ -1,223 +1,350 @@
+/* Pages to read: a civilization or an event, told in full. One quiet column of
+   ordinary text on the ground of the night. Nothing moves and nothing covers it. */
 .story {
   position: relative;
   z-index: 5;
+  min-height: 100svh;
+  padding: calc(var(--top) + 4px) var(--gap) 0;
+  color: var(--ink);
+  background: var(--ground);
+}
+.story > .crumb,
+.reading {
+  max-width: 1120px;
+  margin-inline: auto;
 }
 .story > .crumb {
-  position: absolute;
-  top: calc(var(--top) + 4px);
-  left: var(--gap);
-  z-index: 1;
-}
-.story .title {
-  /* The room left beside the planet. */
-  --beside: calc(100vw - 75.5vmin - var(--gap) - 52px);
-  min-height: 100svh;
-  padding: calc(var(--top) + 54px) var(--gap) 6svh;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
+  width: 100%;
 }
-/* Long words set the size, so no name is ever broken. */
-.story h1 {
-  font-size: clamp(
-    44px,
-    min(
-      17vw,
-      calc(var(--beside) / var(--n) / 0.58),
-      calc((100svh - 330px) / var(--l) / 0.88)
-    ),
-    300px
-  );
-  line-height: 0.88;
-  letter-spacing: -0.04em;
-  max-width: var(--beside);
-  margin-left: -0.04em;
+.story > .foot {
+  margin: 0 calc(-1 * var(--gap));
 }
-.story .title > div {
-  width: min(430px, var(--beside));
-}
-.story .kind {
-  font-weight: var(--strong);
-  margin-bottom: 10px;
-}
-.story .overview {
-  font-size: var(--lede);
-  line-height: 1.36;
-}
-.telling {
-  width: min(46vw, 640px);
-  background: var(--card);
-  color: var(--pen);
-  --soft: var(--dim);
-  position: relative;
-  padding: 4svh 0;
-}
-.telling section {
-  min-height: 74svh;
-  padding: 9svh clamp(28px, 4vw, 64px) 6svh var(--gap);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.telling .year {
-  font-size: clamp(76px, 9.4vw, 148px);
-  line-height: 0.85;
-  letter-spacing: -0.05em;
-  margin: 0 0 18px -0.03em;
-  white-space: nowrap;
-}
-.telling .year small {
-  font-size: 0.2em;
-  letter-spacing: 0;
-  margin-left: 0.4em;
-}
-.telling .year small:first-child {
-  margin: 0 0.5em 0 0.15em;
-  font-size: var(--head);
-  font-weight: var(--book);
-}
-.telling h2 {
-  font-size: var(--heading);
-  line-height: 1;
-  margin-bottom: 14px;
-}
-.telling p:not(.year) {
-  font-size: var(--lede);
-  line-height: 1.52;
-  max-width: 36em;
-}
-.telling h3 {
-  font-size: var(--large);
-  margin: 34px 0 10px;
-}
-.telling dl {
+.reading {
   display: grid;
-  grid-template-columns: 76px 1fr;
-  gap: 6px 14px;
-  margin-top: 22px;
-  font-size: var(--base);
-}
-.telling dt {
-  color: var(--dim);
-}
-.telling .outlines {
-  margin: 0 calc(-1 * clamp(28px, 4vw, 64px)) 0 -12px;
-  padding: 4px 12px 12px;
-}
-:where(.story) .globe {
-  position: fixed;
-  z-index: 4;
-  right: var(--gap);
-  bottom: 22px;
-  max-width: min(400px, 40vw);
-  padding: 10px 14px;
-  background: var(--card);
-  color: var(--pen);
-  font-size: var(--small);
-  line-height: 1.4;
-  border-radius: 3px;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 300ms,
-    visibility 300ms;
-}
-:where(.story) .globe.on {
-  opacity: 1;
-  visibility: visible;
-}
-:where(.story) .after {
-  position: relative;
-  z-index: 5;
-  background: var(--card);
-  padding: clamp(40px, 7vw, 96px) var(--gap);
-}
-:where(.story) .after > section {
-  margin-bottom: clamp(72px, 10vw, 150px);
-}
-:where(.story) .after h2 {
-  font-size: var(--section);
-  letter-spacing: -0.03em;
-  line-height: 0.96;
-  margin-bottom: clamp(24px, 3vw, 44px);
-  max-width: 15ch;
-}
-.ask {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 0 clamp(28px, 6vw, 100px);
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 0 clamp(36px, 6vw, 88px);
   align-items: start;
+  padding-bottom: 72px;
 }
-.ask > div > p,
-.ask .list {
+.reading > header {
+  padding: 10px 0 36px;
+}
+.reading:not(.pictured) > header {
+  grid-column: 1 / -1;
+}
+.reading .kind {
+  font-weight: var(--strong);
+  color: var(--gold);
+}
+.reading h1 {
+  margin: 8px 0 18px -0.03em;
+  font-size: var(--section);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.reading .overview {
+  max-width: 34em;
+  font-size: var(--head);
+  line-height: 1.5;
+}
+.reading .pace {
+  margin-top: 14px;
+  font-size: var(--small);
+  color: var(--soft);
+}
+.reading .plate-of {
+  align-self: center;
+  margin-bottom: 36px;
+}
+.plate-of a {
+  display: block;
+}
+.plate-of img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 340px;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+.reading figcaption {
+  margin-top: 10px;
+  font-size: var(--small);
+  line-height: 1.45;
+  color: var(--soft);
+}
+.reading figcaption small {
+  font-size: inherit;
+}
+.column {
+  grid-column: 1;
+  min-width: 0;
+}
+/* What a reader looks up: the facts, and the way around the page. It stands in
+   the margin, and the list stays beside the text. */
+.margin {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: stretch;
+}
+nav.parts {
+  position: sticky;
+  top: var(--top);
+  max-height: calc(100svh - var(--top) - 8px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+.glance {
+  padding: 16px 20px;
+  background: var(--pane);
+  border-radius: var(--round);
+  font-size: var(--small);
+  line-height: 1.45;
+}
+.parts {
+  padding: 22px 20px 8px;
+  font-size: var(--small);
+}
+.parts b,
+.parts summary {
+  font-size: var(--base);
+  font-weight: var(--bold);
+}
+.parts ol {
+  margin-top: 6px;
+}
+.parts button {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 0 5px 14px;
+  border-left: 2px solid var(--edge);
+  text-align: left;
+  line-height: 1.3;
+  color: var(--soft);
+}
+.parts button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.parts [aria-current] {
+  border-color: var(--gold);
+  color: var(--ink);
+  font-weight: var(--strong);
+}
+details.parts {
+  display: none;
+}
+.short {
+  margin-bottom: 44px;
+  padding: 22px 26px 24px;
+  background: var(--pane);
+  border-radius: var(--round);
+}
+.short li {
+  position: relative;
+  padding-left: 22px;
   font-size: var(--large);
   line-height: 1.55;
 }
-.ask .fine {
-  font-size: var(--small) !important;
+.short li + li {
+  margin-top: 10px;
+}
+.short li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.column h2 {
+  margin-bottom: 14px;
+  font-size: var(--card-title);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.column h2:focus-visible {
+  outline-offset: 6px;
+}
+.column .short h2 {
+  margin-bottom: 12px;
+  font-size: var(--head);
+}
+.column > div > section {
+  margin-bottom: 52px;
+  scroll-margin-top: calc(var(--top) + 14px);
+}
+.column section > p,
+.column .know p {
+  max-width: 37em;
+  font-size: var(--large);
+  line-height: 1.7;
+}
+.column section > p + p {
+  margin-top: 16px;
+}
+.column section > .fine {
+  margin-top: 10px;
+  font-size: var(--small);
   color: var(--soft);
-  margin-top: 14px;
 }
-.ask .list li {
-  padding: 14px 0;
+.column .know {
+  max-width: 41em;
+  padding: 2px 0 2px 20px;
+  border-left: 3px solid var(--gold);
 }
-.ask .list a {
-  display: inline;
+.key-dates li {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--edge);
 }
-.ask .list li > a {
-  display: block;
-  font-weight: var(--book);
+.key-dates li:last-child {
+  border-bottom: 1px solid var(--edge);
 }
-.ask .dated li > a {
-  display: flex;
+.key-dates .happened {
+  padding-top: 2px;
   font-weight: var(--strong);
+  color: var(--gold);
 }
-.sources ul {
-  margin-top: 18px;
-  columns: 2;
+.key-dates h3 {
+  font-size: var(--large);
+  line-height: 1.35;
 }
-.sources li {
-  break-inside: avoid;
-  overflow-wrap: anywhere;
-  padding: 5px 0;
+.key-dates a {
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
-.sources h2 {
-  font-size: var(--heading);
-  line-height: 1;
+.key-dates a:hover {
+  text-decoration-color: currentColor;
 }
-.sources > div > p {
-  font-size: var(--base) !important;
-  margin-bottom: 10px;
+.key-dates p {
+  margin-top: 4px;
+  max-width: 37em;
+  line-height: 1.6;
+}
+.who-is li {
+  padding: 13px 0;
+  border-top: 1px solid var(--edge);
+  line-height: 1.55;
+}
+.who-is li:last-child {
+  border-bottom: 1px solid var(--edge);
+}
+.who-is b {
+  display: block;
+  font-size: var(--large);
+}
+/* A still map. The outline lies over the land in the gold of the site. */
+.sheet-of {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.sheet-of img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sheet-of svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sheet-of path {
+  fill: rgb(244 197 74 / 0.42);
+  stroke: var(--gold);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.dot-of {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px #0b1429;
+}
+.dot-of b {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: max-content;
+  max-width: 150px;
+  translate: 0 -50%;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgb(11 20 41 / 0.88);
+  color: #fff;
+  font-size: var(--small);
+  line-height: 1.25;
+}
+.dot-of.turned b {
+  left: auto;
+  right: 18px;
+}
+.choices-of {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+.choices-of button {
+  min-height: 44px;
+  padding: 0 14px;
+  white-space: nowrap;
+  font-size: var(--small);
+  font-weight: var(--strong);
+  background: var(--pane);
+  border-radius: 6px;
+}
+.choices-of button:hover {
+  background: var(--lit);
+}
+.choices-of [aria-pressed='true'] {
+  background: var(--gold);
+  color: #1a1f33;
 }
 .peers {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 34px 28px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 26px 24px;
+  margin-bottom: 18px;
 }
 .peers a {
   display: block;
   text-decoration: none;
   line-height: 1.3;
 }
-.peers svg,
-.peers .none {
+.peers svg {
   display: block;
   width: 100%;
-  height: 130px;
+  height: 84px;
+  margin-bottom: 10px;
   fill: currentColor;
-  margin-bottom: 12px;
-}
-.peers .none {
-  border-bottom: 2px solid currentColor;
+  opacity: 0.85;
 }
 .peers a:hover svg {
-  fill: var(--accent);
+  fill: var(--gold);
 }
 .peers b {
   display: block;
-  font-size: var(--base);
   font-weight: var(--bold);
 }
 .peers a:hover b {
@@ -227,62 +354,143 @@
   font-size: var(--small);
   color: var(--soft);
 }
-@media (max-width: 559px), (max-width: 960px) and (min-height: 561px) {
-  /* The gap is the least room the planet gets between the name and the words. */
-  .story .title {
-    justify-content: flex-start;
-    gap: 186px;
+.sources {
+  font-size: var(--small);
+  color: var(--soft);
+}
+.sources p {
+  margin-bottom: 8px;
+}
+.sources ul {
+  columns: 2;
+  gap: 28px;
+}
+.sources li {
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+  padding: 4px 0;
+}
+.on-to {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.on-to a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--pane);
+  border-radius: var(--round);
+  font-weight: var(--strong);
+  line-height: 1.3;
+  text-decoration: none;
+}
+.on-to a:hover {
+  background: var(--lit);
+}
+.on-to small {
+  display: block;
+  font-size: var(--small);
+  font-weight: var(--book);
+  color: var(--soft);
+}
+.on-to .later-of {
+  grid-column: 2;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+@media (max-width: 1000px) {
+  .reading {
+    display: block;
+    max-width: 680px;
+  }
+  .story > .crumb {
+    max-width: 680px;
+  }
+  .reading > header {
+    padding-bottom: 24px;
+  }
+  .reading .plate-of {
+    margin-bottom: 26px;
+  }
+  .plate-of img {
+    max-height: 46svh;
+    margin: 0;
+  }
+  .margin {
+    margin-bottom: 26px;
+  }
+  nav.parts {
+    display: none;
+  }
+  details.parts {
+    display: block;
+    margin-top: 12px;
+    padding: 0 20px;
+    background: var(--pane);
+    border-radius: var(--round);
+  }
+  details.parts summary {
+    padding: 13px 0;
+    cursor: pointer;
+  }
+  details.parts ol {
+    margin: 0;
     padding-bottom: 14px;
   }
-  /* The words move over the planet too, so they stand on a card like the rest. */
-  .story .title > div {
-    width: auto;
-    margin: auto calc(14px - var(--gap)) 0;
-    padding: 18px 20px 20px;
-    background: var(--card);
-    color: var(--pen);
-    border-radius: 6px;
+  .parts button {
+    min-height: 44px;
+    font-size: var(--base);
   }
-  .story h1 {
-    font-size: clamp(44px, min(calc(150vw / var(--n)), 21vw), 130px);
-    max-width: 100%;
+}
+@media (max-width: 720px) {
+  .reading h1 {
+    margin: 6px 0 14px;
+    font-size: clamp(32px, 10vw, 48px);
   }
-  /* The map stays put while cards of the story pass over it. */
-  .telling {
-    width: auto;
-    background: none;
-    padding: 0 14px 40svh;
+  .reading .overview {
+    font-size: var(--large);
+    line-height: 1.55;
   }
-  .telling section {
-    min-height: 0;
-    margin: 62svh 0 0;
-    background: var(--card);
-    padding: 24px 20px 26px;
-    border-radius: 6px;
+  .short {
+    margin-bottom: 36px;
+    padding: 18px 18px 20px;
   }
-  .telling section:first-child {
-    margin-top: 40svh;
+  .short li {
+    font-size: calc(var(--large) - 1px);
   }
-  .telling .year {
-    font-size: min(76px, 21vw);
-    margin-bottom: 12px;
+  .column h2 {
+    margin-bottom: 10px;
   }
-  .telling .outlines {
-    margin: 0 -20px;
-    padding: 4px 20px 10px;
+  .column > div > section {
+    margin-bottom: 40px;
   }
-  :where(.story) .globe {
-    left: 0;
-    right: 0;
-    bottom: auto;
-    top: var(--top);
-    z-index: 6;
-    max-width: none;
-    padding: 7px 20px;
-    font-size: var(--fine);
+  .column section > p,
+  .column .know p {
+    font-size: calc(var(--large) - 1px);
+    line-height: 1.65;
+  }
+  .key-dates li {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 13px 0;
+  }
+  /* The map takes the full width of the screen. */
+  .sheet-of {
+    margin: 0 calc(-1 * var(--gap));
     border-radius: 0;
   }
-  .ask {
-    display: block;
+  .choices-of {
+    margin-inline: calc(-1 * var(--gap));
+    padding-inline: var(--gap);
+  }
+  .sources ul {
+    columns: 1;
+  }
+  .on-to {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .on-to .later-of {
+    grid-column: 1;
   }
 }

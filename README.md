@@ -34,7 +34,7 @@ Open the address Vite prints. For the finished build run `npm run build` and the
 
 What you have opened, your best scores and your answers of the day stay in your own browser.
 
-Each society has its own page, such as `#/profile/mali`. Any year works in the address. `#/at/1234` opens the closest survey and says which one it is. Events and objects have addresses too, such as `#/at/1500?event=columbus`. Addresses from earlier versions still open.
+Each society has its own page, such as `#/profile/mali`. So has each event, such as `#/event/plague`. Any year works in the address. `#/at/1234` opens the closest survey and says which one it is. Events and objects have addresses on the map too, such as `#/at/1500?event=columbus`. Addresses from earlier versions still open.
 
 **Keys.** `/` searches. With the globe in focus, arrows turn it, `+` and `−` zoom and `0` resets. With the timeline in focus, arrows step through surveys and Home and End jump to the ends. Escape closes what is open.
 

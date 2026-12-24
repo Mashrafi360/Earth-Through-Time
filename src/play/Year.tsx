@@ -14,7 +14,7 @@ import { Numeral } from '../app/Numeral'
 import { at as address, stops } from '../app/route'
 import { useResize } from '../app/size'
 import { Step } from '../app/Step'
-import { link, onMap } from '../time/moments'
+import { onMap, page } from '../time/moments'
 import { River } from '../time/River'
 import { amid, say } from '../time/words'
 import { findsAt, thingAt, Cut } from '../world/things'
@@ -187,7 +187,7 @@ function Rounds({ again }: { again: () => void }) {
                     .slice(0, 2)
                     .map((m) => (
                       <li key={m.id}>
-                        <a href={link(m)}>{m.title}</a>
+                        <a href={page(m)}>{m.title}</a>
                       </li>
                     ))}
                   {clue && (

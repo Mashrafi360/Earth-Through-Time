@@ -20,10 +20,8 @@ test('an event of two societies has the same title on both pages', async ({
   for (const id of ['ottoman', 'byzantine']) {
     await open(page, '#/profile/' + id)
     await expect(
-      page.getByRole('heading', {
-        name: 'Constantinople falls to the Ottomans',
-      }),
-    ).toBeVisible()
+      page.getByRole('link', { name: 'Constantinople falls to the Ottomans' }),
+    ).toHaveAttribute('href', '#/event/constantinople')
   }
 })
 test('a story that fails to load offers another try', async ({ page }) => {
@@ -119,32 +117,4 @@ test('the sources page credits every map and its licence', async ({ page }) => {
     await expect(page.locator('main')).toContainText(t)
   const r = await page.request.get('/runtime-licenses.txt')
   expect(await r.text()).toContain('Commissioner')
-})
-test('story titles stay clear of the planet', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const [width, height] of [
-    [1440, 900],
-    [1024, 768],
-  ]) {
-    await page.setViewportSize({ width, height })
-    for (const id of ['inca', 'teo', 'ottoman', 'macedon', 'chinese']) {
-      await open(page, '#/profile/' + id)
-      await expect(page.locator('h1')).toBeVisible()
-      // How far the widest line reaches into the disc the planet rests in.
-      const over = await page.locator('h1').evaluate((h) => {
-        const text = document.createRange(),
-          r = Math.min(innerWidth, innerHeight) * 0.41 * 0.92,
-          x = innerWidth - r - 24,
-          y = innerHeight * 0.52
-        text.selectNodeContents(h)
-        return Math.max(
-          ...[...text.getClientRects()].map((b) => {
-            const d = Math.abs(y - Math.max(b.top, Math.min(y, b.bottom)))
-            return d < r ? b.right - (x - Math.sqrt(r * r - d * d)) : -1
-          }),
-        )
-      })
-      expect(over, id + ' at ' + width).toBeLessThan(0)
-    }
-  }
 })

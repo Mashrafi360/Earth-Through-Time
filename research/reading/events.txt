@@ -1,0 +1,761 @@
+# The longer texts of the event pages. One block each, begun by @ and the id of the
+# event in research/moments.txt. before: what led to it. how: what happened, step by
+# step. after: what came of it. know: one thing worth keeping. wiki: the encyclopedia
+# articles they were checked against.
+# Years before 1000 carry BCE or CE in the text. The site adds CE to later ones.
+
+@writing
+before| For thousands of years people in the Near East had used small clay tokens to count goods. As Uruk grew into the largest city of its time, temples had to follow the grain, animals and workers of tens of thousands of people. Nobody could keep all of that in the head any more.
+how| Around 3200 BCE officials began to draw signs on clay tablets with a cut reed. At first a sign was a picture of the thing it meant, such as a head or a bowl, beside marks for numbers. Over the next centuries the signs were pressed in as wedges. They began to stand for sounds as well, so that names and whole sentences could be written.
+after| The wedge writing, cuneiform, was used for more than 3,000 years and for many languages. Egypt had writing at almost the same time. China and Mesoamerica invented it on their own later. The last known cuneiform text dates from the first century CE.
+know| Most of the oldest tablets are not stories but lists and accounts. Many deal with rations of barley and beer.
+wiki| Cuneiform Proto-cuneiform History_of_writing Uruk
+
+@pyramid
+before| Kings had been buried under flat mounds of mud brick. About a century earlier the architect Imhotep had stacked stone steps for King Djoser. Khufu’s father, Sneferu, built three large pyramids and learned from mistakes: one of them changes its angle halfway up.
+how| Work probably took 20 years or a little more. Most blocks were cut close by. White limestone for the outside came across the Nile from Tura, and granite for the king’s chamber from Aswan, 800 km away. Workers pulled stones on sledges over ramps, but nobody knows for sure how the ramps were built.
+after| Khufu’s son Khafre and Menkaure, a later king, built two more pyramids beside it, and the Great Sphinx was carved there. Later pyramids were smaller. Most of the smooth white outer stones were taken away for buildings in Cairo, so today we see the rough core.
+know| Digs at the workers’ town show bakeries, breweries and graves with honours. The builders were paid workers, not slaves.
+wiki| Great_Pyramid_of_Giza Egyptian_pyramids Sneferu Giza_pyramid_complex Khufu Pyramid_of_Djoser
+
+@stonehenge
+before| Farmers reached Britain around 4000 BCE and built long tombs and rings of earth. At Stonehenge a round ditch and bank came first, around 3000 BCE. For some centuries people buried the ashes of their dead there.
+how| The largest stones, the sarsens, weigh about 25 tonnes on average. They came from the West Woods, some 25 km to the north. The smaller bluestones came from the hills of west Wales, more than 200 km away. Builders shaped the stones with stone hammers and joined the top stones with pegs and holes, as carpenters join wood.
+after| People went on changing the site until about 1600 BCE. Newcomers from mainland Europe replaced most of the older population after 2400 BCE, yet the place stayed important. Later on people took stones away. Today it is a World Heritage Site.
+know| The large Altar Stone came from the far north east of Scotland, about 750 km away. This was found out only in 2024.
+wiki| Stonehenge Altar_Stone_(Stonehenge) Theories_about_Stonehenge
+
+@indus
+before| People farmed at Mehrgarh, west of the Indus, from about 7000 BCE. Over thousands of years villages grew, traded and moved down to the wide river plain. Floods left fertile soil there, and boats and carts could move heavy goods.
+how| Around 2600 BCE large cities appeared within a few generations. They used baked bricks in one fixed shape and weights in one system. In Mohenjo-daro hundreds of wells gave water, and waste ran off through drains under the streets. A higher part of the city held large public buildings, among them the Great Bath.
+after| Ships and caravans carried beads, wood and cotton to Mesopotamia, where scribes wrote of a land called Meluhha. That was probably the Indus valley. After about 1900 BCE the cities emptied, and people lived in villages again.
+know| Mohenjo-daro means mound of the dead. It is a modern name. What its people called it is unknown.
+wiki| Mohenjo-daro Indus_Valley_Civilisation Mehrgarh Meluhha Great_Bath,_Mohenjo-daro
+
+@hammurabi
+before| When Hammurabi became king, around 1792 BCE, Babylon was one small state among several. He made treaties, improved canals and waited. In the last third of his rule he defeated Larsa, Eshnunna and Mari and held most of Mesopotamia.
+how| Near the end of his life he had the laws written on stones and set up in temples. The one we know best is black and more than two metres high. At the top Hammurabi stands before Shamash, the god of the Sun and of justice. The laws begin with if, and deal with theft, prices, wages, marriage, inheritance and injuries. An eye for an eye held between equals. For a slave a fine was enough.
+after| His empire shrank soon after his death. The text lived on: scribes copied it for more than 1,000 years. An Elamite king carried the stone off to Susa as loot in the twelfth century BCE. French archaeologists found it there in 1901.
+know| It is not the oldest law code. That of Ur-Nammu is about three centuries older. The stone of Hammurabi is now in the Louvre in Paris.
+wiki| Code_of_Hammurabi Hammurabi Code_of_Ur-Nammu
+
+@kadesh
+before| Egypt and the Hittites both wanted Syria, with its harbours and trade roads. Around 1274 BCE they met at Kadesh on the Orontes River in one of the largest chariot battles known. Ramses II walked into a trap and got out only with difficulty. He told it as a great victory on his temple walls, but Kadesh stayed Hittite.
+how| Years of small wars followed. Then Assyria grew into a threat to the Hittites, and Hattusili III, who had taken the throne from his nephew, needed friends. Around 1259 BCE messengers brought a silver tablet with the treaty to Egypt. Both kings promised not to attack, to help each other in war and to send back people who had fled.
+after| The peace lasted as long as the Hittite kingdom did. Thirteen years later Ramses married a daughter of Hattusili. The queens wrote letters to each other as well.
+know| Each side wrote that the other one had asked for peace.
+wiki| Egyptian–Hittite_peace_treaty Battle_of_Kadesh Ramesses_II Ḫattušili_III
+
+@collapse
+before| In the thirteenth century BCE the states of the eastern Mediterranean depended on each other. Copper came from Cyprus, tin from far in the east, grain and gold from Egypt. Kings wrote letters, sent gifts and married each other’s daughters.
+how| Then the letters from Hattusa and Ugarit speak of hunger and enemy ships. Palaces at Mycenae and Pylos burned. Ugarit was destroyed around 1190 BCE and never built up again. Egyptian texts tell of attackers from the sea, whom we call the Sea Peoples. Ramses III beat them in a battle in the Nile delta.
+after| Egypt survived but lost its lands in Asia. In Greece writing was forgotten for about 400 years. New peoples and states filled the space, among them Phoenicians, Israelites and Aramaeans. Iron slowly took the place of bronze.
+know| The Sea Peoples are named only in Egyptian texts. Where they came from is still one of the great puzzles of history.
+wiki| Late_Bronze_Age_collapse Sea_Peoples Ugarit Greek_Dark_Ages Ramesses_III
+
+@alphabet
+before| Writing in Egypt and Mesopotamia needed hundreds of signs, so only trained scribes could do it. Around 1800 BCE or a little later workers who spoke a Semitic language took some Egyptian pictures and used each for one sound. Such signs were found at mines in Sinai.
+how| From these signs the Phoenicians in cities such as Byblos, Tyre and Sidon made a clear set of 22 letters, written from right to left. One of the earliest long texts stands on the stone coffin of King Ahiram of Byblos. Merchants took the letters with them all over the Mediterranean, because they were quick to learn.
+after| Greeks took them over around 800 BCE and used some for vowels. Etruscans and Romans learned from the Greeks. Aramaic letters came from the Phoenician ones too, and led on to the Hebrew and Arabic scripts, and perhaps to the scripts of India.
+know| The letter A was once the head of an ox. Turn it upside down and you can still see the horns.
+wiki| Phoenician_alphabet History_of_the_alphabet Proto-Sinaitic_script Ahiram_sarcophagus Greek_alphabet A
+
+@democracy
+before| A few noble families ruled Athens, and many farmers were deep in debt. In 594 BCE Solon ended slavery for debt and gave poorer citizens a voice. Later Peisistratos and his sons ruled as tyrants. The last of them was driven out in 510 BCE with the help of Sparta.
+how| Two nobles then fought for power. Cleisthenes won because he took the side of the people. He sorted all citizens into ten new tribes, each a mix of people from the coast, the city and the inland, so that the old families lost their grip. A council of 500, drawn by lot, prepared the business. The assembly of citizens decided.
+after| In the fifth century BCE poor citizens were paid for service in courts and offices, so they could take part. Athens also used its power harshly against other cities. Macedon ended its democracy in 322 BCE. The idea came back in new forms in the eighteenth century.
+know| Once a year the citizens could send someone away for ten years. They scratched the name on a piece of pottery, an ostrakon. That is where the word ostracism comes from.
+wiki| Athenian_democracy Cleisthenes Solon Ostracism Peisistratos
+
+@buddha
+before| In the north of India towns, trade and kingdoms were growing. Priests, the Brahmins, led costly sacrifices. Many people left their homes to look for a truth of their own, as wandering teachers and hermits.
+how| Tradition says that Siddhartha was born in Lumbini, now in Nepal, as the son of a leader of the Shakya people. He grew up in comfort and was shaken when he saw old age, illness and death. At 29 he left his family. After years of hard fasting he chose a middle way, sat down under a tree at Bodh Gaya and understood what causes suffering. He then taught his first five followers in the deer park at Sarnath.
+after| He walked and taught for about 45 years. Monks and nuns formed a community that kept his words by heart. They were written down only centuries later. Ashoka’s support in the third century BCE carried the teaching beyond India. In India itself it almost disappeared around 1200 CE.
+know| Buddha is not a name but a title. It means the awakened one.
+wiki| The_Buddha Buddhism Sarnath Lumbini Decline_of_Buddhism_in_the_Indian_subcontinent
+
+@salamis
+before| Greek cities in Asia had risen against Persia, and Athens had helped them. King Darius sent an army that lost at Marathon in 490 BCE. Ten years later his son Xerxes came with a much larger force. At Thermopylae the Spartan king Leonidas and his men held a pass until they were surrounded and killed.
+how| The people of Athens fled to the islands, and the Persians burned the city. Themistocles wanted to fight in the narrow strait, where numbers counted less. He sent a slave to Xerxes with the false news that the Greeks were about to run away. The Persian ships rowed in, got in each other’s way and were rammed one after another.
+after| Xerxes went home with part of his army. The rest was beaten at Plataea the next year. Athens became the leading sea power and gathered an alliance, which it later turned into an empire of its own.
+know| Artemisia, queen of Halicarnassus, commanded ships on the Persian side. Xerxes is said to have cried that his men had become women, and his women men.
+wiki| Battle_of_Salamis Themistocles Battle_of_Thermopylae Artemisia_I_of_Caria Second_Persian_invasion_of_Greece
+
+@confucius
+before| China was split into many states whose lords fought each other, and the old Zhou kings had lost their power. Confucius was born in 551 BCE in the small state of Lu. His father died early, and the family was poor.
+how| He worked as an official, then travelled for about 14 years from court to court to find a ruler who would listen. Few did. He went home and taught students from rich and poor families alike. He spoke of kindness, of good manners and of learning that never ends. After his death students collected his sayings in a book, the Analects.
+after| The First Emperor tried to wipe out such teachings. The Han made them the basis of the state in the second century BCE. Until 1905 men who wanted an office had to pass examinations in the Confucian classics.
+know| His family tree is one of the longest in the world. A count from 2009 lists more than two million descendants.
+wiki| Confucius Analects Confucianism Imperial_examination Family_tree_of_Confucius_in_the_main_line_of_descent
+
+@alexander
+before| Philip II had made Macedon the master of Greece and planned a war against Persia. After he was murdered in 336 BCE his son Alexander crossed to Asia with about 40,000 men. He beat the Persians at the Granicus and at Issus, took the harbours of Phoenicia and was welcomed in Egypt.
+how| Darius III chose a wide plain near today’s Mosul and had it made level for his chariots. Alexander moved his cavalry to the right until a gap opened in the Persian line. Then he charged straight at Darius, who turned and fled. Babylon and Susa opened their gates, and the treasure houses of the empire fell to him.
+after| Darius was murdered by one of his own governors in 330 BCE. Alexander went on to Central Asia and India until his men refused to go further. After his death his generals divided the lands and founded Greek speaking kingdoms.
+know| In the night of 20 September, eleven days before the battle, the Moon was eclipsed. That is how we know the exact date.
+wiki| Battle_of_Gaugamela Alexander_the_Great Darius_III Battle_of_Issus
+
+@ashoka
+before| Ashoka became king around 268 BCE and ruled almost all of the subcontinent. Kalinga, on the east coast, was rich, traded by sea and stayed independent.
+how| In the eighth year of his rule he attacked. By his own words 100,000 people were killed, 150,000 were taken away, and many more died. The inscription says that he felt deep sorrow, because war brings pain to everyone. He declared that he would now win people by dhamma, right conduct, and not by arms.
+after| He had wells dug, trees planted along the roads and care set up for people and animals. He sent messengers to Greek kings in the west. According to tradition his son Mahinda brought Buddhism to Sri Lanka. He never gave Kalinga back, and he warned forest peoples that he could still punish.
+know| For centuries nobody could read his inscriptions. James Prinsep, a British official, worked out the script in 1837.
+wiki| Kalinga_War Ashoka Edicts_of_Ashoka James_Prinsep Mahinda_(Buddhist_monk)
+
+@qin
+before| For more than 250 years seven large states had fought each other. They call it the time of the Warring States. Qin in the west was once seen as half wild. Harsh reforms by the minister Shang Yang turned it into a state built for farming and war.
+how| Ying Zheng became king of Qin at 13. From 230 to 221 BCE his armies took Han, Zhao, Wei, Chu, Yan and at last Qi. Then he made up a new title for himself, huangdi, emperor. He wanted his line to rule for ten thousand generations.
+after| Roads, coins, weights and writing were made the same. But high taxes, forced work and cruel punishments made people hate him. He died in 210 BCE, and four years later the dynasty was gone. The Han kept most of what he had set up.
+know| His tomb itself has never been opened. An old text says that rivers of mercury flow in it, and tests of the soil did find a lot of mercury.
+wiki| Qin_Shi_Huang Qin's_wars_of_unification Mausoleum_of_the_First_Qin_Emperor Warring_States_period Shang_Yang
+
+@hannibal
+before| Rome had won the first war against Carthage and taken Sicily and Sardinia. Hannibal’s father Hamilcar built up new power in Spain. It is said that he made his son swear, as a boy, never to be a friend of Rome. In 219 BCE Hannibal took Saguntum, a city allied with Rome.
+how| He left Spain with perhaps 90,000 men, 12,000 riders and 37 elephants. Mountain tribes rolled stones on his men, and snow and narrow paths killed many more. After about two weeks in the high mountains he reached Italy with only some 26,000. Many Gauls who hated Rome then joined him.
+after| In 216 BCE he surrounded a far larger Roman army at Cannae and killed perhaps 50,000 men in one day. Still, Rome’s closest allies stayed with it. After 15 years in Italy he had to go home and lost at Zama in 202 BCE.
+know| Which pass he used is still debated. Of the elephants all but one died in the first winter in Italy.
+wiki| Hannibal's_crossing_of_the_Alps Hannibal Battle_of_Cannae Second_Punic_War Battle_of_Zama
+
+@silkroad
+before| The Han paid the Xiongnu, riders of the northern steppe, with silk and grain to keep the peace. Emperor Wu wanted to fight instead. He heard of the Yuezhi, a people whom the Xiongnu had driven far to the west, and hoped they would help.
+how| Zhang Qian set out with about 100 men and was soon caught. The Xiongnu held him for some ten years. He married there, escaped and went on to Fergana and Bactria. The Yuezhi were happy in their new home and did not want a war. On the way back he was caught again. When he reached the court after 13 years only one companion was left, besides his wife.
+after| His report on strong horses, wine and large cities made the emperor curious. Armies took the oases in the west, and trade grew. In the markets of Bactria he had seen bamboo and cloth from southwest China, a sign that goods already travelled by other ways.
+know| The name Silk Road is modern. It became known through the German geographer Ferdinand von Richthofen in 1877.
+wiki| Zhang_Qian Silk_Road Xiongnu Yuezhi Emperor_Wu_of_Han
+
+@caesar
+before| Caesar had conquered Gaul in eight years and had an army that was loyal to him. When the Senate told him to give it up he crossed the river Rubicon in January 49 BCE and started a civil war. He beat Pompey, came home the winner and had his power extended again and again.
+how| About 60 senators joined the plot, led by Brutus and Cassius. On the Ides of March Caesar went to a meeting in a hall beside Pompey’s theatre, though he had been warned. The men crowded around him with a request and drew their daggers. He had 23 wounds, and fell at the foot of a statue of Pompey.
+after| The people were furious, and the killers had to flee. Mark Antony and Octavian, Caesar’s adopted heir, hunted them down and then fought each other. Octavian won against Antony and Cleopatra at Actium in 31 BCE.
+know| The calendar we use goes back to Caesar. He gave the year 365 days and a leap day every fourth year, and July is named after him.
+wiki| Assassination_of_Julius_Caesar Julius_Caesar Julian_calendar Battle_of_Actium Crossing_the_Rubicon
+
+@augustus
+before| Rome had seen a hundred years of civil wars. After Caesar’s murder his great-nephew Octavian, only 18, raised an army. In 31 BCE he defeated Mark Antony and Cleopatra at Actium. Nobody was left who could stand against him.
+how| He knew that Caesar had died because he looked like a king. So in January 27 BCE he offered to give all his powers back. The Senate begged him to stay, gave him command over most of the provinces with troops, and the name Augustus, the revered one. He called himself simply princeps, first citizen.
+after| He ruled for another 40 years. He set up a standing army, a fire brigade and a guard for the city, counted the people and boasted that he had found Rome a city of brick and left it a city of marble. His stepson Tiberius followed him, and after that nobody tried to bring the republic back for long.
+know| The month of August is named after him.
+wiki| Augustus Constitutional_reforms_of_Augustus Pax_Romana Battle_of_Actium
+
+@jesus
+before| Rome had ruled Judea since 63 BCE, and many Jews hoped that God would send a saviour, the Messiah. Jesus grew up in Nazareth in Galilee. He was baptised by John, gathered followers and told stories about the kingdom of God. He healed the sick and ate with people whom others avoided.
+how| He came to Jerusalem for the feast of Passover and turned over the tables of money changers at the Temple. The leaders of the Temple had him arrested and handed him to Pilate, the Roman governor. Pilate had him crucified, a punishment for rebels and slaves. The sign on the cross called him king of the Jews.
+after| His followers said that they had seen him alive again. Paul, who had first persecuted them, carried the message to people who were not Jews. The first letters and gospels were written within some 20 to 70 years of his death.
+know| Nearly all historians agree that Jesus lived and was crucified. The Roman writer Tacitus and the Jewish historian Josephus mention him too.
+wiki| Crucifixion_of_Jesus Jesus Historicity_of_Jesus Pontius_Pilate Paul_the_Apostle
+
+@paper
+before| The Chinese wrote on strips of bamboo, which were heavy, or on silk, which was expensive. Pieces of rough paper more than 200 years older than Cai Lun have been found in the dry northwest, but they were hardly used for writing.
+how| Cai Lun was a eunuch at the Han court and in charge of the workshops. He had bark, hemp, rags and nets soaked, beaten to a pulp and spread thin on a screen to dry. In 105 CE he showed the result to Emperor He, who praised him. Others soon copied and improved it.
+after| Paper replaced bamboo in China within about two centuries. Korea and Japan learned to make it by around 600 CE. In the Islamic world it was made from the eighth century on, first in Samarkand, and in Europe from the eleventh century, first in Spain.
+know| Paper had other uses before most people wrote on it. In China it served for wrapping, for clothes and, in the sixth century CE, for the toilet.
+wiki| Cai_Lun History_of_paper Paper Toilet_paper Papermaking
+
+@trajan
+before| Trajan was born in Spain and was the first emperor from outside Italy. He was a popular general. In two wars, ended in 106 CE, he conquered Dacia, today’s Romania, and brought home huge amounts of gold. With it he built a new forum, markets, roads and harbours.
+how| In 114 CE he marched east against Parthia. He took Armenia and Mesopotamia and stood at the Persian Gulf. It is said that he wept because he was too old to follow Alexander to India. Then the new provinces rebelled, and Jews rose up in several parts of the empire. He fell ill and died on the way home in August 117 CE in Selinus, in today’s Turkey.
+after| Hadrian gave up most of the land in the east at once. He travelled through the provinces and secured the borders. In Britain he had a wall of 117 km built from coast to coast. The empire stayed about this large for a century and more.
+know| Trajan’s Column in Rome shows his Dacian wars in a band of pictures about 190 metres long.
+wiki| Trajan Trajan's_Column Hadrian Hadrian's_Wall Trajan's_Parthian_campaign Trajan's_Dacian_Wars
+
+@constantine
+before| Christians would not sacrifice to the emperor and the gods, so they were seen as disloyal. The last and hardest persecution began under Diocletian in 303 CE. Churches were torn down, books burned and many people killed. By then perhaps one person in ten was a Christian.
+how| Constantine fought for power in the west. Before the battle at the Milvian Bridge near Rome in October 312 CE he is said to have seen a sign of Christ. He won. In February 313 CE he met Licinius, the ruler of the east, in Milan. They agreed that everyone could follow the religion they liked, and that Christians should get their property back.
+after| Constantine gave the Church money and land and called the bishops together at Nicaea in 325 CE to settle what they believed. In 330 CE he opened a new capital, Constantinople. Theodosius I made Christianity the religion of the state in 380 CE, and old temples were closed.
+know| Constantine was baptised only shortly before he died, in 337 CE.
+wiki| Edict_of_Milan Constantine_the_Great Battle_of_the_Milvian_Bridge Diocletianic_Persecution First_Council_of_Nicaea Edict_of_Thessalonica
+
+@fall
+before| From 376 CE on Goths and others who fled from the Huns came into the empire. In 410 CE the Visigoths plundered Rome, and in 455 CE the Vandals did so. Africa, which had fed Rome, was lost in 439 CE. Without taxes the western emperors could not pay soldiers, and generals of foreign origin held the power.
+how| In 475 CE the general Orestes made his young son Romulus emperor. The soldiers in Italy, many of them from Germanic peoples, asked for land. Orestes said no. They chose one of their own, Odoacer, as king. He killed Orestes, took Ravenna and spared the boy, who got a pension and a villa. The signs of an emperor were sent to Constantinople.
+after| For most people life did not change on that day. The Senate still met, and Roman law went on. But cities shrank and long trade routes broke off. The Church kept Latin and writing alive. In the 530s Justinian won Italy back for the eastern empire for a while.
+know| The last emperor had the names of Rome’s founder and of its first emperor: Romulus and Augustus. Augustulus means little Augustus.
+wiki| Fall_of_the_Western_Roman_Empire Romulus_Augustulus Odoacer Sack_of_Rome_(410) Gothic_War_(535–554)
+
+@islam
+before| Mecca was a trading town with a holy place, the Kaaba, that drew pilgrims from many tribes. Muhammad, a merchant born there around 570 CE, told people that an angel had brought him words from the one God. The leading families saw a danger to their income and their gods, and treated his followers badly.
+how| People from Yathrib, a town some 300 km to the north, asked Muhammad to settle their quarrels. His followers left Mecca in small groups. In 622 CE he slipped away himself with his friend Abu Bakr, and they hid in a cave until the search was over. Yathrib was later called Medina, the city of the Prophet.
+after| In Medina he led a community as teacher, judge and general. After several battles Mecca opened its gates to him in 630 CE. When he died in 632 CE most of Arabia followed Islam. His followers soon argued about who should lead them. That is where the split between Sunnis and Shias began.
+know| The Islamic year follows the Moon and is about 11 days shorter than ours. That is why Ramadan moves through all the seasons.
+wiki| Hijrah Muhammad Medina Islamic_calendar Conquest_of_Mecca Shia–Sunni_relations
+
+@zero
+before| In India numbers were written with nine signs and with places for ones, tens and hundreds. A dot marked an empty place. Babylonians and Maya had such marks too. But an empty place is not yet a number you can count with.
+how| Brahmagupta was 30 when he finished a long book on astronomy, in verse, in 628 CE. In it he says what happens when zero is added or subtracted and that a number minus itself is zero. He calls positive numbers fortunes and negative ones debts, and explains that a debt times a debt is a fortune. Only dividing by zero went wrong. Nobody can do it to this day.
+after| Al-Khwarizmi in Baghdad wrote about the Indian way of reckoning around 825 CE. In 1202 Leonardo of Pisa, called Fibonacci, brought it to merchants in Italy. At first some cities distrusted the new digits, because they were easy to change. All computers work with zero and one today.
+know| The word zero comes from the Arabic sifr, empty. So does the word cipher.
+wiki| Brahmagupta 0 Brāhmasphuṭasiddhānta Hindu–Arabic_numeral_system Fibonacci
+
+@maya
+before| Maya farmers had lived in the lowlands for more than 1,000 years, and large pyramids already stood at El Mirador before our era. Tikal had grown strong, but in 562 CE its rival Calakmul and its allies beat it. For over a century no new stone with a date was set up there.
+how| In 682 CE Jasaw Chan K’awiil became king of Tikal, and in 695 CE he defeated Calakmul. He and his son then built the great temples that rise above the trees, some more than 45 metres high, the tallest about 65 metres. He was buried under Temple I with jade, shells and bones carved with fine pictures.
+after| Tikal was one of the leading cities for about another century. The last stone with a date there is from 869 CE. The forest took over the squares. Spanish officials heard of the ruins late, and the first official expedition came in 1848.
+know| Rebels in the first Star Wars film had their base here. The view over the pyramids of Tikal was used for the moon Yavin 4.
+wiki| Tikal Jasaw_Chan_Kʼawiil_I Calakmul Tikal_Temple_I Tikal_Temple_IV El_Mirador Yavin
+
+@baghdad
+before| The Abbasids had taken power in 750 CE with the help of people from Iran and the east. Damascus, the old capital, had been loyal to the Umayyads. Al-Mansur looked for a safe place in the middle of the empire and found it where the Tigris and the Euphrates come close to each other.
+how| Tens of thousands of workers are said to have built it in about four years. The city was a perfect circle with four gates that pointed to roads across the empire. The palace with its green dome and the mosque stood in the centre. Markets soon grew outside the walls.
+after| Within a few generations it was one of the largest cities in the world. The caliphs collected books and paid scholars to translate them. Doctors, star watchers and mathematicians from many peoples and faiths worked there and wrote in Arabic.
+know| Nothing of the round city can be seen today. It was built of mud brick and lies somewhere under modern Baghdad.
+wiki| Round_city_of_Baghdad Baghdad Al-Mansur House_of_Wisdom Abbasid_Revolution
+
+@charlemagne
+before| Charles became king of the Franks in 768 CE. In more than 30 years of war he conquered northern Italy, Bavaria and the Saxons, whom he forced to become Christians. In 799 CE enemies attacked Pope Leo III in Rome. The pope fled to Charles and asked for help.
+how| Charles came to Rome to restore order. During the mass at Christmas in Saint Peter’s Leo set a crown on his head, and the people called him emperor. His friend Einhard wrote that Charles would not have gone in had he known. Many historians doubt that he was surprised.
+after| The ruler in Constantinople accepted the title only in 812 CE. Charles set up schools and had old books copied in a clear script. In 843 CE his grandsons divided the empire at Verdun into three parts.
+know| Our small letters go back to the script that his scholars used, the Carolingian minuscule.
+wiki| Charlemagne Pope_Leo_III Carolingian_minuscule Treaty_of_Verdun Einhard Carolingian_Empire
+
+@vikings
+before| Norse people from Scandinavia had settled in Iceland since about 870 CE. Erik the Red was banished from there and founded farms in Greenland around 985 CE. Wood was rare in Greenland, so land with forests was worth a journey.
+how| Two Icelandic sagas tell that Leif Erikson, Erik’s son, sailed west and found a land with grapes, which he called Vinland. Others followed and met people already living there. They traded, then fought. In 1960 Helge and Anne Stine Ingstad found the remains of eight buildings at L’Anse aux Meadows, with iron nails and a spindle.
+after| The Norse stayed only for a short time. They were few, home was far away, and the people who lived there defended themselves. The farms in Greenland lasted until the fifteenth century.
+know| The year 1021 is known so well because a storm on the Sun left its mark in the wood in 993 CE. Scientists only had to count the rings from there.
+wiki| L'Anse_aux_Meadows Leif_Erikson Vinland Norse_colonization_of_North_America Helge_Ingstad Erik_the_Red
+
+@type
+before| In China whole pages had been carved into blocks of wood and printed since the Tang dynasty. That was fine for books that were printed many times. But each page needed a new block, and blocks could break and filled whole rooms.
+how| We know of Bi Sheng only from the scholar Shen Kuo, who wrote about him around 1088. Bi Sheng cut each character in wet clay and baked it hard. He set the pieces side by side in wax and resin on an iron plate, pressed them flat and printed. Then he warmed the plate and took them out again. Common characters had twenty copies or more.
+after| Chinese has thousands of characters, so sorting them took time, and block printing stayed more common. Later Wang Zhen used wooden type. In Korea books were printed with metal type in the thirteenth century. The oldest that survives, called Jikji, dates from 1377.
+know| Shen Kuo calls Bi Sheng a man of the common people. Nothing else is known about his life.
+wiki| Bi_Sheng Movable_type Shen_Kuo Jikji Wang_Zhen_(inventor)
+
+@crusade
+before| The Seljuk Turks had taken most of Anatolia from Byzantium, and Emperor Alexios I asked the West for soldiers. In November 1095 Pope Urban II preached at Clermont that Christians should march east and free Jerusalem. He promised that their sins would be forgiven.
+how| Tens of thousands of people set out, not only knights. Some groups murdered Jews in towns on the Rhine on the way. After a hard siege of Antioch the army reached Jerusalem in June 1099, thirsty and much smaller. The men built towers on wheels, broke in on 15 July and killed people in streets and holy places.
+after| The crusaders founded four states along the coast. Saladin took Jerusalem back in 1187 and let most people go for a ransom. More crusades followed, but none kept the city for long. The last large crusader town, Acre, fell in 1291.
+know| When the crusaders came the city was held by the Fatimids of Cairo, who had taken it from Turkish rulers only a year before.
+wiki| First_Crusade Siege_of_Jerusalem_(1099) Council_of_Clermont Rhineland_massacres Siege_of_Jerusalem_(1187) Siege_of_Acre_(1291)
+
+@angkor
+before| The Khmer kings had built at Angkor for two centuries, each with temples of his own. Suryavarman II took power in 1113 after he had defeated two rivals. He sent envoys to China and fought wars against his neighbours, the Cham and the Dai Viet.
+how| Five to ten million blocks of sandstone, some of them 1.5 tonnes heavy, were cut at Mount Kulen some 40 km away and brought by water. The temple stands for Mount Meru, the home of the gods, with five towers for its peaks and a moat 190 metres wide for the ocean. Its walls hold almost 2,000 heavenly dancers, the apsaras, and long scenes from Hindu epics. It faces west, unlike most temples there.
+after| In 1177 the Cham attacked and plundered Angkor. Jayavarman VII won the city back and built Angkor Thom beside it. Monks took care of Angkor Wat over the centuries. In the 1970s war and the Khmer Rouge kept visitors away. Since 1992 it has been a World Heritage Site.
+know| At the equinox in spring the Sun rises exactly over the tallest tower if you stand at the west gate.
+wiki| Angkor_Wat Suryavarman_II Angkor Phnom_Kulen Jayavarman_VII
+
+@genghis
+before| Temujin was born around 1162. When he was a boy enemies poisoned his father, and his clan left the family behind on the steppe. He was captured, escaped and won friends through courage and loyalty. Step by step he defeated the other tribes, even his old friend Jamukha.
+how| In 1206 the leaders met at the source of the Onon River and named him Genghis Khan. He gave out commands to men he trusted, whatever family they came from. He forbade the theft of animals and the kidnapping of women, and had laws written down. Nearly every man was now a soldier in one large army.
+after| He conquered much of northern China and then Central Asia, where great cities such as Samarkand and Merv were ruined. He died in 1227. His sons and grandsons went on to Russia, Persia, Korea and southern China.
+know| Nobody knows where he is buried. The story says that everyone who met the funeral procession was killed to keep the secret.
+wiki| Genghis_Khan Mongol_Empire Jamukha Tomb_of_Genghis_Khan Rise_of_Genghis_Khan
+
+@magnacarta
+before| King John had lost Normandy and most of his lands in France. He took more and more money from his barons for wars that failed, and punished those who could not pay. After another defeat at Bouvines in 1214 the barons rose up and took London in May 1215.
+how| The two sides met on a meadow by the Thames between Windsor and the rebels’ camp. The Archbishop of Canterbury, Stephen Langton, helped to find words both could accept. The text has 63 clauses, most of them about the rights of landowners. Clause 39 says that no free man shall be put in prison except by the judgment of his equals or the law of the land.
+after| John asked the Pope to cancel it, and he did so within weeks. War broke out. After John’s death in 1216 the charter was issued again in the name of his young son, and later became part of the law. In the seventeenth century lawyers used it against kings, and the American colonists did so later.
+know| John did not sign it. He put his seal on it, as kings did then. Four copies from 1215 still exist.
+wiki| Magna_Carta John,_King_of_England Stephen_Langton First_Barons'_War Runnymede
+
+@sack
+before| Möngke, the Great Khan, sent his brother Hulagu west with one of the largest Mongol armies ever. In 1256 it destroyed the castles of the Assassins in Persia. Then Hulagu asked the caliph al-Musta’sim to submit. The caliph refused, but did little to prepare.
+how| In January 1258 the Mongols surrounded the city. Chinese engineers and allies from Georgia and Armenia were with them. After about twelve days the walls were broken and the caliph gave up. The looting went on for a week or more. The caliph was rolled in a carpet and trampled by horses, so that no royal blood would touch the ground. Estimates of the dead run from 90,000 to many hundred thousand.
+after| Later writers told that the Tigris ran black with ink from the books. Canals were neglected, and the city lost its rank. In 1260 the Mamluks of Egypt beat a Mongol army at Ain Jalut. Cairo then became the centre of the Arab world.
+know| Hulagu’s wife Doquz Khatun was a Christian. At her wish the Christians of the city were spared.
+wiki| Siege_of_Baghdad Hulegu_Khan Al-Musta'sim Battle_of_Ain_Jalut Doquz_Khatun
+
+@aotearoa
+before| The ancestors of the Polynesians had set out from Taiwan and Island Southeast Asia thousands of years before. They learned to steer by stars, swells, clouds and birds. By about 1200 they had reached nearly every island group in the wide triangle between Hawaii, Rapa Nui and New Zealand.
+how| They came from the area of the Cook and Society Islands, more than 3,000 km away, in canoes with sails, with families, plants and dogs. Oral histories name canoes such as Tainui, Te Arawa and Aotea. The land was much colder than their old homes, so many plants from the tropics would not grow. Kūmara, the sweet potato, did in the north.
+after| They hunted the moa, large birds that could not fly, until none were left after one or two centuries. Then they farmed more, built forts called pā and formed tribes. In 1642 the Dutchman Abel Tasman was the first European to see the islands, and in 1769 James Cook came.
+know| The largest moa could reach leaves more than three metres above the ground. It was one of the tallest birds that ever lived.
+wiki| Māori_history Polynesian_navigation Moa Māori_migration_canoes Abel_Tasman Wairau_Bar
+
+@musa
+before| Mali controlled the trade between the gold fields in the south and the Sahara. Musa became ruler around 1312. Like his forefathers he was a Muslim, and Islam asks believers to travel to Mecca once in their lives if they can.
+how| Arab writers tell of a caravan of thousands of people, many of them enslaved, with staffs of gold and some 80 camels loaded with gold dust. In Cairo he refused at first to bow to the sultan, as he bowed only to God. He gave so freely, and bought so much, that he had to borrow money for the way home.
+after| He brought scholars and the poet and builder al-Sahili back with him. The Djinguereber Mosque in Timbuktu goes back to him. The Catalan Atlas of 1375 shows him with a crown and a nugget of gold, and Europeans began to dream of the riches of Africa.
+know| Al-Umari visited Cairo twelve years later. People there still talked about the visit, and the price of gold had not yet recovered.
+wiki| Mansa_Musa Catalan_Atlas Djinguereber_Mosque Abu_Ishaq_al-Sahili
+
+@plague
+before| The germ, Yersinia pestis, lives in rodents and their fleas. Old genetic traces lead to graves of 1338 and 1339 near Lake Issyk-Kul in Central Asia. From there it moved along trade routes to the Black Sea. In Europe the population had grown, and many people were poor and badly fed.
+how| Genoese ships from Caffa in Crimea reached Messina in October 1347 with sick and dying sailors. By 1348 the disease was in Paris and London, by 1351 in Russia. It brought fever, black spots and swellings in the groin and under the arms, and most people died within days. Nobody knew the cause. Doctors blamed bad air and the stars.
+after| Crowds accused Jews of poisoning wells and murdered them in hundreds of towns, although the Pope spoke against it. Fields lay empty, wages rose and peasants asked for freedom. The plague came back again and again for more than 300 years. North Africa and the Middle East suffered just as much.
+know| In 1377 the port of Ragusa, now Dubrovnik, made ships wait for 30 days. Later it became 40, in Italian quaranta, and so we say quarantine.
+wiki| Black_Death Yersinia_pestis Persecution_of_Jews_during_the_Black_Death Quarantine Consequences_of_the_Black_Death
+
+@zhenghe
+before| The Yongle Emperor had taken the throne from his nephew and wanted the world to respect him. He had a large fleet built at Nanjing. Its leader, Zheng He, came from a Muslim family in Yunnan. Ming soldiers had captured him as a boy and made him a eunuch, and he became a trusted general.
+how| The first fleet had more than 200 ships and almost 28,000 men. It went to Champa, Java, Malacca, Sri Lanka and Calicut. The ships carried silk and porcelain and brought back spices, jewels, envoys and strange animals. The fleet also used force: it defeated a pirate chief at Palembang and took a king from Sri Lanka to China.
+after| Later voyages reached Hormuz, Arabia and the coast of East Africa. After 1433 the court had other worries, above all the Mongols in the north, and officials found the trips too expensive. Private trade by sea was often banned. The Portuguese came into these waters less than 70 years later.
+know| A giraffe was sent to the emperor in 1414 as a present from Bengal. The court took it for a qilin, an animal from legends that shows that a ruler is good.
+wiki| Ming_treasure_voyages Zheng_He Yongle_Emperor Chinese_treasure_ship
+
+@machu
+before| Pachacuti became ruler in 1438 after he had saved Cusco from an attack by the Chanka. He rebuilt the city and began the conquests that made a small state an empire. Rulers had country estates, which stayed with their family after death.
+how| The town lies about 2,430 metres high on a ridge above the Urubamba River. Workers built some 200 buildings, terraces for maize, and channels that led spring water through 16 fountains. More than half of the work is under the ground: layers of stone and gravel that let the heavy rain drain away. Stones were shaped so well that no mortar was needed.
+after| Perhaps 750 people lived there, fewer in the rainy season. It was left around the time of the Spanish conquest. Local farmers always knew the place. The American Hiram Bingham, guided by them, made it known to the world in 1911.
+know| Its old name was probably Huayna Picchu or just Picchu. Machu Picchu means old mountain in Quechua.
+wiki| Machu_Picchu Pachacuti Hiram_Bingham_III Chanka
+
+@constantinople
+before| The Byzantine Empire had shrunk to the city and a few lands in Greece. Mehmed II was 21 and wanted what his forefathers had failed to win. He built a castle on the Bosporus to close the strait and had a Hungarian founder named Orban cast giant cannons.
+how| About 7,000 men defended walls that had held for 1,000 years, against perhaps 60,000 to 80,000. A chain closed the harbour, the Golden Horn. So in one night Mehmed had some 70 ships pulled over land on greased logs. On 29 May his troops broke in at last. Emperor Constantine XI died in the fighting. The city was plundered for up to three days.
+after| Hagia Sophia became a mosque. Mehmed brought people of all faiths to the empty city and let the Greek patriarch go on. Greek scholars took their books to Italy. Trade with Asia went on, but it cost more, and this made other sea routes look more attractive.
+know| The Turkish name Istanbul comes from a Greek phrase that means to the city.
+wiki| Fall_of_Constantinople Mehmed_II Orbán_(ironmaster) Constantine_XI_Palaiologos Names_of_Istanbul Hagia_Sophia
+
+@gutenberg
+before| Books in Europe were copied by hand, and a Bible could take a scribe more than a year. Paper mills had spread, universities needed texts, and wood blocks printed simple pictures. Movable type had been used in China and Korea for a long time, but there is no proof that Gutenberg knew of it.
+how| Gutenberg was a goldsmith by training. He found a metal mix that melted easily and set hard, a mould to cast many equal letters, an ink based on oil that stuck to metal, and a press like those used for wine. A rich citizen, Johann Fust, lent him money. In 1455 Fust sued him and got the workshop and probably the Bibles.
+after| By 1500 presses stood in more than 200 cities and had printed about 20 million books. Spelling became more regular, maps and drawings could be repeated exactly, and more people learned to read. Rulers and churches began to censor books.
+know| Forty-nine of his Bibles survive, not all of them complete.
+wiki| Johannes_Gutenberg Gutenberg_Bible Printing_press Johann_Fust Global_spread_of_the_printing_press
+
+@columbus
+before| Europeans wanted spices and gold from Asia without paying traders on the way. Columbus, from Genoa, believed that he could sail west. He thought the Earth was much smaller than it is. Portugal said no. In 1492, after Spain had taken Granada, Queen Isabella and King Ferdinand agreed.
+how| Three ships, the Niña, the Pinta and the Santa María, left on 3 August with about 90 men. After five weeks without land a sailor saw an island at two in the morning on 12 October. The people there, the Lucayans, brought gifts. Columbus wrote that they would make good servants. He went on to Cuba and Hispaniola, where the Santa María ran aground.
+after| He made three more trips and ruled Hispaniola so badly that he was sent home in chains in 1500. Spanish settlers forced the Taíno to look for gold. Within about 50 years only a small number of them were left.
+know| Educated people already knew that the Earth is round. The quarrel was about its size, and his critics were right.
+wiki| Christopher_Columbus Voyages_of_Christopher_Columbus Lucayan_people Taíno Columbian_exchange Myth_of_the_flat_Earth
+
+@gama
+before| For almost a century Portuguese ships had felt their way down the coast of Africa, helped by Prince Henry. They traded gold and soon enslaved people. In 1488 Bartolomeu Dias sailed around the southern tip. The king now wanted to reach India.
+how| Da Gama left Lisbon in July 1497 with four ships and about 170 men. He swung far out into the Atlantic to catch the winds and was out of sight of land for three months. In East Africa he found a pilot who knew the monsoon winds. After 23 days he saw India. The ruler of Calicut was not impressed by his cheap gifts.
+after| On the way back scurvy killed so many men that one ship had to be burned. Only about a third came home. On his second trip in 1502 da Gama burned a ship with hundreds of pilgrims on board. Portugal took ports from Mozambique to Malacca and kept Goa until 1961.
+know| Arab, Indian and Chinese ships had crossed the Indian Ocean for many centuries. The route was new only to Europeans.
+wiki| Vasco_da_Gama Portuguese_discovery_of_the_sea_route_to_India Bartolomeu_Dias Zamorin Portuguese_India
+
+@renaissance
+before| Cities such as Florence and Venice had grown rich from trade and banking. Families like the Medici paid artists to show their taste and power. Scholars searched old libraries for Greek and Latin books. Around 1420 the builder Brunelleschi had shown how to draw space with perspective.
+how| Leonardo was born near Vinci in 1452. He filled thousands of pages with notes on muscles, water, flying machines and light. For the Mona Lisa he laid many thin layers of paint over each other, so that edges fade like smoke. This is called sfumato. Lisa was the wife of a silk merchant. Her husband probably never received the picture. Leonardo took it with him to France.
+after| At the same time Michelangelo carved his David and Raphael painted for the popes. The new way of seeing spread north to artists such as Dürer. Careful looking and measuring also helped medicine, building and maps. King Francis I got the Mona Lisa, and today it hangs in the Louvre.
+know| The painting became world famous when it was stolen in 1911. A worker had hidden it under his coat. It came back two years later.
+wiki| Mona_Lisa Leonardo_da_Vinci Renaissance Sfumato Filippo_Brunelleschi Vincenzo_Peruggia
+
+@luther
+before| The Church sold letters of indulgence, which were said to shorten the time that souls spent in purgatory. The money helped to build Saint Peter’s in Rome. A preacher named Johann Tetzel sold them near Wittenberg. Luther, a professor of the Bible there, was sure that God’s forgiveness cannot be bought.
+how| On 31 October 1517 he sent his 95 theses to the Archbishop of Mainz. The story that he nailed them to the church door was told later and may be true. They were soon translated and printed. The Pope excluded him from the Church in January 1521. In Worms he stood before Emperor Charles V and would not take back his words. A friendly prince hid him in the Wartburg, where he translated the New Testament into German.
+after| Princes and cities took his side. Peasants rose in 1524 and hoped for his help, but he turned against them. Late in life he wrote hateful texts against Jews. Calvin in Geneva and the king of England founded other churches. The Thirty Years’ War, from 1618 to 1648, killed millions in central Europe.
+know| His New Testament of 1522 was sold out within weeks, and his German helped to form one written language.
+wiki| Ninety-five_Theses Martin_Luther Diet_of_Worms Johann_Tetzel Luther_Bible Thirty_Years'_War German_Peasants'_War
+
+@tenochtitlan
+before| Cortés landed on the coast in 1519 with about 500 men, some horses and cannons. A young woman, Malintzin, who had been given to him as a slave, translated for him. Tlaxcala, an old enemy of the Aztecs, became his strongest ally. Moctezuma II let him into the city, and the Spaniards soon held him as a prisoner.
+how| After a massacre at a festival the people rose up. Moctezuma died, and in June 1520 the Spaniards fled by night with great losses. Smallpox then spread through the city. Cortés came back with 13 small warships for the lake and tens of thousands of local soldiers. They cut off water and food and pulled down house after house. On 13 August 1521 the last ruler, Cuauhtémoc, was captured.
+after| The Spaniards built a new city with the same stones. Priests taught Christianity, and settlers received the work of whole villages. New epidemics came in 1545 and 1576. Tlaxcala kept special rights for its help.
+know| Without the many thousands of warriors from Tlaxcala and other towns the few hundred Spaniards would have had no chance.
+wiki| Fall_of_Tenochtitlan Spanish_conquest_of_the_Aztec_Empire Hernán_Cortés La_Malinche La_Noche_Triste Tlaxcala_(Nahua_state) Cuauhtémoc
+
+@magellan
+before| In 1494 Spain and Portugal had split the unknown world between them. The Portuguese used the way around Africa. Magellan, a Portuguese who had quarrelled with his king, promised Spain that he would find a way to the Spice Islands from the other side.
+how| The fleet left in September 1519. In South America captains mutinied, and Magellan had one executed. In October 1520 he found the strait that carries his name, a maze of about 570 km. The ocean behind it seemed so calm that he called it Pacific. The crossing took more than three months, and men ate leather and rats. In the Philippines he was killed on 27 April 1521 in a fight at Mactan.
+after| Elcano loaded the Victoria with cloves and sailed home around Africa, afraid of Portuguese ships. The cargo paid for the whole trip. An Italian passenger, Antonio Pigafetta, had written everything down. The trip also proved how wide the Pacific is.
+know| Pigafetta had noted every day, yet was one day behind when he got home. Whoever sails west around the Earth loses a day. That is why there is a date line today.
+wiki| Magellan_expedition Ferdinand_Magellan Juan_Sebastián_Elcano Antonio_Pigafetta Strait_of_Magellan Battle_of_Mactan International_Date_Line Treaty_of_Tordesillas
+
+@cajamarca
+before| Around 1527 the ruler Huayna Capac died, and so did his chosen heir. Two sons, Huáscar in Cusco and Atahualpa in Quito, fought for the throne. Atahualpa had just won when he heard of bearded strangers on the coast.
+how| Atahualpa had an army of tens of thousands nearby and saw no danger. He came to the square of Cajamarca with several thousand men, most of them without weapons. A priest showed him a holy book, and he threw it to the ground. The Spaniards fired cannons and rode into the crowd. Thousands died, and not one Spaniard. Atahualpa offered to fill a room with gold and two with silver.
+after| He kept his word. The Spaniards melted down about six tonnes of gold and killed him all the same in July 1533. They took Cusco in November. Inca rulers held out in the forest of Vilcabamba until 1572. Pizarro was murdered in 1541 by followers of his former partner.
+know| Atahualpa learned to play chess while he was a prisoner, as an old story tells.
+wiki| Battle_of_Cajamarca Atahualpa Francisco_Pizarro Ransom_Room Inca_Civil_War Neo-Inca_State Spanish_conquest_of_the_Inca_Empire
+
+@copernicus
+before| For 1,400 years most people followed Ptolemy, who set the Earth at rest in the middle. To explain the paths of the planets astronomers needed more and more circles. The Greek Aristarchus had put the Sun in the centre in the third century BCE, but few had believed him.
+how| Copernicus worked for the Church in Frombork, in the north of Poland, and also as a doctor and an expert on money. Around 1514 he let friends read a short sketch. He waited for decades, for fear of being laughed at. A young mathematician, Georg Joachim Rheticus, talked him into printing the whole book. It came out in Nuremberg in 1543, the year he died.
+after| His model still used circles and was no more exact than the old one. Kepler found in 1609 that planets move in ellipses. Galileo saw moons around Jupiter with his telescope. The Catholic Church put the book on its list of forbidden books in 1616 and forced Galileo to take back his view in 1633.
+know| It is said that he got the first printed copy on the day of his death, 24 May 1543.
+wiki| Nicolaus_Copernicus De_revolutionibus_orbium_coelestium Copernican_heliocentrism Georg_Joachim_Rheticus Galileo_affair Aristarchus_of_Samos Johannes_Kepler
+
+@edo
+before| From 1467 on lords all over Japan had fought each other. Oda Nobunaga began to unite the country with guns and hard tactics, and Toyotomi Hideyoshi finished it. When Hideyoshi died in 1598 his son was only five. Tokugawa Ieyasu, who had waited patiently, saw his chance.
+how| On 21 October 1600 Ieyasu won the battle of Sekigahara, one of the largest ever fought in Japan. In 1603 the emperor named him shogun. Two years later he passed the title to his son, to show that it would stay in the family, and went on ruling from behind. In 1615 he destroyed the last rivals in Osaka castle.
+after| The lords had to spend every second year in Edo. Christianity was banned, and from the 1630s on Japanese people were not allowed to leave the country. Farming, roads and towns grew. The system lasted until 1868.
+know| Three lines describe the three men and a bird that will not sing. Nobunaga kills it, Hideyoshi makes it sing, Ieyasu waits until it sings.
+wiki| Tokugawa_Ieyasu Battle_of_Sekigahara Tokugawa_shogunate Sengoku_period Toyotomi_Hideyoshi Siege_of_Osaka
+
+@taj
+before| Shah Jahan became emperor in 1628. Mumtaz Mahal, a niece of the powerful empress Nur Jahan, went with him even on campaigns. She died at Burhanpur in June 1631. Writers at court tell that he mourned for two years and that his hair turned white.
+how| Work began in 1632 on the bank of the Yamuna. About 20,000 people worked there, with more than 1,000 elephants to move the material. White marble came from Makrana, some 400 km away. Jade, turquoise, lapis lazuli and other stones were cut and set into it as flowers and letters. The tomb was ready around 1648, the garden and the other buildings around 1653.
+after| In 1658 Shah Jahan’s son Aurangzeb took the throne and shut his father up in the fort of Agra. From there he could see the tomb until he died in 1666. Dirty air has harmed the marble, so factories and cars are kept away. Around seven million people visit it in a good year.
+know| Everything about the building is symmetrical, except for one thing: Shah Jahan’s own coffin, which was set beside hers later.
+wiki| Taj_Mahal Mumtaz_Mahal Shah_Jahan Origins_and_architecture_of_the_Taj_Mahal Makrana_marble
+
+@newton
+before| Kepler had shown that planets move in ellipses, but not why. Galileo had measured how things fall. In 1665 the plague closed the University of Cambridge, and Newton, 22 years old, went home to his mother’s farm. There he thought about light, about new mathematics and about the Moon.
+how| In 1684 the astronomer Edmond Halley asked him what path a planet would take if the Sun pulled it with a force that grows weaker with the square of the distance. An ellipse, said Newton, he had worked it out long ago. Halley pushed him to write it all down and paid for the printing himself. The book, the Principia, has three laws of motion and one law of gravity.
+after| Halley used it to foretell the return of a comet, which came in 1758 and carries his name. The laws of Newton took people to the Moon. Einstein showed in 1915 where they are not exact, for very strong gravity and very high speed.
+know| Newton did tell friends about the apple he saw falling. That it hit him on the head was added later.
+wiki| Philosophiæ_Naturalis_Principia_Mathematica Isaac_Newton Edmond_Halley Halley's_Comet Isaac_Newton's_apple_tree Later_life_of_Isaac_Newton
+
+@steam
+before| Mines in Britain filled with water. Since 1712 Thomas Newcomen’s engines had pumped it out, but they cooled the cylinder with every stroke and heated it up again. That burned huge amounts of coal. Watt made instruments at the University of Glasgow and in 1764 got a model of such an engine to repair.
+how| On a walk in 1765 he had the idea: let the steam cool in a second vessel, so that the cylinder stays hot. His patent dates from January 1769. He had little money and nobody could bore an exact cylinder. In 1775 he joined with the factory owner Matthew Boulton in Birmingham. With John Wilkinson’s boring machine the engines ran at last.
+after| Later engines could turn a wheel and drive spinning mills, hammers and looms. By 1800 the firm had built about 500 of them. Towns grew, and so did smoke, child labour and long working days. The burning of coal also began to change the climate.
+know| To sell his engines Watt compared them to horses and so made up the unit horsepower. The unit watt is named after him.
+wiki| Watt_steam_engine James_Watt Newcomen_atmospheric_engine Matthew_Boulton Horsepower John_Wilkinson_(industrialist)
+
+@america
+before| After a costly war against France, Britain wanted the colonies to pay new taxes, on paper, glass and tea. The colonists had no seats in Parliament and answered: no taxation without representation. In 1773 men in Boston threw tea into the harbour. In April 1775 the first shots fell at Lexington and Concord.
+how| In June 1776 Congress asked five men to write a declaration. Thomas Jefferson, a rich planter from Virginia who held hundreds of people in slavery during his life, wrote the draft. A passage against the slave trade was struck out. Congress voted for independence on 2 July and accepted the text on 4 July. Most members signed it on 2 August.
+after| The war went on until 1783. France helped with ships, soldiers and money, and the British surrendered at Yorktown in 1781. The constitution of 1787 formed a stronger union, and George Washington became president in 1789. France, Haiti and Latin America took courage from it.
+know| John Adams was sure that people would always celebrate on 2 July, the day of the vote. He and Jefferson both died on 4 July 1826, exactly 50 years after the declaration.
+wiki| United_States_Declaration_of_Independence American_Revolution Thomas_Jefferson_and_slavery Siege_of_Yorktown Boston_Tea_Party John_Adams
+
+@slavery
+before| Slavery existed in many societies, also in Africa. In the fifteenth century Portuguese ships began to take people from West Africa. In America diseases had killed most of the Indigenous people, and owners of sugar plantations wanted cheap workers. They began to buy Africans in growing numbers.
+how| Traders brought cloth, guns and alcohol to the coast and exchanged them for people who had been captured in wars and raids, often by African rulers and dealers. Prisoners waited in dark cellars of forts such as Cape Coast Castle. On the ships they lay chained in tight rows for weeks. In America they were sold and worked on sugar, tobacco, coffee and cotton. Many died within a few years. Brazil took in the most, almost five million.
+after| Many resisted, on ships, by flight or in revolts. Olaudah Equiano, who had been enslaved himself, published his life story in 1789. Denmark, Britain and the United States banned the trade between 1792 and 1808. Brazil was the last country in America to end slavery, in 1888.
+know| The house at Cape Coast has a door to the sea that is called the Door of No Return. Today the way back in is marked Door of Return, for visitors whose forebears were taken away.
+wiki| Atlantic_slave_trade Cape_Coast_Castle Middle_Passage Olaudah_Equiano Abolitionism Slavery_in_Brazil Door_of_Return
+
+@bastille
+before| France was almost bankrupt, partly because it had paid for the American war. Nobles and clergy paid hardly any taxes. Harvests failed in 1788, and bread became so expensive that workers spent most of their wages on it. In May 1789 King Louis XVI called the Estates General for the first time since 1614.
+how| The deputies of the common people declared themselves the National Assembly and swore not to part before France had a constitution. The king gathered troops around Paris. On 14 July a crowd looking for gunpowder went to the Bastille, an old fortress. After hours of fighting it gave up. Only seven prisoners were inside. The governor was killed and his head carried through the streets.
+after| The Assembly ended the rights of the nobles in August. In 1792 France became a republic, and in January 1793 the king was beheaded. During the Terror about 17,000 people were sentenced to death. In 1799 Napoleon took power.
+know| The key of the Bastille hangs in Mount Vernon, the house of George Washington. Lafayette sent it to him as a gift.
+wiki| Storming_of_the_Bastille French_Revolution Reign_of_Terror Estates_General_of_1789 Tennis_Court_Oath Bastille Execution_of_Louis_XVI
+
+@vaccine
+before| Smallpox killed about 400,000 people a year in eighteenth century Europe and left many blind or scarred. In Asia and Africa people had long scratched a little matter from a sick person into the skin. Lady Mary Wortley Montagu saw this in Constantinople and brought it to England in 1721. It worked, but some died from it.
+how| Milkmaids were said to be safe from smallpox once they had caught cowpox. Jenner, a country doctor, tested it. On 14 May 1796 he took matter from a blister on the hand of Sarah Nelmes and scratched it into the arm of James Phipps, eight years old, the son of his gardener. In July he gave the boy real smallpox. Nothing happened. Today such a test on a child would not be allowed.
+after| By 1800 the method had spread through Europe and America. From 1803 a Spanish ship carried it to America and Asia, passed on from arm to arm by 22 orphan boys. Louis Pasteur made vaccines against other diseases in the 1880s.
+know| The word vaccine comes from vacca, the Latin word for cow. The cow of Sarah Nelmes was called Blossom.
+wiki| Edward_Jenner Smallpox_vaccine Lady_Mary_Wortley_Montagu Balmis_Expedition Smallpox James_Phipps
+
+@haiti
+before| Saint-Domingue, a French colony, was the richest in the Caribbean. It grew about 40 percent of Europe’s sugar and more than half of its coffee. Nearly 500,000 enslaved people did the work, and many died after a few years. About 32,000 white people and 28,000 free people of colour lived there.
+how| In August 1791 thousands rose in the north and burned the plantations. Toussaint Louverture, who had been enslaved, became their best general. France ended slavery in 1794. Napoleon wanted to bring the old order back and sent a large army in 1802. Louverture was captured by a trick and died in a French prison. Jean-Jacques Dessalines went on, and yellow fever killed most of the French troops. He won at Vertières in November 1803.
+after| Dessalines had most of the remaining French people killed in 1804. Other countries feared the example. France recognised Haiti only in 1825, for a payment of 150 million francs, and the country was in debt for over a century because of it.
+know| Haiti is the old Taíno name of the island. It means land of mountains.
+wiki| Haitian_Revolution Toussaint_Louverture Jean-Jacques_Dessalines Haiti_indemnity_controversy Saint-Domingue Haiti 1804_Haitian_massacre Battle_of_Vertières
+
+@waterloo
+before| After the defeat in Russia Napoleon lost at Leipzig in 1813 and gave up the throne in 1814. He was sent to the island of Elba. In March 1815 he landed in France with about 1,000 men. Soldiers sent to stop him joined him instead, and he was back in Paris in three weeks.
+how| He marched into Belgium to beat his enemies one by one. On 16 June he drove the Prussians back at Ligny. Two days later he faced the Duke of Wellington south of Brussels. It had rained all night, and he waited until almost noon for the ground to dry. His attacks on the ridge failed again and again. In the afternoon the Prussians under Blücher arrived. When even the Imperial Guard fell back, the army fled.
+after| More than 40,000 men were killed or wounded in one day. Britain sent Napoleon to Saint Helena in the South Atlantic, where he died in 1821. Europe had no war between all the great powers for 99 years.
+know| The battle took place a few kilometres south of the town. Wellington wrote his report in Waterloo, and so it got this name.
+wiki| Battle_of_Waterloo Hundred_Days Napoleon Battle_of_Ligny Arthur_Wellesley,_1st_Duke_of_Wellington Gebhard_Leberecht_von_Blücher
+
+@bolivar
+before| In Spanish America people born in Spain held the best offices, while creoles, whites born there, had little say. When Napoleon put his brother on the Spanish throne in 1808, cities from Caracas to Buenos Aires formed governments of their own. Simón Bolívar, a rich young man from Caracas, swore to free his country.
+how| The first attempts failed. Haiti gave him ships and weapons, and he promised to free the slaves. In 1819 he led his army over the icy Andes and won at Boyacá. José de San Martín came from the south and freed Chile and Lima. The two met at Guayaquil in 1822, and San Martín left the field to Bolívar. At Ayacucho, high in the mountains, Sucre’s 5,800 men beat a larger army and took the viceroy prisoner.
+after| Bolívar dreamed of one strong union, but Gran Colombia broke into Venezuela, Colombia and Ecuador by 1831. Generals and landowners ruled in many places, and slavery ended only decades later. Bolivia is named after him.
+know| Shortly before his death in 1830 Bolívar is said to have written that those who serve a revolution plough the sea.
+wiki| Battle_of_Ayacucho Simón_Bolívar Spanish_American_wars_of_independence Battle_of_Boyacá José_de_San_Martín Gran_Colombia Guayaquil_Conference Antonio_José_de_Sucre
+
+@railway
+before| Horses had long pulled wagons on rails in mines. Richard Trevithick ran a steam locomotive in Wales in 1804, but it broke the rails. The Stockton and Darlington Railway opened in 1825. Liverpool with its port and Manchester with its cotton mills needed something faster than the canal.
+how| The engineer George Stephenson led the line across the bog of Chat Moss on a bed of heather and branches. In 1829 a contest at Rainhill was to find the best locomotive. The Rocket, built by his son Robert, won and reached almost 50 km an hour. At the opening on 15 September 1830 a politician, William Huskisson, stepped onto the track and was hit by the Rocket. He died that evening.
+after| Half a million people travelled on it in the first full year. Britain had almost 10,000 km of railway by 1850. Belgium, Germany, the United States and later India built their own. Fresh food, letters and newspapers reached places within a day.
+know| Every town once had its own time by the Sun. Railways needed one time for all, and so British clocks were set to Greenwich.
+wiki| Liverpool_and_Manchester_Railway Stephenson's_Rocket Rainhill_trials William_Huskisson George_Stephenson Railway_time Chat_Moss History_of_rail_transport_in_Great_Britain_1830–1922
+
+@opium
+before| Britain bought huge amounts of Chinese tea and paid in silver, for China wanted few British goods. The East India Company therefore grew opium in India, and private traders smuggled it into China. By the 1830s millions of people smoked it, and silver flowed out of the country.
+how| In 1839 the official Lin Zexu had more than 1,000 tonnes of opium destroyed near Canton. London sent a fleet. Iron steamships such as the Nemesis could sail up rivers against wind and current, and Chinese war junks had no chance. In 1842 British troops stood before Nanjing. The treaty was signed on board HMS Cornwallis.
+after| China had to pay 21 million silver dollars. The United States and France soon demanded the same rights. In a second war, from 1856 to 1860, British and French troops burned the Summer Palace near Beijing. The opium trade became legal. Hong Kong was returned in 1997.
+know| Lin Zexu wrote an open letter to Queen Victoria and asked how she would feel if someone sold opium to her people. It was printed in London, but she probably never saw it.
+wiki| First_Opium_War Treaty_of_Nanking Lin_Zexu Second_Opium_War Nemesis_(1839) Destruction_of_opium_at_Humen Old_Summer_Palace History_of_opium_in_China
+
+@uprising
+before| The East India Company, a trading firm with its own army, ruled most of India. It took over states whose rulers had no son, such as Jhansi, and removed the king of Awadh in 1856. Many farmers were crushed by taxes. Soldiers believed that their religion was in danger.
+how| New rifle cartridges had to be bitten open and were said to be greased with fat from cows and pigs. This was an insult to Hindus and Muslims alike. In Meerut 85 men who refused them were put in chains. The next day, 10 May 1857, their comrades freed them and marched to Delhi, where they made the old emperor Bahadur Shah their leader. Lucknow, Kanpur and Jhansi joined. Rani Lakshmibai of Jhansi died in battle in June 1858.
+after| Both sides killed women and children. The British took terrible revenge, and whole villages were burned. The Company lost its power in 1858. Queen Victoria promised respect for all religions, and in 1876 she became Empress of India. Later many Indians called it the first war of independence.
+know| Of the soldiers from India about four out of five in the Bengal army rebelled. Those of Madras and Bombay mostly did not.
+wiki| Indian_Rebellion_of_1857 Rani_of_Jhansi Bahadur_Shah_Zafar Government_of_India_Act_1858 Doctrine_of_lapse Mangal_Pandey
+
+@darwin
+before| From 1831 to 1836 the young Darwin sailed around the world on HMS Beagle. In South America he found bones of extinct animals, and on the Galápagos Islands birds that differed from island to island. Farmers and pigeon breeders showed him how much animals can change if people choose the parents.
+how| By 1838 he had his main idea: more young are born than can live, small differences help some of them, and these are passed on. He worked on it for 20 years and knew that it would upset many. In 1858 a letter from Alfred Russel Wallace arrived, who had found the same idea in the islands of Southeast Asia. Texts by both were read in London. A year later the book came out, and all 1,250 copies went to the shops on the first day.
+after| At a debate in Oxford in 1860 bishop Samuel Wilberforce and Thomas Huxley clashed. In 1871 Darwin wrote about the descent of humans. How traits are passed on became clear only with the work of Gregor Mendel and the study of DNA.
+know| Darwin did not use the words survival of the fittest at first. They come from Herbert Spencer, and Darwin took them into the fifth edition.
+wiki| On_the_Origin_of_Species Charles_Darwin Alfred_Russel_Wallace Survival_of_the_fittest 1860_Oxford_evolution_debate Second_voyage_of_HMS_Beagle
+
+@emancipation
+before| In 1860 almost four million people were enslaved in the southern states. Their work on cotton made others rich. Abraham Lincoln wanted to stop slavery from spreading. After he was elected eleven southern states left the union, and war began in April 1861.
+how| Lincoln first said that he fought to save the union. But enslaved people fled to his army by the thousands, and freeing them would weaken the South. After the battle of Antietam in September 1862 he announced his plan. On 1 January 1863 he signed the proclamation. It freed people in the rebel states only, not in the slave states that had stayed loyal.
+after| About 180,000 Black men served in the army of the North. The South surrendered in April 1865, and days later Lincoln was shot. In December the Thirteenth Amendment ended slavery everywhere. But from the 1870s on southern states took rights away from Black citizens again.
+know| In Galveston, Texas, people heard that they were free on 19 June 1865, two and a half years later. The day is a national holiday since 2021: Juneteenth.
+wiki| Emancipation_Proclamation Abraham_Lincoln Juneteenth Thirteenth_Amendment_to_the_United_States_Constitution American_Civil_War Military_history_of_African_Americans_in_the_American_Civil_War
+
+@meiji
+before| In 1853 American warships had forced Japan to open its ports, and foreign powers got special rights. Many samurai were angry with the shogun. The lands of Satsuma and Choshu, old rivals, joined forces in 1866 under the call to honour the emperor.
+how| In November 1867 the last shogun, Tokugawa Yoshinobu, offered to give his power back. On 3 January 1868 his enemies took over the palace in Kyoto and declared that the emperor ruled again. He was 15 years old. A short civil war followed and ended in 1869. The emperor moved to Edo, which was now called Tokyo, the eastern capital.
+after| The new leaders ended the lands of the lords and the rights of the samurai. The government sent a large group to America and Europe to learn. The first railway ran from Tokyo to Yokohama in 1872, and schools became a duty for all children. Japan got a constitution in 1889, defeated China in 1895 and began to take colonies.
+know| Meiji means enlightened rule. It was the name of the era, and the emperor is known by it. His own name was Mutsuhito.
+wiki| Meiji_Restoration Emperor_Meiji Tokugawa_Yoshinobu Iwakura_Mission Boshin_War Satchō_Alliance
+
+@electric
+before| Houses were lit with candles, oil and gas, which made soot and could start fires. Bright arc lamps lit streets but were much too strong for a room. Many inventors had made wires glow in glass, among them Joseph Swan in England. But the lamps burned out after a short time.
+how| Edison had set up a laboratory in Menlo Park with a team of skilled people. They tested thousands of materials. In October 1879 a lamp with a carbonised cotton thread burned for more than 13 hours. A later one with bamboo lasted over 1,200 hours. On New Year’s Eve special trains brought visitors to see the lit houses and streets.
+after| Edison understood that people needed a whole system, with power stations, cables and meters. In September 1882 the Pearl Street station in New York began to supply its first customers. His direct current later lost to the alternating current of Nikola Tesla and George Westinghouse, because it could travel further. Tungsten wires came after 1904.
+know| Swan and Edison ended their quarrel with a joint firm in Britain. It was called Ediswan.
+wiki| Incandescent_light_bulb Thomas_Edison Joseph_Swan Pearl_Street_Station War_of_the_currents Menlo_Park,_New_Jersey Edison_light_bulb
+
+@scramble
+before| Around 1870 Europeans held only about 10 percent of Africa, most of it along the coast. Quinine now protected them against malaria, steamships went up the rivers, and new guns made small armies strong. King Leopold II of Belgium had an explorer, Henry Morton Stanley, collect treaties along the Congo. Others hurried not to come too late.
+how| Chancellor Bismarck invited the powers to Berlin. They met from November 1884 to February 1885. They agreed on free trade on the Congo and the Niger and said that whoever claimed a coast had to hold it in fact and tell the others. The map was not cut up at the table, as is often said, but the race then became much faster. Leopold got the Congo as his private land.
+after| In the Congo people were beaten, maimed and killed to make them collect rubber. Millions died. Africans fought back in many places: the Asante, the Zulu, Samori Touré in West Africa, and the people of the Maji Maji war in the German east. Borders cut through peoples and joined others that had little in common.
+know| The Maxim gun fired hundreds of bullets a minute. At Omdurman in Sudan in 1898 about 12,000 Mahdists died, but only 48 soldiers of the British side.
+wiki| Berlin_Conference Scramble_for_Africa Congo_Free_State Atrocities_in_the_Congo_Free_State Battle_of_Omdurman Samori_Ture Maji_Maji_Rebellion Leopold_II_of_Belgium
+
+@votes
+before| In the nineteenth century women almost everywhere had no vote. In New Zealand Māori men got it in 1867 and all men in 1879. Many women were active against alcohol, because they saw what drink did to families. They learned that they needed votes to change laws.
+how| Kate Sheppard led the campaign. She wrote leaflets, spoke in public and gathered names all over the country. The third large petition, in 1893, was about 270 metres long when it was unrolled in Parliament. Friends of the alcohol trade tried to stop the law. In the upper house two men who were against it changed sides because they were annoyed with the prime minister. It passed by 20 votes to 18.
+after| On 28 November 1893 women voted for the first time, and about two thirds of all adult women did so. They could stand for parliament only from 1919, and the first was elected in 1933. Finland gave women both rights in 1906, Britain in full in 1928, France in 1944 and Switzerland in 1971.
+know| Kate Sheppard is on the ten dollar note of New Zealand, together with the white camellia that supporters wore.
+wiki| Women's_suffrage_in_New_Zealand Kate_Sheppard Women's_suffrage 1893_Women's_Suffrage_Petition Women's_suffrage_in_Switzerland
+
+@adwa
+before| Italy had taken the coast of Eritrea and wanted more. In 1889 it signed a treaty with Menelik II at Wuchale. The Italian text said that Ethiopia had to deal with other countries through Italy. The text in Amharic said that it could do so if it wished. Menelik rejected the treaty in 1893.
+how| Italy marched in. Menelik called his people to arms, and about 100,000 men came from all parts of the country, many with modern rifles he had bought from France, Russia and even Italy. Empress Taytu led troops of her own and had the water of an Italian fort cut off. In the night to 1 March 1896 the Italian general Baratieri sent about 17,000 men forward. They got lost in the mountains and were beaten group by group.
+after| About 7,000 men on the Italian side were killed, among them many Eritreans. The government in Rome fell. In the treaty of Addis Ababa Italy recognised Ethiopia as independent. In 1935 Mussolini attacked again, with poison gas, and held the country until 1941.
+know| Several African states later chose green, yellow and red for their flags, the colours of Ethiopia.
+wiki| Battle_of_Adwa Menelik_II Taytu_Betul Treaty_of_Wuchale Second_Italo-Ethiopian_War Pan-African_colours Oreste_Baratieri
+
+@flight
+before| People had flown in balloons since 1783. Otto Lilienthal made about 2,000 flights with gliders in Germany and wrote down what he learned, until he crashed in 1896. This made two brothers in Dayton, Ohio, curious. Wilbur and Orville Wright repaired and built bicycles.
+how| They saw that control was the real problem and watched how birds twist their wings. In a wind tunnel of their own they tested about 200 small wing shapes. They built the engine themselves too, with their mechanic Charlie Taylor. On 17 December 1903, on a windy beach in North Carolina, they flew four times. The first flight went 37 metres, the last, with Wilbur, 260 metres in 59 seconds. Then a gust broke the machine.
+after| Few papers believed them. In 1908 Wilbur flew in France, and all doubts were gone. Louis Blériot crossed the English Channel in 1909. In the First World War planes became weapons, and in 1927 Charles Lindbergh flew alone from New York to Paris.
+know| A piece of cloth from the Wright plane went to the Moon with Neil Armstrong. Another piece flew on Mars in 2021 with the small helicopter Ingenuity.
+wiki| Wright_brothers Wright_Flyer Otto_Lilienthal Louis_Blériot Charles_Lindbergh Ingenuity_(helicopter)
+
+@sarajevo
+before| The great powers stood in two camps: Germany, Austria-Hungary and Italy on one side, France, Russia and Britain on the other. All of them had built up arms. Austria-Hungary had made Bosnia part of its state in 1908, which angered Serbia. Many Bosnian Serbs wanted to belong to a South Slav state.
+how| Six young men with bombs and pistols waited along the route. One threw a bomb, but it bounced off and hurt others. Franz Ferdinand went on to the town hall. Later he wanted to visit the wounded, and his driver took a wrong turn and stopped right in front of Princip. He fired twice. Franz Ferdinand and his wife Sophie died within the hour.
+after| Austria-Hungary gave Serbia a harsh list of demands and declared war on 28 July. Russia stood by Serbia, Germany by Austria. Within a week Germany had declared war on Russia and France and marched into Belgium, so Britain joined in. In the west the armies dug trenches from the North Sea to Switzerland, and stayed there for four years.
+know| Princip was 19 and too young for the death penalty by a few weeks. He died in prison in 1918, months before the war ended.
+wiki| Assassination_of_Archduke_Franz_Ferdinand Gavrilo_Princip July_Crisis World_War_I Bosnian_Crisis
+
+@revolution
+before| Russia had lost millions of men in the First World War, and trains no longer brought enough bread to the cities. On 8 March 1917, Women’s Day, workers in Petrograd went on strike. Soldiers refused to shoot. A week later the tsar gave up. A new government promised elections but went on with the war.
+how| Beside the government stood councils of workers and soldiers, the soviets. In April Lenin came back from Switzerland, and Germany let him travel through in a guarded train. He promised peace, land and bread. In the night of 7 November armed workers and sailors took bridges, stations and offices, almost without a fight, and then the Winter Palace, where the ministers sat.
+after| Elections were held, but the Bolsheviks won only about a quarter of the votes and sent the new assembly home after one day. They made peace with Germany in March 1918. A civil war followed until 1922 with 7 to 12 million dead, most of them civilians. In December 1922 the Soviet Union was founded.
+know| Russia used the old Julian calendar, which was 13 days behind. So the October Revolution was celebrated in November.
+wiki| October_Revolution Russian_Revolution February_Revolution Vladimir_Lenin 1917_Russian_Constituent_Assembly_election Russian_Civil_War
+
+@influenza
+before| In early 1918 millions of soldiers lived close together in camps, trenches and ships. A new kind of flu virus had jumped from birds to people, perhaps by way of other animals. Papers in countries at war were not allowed to write much about it. Spain was neutral and reported freely, so people called it the Spanish flu.
+how| The first wave in spring was mild for most. The second one in autumn was deadly. Many of the dead were 20 to 40 years old, an age when flu is rarely dangerous. Some turned blue and died within a day or two. There was no vaccine and no medicine against infections of the lungs. Cities closed schools and theatres, and people wore masks.
+after| A third wave came in 1919. India alone lost perhaps 12 to 20 million people. In Western Samoa about a fifth of the people died, while American Samoa closed its harbour and had no deaths. After the war most people tried to forget it. Many countries set up health ministries.
+know| Scientists rebuilt the virus in 2005 from traces in the lungs of a woman who was buried in the frozen ground of Alaska.
+wiki| Spanish_flu 1918_flu_pandemic_in_India Influenza_A_virus_subtype_H1N1 Fort_Riley Johan_Hultin
+
+@versailles
+before| On 11 November 1918 the guns fell silent. Revolution had driven out the German emperor. Large parts of Belgium and northern France lay in ruins. The American President Woodrow Wilson had promised a fair peace in fourteen points, and many Germans relied on that.
+how| From January 1919 on delegates from more than 30 states met in Paris. Wilson, Lloyd George of Britain and Clemenceau of France decided the main points. Germany was not allowed to take part in the talks. It lost about 13 percent of its land and all colonies, could keep only 100,000 soldiers and had to pay. In June it was told to sign or be invaded.
+after| Other treaties broke up Austria-Hungary and the Ottoman Empire. New states such as Poland and Czechoslovakia appeared, with minorities that felt left out. The United States never joined the League of Nations. Japan had asked for a clause on the equality of races and was refused. Germany stopped paying in 1932.
+know| Germany made the last payment on loans that went back to these debts on 3 October 2010.
+wiki| Treaty_of_Versailles Paris_Peace_Conference_(1919–1920) Fourteen_Points World_War_I_reparations League_of_Nations Racial_Equality_Proposal
+
+@penicillin
+before| A scratch, a birth or a small operation could kill if bacteria got into the blood. Fleming had treated soldiers in the First World War and seen how helpless doctors were. In 1921 he found lysozyme, a weak natural killer of germs in tears and mucus.
+how| In September 1928 he came back to Saint Mary’s Hospital from holiday and looked through old dishes. On one a mould had grown, and around it the bacteria were gone. He called the substance penicillin, but could not make it pure. In 1939 Howard Florey, Ernst Chain and Norman Heatley in Oxford went on with it. In 1941 a policeman, Albert Alexander, got much better. Then the supply ran out, and he died.
+after| Factories in the United States grew the mould in huge tanks, and by D-Day there was enough for the wounded Allied soldiers. Fleming, Florey and Chain shared the Nobel Prize in 1945. In his speech Fleming warned that germs could become resistant if people took too little. That is a serious problem today.
+know| For large amounts a better mould was needed. The best one was found in 1943 on a melon from a market in Peoria, Illinois.
+wiki| History_of_penicillin Alexander_Fleming Penicillin Howard_Florey Discovery_of_penicillin Albert_Alexander_(police_officer)
+
+@crash
+before| In the 1920s the American economy boomed. Cars, radios and fridges sold well, and share prices rose for years. Many people bought shares with borrowed money. But farmers were poor, factories made more than people could buy, and banks had little in reserve.
+how| Prices began to slip in September. On 24 October 1929, Black Thursday, everyone wanted to sell. Bankers bought shares to calm people down. On Tuesday 29 October 16 million shares changed hands, a record that stood for almost 40 years. By the middle of November almost half of the value was gone. The bottom came in 1932, about 89 percent below the top.
+after| Around 9,000 American banks failed by 1933, and savings were lost. One worker in four had no job. The United States raised its import taxes in 1930, others did the same, and trade shrank. In 1933 Franklin D. Roosevelt started the New Deal, with public works and new rules for banks. In Germany the crisis helped the Nazis.
+know| Share prices did not reach the level of September 1929 again until November 1954.
+wiki| Wall_Street_crash_of_1929 Great_Depression Smoot–Hawley_Tariff_Act New_Deal Great_Depression_in_the_United_States
+
+@hitler
+before| Many Germans never accepted the defeat of 1918 or the republic that followed. In 1923 prices rose so fast that money became worthless, and Hitler tried a coup in Munich and failed. After the crash of 1929 the number of people out of work exploded. His party went from 2.6 percent in 1928 to 37 percent in July 1932.
+how| Hitler never won a majority in a free election. Conservative politicians thought that they could control him and talked President Hindenburg into making him chancellor on 30 January 1933. Four weeks later the parliament building burned. The next day basic rights were suspended. On 23 March the Reichstag gave him the power to make laws alone. Only the Social Democrats voted against it. Communists were already in prison or in hiding.
+after| The first concentration camp opened at Dachau in March 1933. Jews were driven out of offices, schools and shops, and in 1935 they lost their citizenship. After Hindenburg died in 1934 Hitler was head of state too. He began to arm the country and took Austria in 1938.
+know| In May 1933 students burned books in many cities. The poet Heinrich Heine had written a century before: where they burn books, they will in the end burn people too.
+wiki| Adolf_Hitler's_rise_to_power Adolf_Hitler Enabling_Act_of_1933 Reichstag_fire Nazi_book_burnings Nuremberg_Laws July_1932_German_federal_election 1928_German_federal_election
+
+@ww2
+before| Japan had occupied Manchuria in 1931 and attacked the rest of China in 1937. Italy conquered Ethiopia. Hitler took Austria and then Czechoslovakia. Britain and France gave in to him at Munich in 1938 because they wanted peace. In August 1939 Germany and the Soviet Union agreed in secret to divide Poland.
+how| German tanks and planes broke through within days. The Soviet Union marched in from the east on 17 September. In spring 1940 Germany took Denmark, Norway, the Netherlands, Belgium and France. Britain held out under Winston Churchill. In June 1941 Hitler attacked the Soviet Union. On 7 December 1941 Japan bombed Pearl Harbor and brought the United States into the war.
+after| The tide turned in 1942 and 1943 at Midway, El Alamein and Stalingrad. Germany surrendered in May 1945 and Japan in September. Whole cities lay in ruins, and tens of millions of people had lost their homes. The United Nations was founded, colonies pushed for freedom, and the two new superpowers soon faced each other.
+know| Germany staged a false attack on its own radio station at Gleiwitz the evening before, to make it look as if Poland had started the war.
+wiki| World_War_II Invasion_of_Poland Gleiwitz_incident Molotov–Ribbentrop_Pact Munich_Agreement World_War_II_casualties Second_Sino-Japanese_War
+
+@stalingrad
+before| In June 1941 more than three million German and allied soldiers had marched into the Soviet Union. They were stopped before Moscow that winter. In summer 1942 Hitler wanted the oil of the Caucasus and the city on the Volga that carried Stalin’s name.
+how| The Luftwaffe bombed the city to ruins on 23 August. Soldiers then fought for months over single houses, stairs and factories. On 19 November the Red Army attacked the weak flanks with fresh troops and closed a ring around nearly 300,000 men. Hitler forbade them to break out and could not supply them from the air. They starved and froze. Field Marshal Friedrich Paulus gave himself up on 31 January, and the last men on 2 February 1943.
+after| About 91,000 went into captivity, and only some 5,000 to 6,000 came home. Losses on both sides may have been up to two million. In July 1943 Germany lost the tank battle of Kursk as well. From then on it was pushed back, all the way to Berlin.
+know| Hitler had made Paulus a field marshal one day before he gave up. No German of that rank had ever been taken prisoner, and Hitler expected him to kill himself.
+wiki| Battle_of_Stalingrad Friedrich_Paulus Battle_of_Kursk Operation_Barbarossa Operation_Uranus
+
+@dday
+before| Since 1941 the Soviet Union had fought most of the German army on land and asked its partners for a second front in the west. Germany had fortified the coast with bunkers, mines and barbed wire. The Allies gathered almost two million soldiers in southern England.
+how| False radio traffic and dummy tanks made the Germans believe that the attack would come at Calais. The American general Dwight D. Eisenhower put it off by one day because of a storm. In the night 24,000 men jumped or landed from the air. At half past six the first troops waded ashore on five beaches: Utah, Omaha, Gold, Juno and Sword. On Omaha alone more than 2,000 Americans were killed, wounded or missing.
+after| By the end of August two million men had landed, and Paris was free on 25 August. The Red Army broke through in the east in the same summer. In April 1945 Americans and Soviets met on the Elbe. Germany surrendered on 8 May.
+know| The Allies towed parts of two harbours across the sea and built them up on the beach. They were called Mulberries.
+wiki| Normandy_landings Operation_Overlord Operation_Fortitude Mulberry_harbours Omaha_Beach Liberation_of_Paris
+
+@holocaust
+before| Hatred of Jews was old in Europe. The Nazis turned it into the policy of a state. On 9 November 1938 they burned synagogues and shops all over Germany. In occupied Poland Jews were locked into ghettos, where many died of hunger and disease.
+how| From June 1941 on special units shot more than a million Jews in the Soviet Union, among them 33,771 in two days at Babi Yar near Kyiv. In January 1942 officials met at Wannsee near Berlin to organise the murder of all Jews in Europe. Trains took people from all over the continent to camps such as Treblinka, Sobibor, Belzec and Auschwitz, where most were killed with gas on arrival. Roma, disabled people, Soviet prisoners of war, Poles and gay men were murdered as well.
+after| When Soviet troops came to Auschwitz only about 7,000 prisoners were still there. The SS had driven almost 60,000 others west on foot in the snow. From November 1945 on leading Nazis stood trial in Nuremberg. Many survivors had lost everyone and left Europe.
+know| There was resistance. In spring 1943 poorly armed Jews in the Warsaw ghetto fought the SS for almost a month. The 27th of January is now the day of remembrance around the world.
+wiki| The_Holocaust Auschwitz_concentration_camp Wannsee_Conference Babi_Yar Warsaw_Ghetto_Uprising Kristallnacht Nuremberg_trials International_Holocaust_Remembrance_Day Liberation_of_Auschwitz_concentration_camp
+
+@un
+before| The League of Nations had failed to stop Japan, Italy and Germany. In August 1941 Roosevelt and Churchill wrote down their aims for the time after the war. In January 1942, 26 countries at war with Germany and its allies called themselves the United Nations for the first time.
+how| In 1944 and early 1945 the large powers agreed on a plan. Delegates of 50 states then met in San Francisco from April to June 1945. The hardest question was the veto. The United States, the Soviet Union, Britain, France and China insisted on the right to block decisions of the Security Council. The smaller states had to accept it. Poland signed later, as the 51st founding member.
+after| In December 1948 the General Assembly adopted the Universal Declaration of Human Rights. Peacekeepers in blue helmets have served in more than 70 missions. Agencies such as UNICEF and the World Health Organization look after children and health. The veto has often stopped the council from acting, also in wars of its own members.
+know| The land in New York was a gift from John D. Rockefeller Jr. It belongs to all members and is not under full American control.
+wiki| United_Nations United_Nations_Conference_on_International_Organization Charter_of_the_United_Nations Universal_Declaration_of_Human_Rights Headquarters_of_the_United_Nations Declaration_by_United_Nations United_Nations_peacekeeping
+
+@hiroshima
+before| In 1939 Albert Einstein signed a letter that warned Roosevelt of a German atomic bomb. The United States set up the secret Manhattan Project, with about 130,000 people. A first bomb was tested in New Mexico on 16 July 1945. Germany had already surrendered. Japan fought on, though its cities had been burned from the air.
+how| At 8.15 in the morning of 6 August the plane Enola Gay dropped a bomb called Little Boy over Hiroshima. It exploded about 600 metres above the city with the force of some 15,000 tonnes of TNT. Nearly everything within 1.6 km was destroyed, and fires raged for hours. On 8 August the Soviet Union declared war on Japan. A day later a second bomb fell on Nagasaki.
+after| Emperor Hirohito announced the surrender on 15 August. Survivors, the hibakusha, suffered from burns and radiation, and many got cancer later. People still argue whether the bombs were needed to end the war. The Soviet Union tested its own bomb in 1949, and a race for ever stronger weapons began.
+know| A group of survivors, Nihon Hidankyo, received the Nobel Peace Prize in 2024 for its work against nuclear weapons.
+wiki| Atomic_bombings_of_Hiroshima_and_Nagasaki Manhattan_Project Little_Boy Hibakusha Nihon_Hidankyo Einstein–Szilard_letter Surrender_of_Japan Debate_over_the_atomic_bombings_of_Hiroshima_and_Nagasaki
+
+@partition
+before| The Indian National Congress had asked for self-rule since the early twentieth century. Mahatma Gandhi led millions in protests without violence, such as the march to the sea for salt in 1930. The Muslim League under Muhammad Ali Jinnah feared that Muslims would be a powerless minority and in 1940 demanded states of their own. After the Second World War Britain was too weak to stay.
+how| Riots between Hindus and Muslims in Calcutta in August 1946 killed thousands. Lord Mountbatten, the last viceroy, moved independence forward by almost a year. Cyril Radcliffe, a lawyer who had never been to India, had five weeks to draw the borders through Punjab and Bengal. They were made public two days after independence. Trains full of dead people arrived on both sides, and tens of thousands of women were kidnapped.
+after| Gandhi fasted for peace and was shot by a Hindu extremist on 30 January 1948. India and Pakistan went to war over Kashmir that winter. East Pakistan became Bangladesh in 1971. Burma and Ceylon, now Myanmar and Sri Lanka, were free in 1948.
+know| Nehru spoke to the new parliament shortly before midnight. At the stroke of the midnight hour, he said, when the world sleeps, India will awake to life and freedom.
+wiki| Partition_of_India Indian_independence_movement Radcliffe_Line Tryst_with_Destiny Assassination_of_Mahatma_Gandhi Salt_March Direct_Action_Day Lahore_Resolution
+
+@israel
+before| Jews were persecuted in many parts of Europe, and from the 1880s on some moved to Palestine, then under Ottoman rule. In 1917 Britain promised to support a national home for the Jewish people there. It also said that the rights of the other inhabitants must not be harmed. After Hitler came to power many more fled there. Arabs, who were the majority, feared to lose their land and rose up in 1936.
+how| After the Holocaust the wish for a state of their own was stronger than ever. In November 1947 the United Nations voted to divide the land into a Jewish and an Arab state. Jewish leaders accepted, Arab leaders refused. Fighting began at once. On 14 May 1948, the day the British mandate ended, Ben-Gurion read the declaration in a museum in Tel Aviv. Egypt, Transjordan, Syria, Lebanon and Iraq sent troops.
+after| By 1949 Israel held about 78 percent of the land. Egypt held Gaza, and Jordan took the West Bank. More than 400 Palestinian villages were left empty or destroyed. Hundreds of thousands of Jews left or fled Arab countries in the years that followed. In 1967 Israel occupied Gaza, the West Bank and East Jerusalem. Attempts at a lasting peace have failed so far.
+know| Israelis celebrate the day as Independence Day. Palestinians remember the Nakba on 15 May.
+wiki| Israeli_Declaration_of_Independence 1948_Arab–Israeli_War Nakba United_Nations_Partition_Plan_for_Palestine Balfour_Declaration Jewish_exodus_from_the_Muslim_world Six-Day_War
+
+@prc
+before| China had been a republic since 1912, but warlords fought over it. The Nationalists under Chiang Kai-shek and the Communists first worked together and then became enemies in 1927. In 1934 and 1935 the Communists fled on foot for thousands of kilometres. They call it the Long March, and only a small part of them reached the end. Japan’s attack forced both sides to join hands from 1937 on.
+how| After Japan’s defeat the civil war went on. The Nationalists had more soldiers and American weapons, but prices ran wild and officials were corrupt. The Communists gave land to peasants and won their support. In the winter of 1948 to 1949 they won three huge battles. In April they took Nanjing. On 1 October Mao stood on the Gate of Heavenly Peace and announced the new state.
+after| Chiang and about two million people went to Taiwan. Land was taken from landlords, and hundreds of thousands of them or more were killed. In 1950 China fought against American troops in Korea. The seat in the United Nations stayed with Taiwan until 1971.
+know| The large star on the flag stands for the Communist Party. The four small ones stand for the classes of the people: workers, peasants, townspeople and owners of businesses.
+wiki| Proclamation_of_the_People's_Republic_of_China Chinese_Civil_War Long_March Mao_Zedong Flag_of_China Land_Reform_Movement Retreat_of_the_government_of_the_Republic_of_China_to_Taiwan
+
+@dna
+before| A Swiss doctor, Friedrich Miescher, had found DNA in 1869. For a long time people thought that proteins carry what we inherit, because DNA seemed too simple. In 1944 Oswald Avery showed that DNA does it. Erwin Chargaff found that two pairs of its building blocks always appear in equal amounts.
+how| At King’s College in London Rosalind Franklin took sharp X-ray pictures of DNA with her student Raymond Gosling. Her colleague Maurice Wilkins showed one of them, Photo 51, to Watson without her knowledge. In Cambridge Watson and Crick built models from wire and metal plates. On 28 February 1953 the pieces fitted: two strands, wound around each other, held by pairs of A with T and C with G.
+after| The structure shows at once how a cell copies its plans: the strands part, and each makes a new partner. Franklin died of cancer in 1958 at 37. Watson, Crick and Wilkins received the Nobel Prize in 1962. The human genome was read almost in full by 2003, and since 2012 the tool CRISPR can change genes at a chosen spot.
+know| It is told that Crick walked into the Eagle, a pub in Cambridge, at lunch and said that they had found the secret of life.
+wiki| Nucleic_acid_double_helix Rosalind_Franklin Photo_51 DNA Francis_Crick Molecular_Structure_of_Nucleic_Acids:_A_Structure_for_Deoxyribose_Nucleic_Acid The_Eagle,_Cambridge Friedrich_Miescher CRISPR_gene_editing
+
+@ghana
+before| Britain had ruled the Gold Coast as a colony since 1874 and earned money from gold and cocoa. In February 1948 police in Accra shot at former soldiers who wanted the pensions they had been promised. Three died, and riots followed. Kwame Nkrumah had studied in the United States and Britain and demanded self-government now.
+how| In 1950 he called for strikes and was put in prison. His party won the election of 1951 all the same, and he went from his cell into the government. Two more elections confirmed him. At midnight on 6 March 1957 the British flag came down in Accra. Nkrumah said that the independence of Ghana was meaningless unless it was linked up with the total liberation of Africa. Martin Luther King was among the guests.
+after| Nkrumah built schools, roads, a harbour and a large dam. He also jailed opponents and made his party the only one in 1964. The price of cocoa fell, debts rose, and the army overthrew him in 1966. He died abroad in 1972.
+know| The flag of Ghana has a black star for the freedom of Africa. The national football team is called the Black Stars.
+wiki| Ghana Kwame_Nkrumah Gold_Coast_(British_colony) 1948_Accra_riots Flag_of_Ghana 1951_Gold_Coast_general_election Year_of_Africa
+
+@gagarin
+before| Both superpowers had used German rocket knowledge after the war. In October 1957 the Soviet Union surprised everyone with Sputnik, the first satellite. A month later the dog Laika flew into orbit and died there. The chief engineer, Sergei Korolev, was kept secret. From more than 3,000 pilots 20 were chosen for training.
+how| Gagarin was 27, the son of a carpenter and a dairy worker, and only 1.57 metres tall. As the rocket took off at 9.07 Moscow time he called poyekhali, let’s go. The capsule was controlled from the ground, because nobody knew if a person could think clearly without weight. On the way back a part did not come off as planned and the capsule spun. He jumped out at 7 km, as planned, and landed by parachute near a farmer and her granddaughter.
+after| Millions cheered him in Moscow and around the world. In May 1961 President Kennedy announced that Americans would land on the Moon before the decade was over. Valentina Tereshkova became the first woman in space in 1963. Gagarin died in the crash of a training jet in 1968.
+know| The Soviet Union hid for years that he had landed apart from his capsule, since the rules for flight records asked pilots to land inside.
+wiki| Vostok_1 Yuri_Gagarin Sergei_Korolev Sputnik_1 Valentina_Tereshkova Laika Space_Race
+
+@missiles
+before| In 1959 Fidel Castro took power in Cuba, only 150 km from Florida. In April 1961 the United States backed an invasion by Cuban exiles at the Bay of Pigs, which failed. The Americans had missiles in Turkey that could reach the Soviet Union. Khrushchev decided to protect Cuba and to even the score.
+how| On 14 October 1962 an American spy plane took pictures of missile sites. Kennedy’s generals wanted air strikes. He chose a ring of ships around the island and told the world on 22 October. On 27 October a plane was shot down over Cuba, and a Soviet submarine under attack almost fired a nuclear torpedo. One officer on board, Vasily Arkhipov, said no. The next day Khrushchev agreed to take the missiles away.
+after| In return the United States promised not to invade Cuba and quietly removed its missiles from Turkey. The deal about Turkey was kept secret for years. Khrushchev was overthrown in 1964. Both sides kept building weapons, but were more careful with each other.
+know| When the crisis was over, Soviet nuclear weapons for the battlefield were still in Cuba. The Americans learned only decades later how many had been there.
+wiki| Cuban_Missile_Crisis Vasily_Arkhipov Bay_of_Pigs_Invasion Nikita_Khrushchev Moscow–Washington_hotline Partial_Nuclear_Test_Ban_Treaty
+
+@dream
+before| A hundred years after the end of slavery Black people in the South still had to use separate schools, buses and restaurants, and many were kept from voting. In December 1955 Rosa Parks refused to give up her seat on a bus in Montgomery. The young pastor Martin Luther King led a boycott that lasted more than a year and won. In spring 1963 police in Birmingham set dogs and fire hoses on children.
+how| A. Philip Randolph and Bayard Rustin organised the march in two months. More than 2,000 buses and 21 special trains came to the capital. King was the last large speaker at the Lincoln Memorial. The singer Mahalia Jackson called out: tell them about the dream. He left his notes and spoke freely of a day when his four children would not be judged by the colour of their skin.
+after| Less than three weeks later a bomb killed four girls in a church in Birmingham. The Civil Rights Act of 1964 and the Voting Rights Act of 1965 changed the law. King received the Nobel Peace Prize in 1964. He was shot in Memphis on 4 April 1968.
+know| King had used the words I have a dream in earlier speeches. They were not in the text he had prepared for that day.
+wiki| I_Have_a_Dream March_on_Washington_for_Jobs_and_Freedom Martin_Luther_King_Jr. Rosa_Parks Montgomery_bus_boycott Birmingham_campaign Civil_Rights_Act_of_1964 16th_Street_Baptist_Church_bombing
+
+@moon
+before| In 1961 the Soviet Union was ahead in space. Kennedy set the goal of the Moon. At its peak about 400,000 people worked on the programme. In January 1967 three astronauts died in a fire during a test on the ground. In December 1968 Apollo 8 flew around the Moon for the first time.
+how| The rocket, Saturn V, was 111 metres high. On 20 July 1969 the lander Eagle came down with alarms from its computer and almost no fuel left, because Armstrong had to steer past a field of rocks. More than six hours later he climbed down the ladder. That is one small step for a man, he said, one giant leap for mankind. The two men stayed outside for about two and a half hours and collected 21.5 kg of rock and dust.
+after| They splashed down in the Pacific on 24 July and spent three weeks in quarantine. Five more landings followed until December 1972. Twelve people have walked on the Moon, all of them American men. The samples helped to show that the Moon probably formed when a large body hit the young Earth.
+know| There is no wind or rain on the Moon, so the footprints can last for millions of years.
+wiki| Apollo_11 Moon_landing Neil_Armstrong Saturn_V Apollo_program Apollo_1 Giant-impact_hypothesis Apollo_8
+
+@bangladesh
+before| Pakistan had two parts, with India in between. More people lived in the east, but the west held the power, the army and most of the money. In 1970 a cyclone killed at least 300,000 people in the east, and help came slowly. In December the Awami League of Sheikh Mujibur Rahman won a clear majority. The generals would not let him govern.
+how| In the night of 25 March 1971 the army attacked Dhaka, its university and Hindu quarters. Mujib was arrested, and independence was declared in his name. Bengali fighters, the Mukti Bahini, waged a guerrilla war. Soldiers and their helpers killed a huge number of people and raped women in great numbers. On 3 December Pakistan bombed Indian airfields, and India entered the war. Thirteen days later about 93,000 Pakistani soldiers and others became prisoners.
+after| Mujib came home in January 1972 and was murdered in 1975. The new country was in ruins, and a famine followed in 1974. Pakistan recognised it in 1974. How many died is debated. Bangladesh says three million, while many researchers give between 300,000 and 500,000.
+know| George Harrison and Ravi Shankar gave a concert for Bangladesh in New York in August 1971. It was the first large benefit concert of rock music.
+wiki| Bangladesh_Liberation_War 1971_Bangladesh_genocide Operation_Searchlight Indo-Pakistani_war_of_1971 The_Concert_for_Bangladesh Bangladesh_famine_of_1974 Sheikh_Mujibur_Rahman 1970_Pakistani_general_election
+
+@vietnam
+before| Vietnam was a French colony. Ho Chi Minh declared it independent in 1945, and France lost the war against him at Dien Bien Phu in 1954. The country was split into a Communist north and a south backed by the United States. Elections for the whole country were never held. Fighters in the south, helped by the north, began a war.
+how| In 1965 the United States sent large numbers of troops, and by 1969 more than 540,000 were there. Planes dropped more bombs on Vietnam, Laos and Cambodia than were used in the whole Second World War, and poison that stripped the forests. In 1968 the Tet Offensive shocked America, and protests grew. The last American soldiers left in 1973. In spring 1975 the north attacked, and the army of the south fell apart. On 30 April a tank broke through the gate of the palace in Saigon.
+after| Hundreds of thousands were sent to camps to be re-educated. Over the next 20 years almost 800,000 people fled by boat and arrived safely in other countries, while many drowned. In Cambodia the Khmer Rouge took power in the same month and caused the deaths of 1.5 to 2 million people. Vietnam opened its economy in 1986.
+know| Saigon was renamed Ho Chi Minh City. Many people there still call it Saigon.
+wiki| Vietnam_War Fall_of_Saigon Battle_of_Dien_Bien_Phu Tet_Offensive Vietnamese_boat_people Cambodian_genocide Ho_Chi_Minh Đổi_Mới Agent_Orange
+
+@reform
+before| When Mao died in September 1976 China was poor and tired. The Great Leap Forward had led to famine, and the Cultural Revolution had closed schools and broken lives. Deng Xiaoping had been pushed out of power twice. In 1977 he came back.
+how| In December 1978 the leaders of the party met in Beijing and put the economy first. In the village of Xiaogang 18 farmers had just signed a secret paper: each family would farm its own field and keep what was left after the state had its share. Harvests jumped, and the idea was soon allowed everywhere. In 1980 Shenzhen and three other places were opened as special zones for foreign firms.
+after| Shenzhen grew from a group of small towns to a city of over 17 million. In 2001 China joined the World Trade Organization and became the workshop of the world. Hundreds of millions of people moved to the cities. The gap between rich and poor grew, and rivers and air became dirty. The party gave no political freedom, as became clear on Tiananmen Square in 1989.
+know| A saying that Deng liked goes: it does not matter if a cat is black or white, as long as it catches mice.
+wiki| Reform_and_opening_up Deng_Xiaoping Xiaogang,_Anhui Shenzhen Third_plenary_session_of_the_11th_Central_Committee_of_the_Chinese_Communist_Party China_and_the_World_Trade_Organization
+
+@iran
+before| In 1953 the American and British secret services helped to overthrow the elected Prime Minister Mohammad Mosaddegh, who had taken the oil from a British company. Shah Mohammad Reza Pahlavi then ruled alone. He built schools and factories and gave women the vote in 1963. His secret police, SAVAK, tortured opponents. Khomeini was sent into exile in 1964.
+how| In January 1978 police shot at religious students in Qom. After that protests came back in waves, often 40 days after people had been killed, as mourning demands. On 8 September soldiers fired into a crowd in Tehran. In autumn oil workers went on strike. The shah, ill with cancer, left on 16 January 1979. Millions greeted Khomeini on 1 February. Ten days later the army declared that it would stay out of it.
+after| Many had hoped for democracy, but Khomeini’s followers pushed the others aside. Women had to cover their hair. In November students took the American embassy and held 52 Americans for 444 days. In 1980 Iraq attacked, and the war lasted eight years and cost hundreds of thousands of lives. Khomeini died in 1989.
+know| Khomeini’s speeches came into the country on cassette tapes that people copied and passed on.
+wiki| Iranian_Revolution Ruhollah_Khomeini 1953_Iranian_coup_d'état Iran_hostage_crisis Mohammad_Reza_Pahlavi Iran–Iraq_War Black_Friday_(1978) SAVAK
+
+@smallpox
+before| Smallpox was thousands of years old. Marks on the mummy of Ramses V may come from it. About three in ten who caught it died, and many survivors were blind or scarred. Thanks to vaccines it was gone from Europe and North America by the early 1950s, but about 50 million people still fell ill each year around the world.
+how| In 1959 the World Health Organization decided to end it, and in 1967 it started in earnest under Donald Henderson. It was too much to vaccinate everybody. Teams looked for each case and vaccinated all people around it. A simple needle with two points saved vaccine. In the Cold War both the Soviet Union and the United States gave help. The last person to catch it in the wild was Ali Maow Maalin, a cook at a hospital in Somalia, in October 1977. He survived.
+after| In 1978 Janet Parker, a photographer in Birmingham, caught it from a laboratory and died. Most countries then gave up their stocks. Today only two laboratories, in the United States and in Russia, officially keep the virus. The campaign cost about 300 million dollars. Polio is now close to its end in the same way.
+know| Ali Maow Maalin later worked to end polio in Somalia. He told people that he had been the last one with smallpox and did not want his country to be the last with polio.
+wiki| Smallpox Ali_Maow_Maalin Janet_Parker Donald_Henderson 1978_smallpox_outbreak_in_the_United_Kingdom Bifurcated_needle Eradication_of_infectious_diseases
+
+@web
+before| The internet, a net of connected computers, is older than the web. It began in 1969 as ARPANET with four computers in the United States. But it was hard to use. At CERN thousands of scientists from many countries worked with different machines, and knowledge got lost when they left.
+how| In March 1989 Berners-Lee wrote a plan. Vague but exciting, his boss Mike Sendall noted on it. By the end of 1990 he had written the first browser, the first server and the language for pages, HTML. The first page explained what the web is. In August 1991 he told people outside about it. In 1993 the browser Mosaic showed pictures and text together, and the web took off.
+after| Amazon started in 1994, Google in 1998, Wikipedia in 2001 and Facebook in 2004. More than five billion people are online today. The web makes knowledge free, and also spreads lies and lets firms collect data about people. Berners-Lee never took out a patent and founded a group that looks after open standards.
+know| The first web server had a note on it in red ink: this machine is a server, do not power it down.
+wiki| World_Wide_Web Tim_Berners-Lee History_of_the_World_Wide_Web ARPANET Mosaic_(web_browser) CERN
+
+@wall
+before| After 1945 Germany was divided, and Berlin lay in the middle of the Communist east. Until 1961 more than three million people left the east. In the night to 13 August 1961 soldiers closed the border with barbed wire, and then came the wall. At least 140 people died at it.
+how| In 1989 Hungary opened its border to Austria, and thousands of East Germans left that way. In Leipzig people marched every Monday and called: we are the people. On 9 October 70,000 came, and the police did not shoot. On 9 November the party official Günter Schabowski read out new travel rules at a press conference. Asked when they would start he said: immediately, without delay. That was a mistake. Crowds went to the crossings, and late in the evening the officer Harald Jäger opened the first gate.
+after| People danced on the wall and broke pieces out of it. In March 1990 East Germany held its first free election. Britain, France, the United States and the Soviet Union gave up their rights, and Germany was one country on 3 October 1990. Many factories in the east closed, and it took a long time to become equal.
+know| The wall stood for 28 years, two months and 27 days. On 5 February 2018 it had been gone just as long.
+wiki| Fall_of_the_Berlin_Wall Berlin_Wall Günter_Schabowski Monday_demonstrations_in_East_Germany German_reunification Harald_Jäger Peaceful_Revolution
+
+@ussr
+before| By the 1980s the Soviet economy was falling behind, and weapons and the war in Afghanistan cost a lot. Mikhail Gorbachev became leader in 1985. He wanted to save the system with glasnost, openness, and perestroika, rebuilding. People could now speak about past crimes, empty shops and the disaster at Chernobyl.
+how| In 1989 two million people formed a chain through Estonia, Latvia and Lithuania to demand freedom. Lithuania declared itself independent in March 1990. In August 1991 hardliners held Gorbachev in his holiday house and sent tanks to Moscow. Boris Yeltsin climbed on a tank and called for resistance. The coup collapsed after three days. On 1 December 92 percent of the voters in Ukraine chose independence. A week later Russia, Ukraine and Belarus declared the union ended.
+after| Russia took over the seat at the United Nations and the nuclear weapons. In the new states prices exploded, and many people lost work and savings. Wars broke out in places such as Chechnya, Georgia and Nagorno-Karabakh. The Baltic states joined the European Union and NATO in 2004.
+know| Sergei Krikalev was on the space station Mir at that time. He took off from the Soviet Union and landed in March 1992 in independent Kazakhstan.
+wiki| Dissolution_of_the_Soviet_Union Mikhail_Gorbachev 1991_Soviet_coup_attempt Baltic_Way Belovezha_Accords 1991_Ukrainian_independence_referendum Sergei_Krikalev Boris_Yeltsin
+
+@mandela
+before| From 1948 on the government of South Africa put every person into a racial group. Black people, the large majority, could not vote, had to carry passes and were driven from their homes. In 1960 police shot 69 people at Sharpeville. The African National Congress was banned. Nelson Mandela, a lawyer, went underground and was sentenced to life in prison in 1964.
+how| In 1976 school children in Soweto rose up, and many were shot. Strikes, protests and sanctions from abroad made the country hard to rule. On 11 February 1990 President F. W. de Klerk let Mandela go free. The two sides talked for years, while thousands died in fighting. In April 1994 people stood in lines for hours, many for the first vote of their lives. The ANC won about 63 percent.
+after| A commission led by Archbishop Desmond Tutu heard victims and those who had tortured and killed, and could give amnesty for the full truth. The constitution of 1996 protects many rights. Mandela stepped down in 1999 after one term and died in 2013. The gap between rich and poor is still among the largest in the world.
+know| When South Africa won the rugby World Cup in 1995 Mandela wore the green shirt of the team, which many Black people had seen as a sign of apartheid.
+wiki| Nelson_Mandela Apartheid 1994_South_African_general_election Sharpeville_massacre Soweto_uprising Truth_and_Reconciliation_Commission_(South_Africa) 1995_Rugby_World_Cup F._W._de_Klerk
+
+@september
+before| Osama bin Laden, from a rich Saudi family, had helped fighters against the Soviet Union in Afghanistan. He founded al-Qaeda around 1988. He was angry about American troops in Saudi Arabia and called for war on the United States. In 1998 bombs at the American embassies in Kenya and Tanzania killed more than 200 people. The Taliban gave him shelter in Afghanistan.
+how| On the morning of 11 September 2001 nineteen men took over four planes. At 8.46 the first hit the North Tower in New York, and at 9.03 the second hit the South Tower. A third struck the Pentagon near Washington. On the fourth, United 93, passengers had heard the news by phone and fought back. It crashed in a field. The South Tower fell after 56 minutes, the North Tower 102 minutes after it was hit. The dead came from more than 90 countries, and 343 of them were firefighters.
+after| In October the United States and its allies attacked Afghanistan. The war lasted almost 20 years, until the Taliban came back in 2021. In 2003 America invaded Iraq over weapons that were not there. Bin Laden was killed in Pakistan in May 2011. Many Muslims were met with distrust and hate. Prisoners were held at Guantánamo without trial.
+know| On that day 38 planes with about 6,600 people had to land in Gander, a small town in Canada. The people there took them in for days.
+wiki| September_11_attacks Osama_bin_Laden Al-Qaeda War_in_Afghanistan_(2001–2021) United_Airlines_Flight_93 Operation_Yellow_Ribbon 1998_United_States_embassy_bombings Casualties_of_the_September_11_attacks
+
+@paris
+before| Since the nineteenth century people have burned coal, oil and gas, and the carbon dioxide holds back heat. In 1992 nearly all states agreed in Rio to act. The Kyoto Protocol of 1997 set limits only for rich countries, and the United States did not join. A meeting in Copenhagen in 2009 ended without a binding deal.
+how| Delegates from 196 parties met near Paris for two weeks in 2015. The islands that fear the rising sea fought for the goal of 1.5 degrees. In the new plan every country sets its own target and makes it stronger every five years. Rich countries promised money for poorer ones. On the evening of 12 December the French foreign minister Laurent Fabius brought down a small green hammer. The hall cheered and many people cried.
+after| The United States left in 2020, came back in 2021 and left again in January 2026. Wind and solar power have become cheap and grow fast. But emissions were higher in 2025 than in any year before. In 2024 the Earth was for the first time more than 1.5 degrees warmer over a whole year than before industry.
+know| The agreement does not punish anyone who misses a target. It relies on every country showing its numbers to all the others.
+wiki| Paris_Agreement 2015_United_Nations_Climate_Change_Conference Kyoto_Protocol 2024_in_climate_change Greenhouse_gas_emissions United_States_and_the_Paris_Agreement Nationally_determined_contribution
+
+@covid
+before| Coronaviruses had jumped from animals to people before, with SARS in 2002 and MERS in 2012. Experts had warned that something larger would come. In December 2019 doctors in Wuhan saw patients with a strange infection of the lungs. Many of the first had links to a market that sold live animals.
+how| Police warned the eye doctor Li Wenliang because he had told colleagues. He died of the disease in February. China published the genes of the virus in January 2020 and closed off Wuhan, a city of 11 million. The virus was already travelling. In March Italy shut down, then much of the world. By April about half of all people were asked or ordered to stay at home. Hospitals ran short of masks, oxygen and beds.
+after| Vaccines were made faster than ever, some with a new method that uses mRNA. In the first year they saved an estimated 14 million lives or more, but poor countries got them late. Schools were closed for months, and many people began to work from home. The WHO ended the global emergency in May 2023. Some people still suffer from long COVID.
+know| Where the virus came from is not settled. Most scientists think that it came from an animal. An accident in a laboratory has not been ruled out.
+wiki| COVID-19_pandemic Li_Wenliang COVID-19_lockdowns COVID-19_vaccine Origin_of_SARS-CoV-2 Long_COVID SARS-CoV-2 COVID-19_pandemic_in_Hubei
+
+@ukraine
+before| Ukraine became independent in 1991. In 1994 it gave up the Soviet nuclear weapons on its soil, and Russia, the United States and Britain promised to respect its borders. In winter 2013 to 2014 mass protests in Kyiv drove out President Viktor Yanukovych after he had refused a deal with the European Union. Russia then took Crimea and backed armed groups in the Donbas in the east.
+how| In 2021 Russia gathered more than 100,000 soldiers at the border. On 24 February 2022 they came from the north, east and south, and rockets hit cities all over the country. President Volodymyr Zelenskyy stayed in Kyiv. After five weeks Russia had to leave the north. In Bucha people found hundreds of killed civilians. In autumn Ukraine won back large areas around Kharkiv and the city of Kherson. Russia declared four more regions its own.
+after| Since then the front has moved slowly, with trenches, mines and drones. Hundreds of thousands of soldiers have been killed or wounded, and millions of people have fled. The United States and Europe have sent weapons and money and put sanctions on Russia. Finland and Sweden joined NATO. Grain and energy became more expensive around the world.
+know| Ukraine is the largest country that lies entirely in Europe. Before the war about 41 million people lived there.
+wiki| Russo-Ukrainian_war_(2022–present) Budapest_Memorandum Bucha_massacre Volodymyr_Zelenskyy Revolution_of_Dignity Annexation_of_Crimea_by_the_Russian_Federation Ukraine 2022_Kharkiv_counteroffensive

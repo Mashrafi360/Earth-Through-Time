@@ -9,6 +9,7 @@ export type Route = {
     | 'time'
     | 'people'
     | 'profile'
+    | 'event'
     | 'journeys'
     | 'gallery'
     | 'compare'
@@ -26,6 +27,7 @@ const names: Record<string, Route['scene']> = {
   time: 'time',
   people: 'people',
   profile: 'profile',
+  event: 'event',
   tours: 'journeys',
   pictures: 'gallery',
   compare: 'compare',

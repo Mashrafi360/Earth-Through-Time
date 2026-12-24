@@ -58,6 +58,8 @@ export const when = (m: Dated) => dated(m)
 export const brief = (m: Dated) => alone(dated(m, true))
 export const link = (m: Moment, on?: string) =>
   at(mapOf(m.year)) + '?event=' + m.id + (on ? '&tour=' + on : '')
+// The page that tells it in full.
+export const page = (m: Moment) => '#/event/' + m.id
 let job: Promise<Words> | undefined
 export function useWords() {
   const [state, set] = useState<{ words?: Words; failed?: boolean }>({}),

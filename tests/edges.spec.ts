@@ -28,15 +28,26 @@ test('a page that cannot be downloaded leaves the others working', async ({
   await page.evaluate(() => (location.hash = '#/people'))
   await expect(page.locator('.lifelines')).toBeVisible()
 })
-test('a story whose map is missing offers another try', async ({ page }) => {
+test('a story whose map or longer text is missing offers another try', async ({
+  page,
+}) => {
   let block = true
-  await page.route('**/clio-*', (r) => (block ? r.abort() : r.continue()))
+  await page.route(/\/(ground|read)\/mali\.json/, (r) =>
+    block ? r.abort() : r.continue(),
+  )
   await open(page, '#/profile/mali')
-  const alert = page.getByRole('alert').filter({ hasText: 'The map for' })
-  await expect(alert).toBeVisible()
+  const text = page.getByRole('alert').filter({ hasText: 'Part of this page' }),
+    map = page.locator('.lie figcaption')
+  await expect(text).toBeVisible()
+  await expect(map).toContainText('The outlines did not load.')
   block = false
-  await alert.getByRole('button').click()
-  await expect(alert).toBeHidden()
+  await text.getByRole('button').click()
+  await expect(text).toBeHidden()
+  await expect(
+    page.getByRole('heading', { name: 'How people lived' }),
+  ).toBeVisible()
+  await map.getByRole('button').click()
+  await expect(map).toContainText('The land of the Mali Empire')
 })
 test('the planet comes back after the graphics card resets', async ({
   page,

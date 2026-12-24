@@ -18,7 +18,7 @@ import { zoomAt } from '../app/Stage'
 import { trace } from '../app/trace'
 import { get, journeys } from '../discover/routes'
 import { between, distance } from '../planet/camera'
-import { link, moment, useWords, when } from '../time/moments'
+import { moment, page, useWords, when } from '../time/moments'
 import { amid } from '../time/words'
 import { src, srcset, useWorks } from '../world/art'
 import { bridge } from '../world/World'
@@ -103,7 +103,7 @@ function deal(): Question[] {
           year: m.year,
           at: m.at,
           art: m.art,
-          href: link(m),
+          href: page(m),
         }
       })
   // It opens with a picture, because that is the easier start.

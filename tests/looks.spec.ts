@@ -64,7 +64,8 @@ const looks: Look[] = [
   ['#/pictures', '.wall img'],
   ['#/tours', '.voyage circle'],
   ['#/time/never', 'h1'],
-  ['#/profile/mali', '.story h1'],
+  ['#/profile/mali', '.sheet-of path'],
+  ['#/event/taj', '.on-to a'],
   ['#/tours?path=wonders', '.frame img'],
   ['#/about', 'h1'],
   ['#/people', '.sign path'],
@@ -215,13 +216,12 @@ const starts: [number, number, string[]][] = [
     [
       '',
       '#/at/1500?event=columbus',
-      '#/profile/rome',
       '#/tours?path=wonders&item=giza',
       '#/numbers',
       '#/play/where',
     ],
   ],
-  [411, 777, ['', '#/at/today?show=places', '#/profile/rome', '#/play/year']],
+  [411, 777, ['', '#/at/today?show=places', '#/about', '#/play/year']],
 ]
 for (const [width, height, list] of starts)
   test(`the planet comes into sight in its place at ${width} by ${height}`, async ({
@@ -308,11 +308,7 @@ test('the planet stays with the words while the address bar comes and goes', asy
       }),
     shown,
   )
-  for (const to of [
-    '#/profile/maya',
-    '#/tours?path=wonders&item=giza',
-    '#/about',
-  ]) {
+  for (const to of ['#/tours?path=wonders&item=giza', '#/about']) {
     await page.setViewportSize({ width: 411, height: gone })
     await page.goto('about:blank')
     await open(page, to)
@@ -401,8 +397,6 @@ const beside: [string, number, number, string][] = [
   ['#/about', 820, 1180, '.opening > *'],
   ['#/about', 1024, 768, '.opening > *'],
   ['#/about', 740, 360, '.opening > *'],
-  ['#/profile/rome', 320, 568, 'h1'],
-  ['#/profile/rome', 411, 777, 'h1'],
   ['#/tours?path=wonders&item=giza', 1280, 800, 'article > p'],
   ['#/tours?path=wonders&item=giza', 1000, 620, 'article > p'],
   ['#/tours?path=wonders&item=giza', 740, 360, 'article > p'],
@@ -422,7 +416,6 @@ for (const [to, width, height, words] of beside)
       if (far(planet, none, i) > 40) seen++
     expect(seen / (width * height)).toBeGreaterThan(0.02)
     for (const end of [false, true]) {
-      if (end && to.startsWith('#/profile')) continue
       if (end && to === '#/about') continue
       await page.evaluate((end) => scrollTo(0, end ? 1e5 : 0), end)
       const lines = await page.locator('main').evaluate((main, words) => {
@@ -458,6 +451,7 @@ test('no page is wider than a narrow phone', async ({ page }) => {
     '#/time/modern',
     '#/people',
     '#/profile/sumer',
+    '#/event/collapse',
     '#/tours?path=wonders&item=giza',
     '#/pictures',
     '#/compare',

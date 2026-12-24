@@ -1,0 +1,819 @@
+# The longer texts of the civilization pages. One block each, begun by @ and the id.
+# Three lines with a dash say it in short. Then: rule, life, mind (beliefs, art and
+# ideas), end (why it ended, or where it stands today), know (one thing worth keeping)
+# and wiki (the encyclopedia articles they were checked against).
+# Years before 1000 carry BCE or CE in the text. The site adds CE to later ones.
+
+@egypt
+- The Nile flooded every summer and left dark, fertile soil. Almost everyone lived beside it.
+- Pharaohs ruled as both king and god for about 3,000 years, through more than thirty dynasties.
+- Pyramids, temples and hieroglyphs made it one of the best recorded societies of the ancient world.
+rule| The pharaoh owned the land in theory, led the army and stood between the people and the gods. A vizier ran the state for him, with scribes who counted grain, cattle and workers. Egypt was divided into districts called nomes, each under its own governor. When the kings were weak these governors became rivals, and the country split. Historians call those times the intermediate periods.
+life| Most Egyptians were farmers who grew emmer wheat, barley and flax. They paid tax in grain and could be called up to build canals, temples or tombs. Bread and beer were eaten every day, and also served as wages. Women could own property, make contracts and ask for a divorce. A small group of scribes learned to write, which was a way into a better life.
+mind| Egyptians worshipped many gods, among them the sun god Ra and Osiris, who judged the dead. They believed that life went on after death if the body was kept, so they mummified their dead and filled tombs with food, tools and spells. Hieroglyphs were carved on stone, while a faster script was used on papyrus. Doctors, builders and star watchers left texts that still survive.
+end| In its last thousand years Egypt was ruled by Libyans, Kushites, Assyrians and Persians. Alexander the Great took it in 332 BCE, and the Ptolemies, a Greek family, ruled after him. The last of them was Cleopatra. Rome took over after her death in 30 BCE.
+know| Cleopatra lived closer in time to the first Moon landing than to the building of the Great Pyramid.
+wiki| Ancient_Egypt Cleopatra Great_Pyramid_of_Giza
+
+@persia
+- Cyrus the Great built the largest empire the world had yet seen, in about twenty years.
+- It ruled dozens of peoples and usually let them keep their own gods, laws and languages.
+- Good roads, one gold coin and provinces under governors held it together for two centuries.
+rule| The king of kings stood above everyone. Darius I divided the empire into provinces called satrapies. Each had a governor, the satrap, who sent a fixed tribute, while royal inspectors checked on him. Aramaic was the language of offices from Egypt to the edge of India. The Royal Road ran from Susa to Sardis, about 2,700 km, and fresh horses waited along it for the king’s messengers.
+life| Most people were farmers and herders. In dry Iran they brought water from the hills through long tunnels called qanats. Clay tablets from Persepolis list the food paid to workers, and show that women worked there too, some of them as well paid leaders of groups. Traders used a gold coin, the daric, named after Darius.
+mind| The kings honoured Ahura Mazda, the highest god of the faith called Zoroastrianism, which sees life as a struggle between truth and lies. They let other temples stand. Cyrus allowed the Jews who had been deported to Babylon to go home and rebuild their Temple. At Persepolis stone reliefs show people from all over the empire bringing gifts.
+end| Two invasions of Greece failed, at Marathon in 490 BCE and at Salamis and Plataea ten years later. The empire stayed strong for another 150 years. Then Alexander of Macedon beat Darius III in three battles and burned Persepolis in 330 BCE.
+know| The Greek writer Herodotus admired the Persian messengers. Neither snow nor rain nor heat nor night, he wrote, keeps them from their way.
+wiki| Achaemenid_Empire Royal_Road Persepolis Persepolis_Administrative_Archives Angarium
+
+@rome
+- A town on the Tiber grew into an empire around the whole Mediterranean.
+- It was a republic with elected leaders for almost 500 years, and then a monarchy under emperors.
+- Its law, language, roads and buildings still shape much of the world.
+rule| In the republic two consuls were elected each year, and the Senate, made up of rich families, guided them. Ordinary citizens won tribunes who could block unfair laws. Conquest made generals too powerful, and civil wars ended the republic. From 27 BCE emperors ruled, though the Senate still met. In 212 CE nearly every free person in the empire became a citizen.
+life| About one million people lived in the city of Rome at its height, many in crowded blocks of flats several floors high. The state gave free grain to a large number of citizens. Aqueducts brought water to fountains and public baths. Enslaved people did much of the work in homes, mines and on farms, and could be freed. In the provinces most people farmed.
+mind| Romans took over many Greek gods and gave them Latin names. They were great builders: with arches and concrete they made the Colosseum and the dome of the Pantheon. Roman law introduced ideas that are still used, such as the rule that a person is innocent until proven guilty. Christianity began in a Roman province and became the state religion in 380 CE.
+end| In the third century civil wars, plague and attacks on the borders nearly broke the empire. It was later ruled in two halves. The western half lost land and tax to Goths, Vandals and others, and its last emperor was removed in 476 CE. The eastern half lived on for almost 1,000 years.
+know| The Romans built more than 400,000 km of roads. Over 80,000 km of them were paved with stone.
+wiki| Ancient_Rome Roman_Empire Roman_roads Pantheon,_Rome Presumption_of_innocence
+
+@byzantine
+- It was the eastern half of the Roman Empire, and its people went on calling themselves Romans.
+- Constantinople, its capital, was for centuries the largest and richest city of Europe.
+- It kept Greek learning and Roman law alive and gave eastern Europe its form of Christianity.
+rule| The emperor was seen as chosen by God. He made the laws, led the army and had a strong say in the Church. He ruled through a large body of trained officials, some of them eunuchs. Justinian I had Roman law collected into one work, which became the base of law in much of Europe. From the seventh century on the land was divided into military districts called themes.
+life| Constantinople may have had half a million people in the sixth century. Races between chariots in the Hippodrome drew huge crowds, and riots could follow. Merchants dealt in silk, spices and furs. The gold coin, the solidus, kept its value for about 700 years and was trusted far beyond the borders. Most people in the country were small farmers.
+mind| Greek was the language of daily life and learning. The great church of Hagia Sophia, finished in 537 CE, had the largest dome of its time and seemed to float on light. A long quarrel about holy pictures, or icons, split the empire in the eighth and ninth centuries. Two brothers, Cyril and Methodius, brought Christianity and writing to the Slavs.
+end| Arab armies took Syria and Egypt in the seventh century, and the Seljuk Turks took most of Anatolia after 1071. In 1204 crusaders from western Europe plundered Constantinople. The empire came back in 1261, but small and poor. The Ottomans took the city in 1453.
+know| Its secret weapon was Greek fire, a liquid that burned even on water. How it was made was kept so secret that nobody knows it today.
+wiki| Byzantine_Empire Constantinople Greek_fire Hagia_Sophia Solidus_(coin)
+
+@ottoman
+- One family ruled it for about 600 years, from a small Turkish state to an empire on three continents.
+- Constantinople, taken in 1453, became its capital and a city of many faiths.
+- At its height under Suleiman it was one of the strongest powers in the world.
+rule| The sultan ruled with a grand vizier and a council called the divan. Boys from Christian families were taken by force, turned to Islam and trained as soldiers and officials. The best rose to the top. The Janissaries, foot soldiers of the sultan, came from this system. Christian and Jewish communities ran many of their own affairs, but paid an extra tax.
+life| Turks, Arabs, Greeks, Armenians, Kurds, Slavs, Jews and many others lived in the empire. Farmers paid taxes to cavalrymen who held the right to them. Towns had covered markets, baths, and from the sixteenth century on coffee houses, where people met to talk and play. When Spain drove out its Jews in 1492, many found a new home in Ottoman cities.
+mind| The sultans were also leaders of Sunni Islam. The architect Sinan built hundreds of mosques, schools and bridges, among them the Süleymaniye Mosque. Calligraphy, tiles from Iznik and small painted pictures were prized arts. Printing in the Arabic script began only in the 1720s, much later than in Europe.
+end| The empire lost a war at Vienna in 1683 and slowly gave up land after that. In the nineteenth century reforms brought equal rights by law, while Greeks, Serbs and others broke away. In the First World War it fought on the losing side, and its government had more than a million Armenians deported and killed. The sultanate was abolished in 1922.
+know| Coffee reached much of Europe through the Ottoman world. The word itself came by way of the Turkish kahve.
+wiki| Ottoman_Empire Mimar_Sinan Devshirme Armenian_genocide Coffee Ottoman_coffeehouse Alhambra_Decree
+
+@mongol
+- Genghis Khan united the tribes of the steppe in 1206 and began to conquer.
+- His family built the largest empire of connected land in history.
+- The conquests killed huge numbers of people, but trade and ideas could then cross all of Asia.
+rule| The Great Khan was chosen at a meeting of leading families, the kurultai. Genghis Khan rewarded skill and loyalty more than birth. He split the army into units of ten, a hundred, a thousand and ten thousand, which broke up the old tribes. A chain of posts with fresh horses, the yam, carried orders and news over thousands of kilometres.
+life| Mongols were herders who moved with sheep, goats, horses, cattle and camels, and lived in round felt tents called gers. They ate mostly meat and milk, and drank fermented mare’s milk. Children learned to ride very young. Women ran the camp when the men were at war, and some widows of khans ruled the empire for years.
+mind| The Mongols honoured the eternal sky, Tengri, and asked shamans for advice. They let the peoples they ruled follow Islam, Christianity, Buddhism or Daoism, and often freed priests from tax. They had no script of their own, so Genghis Khan had one adapted from the Uyghurs. It is still used in Inner Mongolia.
+end| After the death of Möngke Khan in 1259 his brothers fought over the throne. The empire broke into four parts: the Yuan dynasty in China, the Golden Horde in the north west, the Ilkhanate in Persia and the Chagatai Khanate in Central Asia. Each took on much of the culture of its subjects.
+know| The Mongols used a kind of passport. A metal tablet called a paiza gave a traveller the right to horses, food and shelter.
+wiki| Mongol_Empire Yam_(route) Paiza Mongolian_script Töregene_Khatun Yurt
+
+@maurya
+- Chandragupta Maurya built the first empire to cover most of the Indian subcontinent.
+- His grandson Ashoka turned from war after a terrible victory and spread the teaching of the Buddha.
+- Ashoka’s words, cut into rocks and pillars, are among the oldest Indian texts we can read.
+rule| The capital was Pataliputra, now Patna. A Greek envoy named Megasthenes described it as a great city with a wooden wall, 64 gates and 570 towers. The king ruled with ministers, spies and a large army. The empire was split into provinces, often under princes. A book on government, the Arthashastra, is linked to the adviser Chanakya, though much of it may be younger.
+life| Most people farmed rice, wheat and other crops and paid a share of the harvest as tax. The state built roads and rest houses and controlled mines and forests. A long road crossed the north, along the line of the later Grand Trunk Road. Craftsmen worked together in guilds, and coins of silver with punched signs were used in trade.
+mind| Buddhism and Jainism were young faiths then. Chandragupta is said to have become a Jain monk at the end of his life. Ashoka sent Buddhist missions as far as Sri Lanka and asked in his edicts for kindness, respect for all faiths and less killing of animals. His polished stone pillars, some 12 to 15 metres tall, carried lions and other animals.
+end| After Ashoka died, about 232 BCE, the empire shrank under weaker kings. The last of them was killed by his own general, Pushyamitra Shunga, about 185 BCE.
+know| The four lions of an Ashoka pillar at Sarnath are the emblem of modern India, and his wheel stands in the middle of its flag.
+wiki| Maurya_Empire Ashoka Pataliputra Edicts_of_Ashoka Pillars_of_Ashoka Flag_of_India
+
+@gupta
+- Northern India was mostly united for about two centuries, and art and science flourished.
+- Scholars worked with zero, place values and a turning Earth.
+- Attacks by the Huna from Central Asia and rivals at home broke it apart.
+rule| Chandragupta I founded the empire around the old city of Pataliputra. His son Samudragupta conquered so widely that a pillar at Allahabad still lists his victories. The Guptas ruled the centre directly and let defeated kings stay as vassals who paid tribute. Provinces and districts had their own officials, who had more freedom than those of the Mauryas.
+life| Most people lived in villages and farmed. A Chinese monk, Faxian, travelled there around 400 CE. He wrote that people were well off, that punishments were mild and that hospitals in the capital cared for the poor. He also saw that some groups were shut out as untouchable. The kings struck fine gold coins, and traders sold cotton, spices and iron.
+mind| Hindu temples began to be built in stone. The poet Kalidasa wrote plays in Sanskrit that are still performed. The astronomer Aryabhata taught that the Earth turns on its axis and gave a very good value for pi. The painted caves of Ajanta show the art of this age, though a neighbouring dynasty, the Vakatakas, paid for many of them.
+end| From about 450 CE the Huna attacked from the north west. Skandagupta drove them back at great cost, but they returned. Local rulers stopped obeying, trade shrank, and by about 550 CE the empire was gone.
+know| The iron pillar in Delhi was made in Gupta times. It has stood in the open for some 1,600 years and has hardly rusted.
+wiki| Gupta_Empire Aryabhata Faxian Iron_pillar_of_Delhi Ajanta_Caves
+
+@mughal
+- Babur came from Central Asia in 1526 and founded a Muslim dynasty in a mostly Hindu land.
+- Akbar made it strong by bringing Hindus and Muslims into his government.
+- It was one of the richest states in the world, and left buildings such as the Taj Mahal.
+rule| The emperor ruled through nobles called mansabdars. Each had a rank that set his pay and the number of horsemen he had to bring. They held land only for a time, so no family became too strong. Akbar measured the fields, set taxes by the harvest and ended the special tax on non-Muslims in 1564. His great-grandson Aurangzeb brought it back in 1679.
+life| Around 1700 the empire had perhaps 150 million people, about a quarter of the world. Most were farmers, who grew rice, wheat, cotton and new crops from America such as maize and tobacco. Weavers in Bengal made muslin so fine that it was wanted all over Asia and Europe. English, Dutch and French companies came to buy it.
+mind| Persian was the language of the court. Painters mixed Persian and Indian styles in small, bright pictures. Akbar invited Hindus, Muslims, Jains, Christians and Zoroastrians to debate with each other. Under Shah Jahan came the Red Fort in Delhi and the Taj Mahal in Agra. Urdu grew out of the languages spoken in camp and city.
+end| Aurangzeb spent his last decades at war in the south. After he died in 1707 provinces went their own way, and Nadir Shah of Persia plundered Delhi in 1739. The British East India Company took over region by region. It sent the last emperor, Bahadur Shah II, into exile after the rising of 1857.
+know| Nadir Shah carried off the Peacock Throne, set with gems. Among them was the Koh-i-Noor diamond, which is now one of the British Crown Jewels.
+wiki| Mughal_Empire Mansabdar Akbar Peacock_Throne Koh-i-Noor Aurangzeb
+
+@qing
+- Manchus from the north east took China in 1644 and ruled a people far larger than their own.
+- They doubled the size of the state and added Taiwan, Mongolia, Xinjiang and Tibet.
+- Defeats by foreign powers and huge rebellions brought down the last dynasty of China.
+rule| The Manchus kept the Chinese system of examinations for officials, but gave many high posts to a Manchu and a Chinese together. Their own army was organised in eight banners. Chinese men had to shave the front of the head and wear a long braid as a sign of obedience. The emperors Kangxi and Qianlong each ruled for about 60 years.
+life| The population grew from perhaps 150 million to over 400 million. New crops from America, such as sweet potatoes and maize, fed people on poor and steep land. But farms became smaller, and many families went hungry. Tea, silk and porcelain were sold for silver. In Chinese families many girls had their feet bound, a practice Manchu women did not share.
+mind| The court collected the writings of the past in the Complete Library of the Four Treasuries, with more than 36,000 volumes. Books that seemed hostile to the Manchus were destroyed. The novel Dream of the Red Chamber was written in the eighteenth century. Beijing opera took shape around 1800.
+end| Britain forced China to open its ports in the Opium War of 1839 to 1842. The Taiping Rebellion after 1850 cost at least 20 million lives. After defeat by Japan in 1895 and the Boxer Rising, reforms came too late. A revolution in 1911 led to the republic, and the last emperor, Puyi, gave up the throne in February 1912 at the age of six.
+know| Puyi later lived as an ordinary citizen of the People’s Republic and worked as a gardener.
+wiki| Qing_dynasty Siku_Quanshu Puyi Taiping_Rebellion Queue_(hairstyle) Peking_opera
+
+@mali
+- Sundiata Keita founded it after a victory at Kirina around 1235.
+- Gold and salt crossed the Sahara through its cities and made its rulers famous.
+- Timbuktu became a place of Islamic learning, with mosques and thousands of handwritten books.
+rule| The ruler was called the mansa. He relied on the chiefs of the clans, on governors and on an army with horsemen and archers. A tradition says that Sundiata called a great assembly at Kurukan Fuga, which set out the rights and duties of the clans. Taxes were taken on goods such as salt and copper that entered and left the land.
+life| Most people farmed millet, sorghum and rice along the rivers, kept animals or fished. Gold came from the south of the empire. Salt was cut in slabs in the desert, at Taghaza, and carried by camels. Enslaved people worked in the mines and were sold across the Sahara. The traveller Ibn Battuta came in 1352 and praised how safe the roads were.
+mind| The rulers were Muslims, while many of their people kept older beliefs. Mansa Musa had the Djinguereber Mosque built in Timbuktu after his journey to Mecca. History was kept by griots, who learned the deeds of families by heart and sang them. The Epic of Sundiata is still told in this way.
+end| Quarrels over the throne weakened the empire in the late fourteenth century. Tuareg took Timbuktu in 1433, and the Songhai of Gao took over the trade. Mali shrank to its old heartland and broke up in the seventeenth century.
+know| Mansa Musa is often called the richest person of all time, but nobody can really measure his wealth.
+wiki| Mali_Empire Mansa_Musa Djinguereber_Mosque Kouroukan_Fouga Timbuktu Taghaza Griot
+
+@khmer
+- It ruled much of mainland Southeast Asia from the city of Angkor.
+- Canals and huge basins stored the monsoon rain and fed rice fields.
+- Angkor Wat, its most famous temple, is the largest religious monument in the world.
+rule| Jayavarman II is said to have been made universal ruler on a holy mountain in 802 CE. The kings were tied to the gods, first Shiva or Vishnu and later the Buddha. Officials and priests collected rice, cloth and labour for them. Jayavarman VII, the most active builder, had roads, rest houses and 102 hospitals set up around 1200.
+life| Angkor spread over about 1,000 square kilometres. Houses, ponds and rice fields lay between the temples, so it was the largest city by area before modern times. Nearly everyone grew rice and fished in the great lake, the Tonle Sap. The Chinese envoy Zhou Daguan stayed for almost a year in 1296 and noticed that women ran most of the trade.
+mind| Angkor Wat was built for Vishnu in the twelfth century and later became a Buddhist temple. Its walls carry long reliefs of battles, gods and dancers. The Bayon is known for its large, calm stone faces. Around the thirteenth century most people turned to Theravada Buddhism, which is still the faith of Cambodia.
+end| Long droughts and sudden floods in the fourteenth and fifteenth centuries damaged the water system. The Thai kingdom of Ayutthaya attacked and took Angkor in 1431. The court moved south, closer to the river trade. Angkor Wat was never fully given up.
+know| Angkor Wat stands on the flag of Cambodia.
+wiki| Khmer_Empire Angkor Angkor_Wat Bayon Jayavarman_VII Zhou_Daguan Flag_of_Cambodia
+
+@inca
+- In less than a century it became the largest empire of the Americas before Columbus.
+- It worked without money, iron tools, the wheel or writing as we know it.
+- A small Spanish force, helped by disease and civil war, brought it down in the 1530s.
+rule| The Sapa Inca was honoured as the son of the Sun. His empire was called Tawantinsuyu, the four parts together, and Cusco lay at its centre. Officials counted people in groups of ten, a hundred and a thousand. Defeated leaders could stay in office if they obeyed, and whole groups were moved to other regions to prevent revolts.
+life| People paid their tax in work, called mit’a: they farmed, wove, built roads or served in the army. In return they were fed from state storehouses. Terraces turned steep slopes into fields for maize and potatoes. Potatoes were frozen and dried to keep for years. Llamas carried loads. Runners called chasquis passed messages along about 40,000 km of roads.
+mind| The Sun, Inti, was the most important god, and mountains and springs were holy too. The mummies of dead rulers kept their palaces and were brought out at feasts. Builders fitted huge stones together without mortar, so well that the walls survived earthquakes. Numbers were kept on knotted cords called quipus. Some may have held stories as well.
+end| Around 1527 the emperor Huayna Capac died, perhaps of a disease brought by Europeans. His sons Huáscar and Atahualpa fought a civil war. Francisco Pizarro captured the winner in 1532, took a room full of gold as ransom and had him killed. The last Inca ruler was executed at Vilcabamba’s fall in 1572.
+know| Quechua, the language the Inca spread, is still spoken by some 8 to 10 million people.
+wiki| Inca_Empire Quipu Inca_road_system Atahualpa Chuño Quechuan_languages Huayna_Capac
+
+@aztec
+- Three cities joined forces in 1428, and Tenochtitlan soon led them.
+- Its capital stood on an island in a lake and was larger than most cities of Europe.
+- Hernán Cortés and many thousands of local allies destroyed it in 1521.
+rule| Tenochtitlan, Texcoco and Tlacopan shared the tribute of the towns they defeated. Those towns mostly kept their own rulers but had to send maize, cloth, cacao, feathers or warriors. The ruler, the huey tlatoani, was chosen by nobles from one family. This made the empire quick to grow, but gave it many enemies.
+life| Perhaps 200,000 people or more lived in Tenochtitlan. Farmers grew maize, beans and squash on chinampas, narrow fields built up in the shallow lake. The market of Tlatelolco drew tens of thousands of buyers a day, and cacao beans served as small change. Nearly all children went to school, boys and girls apart. Enslaved people could buy their freedom.
+mind| The people of Tenochtitlan believed that the gods had given their blood to make the world, and that the Sun needed blood in return. Human sacrifice was part of large festivals, above all for the war god Huitzilopochtli. Books folded like a screen held calendars, history and tribute lists. Poetry was called flower and song.
+end| Cortés landed in 1519 and found allies in Tlaxcala and other towns that hated the tribute. Smallpox killed a large part of the city, among them the ruler Cuitláhuac. After a siege of about three months Cuauhtémoc surrendered in August 1521. Mexico City was built on the ruins.
+know| The words tomato, chocolate and avocado come from Nahuatl, the language of the Aztecs.
+wiki| Aztec_Empire Aztecs Tenochtitlan Chinampa Nahuatl Fall_of_Tenochtitlan Tlatelolco_(altepetl)
+
+@dual
+- A deal in 1867 turned the Austrian Empire into two equal states with one ruler.
+- It held about 50 million people and more than ten languages.
+- The murder of its heir in Sarajevo began the First World War, which destroyed it.
+rule| Franz Joseph was emperor in Austria and king in Hungary. The two halves shared the army, foreign policy and the money for both. For everything else each had its own parliament and government. Every ten years they had to agree again on who paid how much. In Austria all men could vote from 1907 on. In Hungary only a small part of the people could.
+life| In 1910 there were Germans, Hungarians, Czechs, Poles, Ukrainians, Romanians, Croats, Slovaks, Serbs, Slovenes, Italians and others, and no group was a majority. Bohemia had factories for steel, glass and beer, while many regions in the east stayed poor and lived from farming. Between 1876 and 1910 several million people left, many for America.
+mind| Vienna around 1900 was a centre of new ideas. Sigmund Freud studied dreams there, Gustav Klimt painted in gold, and Gustav Mahler led the opera. Budapest opened the first underground railway on the European mainland in 1896. Most people were Catholic, but there were many Protestants, Orthodox Christians and Jews, and Muslims in Bosnia.
+end| The army lost huge numbers of men in the first months of the war and came to depend on Germany. Food ran out in the cities. Franz Joseph died in 1916 after 68 years as emperor. In October 1918 Czechs, South Slavs and Hungarians declared their own states, and the empire dissolved before the peace treaties were signed.
+know| The army gave its commands in German, about eighty words that every soldier had to know. Beyond that each regiment used the languages of its men.
+wiki| Austria-Hungary Austro-Hungarian_Army Franz_Joseph_I_of_Austria Line_1_(Budapest_Metro) Vienna_Secession Sigmund_Freud Gustav_Mahler
+
+@german
+- Prussia united the German states in 1871 after wars with Denmark, Austria and France.
+- It quickly became the leading industrial power of mainland Europe.
+- Defeat in the First World War and a revolution ended it in November 1918.
+rule| The empire was a union of 25 states with their own kings, dukes or free cities. Prussia was by far the largest, and its king was also emperor. All men over 25 could vote for the parliament, the Reichstag, but the chancellor answered to the emperor. Otto von Bismarck held that post for 19 years, until Wilhelm II dismissed him in 1890.
+life| The population grew from 41 million in 1871 to about 68 million in 1914. People moved to cities such as Berlin and to the coal and steel towns of the Ruhr. Germany led the world in chemistry and electrical goods. In the 1880s it became the first country with a national insurance for sickness, accidents and old age. Bismarck hoped this would keep workers away from the socialists, whom he had banned.
+mind| German universities were a model for the world. Robert Koch found the germ that causes tuberculosis, and Wilhelm Röntgen discovered X-rays in 1895. Max Planck and Albert Einstein changed physics. Bismarck fought against the power of the Catholic Church, without success. Poles and other minorities were put under pressure to speak German.
+end| Germany also took colonies in Africa and the Pacific. In South West Africa its troops killed most of the Herero and about half of the Nama from 1904 on. Wilhelm II built a large fleet that made Britain an opponent. After four years of war sailors in Kiel refused orders, the revolt spread, and the emperor fled to the Netherlands.
+know| The empire was proclaimed in France, in the Hall of Mirrors at Versailles. In 1919 Germany had to sign the peace treaty in the same room.
+wiki| German_Empire Otto_von_Bismarck State_Socialism_(Germany) Herero_and_Nama_genocide Hall_of_Mirrors Wilhelm_Röntgen Robert_Koch German_revolution_of_1918–1919
+
+@russian
+- Peter the Great declared it an empire in 1721 after defeating Sweden.
+- It grew from the Baltic to the Pacific and was the third largest empire in history.
+- War, hunger and anger at the tsar led to revolution in 1917.
+rule| The tsar held all power and named the ministers. Peter the Great made the nobles serve the state and ranked them in a table of fourteen grades. Catherine the Great took the north coast of the Black Sea and a large part of Poland. After the revolution of 1905 there was an elected parliament, the Duma, but Nicholas II sent it home whenever it opposed him.
+life| Most people were peasants, and until 1861 millions of them were serfs who belonged to a landlord. Alexander II freed them, but they had to pay for their land for decades. In 1897 about 125 million people were counted, and only about a fifth could read. The Trans-Siberian Railway, begun in 1891, tied Moscow to the Pacific.
+mind| The Orthodox Church was the church of the state. Writers such as Pushkin, Tolstoy and Dostoevsky, composers such as Tchaikovsky and the ballet made Russian culture famous. Dmitri Mendeleev put the chemical elements in order in 1869. Jews had to live in one zone in the west and suffered violent attacks called pogroms.
+end| Russia lost a war against Japan in 1905. In the First World War millions of soldiers were killed or wounded, and bread ran short in the cities. In March 1917 strikes and a mutiny in Petrograd forced Nicholas II to give up the throne. The Bolsheviks took power that November and killed the tsar’s family in 1918.
+know| In 1867 Russia sold Alaska to the United States for 7.2 million dollars, about two cents an acre.
+wiki| Russian_Empire Emancipation_reform_of_1861 Table_of_Ranks Alaska_Purchase Dmitri_Mendeleev Russian_Empire_census Pale_of_Settlement
+
+@soviet
+- It was the first state ruled by a communist party, and the largest country in the world.
+- It paid the highest price of all in the victory over Hitler, with about 27 million dead.
+- It led one side of the Cold War until it broke into fifteen countries in 1991.
+rule| Fifteen republics formed a union on paper, but the Communist Party decided everything. Elections had one candidate. Under Joseph Stalin the secret police sent millions to labour camps, the Gulag, and in 1937 and 1938 about 700,000 people were shot. After his death in 1953 the terror became milder, but censorship and a single party remained.
+life| The state owned factories, shops and most of the land. Five-year plans turned a farming country into an industrial one within a generation. When farms were forced together, famine killed millions between 1930 and 1933, above all in Ukraine and Kazakhstan. Later on people had work, free schools and free doctors, but waited in line for many goods and often shared a flat with other families.
+mind| The state taught that religion was an error and closed most churches and mosques. Nearly everyone learned to read. The Soviet Union sent up the first satellite in 1957 and the first human in 1961. Composers such as Shostakovich and writers such as Akhmatova worked under constant pressure. Forbidden books were copied by hand and passed on.
+end| In the 1980s the economy stood still, a war in Afghanistan went badly, and a reactor exploded at Chernobyl in 1986. Mikhail Gorbachev allowed open debate and real elections. The republics then asked for independence. A coup by hardliners failed in August 1991, and Gorbachev resigned on 25 December.
+know| When it was day at one end of the country it was night at the other. The Soviet Union covered eleven time zones.
+wiki| Soviet_Union Great_Purge World_War_II_casualties_of_the_Soviet_Union Soviet_famine_of_1930–1933 Samizdat Sputnik_1 Communal_apartment Dissolution_of_the_Soviet_Union
+
+@turkey
+- Mustafa Kemal Atatürk founded the republic in 1923 after a war against occupation.
+- He separated state and religion and changed the alphabet, the law and even clothing.
+- It lies in both Europe and Asia and joined NATO in 1952.
+rule| Turkey was a state with one party until 1946, when others were allowed. The army saw itself as the guard of Atatürk’s order and removed governments in 1960 and 1980. Recep Tayyip Erdoğan has led the country since 2003, first as prime minister and then as president. After a vote in 2017 the president took over the powers of the prime minister.
+life| In 1927 about 13.6 million people lived there. Today there are more than 85 million, and most live in cities. Istanbul is the largest, but Ankara is the capital. Millions of people moved from villages to the towns, and from 1961 many went to work in Germany. Turkey is also home to a large Kurdish minority, and since 2011 to millions of refugees from Syria.
+mind| Atatürk ended the caliphate in 1924. In 1928 the Arabic script was replaced by Latin letters within months, and he travelled with a blackboard to teach them. Women could vote in local elections from 1930 and for parliament from 1934, earlier than in France. Most people are Muslims, and how much religion belongs in public life is still debated.
+end| Turkey sits between the Black Sea, the Middle East and Europe, and controls the straits between two seas. Large earthquakes in February 2023 killed more than 50,000 people in the south east.
+know| In 1934 every family had to choose a last name. Parliament gave Mustafa Kemal the name Atatürk, father of the Turks.
+wiki| Turkey Mustafa_Kemal_Atatürk Turkish_alphabet Surname_Law_(Turkey) 2023_Turkey–Syria_earthquakes 1927_Turkish_census
+
+@russia
+- It took the place of the Soviet Union in 1991, with its seat in the United Nations and its nuclear weapons.
+- It is the largest country in the world, almost twice the size of Canada.
+- Vladimir Putin has led it since the end of 1999. In 2022 he ordered the invasion of Ukraine.
+rule| The constitution of 1993 gives the president great power. Boris Yeltsin was the first and resigned on the last day of 1999. Since then Putin has been president, with four years as prime minister in between. Opponents have been jailed, driven out or killed, and free media were closed. Alexei Navalny, the best known critic, died in a prison camp in February 2024.
+life| The 1990s were hard. Prices exploded, factories closed, and a few men became very rich by buying state companies cheaply. Life improved after 2000 when oil and gas brought in money. About three quarters of the roughly 145 million people live west of the Urals. More than 190 ethnic groups live in the country.
+mind| The Russian Orthodox Church became strong again after 1991. Islam is the second largest religion. Russian literature, music, chess and mathematics are known all over the world. Today schools and state television teach the view of the government, and a law from 2022 punishes what it calls false news about the army.
+end| Two wars were fought over Chechnya. Russia took Crimea from Ukraine in 2014 and began a full invasion in February 2022. Many countries answered with sanctions. In March 2023 the International Criminal Court issued a warrant for Putin’s arrest.
+know| Lake Baikal in Siberia is the deepest lake on Earth and holds about a fifth of all fresh water on the surface that is not frozen.
+wiki| Russia Vladimir_Putin Alexei_Navalny Lake_Baikal Demographics_of_Russia Russian_2022_war_censorship_laws
+
+@india
+- It became free in 1947 after decades of protest, much of it without violence.
+- It is the largest democracy in the world, and since 2023 the country with the most people.
+- Its people speak hundreds of languages and follow many religions.
+rule| The constitution came into force on 26 January 1950. B. R. Ambedkar, who was born into a caste treated as untouchable, led the group that wrote it. It gave every adult the vote and banned untouchability. Jawaharlal Nehru was the first prime minister. Power is shared between the union and the states, many of which were drawn along language lines.
+life| At independence only about 18 percent of the people could read. By 2011 it was about 74 percent. The green revolution of the 1960s brought better wheat and rice, and the country could feed itself. After reforms in 1991 the economy grew fast, and cities such as Bengaluru became centres for software. Large gaps between rich and poor remain.
+mind| About 80 percent of the people are Hindus and 14 percent Muslims. Christians, Sikhs, Buddhists and Jains also have long histories here. The film industry makes more films than any other country. In August 2023 India became the first country to land a craft near the south pole of the Moon.
+end| India has fought several wars with Pakistan, most of them over Kashmir, and both have nuclear weapons. In 1975 Indira Gandhi ruled by emergency for 21 months and lost the next election. Since 2014 Narendra Modi has been prime minister.
+know| General elections are the largest in the world. In 2024 about 640 million people voted over six weeks.
+wiki| India B._R._Ambedkar Constitution_of_India Chandrayaan-3 2024_Indian_general_election Literacy_in_India The_Emergency_(India) Green_Revolution_in_India
+
+@pakistan
+- It was created in 1947 as a home for the Muslims of British India.
+- For 24 years it had two halves, with 1,600 km of India between them.
+- It is one of the countries with the most people, and has nuclear weapons.
+rule| Muhammad Ali Jinnah, the founder, died after one year. A constitution came only in 1956, and two years later the army took power for the first time. Generals have ruled for about half of the time since. In 1988 Benazir Bhutto became the first woman to lead an elected government in a Muslim country. She was murdered in 2007.
+life| Partition brought about seven million Muslims from India, while Hindus and Sikhs fled the other way. Today more than 240 million people live in Pakistan. Punjabi, Pashto, Sindhi, Saraiki, Urdu and Balochi are widely spoken. The Indus waters one of the largest irrigation systems in the world, and wheat, cotton and rice grow along it. Karachi is the largest city.
+mind| Islam is the state religion. Urdu is the national language, though only a small part of the people learn it first at home. The singer Nusrat Fateh Ali Khan made the religious songs called qawwali known worldwide. Abdus Salam won the Nobel Prize in Physics in 1979, and Malala Yousafzai the Peace Prize in 2014 at the age of 17.
+end| The eastern half broke away as Bangladesh in 1971. Pakistan tested nuclear weapons in 1998, weeks after India did. A flood in 2022 covered large areas and affected about 33 million people.
+know| K2, the second highest mountain in the world, stands on the border between the part of Kashmir that Pakistan holds and China.
+wiki| Pakistan Benazir_Bhutto Abdus_Salam Malala_Yousafzai Nusrat_Fateh_Ali_Khan 2022_Pakistan_floods K2 Partition_of_India
+
+@bangladesh
+- It broke away from Pakistan in 1971 after a war that cost a great many lives.
+- Most of it is the wide, flat delta of the Ganges and the Brahmaputra.
+- It was among the poorest countries at first and now sells clothing to the whole world.
+rule| Sheikh Mujibur Rahman, the first leader, was murdered with most of his family in 1975. The army ruled for many years. From 1991 on two women, Khaleda Zia and Sheikh Hasina, took turns as prime minister. Hasina governed from 2009 until August 2024, when protests led by students drove her out. Muhammad Yunus then led an interim government. Since the election of February 2026 Tarique Rahman, the son of Khaleda Zia, has been prime minister.
+life| More than 170 million people live on an area smaller than many of its neighbours’ provinces, so it is one of the most crowded large countries. Rice is grown two or three times a year. Millions of workers, most of them women, sew clothes for export. In 2013 the Rana Plaza building collapsed and killed more than 1,100 of them. Women now have far fewer children than in 1971.
+mind| About 90 percent of the people are Muslims, and Hindus are the largest minority. Bengali language and poetry unite them. In 1952 students were shot in Dhaka because they wanted Bengali to be a state language. Their day, 21 February, is now International Mother Language Day.
+end| Floods and storms are a constant danger. A cyclone in 1970 killed at least 300,000 people. Warnings, shelters and volunteers have since cut the number of deaths sharply. Rising seas threaten the low coast.
+know| Rabindranath Tagore wrote the national anthems of both Bangladesh and India.
+wiki| Bangladesh Sheikh_Hasina 1970_Bhola_cyclone Rana_Plaza_collapse International_Mother_Language_Day Rabindranath_Tagore
+
+@ghana
+- In 1957 it became the first colony in Africa south of the Sahara to win independence from Britain.
+- It took its name from an old West African empire that lay further north west.
+- Since 1992 it has changed governments peacefully through elections.
+rule| Kwame Nkrumah led the country to freedom and wanted a united Africa. He later banned other parties, and the army removed him in 1966 while he was abroad. Several coups followed. Jerry Rawlings, an air force officer who took power twice, brought back elections in 1992. Since then power has passed between two large parties several times.
+life| More than 30 million people live there and speak dozens of languages. English is used in schools and offices, and Akan is the most widely spoken language. Ghana is the second largest grower of cocoa in the world, after Ivory Coast. Gold gave the colony its old name, the Gold Coast, and is still a major export. Oil has been pumped off the coast since 2010.
+mind| Most people are Christians, and about a fifth are Muslims. Kente, a cloth woven in bright strips, was once worn by Asante kings and is now a sign of African pride. Funerals are large public events, and some families order coffins shaped like fish, cars or aeroplanes. Highlife music was born on this coast.
+end| The dam at Akosombo, finished in 1965, gave Ghana electricity and made Lake Volta, one of the largest artificial lakes in the world. High debts led to a crisis in 2022, when prices rose by more than 50 percent in a year. By 2026 they were steady again.
+know| Kofi Annan from Kumasi was Secretary-General of the United Nations from 1997 to 2006 and shared the Nobel Peace Prize with it.
+wiki| Ghana Kwame_Nkrumah Kente_cloth Lake_Volta Kofi_Annan Fantasy_coffin Highlife Economy_of_Ghana
+
+@chinese
+- Mao Zedong declared the People’s Republic in Beijing on 1 October 1949.
+- Reforms after 1978 turned a poor farming country into the second largest economy.
+- The Communist Party has ruled without a break and allows no opposition.
+rule| The party stands above the government, the courts and the army. Its general secretary is the most powerful person in the country. Xi Jinping has held this post since 2012, and in 2018 the limit of two terms as president was removed. People vote directly only for local bodies. In June 1989 the army shot at protesters around Tiananmen Square, and hundreds or more were killed.
+life| Under Mao land was taken from landlords and then joined into communes. The Great Leap Forward led to the worst famine in history, with tens of millions of deaths between 1959 and 1961. After 1978 families could farm for themselves and companies could trade. About 800 million people have left extreme poverty. From 1980 to 2015 most couples in the cities could have only one child.
+mind| In the Cultural Revolution, from 1966 to 1976, Red Guards attacked teachers, officials and old temples. Later schools and universities grew quickly. Simpler characters helped more people to read. Today the internet is watched and filtered, and Uyghurs and Tibetans live under strict control.
+end| China has become the largest trading country and builds more railways, ships and solar panels than any other. It took back Hong Kong in 1997 and claims Taiwan. Its population began to fall in 2022.
+know| China landed a craft on the far side of the Moon in January 2019. Nobody had done that before.
+wiki| China Great_Chinese_Famine One-child_policy Cultural_Revolution Chang'e_4 1989_Tiananmen_Square_protests_and_massacre Poverty_in_China Xi_Jinping
+
+@japan
+- After defeat in 1945 it gave up war in its constitution.
+- Within 25 years it became one of the largest economies in the world.
+- Its people live longer than almost anywhere else, and their number is falling.
+rule| American troops occupied Japan until 1952, led at first by Douglas MacArthur. The constitution of 1947 made the emperor a symbol without power, gave women equal rights and gave up the right to wage war. Parliament, called the Diet, elects the prime minister. One party, the Liberal Democrats, has governed for almost all the time since 1955.
+life| After the war many cities lay in ashes and food was short. Then factories for steel, ships, cars and electronics grew very fast. The first Shinkansen, a train of 210 km an hour, ran in 1964, in time for the Olympic Games in Tokyo. A bubble in land and share prices burst in the early 1990s, and growth has been slow since. Almost a third of the people are 65 or older.
+mind| Many Japanese visit Shinto shrines at New Year and hold funerals in Buddhist temples. Films by Akira Kurosawa and Hayao Miyazaki, manga, video games and Japanese food are loved around the world. Old arts such as tea, ceramics and Noh theatre are kept with great care.
+end| Japan is a close ally of the United States, which still has troops there. In March 2011 an earthquake and a tsunami killed nearly 20,000 people and caused a disaster at the Fukushima nuclear plant.
+know| Japan is made up of 14,125 islands. The number doubled in 2023 because they were counted anew with better maps.
+wiki| Japan Constitution_of_Japan Shinkansen 2011_Tōhoku_earthquake_and_tsunami List_of_islands_of_Japan Japanese_economic_miracle Aging_of_Japan
+
+@australia
+- Six British colonies joined to form one country on 1 January 1901.
+- Aboriginal people had lived on the continent for at least 50,000 years before.
+- It is almost as large as the United States without Alaska, but most people live near the coast.
+rule| Australia is a federation with its own parliament, and the British monarch is its head of state. In 1902 it gave most women the vote and the right to stand for parliament, ahead of almost all other countries. Most Aboriginal people were left out until 1962. Voting has been a duty since 1924, and those who stay away can be fined.
+life| Immigration laws kept out people who were not European, a policy that ended step by step by 1973. After 1945 millions came from Britain, Italy, Greece and other countries, later from Asia. About three in ten people who live there today were born abroad. Wool, wheat, coal and iron ore made the country rich. Sheep long outnumbered people.
+mind| Rock art and stories that are passed on by voice link Aboriginal people to the land. Many children were taken from their families until around 1970. They are called the Stolen Generations, and Prime Minister Kevin Rudd apologised to them in 2008. In 1992 the High Court ruled in the Mabo case that the land had not been empty when the British came.
+end| Australia fought beside Britain in both world wars. It is now one of the wealthiest countries. Drought, bushfires and bleached corals on the Great Barrier Reef show how hard a warmer climate hits it. In 2023 voters turned down a body that would have spoken for Indigenous people in parliament.
+know| Canberra was built as the capital because Sydney and Melbourne could not agree which of them it should be.
+wiki| Australia Aboriginal_Australians Stolen_Generations Mabo_v_Queensland_(No_2) Canberra White_Australia_policy Suffrage_in_Australia 2023_Australian_Indigenous_Voice_referendum
+
+@usa
+- Thirteen British colonies declared independence in 1776 and wrote a constitution that is still in force.
+- It grew across the continent by purchase, settlement and war, at the cost of Native nations.
+- In the twentieth century it became the strongest military and economic power.
+rule| The constitution of 1787 divides power between the president, Congress and the courts, and between the union and the states. The first ten amendments, the Bill of Rights, protect freedom of speech and religion. At first only some men could vote, mostly white owners of land. Women won the right in the whole country in 1920. Many Black citizens in the South could use it only after 1965.
+life| In 1790 about 3.9 million people were counted, and almost 700,000 of them were enslaved. The Civil War of 1861 to 1865 ended slavery and killed more than 600,000 soldiers. Then railways, steel and oil made the country rich. Between 1892 and 1954 some 12 million immigrants came through Ellis Island. Today more than 330 million people live there.
+mind| No church belongs to the state, but religion is important to many. Jazz and blues, made by Black Americans, changed music everywhere. Hollywood films, computers and the internet spread from here. Martin Luther King Jr. and many others won laws against segregation in the 1960s.
+end| After 1945 the United States led one side of the Cold War, and after 1991 no other power could match it. The attacks of 11 September 2001 led to long wars in Afghanistan and Iraq. Barack Obama became the first Black president in 2009.
+know| The constitution is one of the oldest written national constitutions in use. It has been changed only 27 times.
+wiki| United_States Constitution_of_the_United_States 1790_United_States_census Ellis_Island Nineteenth_Amendment_to_the_United_States_Constitution Voting_Rights_Act_of_1965 American_Civil_War
+
+@mexico
+- It won independence from Spain in 1821 after eleven years of war.
+- It lost about half of its land to the United States in 1848.
+- The revolution that began in 1910 brought land reform and a new constitution.
+rule| The first century was full of coups and invasions. Benito Juárez, a lawyer of Zapotec origin, separated church and state and fought off a French army and an emperor it had brought. Porfirio Díaz then ruled for about 30 years. One party, the PRI, held the presidency from 1929 to 2000. Claudia Sheinbaum became the first woman to be president in 2024.
+life| Around 130 million people live in Mexico. Most have both Indigenous and European ancestors, and 68 Indigenous languages are recognised as national languages. Before 1910 a few families owned most of the land. Later presidents gave land to villages, above all Lázaro Cárdenas in the 1930s, who also took over the oil companies. Millions have moved to work in the United States.
+mind| Most people are Catholics, and the Virgin of Guadalupe is honoured everywhere. On the Day of the Dead families build altars with food and marigolds for relatives who have died. After the revolution Diego Rivera, José Clemente Orozco and David Alfaro Siqueiros painted history on public walls. Frida Kahlo’s self-portraits are known all over the world.
+end| Trade with the United States and Canada grew after an agreement in 1994. Since 2006 a war against and between drug gangs has cost hundreds of thousands of lives, and more than 100,000 people are missing.
+know| Mexico City stands on the bed of the old Aztec lake. In places it sinks by up to 50 cm a year.
+wiki| Mexico Benito_Juárez Mexican_Cession Day_of_the_Dead Mexican_muralism Institutional_Revolutionary_Party Mexico_City Mexican_drug_war Languages_of_Mexico
+
+@maya
+- Dozens of city kingdoms shared one culture, but never one ruler.
+- They wrote with their own script and counted time with great precision.
+- Many southern cities were left in the ninth century, yet millions of Maya live today.
+rule| Each city had its own holy lord, the k’uhul ajaw. Tikal and Calakmul were the strongest, and for a long time they fought each other through their allies. Kings had themselves carved in stone with the dates of their victories and rituals. Some women ruled as well, such as Lady Six Sky of Naranjo. Captured rivals could be sacrificed.
+life| Farmers grew maize, beans, squash, chilli and cacao in fields, gardens and drained wetlands. In Tikal large basins stored rain for the dry months. Goods such as jade, obsidian, salt and feathers were carried by people or in canoes, because there were no large animals for loads. New surveys with lasers show thousands of houses, roads and walls under the trees.
+mind| The Maya wrote with several hundred signs for words and syllables. They had a sign for zero. Two calendars, one of 260 and one of 365 days, met again every 52 years, and a long count numbered the days from a start in 3114 BCE. A ball game with a rubber ball had religious meaning. The Popol Vuh, written down later, tells how people were made from maize.
+end| Between about 750 and 900 CE building stopped in one southern city after another. Scholars point to droughts, wars and overused land. Cities in the north such as Chichen Itza grew instead. The last independent Maya kingdom, Nojpetén, fell to Spain in 1697.
+know| More than six million people still speak a Mayan language.
+wiki| Maya_civilization Classic_Maya_collapse Maya_script Lady_Six_Sky Mesoamerican_Long_Count_calendar Mayan_languages Tikal Popol_Vuh
+
+@sumer
+- The first large cities known to us grew in the south of Mesopotamia, between the Tigris and the Euphrates.
+- Sumerians wrote on clay in a script called cuneiform.
+- Their way of counting in sixties is still in our hours and minutes.
+rule| Sumer was not one country. Cities such as Ur, Uruk, Lagash and Umma each had their own god, ruler and fields, and fought over water and land. Around 2330 BCE Sargon of Akkad conquered them and made one of the first empires. Later the kings of Ur ruled again for about a century. King Ur-Nammu gave the oldest law code that has survived.
+life| There was little rain, so farmers led river water to their fields through canals. They grew barley, dates and onions and kept sheep. Temples stored grain and paid workers in barley and beer. Potters used the wheel, and carts with solid wheels were pulled by donkeys. Wood, stone and metal had to come from far away, some of it by sea from the Indus valley.
+mind| Every city had a temple for its god, later on a stepped tower called a ziggurat. Inanna was the goddess of love and war. Young scribes learned hundreds of signs by copying them on clay. Stories of Gilgamesh, a king of Uruk, were first written here and became the oldest great epic. A daughter of Sargon, Enheduanna, is the first author known by name.
+end| Too much salt in the soil lowered the harvests, and people from the desert and from Elam pressed in. Elam destroyed Ur around 2004 BCE. Sumerian died out as a spoken language, but priests and scholars used it for almost 2,000 years more.
+know| The sixty minutes of an hour and the 360 degrees of a circle go back to the way of counting in sixties that began here.
+wiki| Sumer Ziggurat Enheduanna Code_of_Ur-Nammu Sexagesimal Epic_of_Gilgamesh Third_Dynasty_of_Ur Sumerian_language
+
+@aksum
+- It grew rich from the trade between Rome, Arabia and India.
+- It struck its own coins in gold and was one of the first states to become Christian.
+- Its tall stone pillars still stand in northern Ethiopia.
+rule| The ruler was called king of kings, because other rulers in the region paid him tribute. From the port of Adulis on the Red Sea he controlled the trade. The Persian prophet Mani is said to have named Aksum among the four great kingdoms of the world, beside Rome, Persia and China. In the sixth century King Kaleb conquered Yemen for a time.
+life| Farmers ploughed the high land with oxen and grew wheat, barley and teff on terraces. Merchants sold ivory, gold, animals and enslaved people, and bought cloth, wine, glass and iron. Coins had writing in Greek for foreign traders and in Ge’ez for people at home. Greek, Roman and Indian traders lived in the ports.
+mind| King Ezana became a Christian around 330 CE. His teacher was Frumentius, a Syrian who had come there as a boy after his ship was attacked. The Ge’ez script, still used in Ethiopia and Eritrea, was given signs for vowels in this time. Giant pillars marked royal graves. The tallest that was ever set up again is 24 metres high.
+end| From the seventh century on Muslim fleets and traders controlled the Red Sea, and Aksum lost its markets. Its soil was tired and its climate became drier. The capital was left and power moved south. The Ethiopian Church lived on.
+know| In 615 CE followers of Muhammad who were persecuted in Mecca found shelter with the Christian king of Aksum.
+wiki| Kingdom_of_Aksum Ezana_of_Axum Frumentius Obelisk_of_Axum Migration_to_Abyssinia Geʽez_script Aksumite_currency
+
+@zim
+- Its stone walls are the largest from old times in Africa south of the Sahara.
+- Its wealth came from cattle and from gold that was traded with the coast.
+- Colonial writers claimed that foreigners had built it. Digs proved them wrong.
+rule| No written records from the city exist, so we know little about its rulers. They probably lived on the hill at first, apart from the people, and later in the valley. Smaller places with similar walls, called zimbabwes, were spread over a wide area. This may mean that local leaders followed the same model or served the ruler of the great city.
+life| Its builders were ancestors of the Shona. Perhaps 10,000 people or more lived in and around the city, most of them in round houses of clay with thatched roofs. They kept cattle and grew millet and sorghum. Pieces of Chinese porcelain, Persian pottery and glass beads show links to Kilwa and other ports on the Indian Ocean.
+mind| The wall of the Great Enclosure is about 250 metres long and up to 11 metres high. Its blocks of granite were cut and laid without mortar. It was probably a sign of power more than a defence. Eight birds carved from soapstone were found there. They may have stood for royal ancestors who carried messages to the spirits.
+end| The city was given up during the fifteenth century. Firewood, pasture and gold may have run short, and trade moved north to the Zambezi. The states of Mutapa and Butua took over its place.
+know| The country of Zimbabwe took its name from this city in 1980, and one of the stone birds is on its flag.
+wiki| Great_Zimbabwe Zimbabwe_Bird Kingdom_of_Zimbabwe Flag_of_Zimbabwe
+
+@songhai
+- Sonni Ali made a trading town on the Niger into the largest state in West Africa.
+- Askia Muhammad gave it order, made the pilgrimage to Mecca and supported scholars.
+- An army from Morocco with guns defeated it in 1591.
+rule| Sonni Ali took Timbuktu in 1468 and Djenné a few years later, with horsemen and a fleet on the river. After his death a general, Askia Muhammad, took the throne in 1493. He divided the land into provinces with governors, named ministers for taxes, the army and the river, and set up judges who followed Islamic law.
+life| The Niger was the main road. Boats carried grain, fish and people, and camels brought salt from Taghaza in exchange for gold, kola nuts and enslaved people. In Gao, the capital, the rich wore fine cloth from abroad. In the villages people farmed, fished and herded, and many lived in groups that had to do a certain kind of work.
+mind| Timbuktu had many Quran schools, and the best teachers at the Sankore Mosque knew law, grammar and astronomy. Books were among the most valued goods. Leo Africanus wrote that they brought more profit than any other trade. In the countryside people went on honouring spirits and masters of magic beside Islam.
+end| The sons of Askia Muhammad fought over the throne. In 1591 Sultan Ahmad al-Mansur of Morocco sent some 4,000 men through the desert to win the gold trade. At Tondibi their guns beat a much larger army. The empire fell apart, and Morocco never found the gold it hoped for.
+know| The tomb of Askia in Gao, a pyramid of mud brick 17 metres high, still stands and is a World Heritage Site.
+wiki| Songhai_Empire Sonni_Ali Askia_the_Great Battle_of_Tondibi Tomb_of_Askia Timbuktu Sankoré_Madrasah
+
+@majapahit
+- It was a sea and rice kingdom on Java, and the last large Hindu and Buddhist state of the islands.
+- Under Hayam Wuruk and his minister Gajah Mada it claimed influence over most of what is now Indonesia.
+- Muslim ports on the north coast grew stronger and took its place.
+rule| Raden Wijaya founded it in 1293 after he used a Mongol army to defeat his rival and then drove the Mongols out. The king ruled the heart of East Java himself and left other areas to relatives. Islands further away sent tribute but governed themselves. Gajah Mada swore an oath not to rest until he had united the islands.
+life| Farmers grew rice in flooded fields and could harvest twice a year. The capital, Trowulan, had houses of red brick, canals and large basins. Ships brought pepper, cloves and nutmeg from the eastern islands and sold them to merchants from China, India and Arabia. Chinese copper coins were used in the markets.
+mind| Hinduism and Buddhism stood side by side. In 1365 the poet Prapanca described the king’s journeys and lands in the Nagarakretagama, one of our best sources. Temples were built of brick with fine reliefs. Shadow plays with puppets and music on bronze gongs were already loved.
+end| After Hayam Wuruk died in 1389 a war over the throne weakened the state. Trade passed to Malacca, and rulers of coastal towns such as Demak became Muslims. Around 1500 little was left of its power. Many nobles and priests are said to have moved to Bali, where Hindu culture lives on.
+know| Indonesia’s motto, Unity in Diversity, comes from a poem written in Majapahit times.
+wiki| Majapahit Gajah_Mada Nagarakretagama Trowulan Bhinneka_Tunggal_Ika Raden_Wijaya
+
+@timur
+- Timur, known in Europe as Tamerlane, conquered from Delhi to Ankara between 1370 and 1405.
+- His armies killed enormous numbers of people, but he filled Samarkand with artists and builders.
+- His grandson Ulugh Beg was a ruler and one of the great astronomers of his time.
+rule| Timur came from a Turkic tribe with Mongol roots, near Samarkand. He was not a descendant of Genghis Khan, so he never called himself khan but ruled through puppet khans. He held power through constant war and shared the loot with his followers. After his death his son Shah Rukh ruled from Herat for about 40 years and preferred peace and trade.
+life| Herders with their flocks lived beside farmers in watered valleys and craftsmen in old cities. Timur brought skilled workers from the places he conquered, such as glassmakers from Damascus and stonecutters from India, to Samarkand by force. Caravans on the Silk Road passed through its markets, with paper, silk, spices and melons.
+mind| Persian was the language of poetry, and writers such as Ali-Shir Navai made Chagatai Turkic a language of literature too. Ulugh Beg built an observatory in the 1420s and measured the places of more than a thousand stars. In Herat Behzad painted some of the finest small pictures of the Islamic world. Domes of turquoise tiles marked the cities.
+end| The family kept dividing the land and fighting over it. The Uzbeks took Samarkand around 1500 and Herat in 1507. One prince, Babur, lost his home, turned to India and founded the Mughal Empire there.
+know| When Soviet scientists opened Timur’s grave in 1941 they found that he had indeed been lame, as his name says. Tamerlane comes from Timur the Lame.
+wiki| Timurid_Empire Timur Ulugh_Beg Ulugh_Beg_Observatory Shah_Rukh Kamāl_ud-Dīn_Behzād Ali-Shir_Nava'i
+
+@indus
+- Its cities had straight streets, brick houses and drains, some 4,500 years ago.
+- It covered more land than Egypt or Mesopotamia at that time.
+- Nobody has been able to read its script.
+rule| We do not know who ruled. No palace, royal tomb or picture of a king has been found for certain. But bricks and weights had the same measures across a huge area, so there must have been common rules. Perhaps merchants, priests or councils led the cities. Signs of war are rare.
+life| Harappa and Mohenjo-daro may each have had 30,000 people or more. Many houses had a bathroom and a drain that led to a covered channel in the street. People grew wheat, barley and peas and were among the first to spin cotton. Craftsmen made beads of carnelian that were sold as far as Mesopotamia. Carts pulled by oxen moved goods on land.
+mind| Thousands of small seals of soapstone show animals, most often one that looks like a unicorn, with a short line of signs. The Great Bath at Mohenjo-daro, sealed with tar, may have been used for ritual washing. The bronze figure called the Dancing Girl is only about 10 cm high. What people believed remains a guess.
+end| After about 1900 BCE the cities were slowly given up. The monsoon became weaker, and rivers dried up or moved. People went east and lived in smaller villages. There is no good evidence that invaders destroyed the cities, as was once thought.
+know| Workers who built a railway in the 1850s used bricks from the ruins of Harappa under the tracks, without knowing how old they were.
+wiki| Indus_Valley_Civilisation Mohenjo-daro Harappa Indus_script Great_Bath,_Mohenjo-daro Dancing_Girl_(prehistoric_sculpture)
+
+@shang
+- It is the first Chinese dynasty that has left us written records.
+- Kings asked their ancestors for advice by heating bones until they cracked.
+- Its bronze vessels are among the finest ever cast.
+rule| The king was also the highest priest, since only he could speak to the royal ancestors. His relatives and allies held land around him, and he travelled and fought to keep their loyalty. The capital moved several times. The last one, Yin, lay near today’s Anyang. Fu Hao, a wife of King Wu Ding, led thousands of soldiers.
+life| Most people grew millet, and also wheat and rice, with tools of stone and wood. Bronze was kept for weapons and rituals. Craftsmen worked in quarters of their own, casting bronze, carving bone and jade or making silk. Cowrie shells served as a sort of money. War chariots with horses arrived from the west around 1200 BCE.
+mind| Questions about harvests, war, illness and dreams were carved on ox bones and turtle shells. About 150,000 pieces have been found. Their signs are the ancestors of the Chinese characters of today. Human sacrifice was common at royal funerals and rites. Food and wine were offered to the dead in bronze vessels with animal faces.
+end| The Zhou, a people from the west who had been allies, defeated the last king, Di Xin, at Muye around 1046 BCE. They said that heaven had taken its mandate from a bad ruler. Later dynasties used the same idea to explain their own rise.
+know| In 1899 scholars noticed that the dragon bones sold as medicine carried old writing. That led to the discovery of the last Shang capital.
+wiki| Shang_dynasty Oracle_bone Oracle_bone_script Fu_Hao Yinxu Battle_of_Muye
+
+@han
+- It ruled for four centuries, and the largest people of China still call themselves Han.
+- Officials trained in the teaching of Confucius ran a state as large as Rome’s.
+- It opened the routes of the Silk Road and gave the world paper.
+rule| Liu Bang, a man of low birth, won the war that followed the Qin and became Emperor Gaozu in 202 BCE. Emperor Wu ruled for 54 years. He set up an academy in 124 BCE where future officials studied the classics of Confucius. The state owned the trade in salt and iron. In 9 CE an official named Wang Mang took the throne, but the Han returned in 25 CE.
+life| A count in the year 2 CE found about 57.7 million people. Nine out of ten were farmers, who grew millet, wheat and, in the south, rice. They paid taxes and gave a month of work each year. Iron ploughs pulled by oxen raised the harvest. Chang’an and Luoyang had walls, markets and hundreds of thousands of people.
+mind| Sima Qian wrote the first great history of China. Zhang Heng built an instrument that could sense a distant earthquake. Cai Lun improved the making of paper in 105 CE. Buddhism arrived along the trade routes in the first century. The rich were buried with clay models of houses, animals and servants, and a few in suits of jade.
+end| In the second century CE eunuchs and families of empresses fought over power at court. Floods and hunger led to the rising of the Yellow Turbans in 184 CE. Generals became warlords, and in 220 CE the last emperor gave up. China split into three kingdoms.
+know| In 97 CE a Han envoy, Gan Ying, set out for Rome. He reached a western sea, but was told the trip could take two years and turned back.
+wiki| Han_dynasty Emperor_Wu_of_Han Zhang_Heng Records_of_the_Grand_Historian Yellow_Turban_Rebellion Gan_Ying Cai_Lun
+
+@tang
+- Its capital, Chang’an, was the largest city in the world and open to people from all over Asia.
+- Poetry reached a height that Chinese readers still admire.
+- A general’s revolt in 755 CE broke its strength, though it lasted another 150 years.
+rule| Li Yuan founded the dynasty in 618 CE, and his son Taizong made it strong. Officials were more and more chosen by examinations. A clear code of laws became a model for Japan, Korea and Vietnam. Wu Zetian ruled from 690 to 705 CE. She is the only woman in Chinese history who took the title of emperor herself.
+life| Around a million people lived in Chang’an, inside walls and a grid of straight streets. Persians, Sogdians, Arabs, Koreans and Japanese traded, studied or prayed there. Tea became a drink for everyone. Women of the upper class rode horses and played polo. In the eighth century the state gave each farming family land in return for tax, until the system failed.
+mind| Li Bai and Du Fu are counted as the greatest Chinese poets. The monk Xuanzang walked to India and brought back hundreds of Buddhist texts. The oldest printed book with a date, the Diamond Sutra, was made in 868 CE. In 845 CE the court turned against foreign religions and closed thousands of monasteries.
+end| An Lushan, a general of Sogdian and Turkic origin, took the capital in 756 CE. The war cost millions of lives. Later governors obeyed only when they liked. A salt trader named Huang Chao led a huge uprising after 874 CE, and in 907 CE a general removed the last emperor.
+know| Chinatowns in many countries are called Street of the Tang People in Chinese.
+wiki| Tang_dynasty Wu_Zetian Chang'an An_Lushan_rebellion Diamond_Sutra Xuanzang Huang_Chao Chinatown
+
+@song
+- Its economy and technology were the most advanced in the world.
+- It was the first state to issue paper money for everyone.
+- It lost the north to the Jurchens in 1127 and the rest to the Mongols in 1279.
+rule| The first emperor, Taizu, had been a general and took care that no other general could do the same. Officials with a good education ran the state. Examinations were open to most men, and names were hidden from the examiners to make them fair. The army was large but often lost, so the court paid its northern neighbours in silver and silk for peace.
+life| New rice from Champa in Southeast Asia ripened quickly and allowed two harvests. The population passed 100 million. Kaifeng and later Hangzhou had about a million people each, with restaurants, theatres and shops that stayed open at night. Merchants sailed to Southeast Asia, India and beyond with porcelain and silk. The binding of girls’ feet began to spread.
+mind| The compass, gunpowder weapons and printing with movable type all appear in this age. Shen Kuo described the magnetic needle and thought about how the land is shaped. Zhu Xi gave the teaching of Confucius the form that was studied for centuries. Painters made wide landscapes in ink with tiny people in them.
+end| The Jurchens took Kaifeng in 1127 and carried off the emperor. His brother went on in the south from Hangzhou. Kublai Khan’s Mongols needed decades to conquer it. In 1279, in a sea battle at Yamen, a minister jumped into the sea with the last emperor, a boy of seven.
+know| A water-powered clock tower, built by Su Song in Kaifeng, was about 12 metres high and showed the time with moving figures.
+wiki| Song_dynasty Jiaozi_(currency) Shen_Kuo Su_Song Zhu_Xi Battle_of_Yamen Champa_rice Economy_of_the_Song_dynasty
+
+@yuan
+- Kublai Khan, a grandson of Genghis Khan, founded it and ruled all of China from 1279.
+- It was the first dynasty from outside to rule the whole country.
+- Trade with the rest of Asia flourished, but floods, plague and high taxes led to revolt.
+rule| Kublai took a Chinese name for his dynasty in 1271 and built his capital, Khanbaliq, where Beijing stands today. People were sorted into groups: Mongols first, then people from the west of Asia, then northern Chinese and last the southern Chinese. The highest posts went to the first two. Examinations stopped and came back only in 1315.
+life| Most Chinese went on farming, but many had to work for Mongol lords or on state projects. The Grand Canal was extended so that rice from the south could reach the capital. Muslim, Persian and Italian merchants came by land and sea. Paper money was used in all of China, until the court printed too much and it lost its value.
+mind| Theatre bloomed, partly because scholars without office wrote for the stage. Guo Shoujing measured the year to within seconds of its true length. White porcelain with blue painting was made at Jingdezhen with cobalt from Persia. The Mongol rulers favoured Tibetan Buddhism and let other faiths be.
+end| Two fleets sent against Japan failed, in 1274 and 1281. In the 1340s the Yellow River broke its banks and epidemics spread. The Red Turbans rose up in 1351. One of their leaders, Zhu Yuanzhang, took the capital in 1368 and founded the Ming dynasty. The last Yuan emperor fled to Mongolia.
+know| Marco Polo of Venice said that he served Kublai Khan for 17 years. The book about his travels made Europe curious about China.
+wiki| Yuan_dynasty Kublai_Khan Guo_Shoujing Marco_Polo Blue_and_white_pottery Red_Turban_Rebellions Mongol_invasions_of_Japan Khanbaliq
+
+@ming
+- Zhu Yuanzhang, a poor peasant’s son, drove out the Mongols and founded it in 1368.
+- It built the Forbidden City and most of the Great Wall that we see today.
+- Fleets under Zheng He sailed as far as East Africa, and then the voyages were stopped.
+rule| The first emperor trusted few people. He removed the office of chief minister in 1380 and had tens of thousands killed in purges. His son Yongle took the throne by war and moved the capital to Beijing. More than a million workers are said to have built the Forbidden City between 1406 and 1420. Later emperors often left the work to eunuchs and grand secretaries.
+life| The population grew from about 65 million to perhaps 150 million or more. Cotton cloth became common. Silver from Japan and from Spanish America paid for silk, tea and porcelain, and after 1580 taxes were collected in silver. Cities along the lower Yangzi were rich and full of workshops, books and gardens.
+mind| Novels such as Journey to the West and Water Margin were printed and read by many. Wang Yangming taught that everyone can know what is right. Li Shizhen described almost 1,900 medicines. The Jesuit Matteo Ricci came to Beijing in 1601 and showed the Chinese a map of the world with America on it.
+end| Around 1600 the weather turned cold and harvests failed. The state was short of silver, soldiers were not paid, and peasants rebelled. In 1644 Li Zicheng took Beijing, and the last emperor, Chongzhen, hanged himself on a hill behind the palace. A Ming general let the Manchus through the Great Wall to fight the rebels, and they stayed.
+know| The Yongle Encyclopedia, finished in 1408, had more than 11,000 volumes. It was written by hand, and less than 4 percent of it is left.
+wiki| Ming_dynasty Hongwu_Emperor Forbidden_City Yongle_Encyclopedia Matteo_Ricci Bencao_Gangmu Ming_treasure_voyages Li_Zicheng Chongzhen_Emperor
+
+@joseon
+- One family, the Yi, ruled Korea for more than 500 years.
+- King Sejong gave his people an alphabet that is easy to learn, Hangul.
+- It closed itself off from most of the world until the 1870s.
+rule| General Yi Seong-gye took power in 1392 and moved the capital to what is now Seoul. The state followed the teaching of Confucius closely. Officials of the yangban class passed difficult examinations and could criticise the king in writing. Their groups often fought each other. Everything the court did was recorded in the Annals, which the king himself was not allowed to read.
+life| Society was divided into yangban, a small middle group, common people and those at the bottom, among them many slaves. Most people grew rice and barley. Houses were heated by warm air under the floor, a system called ondol. Women of good family lost many rights over time and lived mostly in the inner rooms of the house.
+mind| Hangul was announced in 1446. A document from the time says that a wise man can learn it in a morning. Scholars preferred Chinese characters for a long time, while women and common people used the new letters for novels and letters. Rain gauges were set up across the country in the 1440s. White porcelain showed the taste for simple things.
+end| Japan invaded in 1592 and destroyed much of the country. Admiral Yi Sun-sin won battle after battle at sea with armoured turtle ships among his fleet. In 1637 the king had to submit to the Manchus. Japan forced ports open in 1876 and took over Korea in 1910.
+know| Hangul Day is a public holiday in South Korea on 9 October.
+wiki| Joseon Hangul Sejong_the_Great Yi_Sun-sin Veritable_Records_of_the_Joseon_Dynasty Ondol Hangul_Day Imjin_War
+
+@heian
+- The court moved to Heian-kyo, today’s Kyoto, in 794 CE, and it stayed the capital for over 1,000 years.
+- Women of the court wrote some of the greatest works of Japanese literature.
+- While nobles cared for poetry and rank, warriors in the provinces gained strength.
+rule| The emperor stood at the top, but the Fujiwara family held the real power. They married their daughters to emperors and ruled as regents for their grandsons. Fujiwara no Michinaga, around 1000 CE, was father or grandfather to several empresses and emperors. Later on some emperors gave up the throne and ruled from behind the scenes as retired emperors.
+life| A few thousand nobles lived in the capital and thought a lot about dress, scent and poems. Everyone else, several million people, farmed rice and paid with goods and work. More and more land became private estates of nobles and temples, which paid no tax to the state. Governors stayed in the capital and sent others in their place.
+mind| Murasaki Shikibu, a lady at court, wrote The Tale of Genji in the early eleventh century. It is often called the first novel in the world. Sei Shonagon wrote down her sharp thoughts in The Pillow Book. Both used kana, a simple script for the sounds of Japanese. Buddhism spread to more people, with new schools founded by Saicho and Kukai.
+end| Nobles hired warriors, the samurai, to settle their quarrels. Two warrior families, the Taira and the Minamoto, grew stronger than those they served. In a war from 1180 to 1185 the Minamoto destroyed the Taira at sea at Dan-no-ura, and government moved to Kamakura.
+know| Ladies at court blackened their teeth and wore many layers of silk. The colours at the sleeves showed how good their taste was.
+wiki| Heian_period The_Tale_of_Genji Fujiwara_no_Michinaga The_Pillow_Book Battle_of_Dan-no-ura Kyoto Ohaguro Jūnihitoe
+
+@kama
+- It was the first government of the samurai, led by a shogun in Kamakura.
+- Two Mongol invasions were beaten back, with the help of storms.
+- New schools of Buddhism, such as Zen and Pure Land, reached ordinary people.
+rule| Minamoto no Yoritomo became shogun in 1192. The emperor stayed in Kyoto and kept his rank, but warriors now ran much of the country. After Yoritomo’s death the family of his wife, Hojo Masako, ruled as regents for the shoguns. In 1232 they published a short, clear code of law for samurai that was used for centuries.
+life| Yoritomo sent his own men to the provinces to keep order and to collect taxes from estates. Samurai lived on the land with their families and trained with bow, horse and sword. Daughters could inherit land at first. Farmers used more iron tools and animals, and some fields gave two crops a year. Markets were held on fixed days, with coins from China.
+mind| Preachers such as Honen, Shinran and Nichiren taught that faith was enough and that anyone could be saved. Zen came from China and suited many warriors with its discipline. Unkei carved lifelike guardians for the temple Todaiji. The Tale of the Heike, about the fall of the Taira, was sung by blind players of the lute.
+end| Kublai Khan’s fleets came in 1274 and 1281. The Japanese fought hard, and both times storms wrecked many ships. The defence brought no loot to share among the samurai, who felt cheated. Emperor Go-Daigo rose against the Hojo, and in 1333 Kamakura fell.
+know| The storms were called kamikaze, divine wind. In the Second World War the word was used for pilots sent to die.
+wiki| Kamakura_period Minamoto_no_Yoritomo Hōjō_Masako Mongol_invasions_of_Japan Goseibai_Shikimoku The_Tale_of_the_Heike Unkei Kamikaze
+
+@tokugawa
+- Tokugawa Ieyasu ended a century of civil war, and peace lasted for about 250 years.
+- Japan allowed only a few foreigners in, mainly Dutch and Chinese traders at Nagasaki.
+- Edo, today’s Tokyo, grew into one of the largest cities in the world.
+rule| The shogun in Edo held about a quarter of the land and watched over some 260 lords, the daimyo. They ran their own lands but had to spend every second year in Edo and leave their families there. The journeys and two houses cost so much that few could plan a revolt. The emperor in Kyoto had honour but no power.
+life| Society was ordered into samurai, farmers, craftsmen and merchants. Farmers, more than eight in ten people, paid tax in rice. Merchants stood low in rank but often grew rich. Edo had about a million people in the eighteenth century, with fish markets, theatres and frequent fires. Many children learned to read at small temple schools.
+mind| Townspeople loved kabuki theatre and coloured prints of actors, beauties and landscapes. Hokusai’s Great Wave was printed around 1831. Matsuo Basho made the short poem called haiku into great art. Christianity was banned in 1614, and believers were killed or hid. Through Dutch books some Japanese studied Western medicine and science.
+end| In 1853 the American Commodore Matthew Perry arrived with warships and demanded trade. The shogun gave in, which made him look weak. Lords from Satsuma and Choshu joined forces, and the last shogun handed power back to the emperor in 1867.
+know| The Dutch were allowed to live only on Dejima, a small artificial island in the bay of Nagasaki.
+wiki| Edo_period Tokugawa_shogunate Sankin-kōtai Dejima The_Great_Wave_off_Kanagawa Perry_Expedition Matsuo_Bashō Sakoku
+
+@chola
+- Kings from the Tamil south of India built a state with a strong fleet.
+- They conquered northern Sri Lanka and raided ports in Southeast Asia.
+- Their temples and bronze figures of dancing Shiva are masterworks of Indian art.
+rule| Rajaraja I came to power in 985 CE and had the land measured for taxes. His son Rajendra I marched as far as the Ganges and in 1025 sent ships against Srivijaya on Sumatra. The king ruled with officials, but villages settled much on their own. An inscription at Uttaramerur tells how members of the village council were drawn by lot from a pot.
+life| Rice from the watered delta of the Kaveri fed the country. The Cholas built and repaired dams, canals and tanks. Guilds of merchants traded cotton, spices, pearls and horses with China, Southeast Asia and Arabia. Temples were also banks, schools and employers. The great temple of Thanjavur listed 400 dancers among its people.
+mind| Most people honoured Shiva or Vishnu, and hymns of Tamil poet saints were sung in the temples. The Brihadisvara Temple in Thanjavur, finished in 1010, has a tower of granite about 63 metres high. Bronze gods were cast with wax models and carried through the streets at festivals. The poet Kambar retold the Ramayana in Tamil.
+end| Neighbours such as the Pandyas and the Hoysalas grew stronger in the thirteenth century. The Pandyas defeated the last Chola king in 1279, and the family disappeared from the records.
+know| Shiva Nataraja, the lord of the dance in a ring of fire, got his classic form from Chola bronze casters. A large statue of him stands at CERN near Geneva.
+wiki| Chola_Empire Rajaraja_I Rajendra_I Brihadisvara_Temple,_Thanjavur Uttaramerur Nataraja Kambar_(poet) Chola_dynasty
+
+@parthian
+- Horse archers from northeast Iran took the land between Rome and China.
+- They beat Rome at Carrhae in 53 BCE and stayed its equal for almost 300 years.
+- They earned money from the silk that passed through their land.
+rule| Arsaces, a leader of the Parni, founded the dynasty around 247 BCE. Mithridates I and Mithridates II made it an empire that reached from the Euphrates to eastern Iran. The kings used the old Persian title king of kings, but noble families and smaller kings kept a lot of freedom. That made the empire hard to conquer, and hard to control.
+life| Greeks, Persians, Babylonians, Jews and Arabs lived in the empire. Cities such as Seleucia and Ctesiphon on the Tigris had markets and councils, while most people farmed or herded. The government tried to keep Chinese and Romans from dealing with each other directly, because it earned duties on silk, spices and pearls.
+mind| At first the court liked Greek language and theatre, and the coins had Greek writing. Later it turned back to Iranian traditions. Zoroastrianism, Greek and Babylonian gods, Judaism and Christianity existed side by side. Builders used the iwan, a high open hall with a vault, which later became a mark of Islamic architecture.
+end| Rome took Ctesiphon three times in the second century CE but could not hold it. Wars over the throne went on. In 224 CE Ardashir, a local king from Persis, killed the last Parthian ruler, Artabanus IV, in battle and founded the Sasanian Empire.
+know| Parthian riders could turn in the saddle and shoot backwards while they seemed to flee. English still speaks of a parting shot, and a Parthian shot.
+wiki| Parthian_Empire Battle_of_Carrhae Parthian_shot Arsaces_I_of_Parthia Iwan Artabanus_IV_of_Parthia Ctesiphon
+
+@sasanian
+- It was the last great Persian empire before Islam and the main rival of Rome.
+- Zoroastrianism was the faith of the state, with fire temples across the land.
+- A long war with Byzantium left it too weak to stop the Arab armies.
+rule| Ardashir I founded it in 224 CE and built a stronger central government than the Parthians had. His son Shapur I even took a Roman emperor, Valerian, prisoner in 260 CE. Khosrow I, in the sixth century, set fair land taxes, reorganised the army and invited scholars to his court. Priests and great noble families had much influence.
+life| People belonged to one of four groups: priests, warriors, scribes and commoners. Large canals watered the land along the Tigris, which was the richest part. Persian merchants controlled much of the trade in the Indian Ocean and in silk. Silver plates with hunting kings and fine silk cloth were copied from Europe to China.
+mind| Zoroastrians saw the world as a battle between Ahura Mazda and evil. Their holy texts, the Avesta, were written down in this time. The prophet Mani founded a new religion in the third century and died in prison. Jewish scholars in Mesopotamia put together the Babylonian Talmud. Doctors from Persia, Greece and India worked at Gundeshapur.
+end| Khosrow II conquered Syria, Jerusalem and Egypt in a war that began in 602 CE, but lost it all by 628 CE. After him many rulers came and went in four years. Arab armies won at al-Qadisiyyah around 636 CE and at Nahavand in 642 CE. The last king, Yazdegerd III, was murdered in 651 CE.
+know| Chess came to the West through Sasanian Persia. The word checkmate comes from the Persian shah mat, the king is helpless.
+wiki| Sasanian_Empire Khosrow_I Shapur_I Valerian_(emperor) Gundeshapur Chess Checkmate Muslim_conquest_of_Persia Yazdegerd_III Academy_of_Gondishapur
+
+@umayyad
+- From Damascus one family ruled from Spain to the Indus, one of the largest empires in history.
+- Arabic became the language of government and coins across this whole area.
+- Its great buildings, such as the Dome of the Rock, still stand.
+rule| Muawiya, governor of Syria, became caliph in 661 CE after a civil war among Muslims. He made his son his heir, so the office stayed in one family. Abd al-Malik made Arabic the language of the offices and struck the first Islamic gold coins with words instead of pictures. Governors with armies ruled the provinces.
+life| At first Arab Muslims were a small group who lived in garrison towns such as Kufa and Fustat. Most of their subjects were Christians, Jews and Zoroastrians, who could keep their faith but paid a special tax. Those who became Muslims often still had to pay it and were not treated as equals. Many grew angry about this.
+mind| The Dome of the Rock in Jerusalem was finished around 691 CE, and the Great Mosque of Damascus around 715 CE, with golden mosaics of trees and palaces. Greek and Persian officials brought their knowledge with them. When Husayn, a grandson of the Prophet, was killed at Karbala in 680 CE, the split between Sunni and Shia Muslims became deep.
+end| The army reached Spain in 711 CE and was stopped in France in 732 CE. In 750 CE the Abbasids, descendants of an uncle of the Prophet, defeated the Umayyads with the help of discontented Muslims in the east. Almost the whole family was killed.
+know| One prince, Abd al-Rahman, escaped across North Africa and founded a new Umayyad state in Córdoba in 756 CE.
+wiki| Umayyad_Caliphate Abd_al-Malik_ibn_Marwan Dome_of_the_Rock Umayyad_Mosque Battle_of_Karbala Abd_al-Rahman_I Battle_of_Tours
+
+@abbasid
+- Baghdad, founded in 762 CE, became the centre of learning in the world.
+- Scholars there translated Greek, Persian and Indian books and went further.
+- The Mongols destroyed the city in 1258 and killed the caliph.
+rule| The caliphs claimed to lead all Muslims, Arab or not. A vizier ran the offices, and a postal service kept the capital informed. Harun al-Rashid, who ruled from 786 to 809 CE, appears in the tales of the Thousand and One Nights. From the ninth century on Turkish soldiers and local dynasties held the real power, while the caliph kept his religious rank.
+life| Baghdad was built as a round city and grew to perhaps a million people. Its markets had silk from China, spices from India and furs from the north. Farmers in Iraq grew new crops such as sugar cane, rice and cotton. Thousands of enslaved Africans worked on salty land in the south. Their great revolt began in 869 CE and lasted 14 years.
+mind| Al-Khwarizmi wrote the book that gave algebra its name. Al-Razi described smallpox and measles. Ibn al-Haytham, who worked in Cairo, showed how light and sight work. Paper, learned from China, made books cheap, and Baghdad had a street of booksellers. Muslims, Christians and Jews took part in this work.
+end| Provinces such as Spain, Egypt and eastern Iran went their own way. In February 1258 the Mongols under Hulagu took Baghdad, killed a large part of its people and burned its libraries. A branch of the family lived on as caliphs in Cairo without power until 1517.
+know| The words algebra and algorithm both go back to al-Khwarizmi. The second is his own name in Latin form.
+wiki| Abbasid_Caliphate Baghdad Harun_al-Rashid Al-Khwarizmi Zanj_Rebellion Siege_of_Baghdad House_of_Wisdom Ibn_al-Haytham Abu_Bakr_al-Razi
+
+@safavid
+- Shah Ismail I united Iran in 1501 and made Shia Islam the state religion. It still is.
+- Under Abbas the Great the capital Isfahan became one of the most beautiful cities in the world.
+- Its silk carpets and painted books are among the treasures of Islamic art.
+rule| Ismail was only 14 when he took Tabriz with the help of Turkic warriors, the Qizilbash, who saw him as holy. After the Ottomans beat him with cannons at Chaldiran in 1514 this belief weakened. Abbas I, who ruled from 1588 to 1629, built a new army of Georgians, Armenians and Circassians, many of them enslaved as boys, who were loyal only to him.
+life| About a third of the people were nomads with herds. Others farmed with water from underground channels or worked in towns. Abbas moved thousands of Armenians from Julfa to a new quarter in Isfahan, where they ran the trade in silk with Europe. English and Dutch companies opened offices. Coffee houses were places for poetry and news.
+mind| Shia scholars from Arab lands came to teach the new state faith, and Sunnis were forced to change. The philosopher Mulla Sadra worked in this time. In Isfahan Abbas laid out a square more than 500 metres long with a palace, a bazaar and two mosques covered in blue tiles. Reza Abbasi drew elegant figures in ink.
+end| Later shahs grew up shut away in the palace and knew little of ruling. In 1722 an Afghan army besieged Isfahan for months until the starving city gave up. Nadir, a general, drove the Afghans out, put the Safavids aside in 1736 and made himself shah.
+know| Isfahan was so rich and large that people had a rhyme for it: Isfahan is half the world.
+wiki| Safavid_Iran Ismail_I Abbas_the_Great Battle_of_Chaldiran Isfahan Naqsh-e_Jahan_Square Siege_of_Isfahan New_Julfa Mulla_Sadra Reza_Abbasi
+
+@fati
+- It was a Shia caliphate that rose in North Africa and challenged the Sunni caliph in Baghdad.
+- It founded Cairo in 969 CE and made it a centre of trade and learning.
+- Saladin ended it in 1171.
+rule| The caliphs traced their family to Fatima, the daughter of the Prophet, and belonged to the Ismaili branch of Shia Islam. They began in what is now Tunisia in 909 CE and conquered Egypt sixty years later. Most of their subjects were Sunnis, Christians and Jews, and people of all these faiths could become viziers. Al-Hakim, a strange and feared caliph, broke with this rule and tore down churches.
+life| The Nile fed the country, and when the flood failed there was hunger. In the 1060s seven bad years nearly ruined Egypt. Ships brought spices from India up the Red Sea, and merchants from Italy bought them in Alexandria. Letters found in a storeroom of a synagogue, the Cairo Geniza, tell of trade, weddings and debts in these years.
+mind| The Al-Azhar Mosque, opened in 972 CE, became one of the oldest universities in the world. The House of Knowledge had a great library open to readers. Craftsmen carved rock crystal and ivory and made pottery that shone like metal. The calligraphy and gates of Cairo from this time can still be seen.
+end| Groups of Turkish, Berber and Black African soldiers fought each other in the capital. Crusaders took Jerusalem from the Fatimids in 1099. In the 1160s both crusaders and Syrians marched into Egypt. The Syrian general’s nephew, Saladin, became vizier and ended the caliphate when the last caliph died.
+know| Al-Hakim rode out of Cairo one night in 1021 and never came back. The Druze see him as a sign of God.
+wiki| Fatimid_Caliphate Al-Hakim_bi-Amr_Allah Al-Azhar_Mosque Cairo_Geniza Mustansirite_Hardship Saladin House_of_Knowledge
+
+@babylon
+- Hammurabi made a small town on the Euphrates the capital of Mesopotamia.
+- Over 1,000 years later Nebuchadnezzar II rebuilt it as the largest city of its time.
+- Its scholars could predict eclipses and solved equations on clay tablets.
+rule| Hammurabi conquered his neighbours by war and clever treaties in the eighteenth century BCE. His 282 laws set punishments and prices, and they treated free people, dependants and slaves differently. After his family fell the Kassites ruled for more than 400 years. A new Babylonian dynasty helped to destroy Assyria in 612 BCE and took over most of its empire.
+life| Farmers grew barley and dates on watered land. Letters, contracts and receipts on clay show daily life in great detail: people rented fields, lent silver, adopted children and sued each other. Women could own property and run taverns. In Nebuchadnezzar’s time people from many lands lived there, among them Jews deported from Jerusalem in 597 and 587 BCE.
+mind| Marduk was the god of the city, and his temple tower may have inspired the story of the Tower of Babel. The blue Ishtar Gate with bulls and dragons now stands in Berlin. Star watchers kept records for centuries. They knew the rule about the sides of a right triangle over 1,000 years before Pythagoras.
+end| Hittites plundered the first Babylon in 1595 BCE. The second one was short: Cyrus of Persia entered the city in October 539 BCE, and most accounts say that there was little fighting. Alexander the Great died there in 323 BCE. Then a new city, Seleucia, drew the people away.
+know| The Hanging Gardens were one of the Seven Wonders, but no trace of them has been found in Babylon, and its own texts never mention them.
+wiki| Babylon Hammurabi Code_of_Hammurabi Neo-Babylonian_Empire Ishtar_Gate Hanging_Gardens_of_Babylon Babylonian_captivity Plimpton_322 Kassites Fall_of_Babylon Babylonian_astronomy
+
+@assyria
+- Its army used iron, cavalry and siege engines, and conquered from Egypt to Iran.
+- It moved hundreds of thousands of people from their homes to break resistance.
+- King Ashurbanipal collected a library that saved much of what we know of Mesopotamia.
+rule| The king ruled in the name of the god Ashur. Provinces had governors who sent reports and taxes, and riders carried letters in stages along royal roads. Tiglath-Pileser III, from 745 BCE, made the army permanent. Kings described their cruelty to enemies in public, to frighten others into giving up. Loyal states were left alone if they paid.
+life| Most people were farmers, many of them deported from other lands. The capitals Kalhu, Dur-Sharrukin and Nineveh were huge building sites with palaces, parks and canals. Sennacherib brought water to Nineveh over a stone aqueduct at Jerwan. Aramaic, the language of many deported people, slowly replaced Assyrian in daily life.
+mind| Walls of palaces were covered with carved scenes of war and lion hunts, once painted in colour. Winged bulls with human heads guarded the gates. Ashurbanipal boasted that he could read old tablets. His library held about 30,000 tablets and pieces, among them the Epic of Gilgamesh. Priests read the will of the gods in the stars and in sheep’s livers.
+end| The empire had grown too large, and its many enemies joined together. A civil war between brothers and a drought weakened it further. Babylonians and Medes took Ashur in 614 BCE and Nineveh in 612 BCE. The last Assyrian army was beaten a few years later.
+know| When Nineveh burned, the fire baked the clay tablets of the library hard. That is why so many survived.
+wiki| Neo-Assyrian_Empire Library_of_Ashurbanipal Nineveh Tiglath-Pileser_III Resettlement_policy_of_the_Neo-Assyrian_Empire Jerwan Lamassu Medo-Babylonian_conquest_of_the_Assyrian_Empire Battle_of_Nineveh_(612_BC)
+
+@hittite
+- From Anatolia it became a rival of Egypt and Babylon.
+- After the battle of Kadesh it made the oldest peace treaty whose text is still known from both sides.
+- It vanished around 1200 BCE so completely that it was forgotten for 3,000 years.
+rule| The great king was general, judge and high priest. An assembly of nobles, the panku, could judge even members of the royal family. Queens had real power: Puduhepa wrote letters to Ramses II and put her own seal under the peace treaty. Conquered kings signed treaties that set out their duties and promised help.
+life| The capital, Hattusa, stood on a rocky hillside in central Anatolia, with walls about 6 km long and gates with stone lions. Winters were cold and rain was uncertain, so the state built large stores for grain. Laws often asked for payment instead of a cruel punishment. Merchants traded silver, copper and wool, and horses were trained with great care.
+mind| The Hittites spoke of the thousand gods of Hatti, because they took in the gods of the peoples they ruled. The storm god and the sun goddess were the highest. Their language is the oldest known member of the Indo-European family, to which English and Hindi also belong. About 30,000 pieces of clay tablets were found at Hattusa.
+end| Around 1200 BCE there were bad harvests and long droughts. Ships with grain were sent from Egypt. Attackers threatened the coasts, trade broke down, and Hattusa was left and burned. Small states in the south east and in Syria kept some Hittite customs until Assyria conquered them.
+know| A copy of the peace treaty between Hittites and Egyptians hangs at the headquarters of the United Nations in New York.
+wiki| Hittites Hattusa Egyptian–Hittite_peace_treaty Puduḫepa Hittite_language Battle_of_Kadesh
+
+@minoan
+- It was the first advanced civilization of Europe, on the island of Crete.
+- Large palaces with courtyards, paintings and storerooms were the centres of its towns.
+- Its script, Linear A, has not been read, so its people cannot tell their own story.
+rule| We do not know what the rulers were called, or if there were kings at all. The palaces at Knossos, Phaistos, Malia and Zakros stored oil, wine and grain and recorded them on clay. They were places of work and worship as well as power. The lack of strong walls suggests that people felt safe, perhaps because of their ships.
+life| Farmers grew wheat, olives and grapes and kept sheep. Towns had paved streets, and some houses two or three floors. Knossos had clay pipes and drains. Sailors traded pottery, oil and cloth for copper from Cyprus and gold and ivory from Egypt. Minoan style paintings were even found in a palace in the Nile delta.
+mind| Wall paintings show dolphins, flowers, processions and young people who leap over bulls. Women appear often and in important places, so many scholars think that priestesses had a high rank. People took offerings to caves and mountain tops. The name Minoan is modern: the archaeologist Arthur Evans took it from Minos, a king in later Greek legends.
+end| Earthquakes damaged the palaces several times, and they were rebuilt. The volcano on Thera, now Santorini, erupted around 1600 BCE and buried a town there under ash. Around 1450 BCE most palaces burned. Greek speaking Mycenaeans from the mainland then ruled at Knossos.
+know| The town of Akrotiri on Santorini is often compared to Pompeii. No bodies were found, so its people must have got away in time.
+wiki| Minoan_civilization Knossos Linear_A Minoan_eruption Akrotiri_(prehistoric_city) Bull-leaping Tell_el-Dab'a Arthur_Evans
+
+@carthage
+- Settlers from Phoenicia founded it on the coast of what is now Tunisia.
+- Its ships controlled the trade of the western Mediterranean.
+- Rome needed three wars to defeat it and destroyed it in 146 BCE.
+rule| Two officials called sufetes were chosen each year, beside a council of rich families and an assembly of citizens. Aristotle praised this mixed constitution. Generals were chosen separately and could be punished with death if they failed. The army was made up mostly of hired soldiers from Africa, Spain and Gaul, while citizens served in the fleet.
+life| The city had a famous double harbour: a round one for warships inside and one for merchants outside. Houses up to six floors high stood on the hill called Byrsa. Farmers behind the city grew wheat, olives, figs and wine. Traders bought silver in Spain and tin from the Atlantic coast, and sold purple cloth, glass and pottery.
+mind| The main gods were Baal Hammon and Tanit. Thousands of urns with burned bones of small children were found in a cemetery called the tophet. Scholars disagree whether they were sacrificed or had died young. Nearly all books of the city are lost. The Romans kept one, on farming, by Mago, and had it translated.
+end| Carthage lost Sicily in the first war. In the second Hannibal crossed the Alps and beat Rome several times, but was defeated at Zama in 202 BCE. In 149 BCE Rome attacked again. After a siege of three years the city was burned and some 50,000 survivors were sold as slaves. Later Rome built a new Carthage on the spot.
+know| The story that the Romans ploughed salt into the ground is modern. No ancient writer mentions it.
+wiki| Carthage Ancient_Carthage Hannibal Siege_of_Carthage_(Third_Punic_War) Salting_the_earth Carthage_tophet Mago_(agricultural_writer) Battle_of_Zama
+
+@kongo
+- A well organised kingdom stood at the mouth of the Congo River when the Portuguese came in 1483.
+- Its kings became Christians and wrote letters to Lisbon and Rome.
+- The slave trade and civil wars tore it apart.
+rule| The king, the manikongo, was chosen by a council of nobles and lived in Mbanza Kongo. He named governors for the provinces, who sent him cloth, ivory and shells as tax. Afonso I, king from 1509 to 1543, learned to read Portuguese and brought in teachers. In 1526 he wrote to the king of Portugal that traders were seizing his people, even nobles, and asked him to stop them.
+life| Most people grew millet and sorghum, later maize and cassava from America, on fields that women worked. Men cleared the forest, hunted and wove cloth from palm fibre so fine that Europeans compared it to velvet. Shells called nzimbu, from the island of Luanda, were the money, and the king controlled them. Smiths had a high rank.
+mind| King Nzinga a Nkuwu was baptised in 1491. Kongo Christians joined the cross with their own older symbol for the path of life and death. Local priests and schools spread the new faith. Carved figures called minkisi held powers that could heal or punish. In 1704 a young woman, Beatriz Kimpa Vita, preached that Jesus had been born in Kongo. She was burned two years later.
+end| In 1665 the Portuguese from Angola killed King António at the battle of Mbwila. Rival families then fought for decades and sold their prisoners to slave ships. The capital stood empty for years. The kingdom never got its old power back, and Portugal took the land into its colony. The last king lost his title in 1914.
+know| Around 1700 many people taken to the Americas came from this region. Words, music and faith from Kongo live on in Brazil, Cuba, Haiti and the southern United States.
+wiki| Kingdom_of_Kongo Afonso_I_of_Kongo Kimpa_Vita Battle_of_Mbwila M'banza-Kongo Nkisi João_I_of_Kongo
+
+@kush
+- It lay on the Nile south of Egypt, in what is now Sudan.
+- Its kings conquered Egypt and ruled it as the twenty-fifth dynasty.
+- More pyramids stand in its cemeteries than in all of Egypt.
+rule| Kings were seen as chosen by the god Amun. Around 750 BCE Kashta and then Piye took over Egypt, and Taharqa ruled from Nubia to the Mediterranean. After Assyria drove them out in the seventh century BCE they went on ruling from Napata and later from Meroë. Several queens ruled in their own right, with the title kandake. One of them, Amanirenas, fought the Romans around 25 BCE.
+life| Farmers grew sorghum and barley near the river and herded cattle further away. Meroë had a large iron industry, and hills of slag still lie around the city. Traders carried gold, ivory, ebony, animals and enslaved people to Egypt and the Red Sea. Large basins, the hafirs, stored rain. The bow was their famous weapon, and Egyptians called Nubia the land of the bow.
+mind| Kush honoured Egyptian gods and also its own, such as the lion god Apedemak. Its people first wrote in Egyptian, and later in Meroitic, a script that we can sound out but hardly understand. Royal pyramids were smaller and steeper than those in Egypt. Fine pottery, thin as eggshell, was made in Meroë.
+end| Trade moved to the Red Sea, where Aksum was strong. Land may have been worn out by the cutting of trees for iron. In the fourth century CE King Ezana of Aksum marched into the area, and Meroë was given up around 350 CE.
+know| The word kandake became the first name Candace. It appears in the Bible as the title of a queen of the Ethiopians.
+wiki| Kingdom_of_Kush Meroë Nubian_pyramids Taharqa Amanirenas Kandake Meroitic_script Twenty-fifth_Dynasty_of_Egypt Apedemak
+
+@olmec
+- They built some of the first large ceremonial centres of Mexico, long before the Maya cities.
+- Their giant stone heads weigh many tonnes and probably show rulers.
+- Later peoples took over many of their ideas, such as the ball game.
+rule| We know no names of rulers and cannot even say if there was one state. Great platforms and carved stones at San Lorenzo and La Venta show that leaders could command thousands of workers. Seventeen giant heads have been found, up to about three metres high, each with its own face and headdress. The stone came from mountains far away.
+life| People lived in the hot, wet lowlands near the Gulf of Mexico. They grew maize, beans and squash on river banks and ate a lot of fish and turtle. Homes stood on low mounds, safe from floods. Traders brought obsidian for blades, jade and iron ore for mirrors over hundreds of kilometres. The Olmecs were among the first to drink cacao.
+mind| Figures of jade and clay show beings that are half human and half jaguar. Offerings were buried deep under the ground at La Venta, among them huge mosaics that nobody was meant to see. Rubber balls more than 3,000 years old were found at El Manatí. A stone from Cascajal carries signs that may be the oldest writing in the Americas, but not all scholars agree.
+end| San Lorenzo declined around 900 BCE and La Venta around 400 BCE. Rivers may have changed their course or filled with mud, and volcanoes may have forced people to move. Some monuments were damaged or buried on purpose. Their neighbours carried on parts of their culture.
+know| We do not know what they called themselves. Olmec is an Aztec word and means rubber people.
+wiki| Olmecs Olmec_colossal_heads La_Venta San_Lorenzo_Tenochtitlán Cascajal_Block El_Manatí
+
+@teo
+- It was one of the largest cities in the world around 400 CE, with more than 100,000 people.
+- Two great pyramids stand on a straight avenue more than two kilometres long.
+- Its builders left no readable texts, and we do not know their name for the city.
+rule| No picture shows a ruler for certain, which is unusual for the region. Some scholars think that several leaders governed together. The city had influence far away: Maya inscriptions say that warriors linked to it arrived in Tikal in 378 CE, and a new king took the throne there soon after.
+life| Most people lived in some 2,000 stone apartment compounds, each for several families, with courtyards and drains. Many worked with obsidian, clay, shell or cloth. There were quarters for people from Oaxaca and from the Gulf coast, who kept their own customs. Farmers walked to their fields around the city and grew maize, beans, squash and agave.
+mind| The Pyramid of the Sun is about 65 metres high. Under the Temple of the Feathered Serpent a tunnel was found in 2003, with thousands of offerings and even liquid mercury. More than a hundred people were sacrificed when that temple was built. Bright wall paintings show gods, jaguars, water and plants.
+end| Around 550 CE the main buildings along the avenue were burned. The fire hit temples and palaces but not ordinary homes, so it may have been a revolt. Long droughts perhaps made life harder. The city shrank and lost its power within a century or two.
+know| The Aztecs found the ruins about 600 years later and named them Teotihuacan, the place where the gods were made.
+wiki| Teotihuacan Pyramid_of_the_Sun Temple_of_the_Feathered_Serpent,_Teotihuacan Siyaj_Kʼakʼ
+
+@nazca
+- Its people drew huge figures on the desert of southern Peru.
+- They made some of the most colourful pottery of the ancient Americas.
+- They lived in one of the driest places on Earth by leading water under the ground.
+rule| The Nazca were probably never one kingdom. Several chiefs seem to have shared a religion and a style of art. Cahuachi, a place with about 40 mounds, was not a city but a centre for pilgrims, who came for feasts and rites. Hardly anyone lived there all year.
+life| Villages stood along narrow green river valleys. People grew maize, beans, sweet potatoes, peanuts and cotton and kept llamas. Underground channels called puquios, some with spiral openings, brought water from the hills. A few of them still work. Weavers made fine cloth from cotton and the wool of alpacas.
+mind| The Nazca Lines were made by moving dark stones aside so that the pale ground showed. They include straight lines many kilometres long, a monkey, a hummingbird and a spider. People may have walked along them in processions to ask for water. Pots painted in many colours show plants, animals and mythical beings. Heads of dead people were kept as trophies.
+end| From about 500 CE floods and long dry periods hit the valleys. The cutting of huarango trees, whose deep roots held the soil, may have made things worse. The Wari from the mountains became the strongest power in the region.
+know| New figures are still being found. In 2024 researchers reported 303 more, spotted with the help of artificial intelligence.
+wiki| Nazca_culture Nazca_Lines Cahuachi Puquios Wari_culture
+
+@rapa
+- Polynesian sailors reached this island, some 3,500 km from the coast of South America.
+- They carved nearly 1,000 giant figures, the moai, out of volcanic rock.
+- The story that they destroyed their own society is now doubted by many researchers.
+rule| The people were divided into clans, each with its own part of the coast and its own platforms, the ahu. A high chief, the ariki mau, was honoured as holy, but did not command everyone. Later on leaders were found through a race each year: young men swam to a small rock in the sea and brought back the first egg of the sooty tern.
+life| People grew sweet potatoes, taro, yams and bananas. The soil was poor and windy, so they covered fields with stones, which kept them warm and moist. They ate chickens, fish and rats. The palms that once covered the island disappeared after they came, through cutting, burning and rats that ate the seeds. Without large trees they could no longer build large canoes.
+mind| The moai stand for ancestors who watched over their families. Most of them look inland. On average they are about 4 metres high and weigh around 12 tonnes. How they were moved is debated, and tests show that they could be walked upright with ropes. Signs called rongorongo, carved on wood, may be a script. Nobody can read them.
+end| In 1722 the Dutchman Jacob Roggeveen arrived on Easter Sunday, and the island got its European name. In the 1860s slave raiders from Peru carried off about 1,500 people, and smallpox killed many of the rest. By 1877 only 111 were left. Chile took over the island in 1888. Today several thousand Rapa Nui live there.
+know| The sweet potato comes from South America. That it grew here before Columbus is one sign that Polynesians and South Americans had met.
+wiki| Easter_Island Moai Rongorongo Tangata_manu Rapa_Nui_people Pre-Columbian_trans-oceanic_contact_theories Jacob_Roggeveen
+
+@petra
+- The Nabataeans, Arab traders, cut their capital into red sandstone cliffs.
+- They grew rich from caravans with incense and spices.
+- Clever dams, channels and tanks let a city live in the desert.
+rule| Kings ruled the Nabataeans, and queens often appear beside them on coins. Aretas III held even Damascus for a time in the first century BCE. Aretas IV, who ruled for almost 50 years, had many of the great monuments built. The kingdom was independent but had to respect Rome, which was close by.
+life| At its height perhaps 20,000 people lived in Petra. The narrow gorge called the Siq was the main way in. Rain fell only on a few days, so every drop was led through channels and clay pipes into tanks cut in the rock. Caravans of camels brought frankincense and myrrh from southern Arabia, and the city earned money from guarding and taxing them.
+mind| The front of the Treasury, the Khazneh, is almost 40 metres high and mixes Greek and eastern styles. It was a tomb, not a treasury. The main god was Dushara, often shown as a plain block of stone. The Nabataeans wrote a form of Aramaic, and their flowing letters grew into the Arabic script.
+end| Rome took the kingdom in 106 CE and made it the province of Arabia. Sea trade and the city of Palmyra took away business. An earthquake in 363 CE destroyed many buildings and the water system. By the eighth century CE hardly anyone lived there. Johann Ludwig Burckhardt, a Swiss traveller, told Europe about it in 1812.
+know| Petra appears at the end of the film Indiana Jones and the Last Crusade. Behind the great door there is in truth only a plain room.
+wiki| Petra Nabataeans Nabataean_Kingdom Al-Khazneh Aretas_IV_Philopatris Nabataean_script Johann_Ludwig_Burckhardt 363_Galilee_earthquake
+
+@hampi
+- It ruled most of southern India for more than 200 years from its capital Vijayanagara, at Hampi.
+- Travellers from Persia and Portugal called the city as large and rich as any they knew.
+- A union of sultanates defeated it in 1565, and the city was plundered.
+rule| Two brothers, Harihara and Bukka, founded it in 1336. The king ruled with a council of ministers, and military leaders called nayakas held land in return for soldiers. Krishnadevaraya, king from 1509 to 1529, won many battles and is remembered as the greatest. The kings hired Muslim archers and bought horses from Arabia and guns from the Portuguese.
+life| Several hundred thousand people may have lived in the city, among granite hills and banana groves. Canals and tanks brought water. In the markets people bought diamonds, pearls, silk, spices and flowers. Farmers grew rice, millet, cotton and sugar cane. The Portuguese traveller Domingo Paes described women who worked as wrestlers, writers and guards at court.
+mind| The kings gave land and gold to Hindu temples, which got tall gate towers and halls with hundreds of carved pillars. The Vittala temple has a stone chariot. Poets wrote in Telugu, Kannada, Tamil and Sanskrit, and Krishnadevaraya was a poet himself. Purandara Dasa set out the basic lessons of Carnatic music, which students still learn.
+end| In January 1565 the sultanates of the Deccan beat the army at Talikota and killed Rama Raya, who held the power. The city was sacked for months and never lived in again as before. The dynasty went on further south for some decades, while the nayakas made themselves independent.
+know| Hampi was so full of temples and palaces that more than 1,600 remains can still be seen there.
+wiki| Vijayanagara_Empire Hampi Vijayanagara Krishnadevaraya Battle_of_Talikota Purandara_Dasa Domingo_Paes Harihara_I
+
+@greece
+- Hundreds of small city states shared a language and gods but were proudly independent.
+- Athens invented democracy, theatre and much of philosophy.
+- Its art, science and stories shaped Rome, the Islamic world and Europe.
+rule| Each city state, or polis, had its own laws. In Athens male citizens met on a hill, voted on every law and drew most officials by lot. Women, foreigners and slaves had no vote. In Sparta two kings and a council of elders led a state built on training for war. Elsewhere rich families or single rulers held power.
+life| Most Greeks were farmers with olives, grapes, barley and goats. Colonists sailed out and founded towns from Spain to the Black Sea. Athens may have had 250,000 to 300,000 people in its land, and a large share of them were enslaved. In Sparta, helots worked the fields for the citizens. Girls in Sparta trained in sports, while in Athens they were mostly kept at home.
+mind| The gods lived on Mount Olympus and were honoured with temples such as the Parthenon and with games at Olympia, held every four years from 776 BCE. Socrates, Plato and Aristotle asked what is good and how we know things. Hippocrates looked for natural causes of illness. Plays by Sophocles and others are still performed.
+end| The cities stood together against Persia but then fought each other. The Peloponnesian War, from 431 to 404 BCE, broke the power of Athens. Philip II of Macedon defeated Athens and Thebes in 338 BCE. In 146 BCE Rome destroyed Corinth and ruled Greece from then on.
+know| The first two letters of Greek, alpha and beta, gave us the word alphabet.
+wiki| Ancient_Greece Athenian_democracy Sparta Ancient_Olympic_Games Peloponnesian_War Alphabet Battle_of_Corinth_(146_BC) Battle_of_Chaeronea_(338_BC) Classical_Athens
+
+@macedon
+- Alexander became king at 20 and never lost a battle.
+- In little more than ten years he conquered Persia, Egypt and lands up to the Indus.
+- His empire broke apart at his death, but Greek culture spread from Egypt to India.
+rule| His father Philip II had made Macedon strong with a professional army and long spears, the sarissas. Alexander was taught by Aristotle. He led from the front and was wounded many times. In Persia he kept the provinces, put his own men and Persians in charge and began to wear Persian dress. Many Macedonians disliked this.
+life| Tens of thousands of soldiers marched some 20,000 km or more with their families, traders, engineers and scholars. Alexander founded a number of cities and named most of them after himself. In Susa in 324 BCE he had about 80 officers marry noble Persian women on one day. For people in the conquered lands war also meant hunger, slavery and ruined towns.
+mind| Alexander loved the Iliad and saw himself as a new Achilles. In Egypt priests greeted him as a son of the god Amun. Scholars sent plants, animals and measurements home. After him a common form of Greek was spoken from Egypt to Central Asia, and Alexandria in Egypt became the leading city of science, with a famous library.
+end| At the river Hyphasis in 326 BCE his tired soldiers refused to go further. He died in Babylon in June 323 BCE, not yet 33. Fever, drink or poison have been blamed. His generals divided the empire. The largest parts went to Ptolemy in Egypt and Seleucus in Asia.
+know| His tomb in Alexandria was visited by Roman emperors and is now lost. People have searched for it many times.
+wiki| Alexander_the_Great Philip_II_of_Macedon Susa_weddings Library_of_Alexandria Tomb_of_Alexander_the_Great Wars_of_the_Diadochi Macedonia_(ancient_kingdom) Hellenistic_period Army_of_Macedon
+
+@qin
+- It united China for the first time, in 221 BCE.
+- Script, coins, weights and the width of carts were made the same everywhere.
+- It lasted only 15 years, but its idea of one empire has stayed.
+rule| The king of Qin conquered six rival states in about ten years and took a new title: First Emperor, Shi Huangdi. The land was divided into 36 commanderies, later more, run by officials he could dismiss. Strict laws set fixed punishments for everyone. Old noble families had to move to the capital, Xianyang, and their weapons were melted down.
+life| Farmers paid heavy taxes and had to serve as soldiers and workers. Hundreds of thousands of them built roads, canals, palaces and walls in the north, which later grew into the Great Wall. Many died. The new roads, thousands of kilometres long, served armies and trade. Round coins with a square hole were used in China for the next 2,000 years.
+mind| The state followed the school called Legalism, which trusted in laws and punishments more than in good example. In 213 BCE the emperor had many books burned. Later writers say that he had scholars buried alive, but this is doubted. He feared death, sent ships to look for a drink of eternal life, and may have died from pills that contained mercury.
+end| The First Emperor died on a journey in 210 BCE. His ministers hid his death and forged his will. Peasants and soldiers rose up within a year, and in 206 BCE the capital was burned. After four years of war Liu Bang founded the Han dynasty.
+know| Some 8,000 clay soldiers guard his tomb near Xi’an. Farmers who were digging a well found them in 1974.
+wiki| Qin_dynasty Qin_Shi_Huang Terracotta_Army Burning_of_books_and_burying_of_scholars Great_Wall_of_China Legalism_(Chinese_philosophy)
+
+@delhi
+- Five Muslim dynasties ruled northern India from Delhi, one after another.
+- It threw back several Mongol invasions.
+- Persian and Indian culture met here, in building, music and language.
+rule| Qutb al-Din Aibak, once an enslaved soldier, founded it in 1206. Razia, a daughter of the next great sultan, ruled from 1236 to 1240 as the only woman on the throne. Alauddin Khalji controlled prices in the markets to pay for a huge army and sent troops to the far south. Muhammad bin Tughluq moved the capital 1,000 km south and then back again.
+life| Most people were Hindu farmers, who had to give up to half of their harvest as tax. Village heads and merchants stayed important. The spinning wheel and paper came into use, and towns grew. Ibn Battuta from Morocco worked as a judge in Delhi in the 1330s and described a rich court where one word could cost a man his life.
+mind| The rulers built the first large mosques of northern India, some with stones from temples they had destroyed. The Qutb Minar is about 73 metres high. Sufi teachers such as Nizamuddin Auliya drew followers of all faiths. The poet Amir Khusrau wrote in Persian and in the spoken language of Delhi, an early form of Hindi and Urdu.
+end| Provinces such as Bengal and the Deccan broke away in the fourteenth century. Timur plundered Delhi in 1398 and had tens of thousands of prisoners killed. The Lodi dynasty held the north for another 75 years. In 1526 Babur beat the last sultan, Ibrahim Lodi, at Panipat and founded the Mughal Empire.
+know| Muhammad bin Tughluq gave out coins of brass and copper that were meant to be worth as much as silver. People forged them in masses, and he had to take them back.
+wiki| Delhi_Sultanate Razia_Sultana Alauddin_Khalji Muhammad_bin_Tughluq Qutb_Minar Amir_Khusrau Ibn_Battuta First_Battle_of_Panipat Lodi_dynasty Qutb_ud-Din_Aibak
+
+@spain
+- After Columbus crossed the ocean in 1492 it built the first empire that spanned the globe.
+- Silver from America paid for its wars and changed trade all over the world.
+- Diseases and forced labour killed most of the people it conquered.
+rule| Spain ruled America through viceroys in Mexico City and Lima, and a council in Seville and Madrid. Charles V and his son Philip II also held lands in Italy and the Netherlands, and Philip became king of Portugal in 1580. The New Laws of 1542 were meant to protect Indigenous people, but settlers resisted them. Only people born in Spain got the best posts.
+life| In Mexico the number of people fell from perhaps 15 to 20 million to about one or two million in a century, mostly through smallpox and other diseases. Workers dug silver at Potosí, high in the Andes. Farms and ports used enslaved Africans. Horses, wheat and cattle came to America, while maize, potatoes and tomatoes went to Europe.
+mind| Priests followed the soldiers and baptised millions. Some, such as Bartolomé de las Casas, spoke out against the cruelty. In Spain itself Jews were driven out in 1492 and Muslims later on, and the Inquisition watched over belief. Cervantes wrote Don Quixote and Velázquez painted in what is called the Golden Age.
+end| Silver brought rising prices and debts rather than lasting wealth. When Napoleon took Spain in 1808 the colonies began to govern themselves, and by 1825 nearly all of the mainland was free. In 1898 Spain lost Cuba, Puerto Rico and the Philippines in a war with the United States.
+know| Almost 500 million people speak Spanish as their first language. Only Mandarin has more native speakers.
+wiki| Spanish_Empire Potosí New_Laws Bartolomé_de_las_Casas Population_history_of_the_Indigenous_peoples_of_the_Americas Spanish_language Columbian_exchange Philip_II_of_Spain Spanish–American_War Spanish_Golden_Age Cocoliztli_epidemics
+
+@britain
+- At its height it was the largest empire in history, with about a quarter of the world’s people and land.
+- Sea power, trade and industry built it, and so did slavery and conquest.
+- Most of its colonies became independent in the thirty years after 1945.
+rule| It had no single system. Settler colonies such as Canada and Australia came to govern themselves. India was run first by the East India Company and after 1858 by the British crown, with a small number of British officials and many Indian ones. Elsewhere local rulers stayed in office under British control. People in the colonies had no vote in London.
+life| British ships carried about three million Africans to slavery in the Americas. Parliament banned the trade in 1807 and slavery in most of the empire in 1833, and paid the owners, not the enslaved. Millions of people left Britain for America, Australia and other lands. India sent cotton and tea and bought British cloth. Famines there killed millions, the last in Bengal in 1943.
+mind| English law, language, railways and sports such as cricket spread with the empire. Many British people believed that they brought civilization, a view that often hid racism. Missions ran schools and hospitals. Some of those who studied there, such as Gandhi, Nehru and Nkrumah, used the ideas of freedom they had learned to demand it for their own people.
+end| The American colonies left in 1783. The two world wars cost Britain its wealth. India and Pakistan became free in 1947, Ghana in 1957 and most of Africa in the 1960s, some peacefully and some, like Kenya, after much violence. Hong Kong went back to China in 1997. Many former colonies are members of the Commonwealth.
+know| In 1922 the empire was at its largest. People said that the Sun never set on it, because it was always day in some part.
+wiki| British_Empire Slavery_Abolition_Act_1833 Atlantic_slave_trade Bengal_famine_of_1943 Territorial_evolution_of_the_British_Empire Commonwealth_of_Nations The_empire_on_which_the_sun_never_sets British_Raj
+
+@napoleon
+- Napoleon Bonaparte rose from artillery officer to emperor in ten years.
+- His armies ruled most of Europe, and his law code still shapes many countries.
+- The invasion of Russia in 1812 destroyed his army, and Waterloo ended his rule.
+rule| Napoleon took power in a coup in November 1799 and crowned himself emperor on 2 December 1804. He chose officials by ability, named prefects for every region and founded the Bank of France. The Civil Code of 1804 made men equal before the law and protected property. But wives had to obey their husbands, newspapers were censored, and in 1802 he brought slavery back in the colonies.
+life| After ten years of revolution many people were glad of order, better roads and stable money. But every year young men were called up for the army, and many hid or fled. The wars cost several million lives in Europe. Napoleon tried to stop all trade with Britain, which hurt French ports and led to smuggling. Beet sugar replaced sugar from overseas.
+mind| An agreement with the Pope in 1801 made peace with the Catholic Church. Schools called lycées trained boys for state service. The painter Jacques-Louis David made him look like a Roman hero. In Egypt his scholars studied the ruins, and soldiers found the Rosetta Stone in 1799. It later made it possible to read hieroglyphs.
+end| He won at Austerlitz in 1805 and at Jena in 1806. But Spain rose against him in 1808. More than 400,000 men marched into Russia in 1812, and only a small part came back. The allies took Paris in 1814 and sent him to Elba. He returned for a hundred days, lost at Waterloo in June 1815 and died on Saint Helena in 1821.
+know| Napoleon was not small. He measured about 1.67 metres, around average for a Frenchman of his time.
+wiki| Napoleon First_French_Empire Napoleonic_Code French_invasion_of_Russia Rosetta_Stone Continental_System Law_of_20_May_1802 Coronation_of_Napoleon Napoleonic_Wars Concordat_of_1801 Napoleon_complex

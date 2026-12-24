@@ -4,7 +4,9 @@ import { useDirector } from '../app/director'
 import { stops } from '../app/route'
 import { mark } from '../app/opened'
 import { Step } from '../app/Step'
-import { entity, span } from '../library/records'
+import { entity, inline } from '../library/records'
+import { brief, moments, page } from '../time/moments'
+import { MODERN } from '../dates'
 import { amid } from '../time/words'
 import { useWorks } from './art'
 import { Art, Fact, Panel } from './Plate'
@@ -187,7 +189,13 @@ export function Thing({
     f = list[i],
     { works, failed, retry } = useWorks(),
     w = works?.find((w) => w.id === id),
-    p = w && entity(w.entity)
+    p = w && entity(w.entity),
+    // The three turning points closest to the date of this map.
+    then = year === MODERN ? 2026 : year,
+    near = [...moments]
+      .sort((a, b) => Math.abs(a.year - then) - Math.abs(b.year - then))
+      .slice(0, 3)
+      .sort((a, b) => a.year - b.year)
   return (
     <Panel title={f.name} close={close} turn={id}>
       <Art w={w} wait={!works && !failed} />
@@ -205,22 +213,26 @@ export function Thing({
             ) : (
               <p>{w.caption}</p>
             )}
-            <a className="solid" href={'#/pictures?work=' + id}>
+            {p && (
+              <a className="solid" href={'#/profile/' + p.id}>
+                Read about {inline(p.name)}
+                <Icon name="right" />
+              </a>
+            )}
+            <a className={p ? 'text' : 'solid'} href={'#/pictures?work=' + id}>
               See the full picture
             </a>
-            {p && (
-              <>
-                <h3>Read more</h3>
-                <ul className="list">
-                  <li>
-                    <a href={'#/profile/' + p.id}>
-                      {p.name}
-                      <small>{span(p)}</small>
-                    </a>
-                  </li>
-                </ul>
-              </>
-            )}
+            <h3>What was happening then</h3>
+            <ul className="list">
+              {near.map((m) => (
+                <li key={m.id}>
+                  <a href={page(m)}>
+                    {m.title}
+                    <small>{brief(m)}</small>
+                  </a>
+                </li>
+              ))}
+            </ul>
             <p className="credit">
               {w.title !== f.name && w.title + '. '}
               {w.creator || 'Maker not recorded'}.{' '}

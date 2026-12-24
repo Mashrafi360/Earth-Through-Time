@@ -2,37 +2,11 @@
 // equal-area frame per polity so sizes can be compared by eye.
 // Usage: node scripts/shapes.mjs [--check]
 import { readFileSync, writeFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
 import { profiles } from '../src/library/records.ts'
-import { entry } from '../src/data/political.ts'
 import { MODERN } from '../src/dates.ts'
+import { area, rows, thin } from './extents.mjs'
 const read = (f) => JSON.parse(readFileSync(f)),
-  packs = read('src/library/maps.json'),
-  units = read('src/library/units.json'),
-  index = new Map(units.map(([m, k], i) => [m + '/' + k, 20000 + i])),
-  R = Math.PI / 180,
-  cache = new Map()
-function rows(year) {
-  if (!cache.has(year)) {
-    const pack = packs.find((m) =>
-        m.id === 'modern' ? year === MODERN : m.id === 'clio-' + year,
-      ),
-      file = pack
-        ? 'public/maps/' + pack.file
-        : 'public/history/' + entry(year).file,
-      data = JSON.parse(gunzipSync(readFileSync(file))).rows
-    cache.set(
-      year,
-      new Map(
-        data.map((r) => [
-          pack ? index.get(pack.id + '/' + r.key) : r.gwcode,
-          r,
-        ]),
-      ),
-    )
-  }
-  return cache.get(year)
-}
+  R = Math.PI / 180
 function project([lon0, lat0]) {
   const s0 = Math.sin(lat0 * R),
     c0 = Math.cos(lat0 * R)
@@ -45,39 +19,6 @@ function project([lon0, lat0]) {
     return [k * c * Math.sin(l), -k * (c0 * s - s0 * c * Math.cos(l))]
   }
 }
-function thin(ring, tolerance) {
-  const keep = new Uint8Array(ring.length)
-  keep[0] = keep[ring.length - 1] = 1
-  const stack = [[0, ring.length - 1]]
-  while (stack.length) {
-    const [a, b] = stack.pop()
-    let far = 0,
-      at = 0
-    const [ax, ay] = ring[a],
-      dx = ring[b][0] - ax,
-      dy = ring[b][1] - ay,
-      n = Math.hypot(dx, dy)
-    for (let i = a + 1; i < b; i++) {
-      const d = n
-        ? Math.abs((ring[i][0] - ax) * dy - (ring[i][1] - ay) * dx) / n
-        : Math.hypot(ring[i][0] - ax, ring[i][1] - ay)
-      if (d > far) {
-        far = d
-        at = i
-      }
-    }
-    if (far > tolerance) {
-      keep[at] = 1
-      stack.push([a, at], [at, b])
-    }
-  }
-  return ring.filter((_, i) => keep[i])
-}
-const area = (ring) =>
-  ring.reduce(
-    (n, p, i) => n + (i ? ring[i - 1][0] * p[1] - p[0] * ring[i - 1][1] : 0),
-    0,
-  ) / 2
 const out = {},
   sizes = [],
   UNIT = 4

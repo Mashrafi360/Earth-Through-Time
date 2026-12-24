@@ -40,6 +40,8 @@ test('the titles of pages of one kind have the same size', async ({ page }) => {
     ['explore', 'people', 'tours', 'pictures', 'compare', 'play'],
     // The pages below them.
     ['time/medieval', 'compare?tab=scale', 'about'],
+    // The pages to read.
+    ['profile/mali', 'profile/dual', 'event/jesus', 'event/moon'],
     ['surprise/event/hannibal', 'surprise/thing/met-544227'],
   ]) {
     const seen = new Set<string>()

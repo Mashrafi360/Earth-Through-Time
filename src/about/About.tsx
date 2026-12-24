@@ -418,6 +418,7 @@ export default function About() {
               'library',
               'planet',
               'stars',
+              'ground',
             ].map((n, i) => (
               <span key={n}>
                 {i ? ', ' : ''}

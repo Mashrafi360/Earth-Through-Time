@@ -1,0 +1,20 @@
+Still relief maps of the reading pages, derived by scripts/grounds.mjs from public/planet,
+and outlines of the civilizations on the dates this atlas maps them.
+
+Elevation and bathymetry: Terrain Tiles (Tilezen Joerd, formerly Mapzen), zoom 5, AWS Open Data.
+Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.
+United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+Contains data from ArcticDEM (DigitalGlobe, Inc. imagery; NSF awards 1043681, 1559691, 1542736);
+Commonwealth of Australia (Geoscience Australia) 2017; offene Daten Oesterreichs DGM Oesterreich;
+Open Government Licence Canada; Copernicus EU-DEM; INEGI 2016; Land Information New Zealand 2011;
+Kartverket; UK Environment Agency 2015. Full terms: https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+Coastlines, islands, lakes, rivers and glaciers: Natural Earth 1:10m. Public domain.
+
+Outlines up to 1860: Cliopatria, CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+Outlines from 1886 to 2019: CShapes 2.0, CC BY-NC-SA 4.0, noncommercial.
+https://creativecommons.org/licenses/by-nc-sa/4.0/ The files that hold them carry the same licence.
+Outlines of today: Natural Earth. Public domain.
+
+Changes: projected again, simplified, shaded and coloured. All geography is modern and does not
+reconstruct past coastlines. The outlines are estimates of the surveys and not exact borders.

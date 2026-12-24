@@ -42,7 +42,7 @@ Nothing was redrawn. Every outline that stays is the source's own, on the source
 
 ## Turning points
 
-`research/moments.txt` holds one line for each event: date, title, place, position, related societies, sources, what happened, why it matters, a picture and whether it is an aside. `node scripts/moments.mjs` checks the lines and writes the three files the app reads.
+`research/moments.txt` holds one line for each event: date, title, place, position, related societies, sources, what happened, why it matters, a picture and whether it is an aside. The longer text of its page is in `research/reading/events.txt`. `node scripts/moments.mjs` checks the lines and writes the three files the app reads.
 
 - A date is as exact as the sources allow: `1453-05-29`, `1347-10` or `1206`. 66 events have a day and 12 a month. Where sources differ or give only a year, it stays a year. Days before 15 October 1582 are Julian, and the event says so.
 - `aside` in the last column means that playing history passes the event by, because its map has bigger ones. It is still in every list. No map tells more than four.

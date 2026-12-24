@@ -20,6 +20,7 @@ const Time = page(() => import('../explore/Time'))
 const People = page(() => import('../explore/People'))
 const Journeys = page(() => import('../journeys/Journeys'))
 const Story = page(() => import('../story/Story'))
+const Happened = page(() => import('../story/Happened'))
 const Gallery = page(() => import('../gallery/Gallery'))
 const Compare = page(() => import('../compare/Compare'))
 const Measure = page(() => import('../measure/Measure'))
@@ -63,7 +64,7 @@ export default function App() {
     game = route.scene === 'play' && ['where', 'year'].includes(route.parts[0]),
     // Pages that show the planet and leave its troubles to this one.
     planet =
-      ['profile', 'journeys', 'measure', 'about'].includes(route.scene) ||
+      ['journeys', 'measure', 'about'].includes(route.scene) ||
       (route.scene === 'compare' && route.query.get('tab') === 'places')
   return (
     <>
@@ -125,6 +126,7 @@ export default function App() {
           {route.scene === 'people' && <People />}
           {route.scene === 'play' && <Play />}
           {route.scene === 'profile' && <Story />}
+          {route.scene === 'event' && <Happened />}
           {route.scene === 'journeys' && <Journeys />}
           {route.scene === 'compare' && <Compare />}
           {route.scene === 'measure' && <Measure />}

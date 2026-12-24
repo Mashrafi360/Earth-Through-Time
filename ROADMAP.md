@@ -2,6 +2,13 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Pages to read · December 2026
+
+- “Read more” led to a page of large titles and cards over a moving globe. Four or five screens held a few hundred words. Every civilization now has a calm page: one column of ordinary text, the facts beside it, a list of its parts, a still map with a button for each date, and nothing that moves.
+- The 108 events have a page of their own for the first time (`#/event/plague`): what led to it, what happened, what came of it, where, who, and what came before and after.
+- New texts for all 74 civilizations and 108 events, about 43,000 words: how people were ruled, how they lived, what they believed and made, how it ended, and one thing worth keeping. Every date, number and name was compared with the articles they link to.
+- “Read more” is the button on every card of the map. The card of an object leads to its people and to the events of its time, and the games lead to the pages of the events.
+
 ## Tours as journeys · December 2026
 
 - The same statues stood on several covers and said nothing about the way. Each of the 17 guided tours now has a relief map of its own, with a gold light at every stop. Lines between the stops were tried and taken out, because they needed an explanation. Rome looks over the Mediterranean, the Cold War looks down on the North Pole.

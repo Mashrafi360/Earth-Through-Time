@@ -10,7 +10,7 @@ import { Outline } from '../app/Outline'
 import { scattered } from '../explore/shapes'
 import { entity, profiles, span } from '../library/records'
 import { Dots } from '../time/Dots'
-import { link, moment, moments, when } from '../time/moments'
+import { moment, moments, page as story, when } from '../time/moments'
 import { src, srcset, useWorks } from '../world/art'
 import { Cut, allFinds, find, showing, thingAt } from '../world/things'
 import { dayOf, five, type Question } from './daily'
@@ -63,7 +63,7 @@ function told({ kind, id }: Question) {
   return {
     title: m.title,
     note: alone(when(m)) + ', ' + m.place,
-    href: link(m),
+    href: story(m),
     year: m.year,
   }
 }

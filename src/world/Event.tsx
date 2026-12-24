@@ -10,6 +10,7 @@ import {
   moment,
   moments,
   onMap,
+  page,
   useWords,
   when,
   type Moment,
@@ -83,6 +84,10 @@ export function Event({
             <p>{text.what}</p>
             <h3>Why it matters</h3>
             <p>{text.why}</p>
+            <a className="solid" href={page(m)}>
+              Read more
+              <Icon name="right" />
+            </a>
           </>
         ) : failed ? (
           <p role="alert">
@@ -97,7 +102,7 @@ export function Event({
         {/* The rest waits for the text, which would push it down. */}
         {(text || failed) && people.length > 0 && (
           <>
-            <h3>Read more</h3>
+            <h3>Who was part of it</h3>
             <ul className="list">
               {people.map((p) => (
                 <li key={p.id}>

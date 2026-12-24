@@ -214,7 +214,8 @@ export function Polity({
             )}
             {here && (
               <a className="solid" href={'#/profile/' + p.id}>
-                Read its story
+                Read more
+                <Icon name="right" />
               </a>
             )}
             {here && p.maps.length > 1 && (

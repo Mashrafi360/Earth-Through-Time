@@ -60,6 +60,7 @@ test('every page behind a door shows the way back', async ({ page }) => {
     ['#/play/alive', 'Compare', 'Library'],
     ['#/play/scale', 'Compare', 'Library'],
     ['#/profile/rome', 'Civilizations', 'Library'],
+    ['#/event/plague', 'Medieval world', 'Library'],
     ['#/play/size', 'Play', 'Play'],
     ['#/play/today', 'Play', 'Play'],
   ]) {
@@ -133,8 +134,12 @@ test('today is a small word inside a sentence', async ({ page }) => {
   await page
     .getByRole('heading', { name: 'Since then' })
     .scrollIntoViewIfNeeded()
-  await expect(page.locator('p.globe')).toContainText(
-    'United States of America today, Natural Earth',
+  await page
+    .locator('.choices-of')
+    .getByRole('button', { name: 'Today' })
+    .click()
+  await expect(page.locator('.lie figcaption')).toContainText(
+    'The land of the United States, today. Map data: Natural Earth',
   )
   await open(page, '#/at/today')
   await expect(page.locator('h1')).toHaveText('The world, today')

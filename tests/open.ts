@@ -8,6 +8,7 @@ export const scenes = [
   ['Time', '#/time/medieval', /^Medieval world/],
   ['Civilizations', '#/people', /^Civilizations/],
   ['Story', '#/profile/mali', /^Mali Empire/],
+  ['An event in full', '#/event/plague', /^The Black Death/],
   ['Tours', '#/tours', /^Tours/],
   ['Picture tour', '#/tours?path=records', /^A ruler in stone/],
   ['Pictures', '#/pictures', /^Pictures/],

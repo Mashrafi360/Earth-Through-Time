@@ -4,7 +4,7 @@ import { still, useCover } from '../app/director'
 import { Icon } from '../app/Icon'
 import { mark } from '../app/opened'
 import { Dots } from '../time/Dots'
-import { brief, link, moments, when, type Moment } from '../time/moments'
+import { brief, moments, page, when, type Moment } from '../time/moments'
 import type { Work } from '../visual/catalog'
 import { src, srcset, useWorks } from '../world/art'
 import { keep, shuffle } from './best'
@@ -64,7 +64,7 @@ function Line({ again }: { again: () => void }) {
         again={again}
         recap={line.map((m) => ({
           id: m.id,
-          href: link(m),
+          href: page(m),
           title: m.title,
           note: alone(when(m)) + ', ' + m.place,
         }))}
