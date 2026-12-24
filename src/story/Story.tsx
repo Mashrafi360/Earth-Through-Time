@@ -19,6 +19,7 @@ import { low, useSize } from '../app/size'
 import { settle } from '../world/seat'
 import {
   entity,
+  inline,
   profiles,
   span,
   type Profile,
@@ -33,7 +34,7 @@ import stopsData from '../discover/stops.json'
 import { notes } from '../studies/notes'
 import people from '../studies/people.json'
 import { brief, link, moments } from '../time/moments'
-import { digits, era, say, survey } from '../time/words'
+import { amid, digits, during, era, say, survey } from '../time/words'
 import { all } from '../world/annals'
 import { cite } from '../library/cite'
 import { pictures, useWorks } from '../world/art'
@@ -170,7 +171,7 @@ function Told({ p }: { p: Summary }) {
         key: 'legacy',
         year: p.end?.year,
         about: p.end?.precision !== 'year',
-        title: p.end ? 'What came after' : 'Now',
+        title: p.end ? 'What came after' : 'Since then',
         text: record.legacy,
         map: chart(p, last),
       },
@@ -365,18 +366,18 @@ function Told({ p }: { p: Summary }) {
           <p className={'globe' + (active && !past ? ' on' : '')}>
             {place ? (
               <>
-                {label(place, wanted)} in {say(wanted)}, {survey(wanted).source}
+                {label(place, wanted)} {during(wanted)}, {survey(wanted).source}
                 . <a href={at(wanted, place.gwcode)}>Open this map</a>
               </>
             ) : noMap === wanted ? (
-              `The map of ${say(wanted)} did not load`
+              `The map of ${amid(wanted)} did not load`
             ) : geometry?.year !== wanted ? (
-              'Loading the map of ' + say(wanted)
+              'Loading the map of ' + amid(wanted)
             ) : (
               spot && (
                 <>
                   {spot.name}, <a href={spot.source}>location</a>. World map of{' '}
-                  {say(wanted)}, which has no outline for {p.name}.
+                  {amid(wanted)}, which has no outline for {inline(p.name)}.
                 </>
               )
             )}
@@ -475,7 +476,7 @@ function Told({ p }: { p: Summary }) {
                   className="text"
                   href={`#/compare?tab=societies&a=${p.id}&b=${peers[0].o.id}`}
                 >
-                  Compare {p.name} with {peers[0].o.name}
+                  Compare {inline(p.name)} with {inline(peers[0].o.name)}
                 </a>
               </section>
             )}

@@ -2,6 +2,16 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Another careful round · December 2026
+
+Nothing was added and no layout changed.
+
+- Every panel was opened, turned with the phone, left with Back, reached again with Forward and closed with Escape. Large text, a lost connection, refused storage, two-finger zoom and high contrast were tried as well.
+- The last chapter of living countries is headed “Since then” instead of “Now”. The last chapters of eleven civilizations and the first ones of two tell what happened instead of commenting on it, with their sources.
+- Names take their article inside a sentence, “the United States”, and “today” is a small word there. `inline`, `amid` and `during` see to that.
+- With very large text the year no longer covers “About the data” on the numbers page.
+- Fifteen picture credits lost leftovers of the pages they came from. Every name in them is still there.
+
 ## Better search, stronger first lines, an earlier globe · December 2026
 
 No layouts changed, and nothing new to set.

@@ -35,7 +35,7 @@ import { Step } from '../app/Step'
 import { River } from '../time/River'
 import { link, moment, onMap, tour as tourOf, when } from '../time/moments'
 import { periodOf } from '../time/periods'
-import { say } from '../time/words'
+import { amid, say } from '../time/words'
 import type { Cities } from '../library/records'
 import { useRecord } from '../library/useRecord'
 import type { Place } from '../planet/geometry'
@@ -613,7 +613,7 @@ export function World() {
         <Opening start={start} />
       ) : (
         <div className="around">
-          <h1 className="hidden">The world, {say(year)}</h1>
+          <h1 className="hidden">The world, {amid(year)}</h1>
           {/* The card on the globe names the event that history tells. */}
           {news && !beat?.m && (
             <a href={news.href}>
@@ -895,7 +895,7 @@ export function World() {
       )}
       {failed !== undefined && (
         <div className="alert plate" role="alert">
-          The map for {say(failed)} did not load.
+          The map for {amid(failed)} did not load.
           <button
             className="text"
             onClick={() => void (intro ? gather() : go(failed))}

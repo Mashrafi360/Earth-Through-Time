@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Icon } from '../app/Icon'
-import { MODERN, alone, within } from '../dates'
+import { alone, within } from '../dates'
 import { mark, useSeen } from '../app/opened'
 import { Step } from '../app/Step'
 import { entity, span } from '../library/records'
@@ -16,7 +16,7 @@ import {
   type Tour,
 } from '../time/moments'
 import { periodOf, periods } from '../time/periods'
-import { say, survey } from '../time/words'
+import { amid, survey } from '../time/words'
 import { cite } from '../library/cite'
 import { useWorks } from './art'
 import { Art, Panel } from './Plate'
@@ -75,9 +75,7 @@ export function Event({
         <p className="fact">
           {m.place}
           {m.year !== year && (
-            <span className="on-map">
-              Map of {year === MODERN ? 'today' : say(year)}
-            </span>
+            <span className="on-map">Map of {amid(year)}</span>
           )}
         </p>
         {text ? (
@@ -126,7 +124,7 @@ export function Event({
                 .{' '}
               </>
             )}
-            The map shows {say(year)}, {survey(year).source}.
+            The map shows {amid(year)}, {survey(year).source}.
             {/* Gregory's calendar began on 15 October 1582. */}
             {m.day?.[1] && m.year < 1582
               ? ' The day follows the Julian calendar, which was in use then.'

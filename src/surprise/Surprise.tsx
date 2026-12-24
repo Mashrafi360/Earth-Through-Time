@@ -8,7 +8,7 @@ import { isToday, known, onGlobe, surprise, total } from '../app/surprise'
 import { MODERN, alone } from '../dates'
 import { Sign } from '../explore/Sign'
 import { cite } from '../library/cite'
-import { entity, span, type Profile } from '../library/records'
+import { entity, inline, span, type Profile } from '../library/records'
 import { useRecord } from '../library/useRecord'
 import { Dots } from '../time/Dots'
 import { moment, useWords, when } from '../time/moments'
@@ -109,7 +109,7 @@ function ThingWords({ w }: { w: Work }) {
       </p>
       {p && (
         <p>
-          From <a href={'#/profile/' + p.id}>{p.name}</a>, {span(p)}.
+          From <a href={'#/profile/' + p.id}>{inline(p.name)}</a>, {span(p)}.
         </p>
       )}
       <p className="credit">

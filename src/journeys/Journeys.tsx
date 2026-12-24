@@ -27,7 +27,7 @@ import {
 import { Lightbox, useWork } from '../gallery/Lightbox'
 import { entity } from '../library/records'
 import type { View } from '../planet/camera'
-import { say, survey } from '../time/words'
+import { amid, survey } from '../time/words'
 import type { Work } from '../visual/catalog'
 import { src, srcset, useWorks } from '../world/art'
 import { bar, settle } from '../world/seat'
@@ -297,10 +297,10 @@ function Reader({
           {year !== mapOf(s.year)
             ? ''
             : geometry?.year === year
-              ? `The globe shows ${say(year)}, ${survey(year).source}. `
+              ? `The globe shows ${amid(year)}, ${survey(year).source}. `
               : failed === year
                 ? ''
-                : `Loading the map of ${say(year)}. `}
+                : `Loading the map of ${amid(year)}. `}
           {!here && 'This stop has no single place on it. '}
           {placed.length > 1 &&
             'The line follows the reading order. It is not a route.'}

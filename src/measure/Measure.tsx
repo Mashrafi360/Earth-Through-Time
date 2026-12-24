@@ -16,6 +16,7 @@ import { enter, note, shut, useRoute } from '../app/route'
 import { useResize } from '../app/size'
 import { zoomAt } from '../app/Stage'
 import { MODERN } from '../dates'
+import { inline } from '../library/records'
 import { country, subject } from '../studies/model'
 import { subjects } from '../gallery/subjects'
 import { digits, era, say } from '../time/words'
@@ -480,7 +481,7 @@ export default function Measure() {
             )}
             {tale && country[tale.id] === own && (
               <a className="text" href={'#/profile/' + tale.id}>
-                The story of {tale.name}
+                The story of {inline(tale.name)}
               </a>
             )}
           </div>

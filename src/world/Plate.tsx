@@ -16,7 +16,7 @@ import {
 import { useRecord } from '../library/useRecord'
 import { statuses } from '../data/political'
 import { MODERN, within } from '../dates'
-import { say, survey } from '../time/words'
+import { amid, say, survey } from '../time/words'
 import { brief, link, moments, onMap } from '../time/moments'
 import packs from '../library/maps.json'
 import type { Work } from '../visual/catalog'
@@ -233,7 +233,7 @@ export function Polity({
           </>
         ) : (
           <>
-            <p>This atlas has no page of its own about {name}.</p>
+            <p>There is no page about it in this atlas.</p>
             <a className="solid" href={wiki(place, name)}>
               Read about it on Wikipedia
             </a>
@@ -316,7 +316,7 @@ export function Roster({
   return (
     <Panel title="Mapped polities" close={close}>
       <div className="body long">
-        <h2>On the map, {say(year)}</h2>
+        <h2>On the map, {amid(year)}</h2>
         <p>
           {of && of > geometry.places.length
             ? `The source lists ${of} polities for this date. This map keeps the ${geometry.places.length} largest and best known, so it stays readable. `

@@ -19,7 +19,7 @@ import { Step } from '../app/Step'
 import { clamp, wrap } from '../planet/camera'
 import { geometry, type Geometry, type Place } from '../planet/geometry'
 import { bridge } from '../world/World'
-import { say, survey } from '../time/words'
+import { amid, during, say, survey } from '../time/words'
 import { useDates } from './Versus'
 
 // Pairs of dates worth a look, with where to look.
@@ -197,7 +197,7 @@ export function Dates() {
       }}
     >
       <h1 className="hidden">
-        The world in {say(a)} and {say(b)}
+        The world {during(a)} and {amid(b)}
       </h1>
       <nav className="looks" aria-label="Suggested comparisons">
         {looks.map(([text, x, y, lon, lat, zoom]) => (
@@ -222,7 +222,7 @@ export function Dates() {
         className="cut"
         role="slider"
         tabIndex={0}
-        aria-label={`Divider between ${say(a)} and ${say(b)}`}
+        aria-label={`Divider between ${amid(a)} and ${amid(b)}`}
         aria-valuemin={2}
         aria-valuemax={98}
         aria-valuenow={50}
@@ -322,7 +322,7 @@ export function Dates() {
             <div>
               {differ.map((l, i) => (
                 <div key={i}>
-                  <h2>Only in {say(i ? b : a)}</h2>
+                  <h2>Only {during(i ? b : a)}</h2>
                   <ul>
                     {l.slice(0, 60).map((p) => (
                       <li key={p.gwcode}>
@@ -345,7 +345,7 @@ export function Dates() {
       <p className="hidden" role="status">
         {loading
           ? 'Loading maps'
-          : `Showing ${say(a)} on the left and ${say(b)} on the right`}
+          : `Showing ${amid(a)} on the left and ${amid(b)} on the right`}
       </p>
       {failed !== undefined && (
         <div className="alert plate" role="alert">

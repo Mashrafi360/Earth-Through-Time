@@ -55,7 +55,8 @@ export function load() {
       return rows.map((w) => ({
         ...w,
         title: neat(w.title),
-        caption: neat(w.caption),
+        // Museums often begin a list of materials with a small letter.
+        caption: neat(w.caption[0].toUpperCase() + w.caption.slice(1)),
         location: neat(w.location),
         alt: neat(w.alt),
         date: inEra(w.date),

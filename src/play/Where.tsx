@@ -19,7 +19,7 @@ import { trace } from '../app/trace'
 import { get, journeys } from '../discover/routes'
 import { between, distance } from '../planet/camera'
 import { link, moment, useWords, when } from '../time/moments'
-import { say } from '../time/words'
+import { amid } from '../time/words'
 import { src, srcset, useWorks } from '../world/art'
 import { bridge } from '../world/World'
 import { keep, shuffle } from './best'
@@ -354,7 +354,7 @@ function Rounds({ again }: { again: () => void }) {
               </>
             ) : (
               <>
-                Map of {say(year)}, {result ? '' : 'names hidden, '}modern
+                Map of {amid(year)}, {result ? '' : 'names hidden, '}modern
                 coasts.
                 {art && result && (
                   <>

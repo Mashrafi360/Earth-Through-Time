@@ -7,6 +7,7 @@ import { Lightbox, useWork } from '../gallery/Lightbox'
 import { Wall } from '../gallery/Wall'
 import {
   entity,
+  inline,
   profiles,
   span,
   type Profile,
@@ -18,7 +19,7 @@ import { notes } from '../studies/notes'
 import { rgb } from '../planet/color'
 import { ageOf } from '../time/ages'
 import { place } from '../time/scale'
-import { say } from '../time/words'
+import { during, say } from '../time/words'
 import { pictures, useWorks } from '../world/art'
 import '../gallery/gallery.css'
 
@@ -137,13 +138,15 @@ function Half({
               <path d={size[5]} fillRule="evenodd" />
             </svg>
             <p>
-              {km.format(size[4])} km² in {say(size[1] || MODERN)}, its largest
+              {km.format(size[4])} km² {during(size[1] || MODERN)}, its largest
               mapped extent
             </p>
           </>
         ) : (
           (sizing ?? (
-            <p>The map sources used here have no extent for {p.name}.</p>
+            <p>
+              The map sources used here have no extent for {inline(p.name)}.
+            </p>
           ))
         )}
       </div>

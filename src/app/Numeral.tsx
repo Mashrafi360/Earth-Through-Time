@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { MODERN } from '../dates'
 import { clamp, mix } from '../planet/camera'
-import { digits, era, say } from '../time/words'
+import { amid, digits, era } from '../time/words'
 import { still, useDirector } from './director'
 
 // How long the years between two events take to go by, in milliseconds.
@@ -81,9 +81,7 @@ export function Numeral({
         </small>
       </span>
       {telling && wanted !== map && (
-        <span className="survey">
-          Map of {map === MODERN ? 'today' : say(map)}
-        </span>
+        <span className="survey">Map of {amid(map)}</span>
       )}
     </p>
   )

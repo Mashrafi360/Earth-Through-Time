@@ -104,10 +104,14 @@
 }
 .numeral.data {
   bottom: 222px;
-  /* Never taller than the space the title leaves. */
+  /* Never taller than the space the title leaves, also with larger text. */
   font-size: clamp(
     60px,
-    min(var(--most, 15vw), 30svh, calc((100svh - 592px) / 0.76)),
+    min(
+      var(--most, 15vw),
+      30svh,
+      calc((100svh - 592px - 14 * (1rem - 16px)) / 0.76)
+    ),
     290px
   );
   font-variant-numeric: tabular-nums;

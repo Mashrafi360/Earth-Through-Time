@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { open, scenes, watch } from './open.ts'
+import { inline } from '../src/library/records.ts'
 
 for (const [name, hash, title] of scenes)
   for (const size of ['desktop', 'phone'] as const)
@@ -98,4 +99,43 @@ test('both lives stand out on the page that compares them', async ({
     expect(far).toHaveLength(2)
     for (const d of far) expect(d).toBeGreaterThan(0.25)
   }
+})
+test('names stand in a sentence with their article', async ({ page }) => {
+  for (const name of [
+    'Mongol Empire',
+    'United States',
+    'People’s Republic of China',
+    'Han dynasty',
+    'Kingdom of Kush',
+  ])
+    expect(inline(name)).toBe('the ' + name)
+  for (const name of ['Ancient Rome', 'Alexander’s empire', 'India', 'Sumer'])
+    expect(inline(name)).toBe(name)
+  await open(page, '#/profile/mughal')
+  await expect(
+    page.getByRole('link', { name: /^Compare the Mughal Empire with / }),
+  ).toBeAttached()
+})
+test('large text leaves the numbers page readable', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await open(page, '#/numbers')
+  await expect(page.locator('.numeral.data')).toBeVisible()
+  await page.addStyleTag({ content: 'html { font-size: 200% !important }' })
+  await expect(async () => {
+    const links = (await page.locator('.measure .links').boundingBox())!,
+      year = (await page.locator('.numeral.data').boundingBox())!
+    expect(year.y + 4).toBeGreaterThan(links.y + links.height)
+  }).toPass()
+})
+test('today is a small word inside a sentence', async ({ page }) => {
+  await open(page, '#/profile/usa')
+  await expect(page.locator('main')).toContainText('Since then')
+  await page
+    .getByRole('heading', { name: 'Since then' })
+    .scrollIntoViewIfNeeded()
+  await expect(page.locator('p.globe')).toContainText(
+    'United States of America today, Natural Earth',
+  )
+  await open(page, '#/at/today')
+  await expect(page.locator('h1')).toHaveText('The world, today')
 })

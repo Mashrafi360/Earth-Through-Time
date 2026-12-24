@@ -16,7 +16,7 @@ import { useResize } from '../app/size'
 import { Step } from '../app/Step'
 import { link, onMap } from '../time/moments'
 import { River } from '../time/River'
-import { say } from '../time/words'
+import { amid, say } from '../time/words'
 import { findsAt, thingAt, Cut } from '../world/things'
 import { bridge } from '../world/World'
 import { keep, shuffle } from './best'
@@ -150,7 +150,7 @@ function Rounds({ again }: { again: () => void }) {
             {!result
               ? 'What year is this map?'
               : result.off
-                ? `It was ${say(year)}`
+                ? `It was ${amid(year)}`
                 : 'Exactly right'}
           </h1>
           {!result ? (
@@ -178,7 +178,7 @@ function Rounds({ again }: { again: () => void }) {
             <>
               <p role="status">
                 {result.off
-                  ? `You said ${say(guess)}. That is ${result.off} ${result.off === 1 ? 'map' : 'maps'} away and gives you ${result.points} points.`
+                  ? `You said ${amid(guess)}. That is ${result.off} ${result.off === 1 ? 'map' : 'maps'} away and gives you ${result.points} points.`
                   : `${say(year)}. That gives you ${result.points} points.`}
               </p>
               {onMap(year).length > 0 && (
@@ -220,7 +220,7 @@ function Rounds({ again }: { again: () => void }) {
       <div className="settle">
         {!result ? (
           <button className="solid" onClick={answer}>
-            It is {say(guess)}
+            It is {amid(guess)}
           </button>
         ) : (
           <button className="solid" onClick={next}>

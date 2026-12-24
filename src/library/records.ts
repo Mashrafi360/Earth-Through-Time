@@ -95,5 +95,12 @@ export const span = (p: Summary) => {
     era = to.slice(to.lastIndexOf('\u00a0'))
   return (from.endsWith(era) ? from.slice(0, -era.length) : from) + ' – ' + to
 }
+// A name as it stands inside a sentence.
+export const inline = (name: string) =>
+  /(Empire|dynasty|kingdom|Caliphate|Sultanate|Union|Federation|Alliance|States|civilization|centres|builders|Cholas)$|^(Kingdom|Republic|Commonwealth|People’s Republic) /.test(
+    name,
+  )
+    ? 'the ' + name
+    : name
 export const url = (id: string) => '#/profile/' + id
 export const cityDate = (n: number) => (n ? format(n) : 'Modern · v5.1.2')

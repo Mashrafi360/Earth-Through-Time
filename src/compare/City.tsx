@@ -8,7 +8,7 @@ import { settle } from '../world/seat'
 import { cities, entity, type Cities } from '../library/records'
 import { useRecord } from '../library/useRecord'
 import { MODERN, timeline } from '../dates'
-import { say, survey } from '../time/words'
+import { amid, say, survey } from '../time/words'
 import { nearest, stacked } from '../app/director'
 
 // Every recorded name of a place, so any of them finds it.
@@ -165,11 +165,11 @@ export function City() {
             </p>
             <p className="globe">
               {geometry?.year === map && year === map
-                ? `Map of ${say(map)}, ${survey(map).source}` +
-                  (map === at ? '' : `, the closest survey to ${say(at)}`)
+                ? `Map of ${amid(map)}, ${survey(map).source}` +
+                  (map === at ? '' : `, the closest survey to ${amid(at)}`)
                 : noMap === map
-                  ? `The map of ${say(map)} did not load`
-                  : 'Loading the map of ' + say(map)}
+                  ? `The map of ${amid(map)} did not load`
+                  : 'Loading the map of ' + amid(map)}
             </p>
           </>
         ) : failed ? (

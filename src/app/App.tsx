@@ -10,7 +10,7 @@ import { ahead, page } from './page'
 import { Safe } from './Safe'
 import { Versus, mapping } from '../compare/Versus'
 import { World, bridge } from '../world/World'
-import { say } from '../time/words'
+import { amid } from '../time/words'
 import './app.css'
 // The three words at the top come first, then what they lead to.
 const Explore = page(() => import('../explore/Explore'))
@@ -91,7 +91,7 @@ export default function App() {
             duel && <Versus />
           )
         }
-        description={`The world${game ? '' : ', ' + say(year)}. Arrow keys turn the planet, plus and minus zoom, 0 resets. ${game ? '' : route.scene === 'measure' ? 'The All figures button lists every value.' : 'Map tools has a list of every place.'}`}
+        description={`The world${game ? '' : ', ' + amid(year)}. Arrow keys turn the planet, plus and minus zoom, 0 resets. ${game ? '' : route.scene === 'measure' ? 'The All figures button lists every value.' : 'Map tools has a list of every place.'}`}
         onPick={(p, pin, at) => bridge.pick?.(p, pin, at)}
         onTouch={() => bridge.touch?.()}
         onHover={(p) => bridge.over?.(p)}
@@ -169,7 +169,7 @@ export default function App() {
       )}
       {failed !== undefined && planet && !covered && (
         <div className="alert plate" role="alert">
-          The map for {say(failed)} did not load.
+          The map for {amid(failed)} did not load.
           <button className="text" onClick={() => void go(failed)}>
             Try again
           </button>

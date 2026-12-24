@@ -5,7 +5,7 @@ import { stops } from '../app/route'
 import { mark } from '../app/opened'
 import { Step } from '../app/Step'
 import { entity, span } from '../library/records'
-import { say } from '../time/words'
+import { amid } from '../time/words'
 import { useWorks } from './art'
 import { Art, Fact, Panel } from './Plate'
 import { bar, rest, row, sheet, tall } from './seat'
@@ -247,7 +247,7 @@ export function Thing({
           <p className="fact">Loading…</p>
         )}
       </div>
-      <nav className="turns" aria-label={'Things made around ' + say(year)}>
+      <nav className="turns" aria-label={'Things made around ' + amid(year)}>
         <Step
           way="left"
           label="Previous object"

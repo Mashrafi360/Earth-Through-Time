@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import pairs from '../../research/pairs.json'
 import { still, useCover } from '../app/director'
 import { note, useRoute } from '../app/route'
-import { entity } from '../library/records'
+import { entity, inline } from '../library/records'
 import { Foot } from '../app/Foot'
 
 type Pair = (typeof pairs)[number]
@@ -146,7 +146,7 @@ export function Pictures() {
           </p>
           {who && (
             <a className="text" href={'#/profile/' + who.id}>
-              The story of {who.name}
+              The story of {inline(who.name)}
             </a>
           )}
         </div>

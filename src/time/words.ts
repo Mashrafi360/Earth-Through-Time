@@ -4,6 +4,9 @@ export const digits = (y: number) =>
   y === MODERN ? 'Today' : String(Math.abs(y))
 export const say = (y: number) =>
   y === MODERN ? 'Today' : digits(y) + '\u00a0' + era(y)
+// The same inside a sentence: “the map of today”, and “in 1650 CE” or “today”.
+export const amid = (y: number) => (y === MODERN ? 'today' : say(y))
+export const during = (y: number) => (y === MODERN ? 'today' : 'in ' + say(y))
 // What each survey is, in one plain line.
 export function survey(y: number) {
   if (y === MODERN)
