@@ -1,5 +1,7 @@
-// Every age must keep its text readable and its mapped land unlike bare ground.
+// Every age and every room of the gallery must keep its text readable and its mapped land unlike bare ground.
+import { readFileSync } from 'node:fs'
 import { ages, cover } from '../src/time/ages.ts'
+import { hall, rooms } from '../src/time/rooms.ts'
 const part = (h) =>
   [1, 3, 5]
     .map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
@@ -26,7 +28,9 @@ function lab(h) {
 const apart = (a, b) => Math.hypot(...lab(a).map((n, i) => n - lab(b)[i]))
 const problems = []
 const need = (ok, text) => ok || problems.push(text)
-for (const a of [...ages, cover]) {
+const walls = [...rooms, hall],
+  gold = '#f0c04f'
+for (const a of [...ages, cover, ...walls]) {
   for (const [x, y, min] of [
     ['ink', 'ground', 4.5],
     ['soft', 'ground', 4.5],
@@ -58,7 +62,32 @@ for (const a of [...ages, cover]) {
       )
   })
 }
+for (const a of walls) {
+  // Years, dates and links of a room are written in its deep colour.
+  for (const [x, y, min] of [
+    [a.accent, a.ground, 4.5],
+    [a.accent, a.deep, 3],
+    [a.soft, a.deep, 4.5],
+    [gold, a.plate, 7],
+  ])
+    need(contrast(x, y) >= min, `${a.id}: ${x} on ${y} is hard to read`)
+}
+// What the page wears before its script has run.
+const css = readFileSync('src/app/app.css', 'utf8'),
+  first = css.match(/\n\.within \{([^}]*)\}/)?.[1] ?? '',
+  html = readFileSync('index.html', 'utf8')
+need(css.includes(`--accent: ${gold};`), 'app.css: the gold of dark sheets')
+for (const k of [...first.matchAll(/--(\w+): (#\w{6});/g)])
+  need(hall[k[1]] === k[2], `app.css: .within has another --${k[1]}`)
+need(
+  (first.match(/--/g) ?? []).length === 12,
+  'app.css: .within lacks a colour',
+)
+need(
+  html.split(hall.ground).length === 3 && html.includes(hall.ink),
+  'index.html: the first colours are not those of the hall',
+)
 if (problems.length) throw Error(problems.join('\n'))
 console.log(
-  `Checked ${ages.length} ages and the front page: text contrast, map ink and wash separation`,
+  `Checked ${ages.length} ages, their rooms, the hall and the front page: text contrast, map ink and wash separation`,
 )

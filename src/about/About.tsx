@@ -4,7 +4,7 @@ import { Foot } from '../app/Foot'
 import { low, useSize } from '../app/size'
 import { at } from '../app/route'
 import type { View } from '../planet/camera'
-import { ages, until, ageOf } from '../time/ages'
+import { ages, until } from '../time/ages'
 import { inEra } from '../dates'
 import { say, survey } from '../time/words'
 import { bar, settle, tall } from '../world/seat'
@@ -226,7 +226,6 @@ function Coverage() {
             style={
               {
                 '--share': share / 100,
-                '--fill': ageOf(y).ground,
                 '--i': i,
               } as React.CSSProperties
             }
@@ -345,8 +344,10 @@ export default function About() {
         <header className="leaf">
           <h2 id="paints">Painted with what people had</h2>
           <p>
-            Ten ages, each in colours that were made or prized at the time.
-            Shades on a screen are a likeness, picked by eye.
+            On the front page the Earth wears ten ages, each in colours that
+            were made or prized at the time. On the pages behind it, one deep
+            colour marks each age. Shades on a screen are a likeness, picked by
+            eye.
           </p>
         </header>
         {ages.map((a) => (

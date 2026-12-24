@@ -16,8 +16,7 @@ import {
 import { useRecord } from '../library/useRecord'
 import { MODERN } from '../dates'
 import { notes } from '../studies/notes'
-import { rgb } from '../planet/color'
-import { ageOf } from '../time/ages'
+import { roomOf } from '../time/rooms'
 import { place } from '../time/scale'
 import { during, say } from '../time/words'
 import { pictures, useWorks } from '../world/art'
@@ -28,16 +27,6 @@ const close = (p: Summary) => p.end?.year ?? 2026
 // The colours of the age in which most of its life fell.
 const heart = (p: Summary) =>
   Math.round((p.start.year + Math.min(2024, close(p))) / 2)
-const light = (hex: string) =>
-  rgb(hex).reduce((sum, v, i) => sum + v * [0.3, 0.59, 0.11][i], 0)
-// The bar of a life stands on the ground of the first one. Its own ink shows
-// there, or its own ground if both are dark or both are light.
-const bar = (p: Summary, on: Summary) => {
-  const { ink, ground } = ageOf(heart(p)),
-    under = light(ageOf(heart(on)).ground),
-    [own, other] = [ink, ground].map((c) => Math.abs(light(c) - under))
-  return own > 0.4 || own > other ? ink : ground
-}
 const km = new Intl.NumberFormat('en', {
   notation: 'compact',
   maximumSignificantDigits: 2,
@@ -245,7 +234,7 @@ export function Lives() {
               <li key={p.id}>
                 <span
                   style={{
-                    background: bar(p, a),
+                    background: roomOf(heart(p)).accent,
                     left: l * 100 + '%',
                     width: Math.max(0.4, (r - l) * 100) + '%',
                   }}

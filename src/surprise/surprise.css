@@ -15,7 +15,9 @@
   gap: clamp(28px, 5vw, 90px);
   padding: calc(var(--top) + 10px) var(--gap) 20px;
   color: var(--ink);
-  background: var(--ground);
+  /* A lamp over the thing on show. */
+  background:
+    radial-gradient(52% 74% at 27% 46%, #ffffffb8, transparent), var(--ground);
   animation: flood 620ms var(--ease);
 }
 .shown-large {
@@ -58,7 +60,7 @@
 }
 .tale .happened {
   font-size: var(--title);
-  color: var(--ink);
+  color: var(--accent);
 }
 .tale .happened small {
   display: block;

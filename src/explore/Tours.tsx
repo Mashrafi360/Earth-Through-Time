@@ -33,7 +33,7 @@ export default function Tours() {
     { works } = useWorks(),
     asked = query.get('on'),
     view = views.find(([k]) => k === asked)?.[0] ?? 'history'
-  useCover('Tours', 'night')
+  useCover('Tours', 'hall')
   return (
     <Hall
       here="Tours"

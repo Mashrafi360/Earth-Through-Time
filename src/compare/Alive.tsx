@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Crumb } from '../app/Crumb'
 import { still, useCover } from '../app/director'
 import { Icon } from '../app/Icon'
-import { ageOf, ages } from '../time/ages'
+import { roomOf, rooms } from '../time/rooms'
 import { digits, era, say } from '../time/words'
 import steps from './crowd.json'
-import { paints } from './paints'
 import './views.css'
 
 const DOT = 5,
@@ -14,7 +13,7 @@ const DOT = 5,
   // The age in which the count first reached each dot colours it for good.
   born = Array.from({ length: total }, (_, i) => {
     const first = rows.find((r) => r[2] > i * DOT) ?? rows.at(-1)!
-    return ages.indexOf(ageOf(first[0]))
+    return rooms.indexOf(roomOf(first[0]))
   })
 const count = (n: number) =>
   n >= 1000
@@ -83,7 +82,7 @@ export default function Alive() {
           x = w / 2 + Math.cos(t) * out,
           y = h / 2 + Math.sin(t) * out
         ctx.globalAlpha = ring[n]
-        ctx.fillStyle = ctx.strokeStyle = paints[born[n]]
+        ctx.fillStyle = ctx.strokeStyle = rooms[born[n]].accent
         ctx.beginPath()
         ctx.arc(x, y, size - ctx.lineWidth / 2, 0, 7)
         ctx.stroke()
@@ -114,7 +113,7 @@ export default function Alive() {
     }
   }, [])
   // The one dark page. Its own ground is set in play.css.
-  useCover('Everyone alive', 1812, '#0e131f')
+  useCover('Everyone alive', 'hall')
   // It runs once by itself, unless someone asked for less motion.
   useEffect(() => {
     want.current = rows[i]

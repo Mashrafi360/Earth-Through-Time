@@ -12,6 +12,7 @@ import {
   wear,
 } from '../app/director'
 import { at } from '../app/route'
+import { ageOf } from '../time/ages'
 import { useResize, useSize } from '../app/size'
 import { drag } from '../app/Stage'
 import { say } from '../time/words'
@@ -44,7 +45,7 @@ export function Name() {
   return (
     <>
       {!sheet && (
-        <div className={'night' + (opening ? '' : ' gone')} aria-hidden="true">
+        <div className={'hall' + (opening ? '' : ' gone')} aria-hidden="true">
           <Sky />
           <Ring of={orbit()} back />
         </div>
@@ -305,7 +306,7 @@ export function Opening({
         {!sheet && <Ring of={orbit()} />}
         <ul className="years" ref={years} aria-label="Maps to begin with">
           {slices.map((s) => (
-            <li key={s.year} style={wear(s.year)}>
+            <li key={s.year} style={wear(s.year, ageOf(s.year))}>
               <a
                 href={at(s.year)}
                 aria-label={say(s.year)}

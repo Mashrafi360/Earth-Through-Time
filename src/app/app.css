@@ -91,6 +91,10 @@
   --heading: clamp(28px, 3.1vw, 48px);
   --section: clamp(32px, 4.2vw, 66px);
   --poster: clamp(min(54px, 14.5vw), min(10.4vw, 18.5svh), 176px);
+  /* Things to press on a pale wall: a pane of white with a thin edge. */
+  --pane: color-mix(in srgb, #fff 58%, transparent);
+  --lit: color-mix(in srgb, #fff 92%, transparent);
+  --edge: color-mix(in srgb, var(--ink) 15%, transparent);
   font-family: var(--face);
   font-size: var(--base);
   line-height: 1.5;
@@ -114,6 +118,22 @@
     --land 700ms 250ms,
     --line 700ms 250ms,
     --sea 700ms 250ms;
+}
+/* Every page but the front one begins on the walls of the hall, so that no dark
+   goes by first. index.html sets the class, src/time/rooms.ts has the colours. */
+.within {
+  --ground: #ebeae6;
+  --deep: #cdccc6;
+  --ink: #161f2e;
+  --soft: #444f5d;
+  --plate: #132136;
+  --pen: #f7f3ea;
+  --dim: #bbc0c7;
+  --accent: #1c4470;
+  --on: #ffffff;
+  --land: #f1eadb;
+  --line: #241f20;
+  --sea: #254e6f;
 }
 * {
   box-sizing: border-box;
@@ -220,6 +240,9 @@ svg.icon {
   color: var(--pen);
   background: var(--plate);
   --soft: var(--dim);
+  /* The gold of the front page. A deep colour would sink into the dark sheet. */
+  --accent: #f0c04f;
+  --on: #1a1f33;
 }
 .plate :focus-visible,
 .plate:focus-visible {
@@ -377,7 +400,7 @@ svg.icon {
   font-size: clamp(120px, min(24vw, 50svh), 460px);
   line-height: 0.72;
   letter-spacing: -0.055em;
-  color: var(--ink);
+  color: var(--accent);
   white-space: nowrap;
   font-weight: var(--wght);
   font-variation-settings:
@@ -540,8 +563,17 @@ svg.icon {
   height: 100%;
   max-width: none;
   max-height: none;
-  color: var(--on);
-  background: var(--accent);
+  color: var(--pen);
+  background: var(--plate);
+  --soft: var(--dim);
+  --accent: #f0c04f;
+  --on: #1a1f33;
+}
+/* Over the front page the sheet is its night sky. */
+[data-age='cover'] .sheet {
+  --plate: var(--ground);
+  --pen: var(--ink);
+  --dim: #c9d0de;
 }
 .sheet::backdrop {
   background: none;

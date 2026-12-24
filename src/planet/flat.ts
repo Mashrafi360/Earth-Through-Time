@@ -1,6 +1,7 @@
 import { rgb, css } from './color'
 import { MODERN } from '../dates'
 import { ageOf, type Age } from '../time/ages'
+import { roomOf } from '../time/rooms'
 import tints from './tints.json'
 import { geometry, hit, type Geometry, type Place } from './geometry'
 import {
@@ -57,8 +58,8 @@ export class Sheet {
     this.page = page
     this.options = options
     this.sides = [
-      { year, age: ageOf(year) },
-      { year, age: ageOf(year) },
+      { year, age: roomOf(year) },
+      { year, age: roomOf(year) },
     ]
     void geometry(MODERN).then(
       (g) => {
@@ -116,7 +117,7 @@ export class Sheet {
     return () => void this.listeners.delete(f)
   }
   show(g: Geometry, _?: { x: number; y: number }, paint = g.year) {
-    this.sides[0] = { year: g.year, age: ageOf(paint), geometry: g }
+    this.sides[0] = { year: g.year, age: roomOf(paint), geometry: g }
     this.ready = true
     this.wake()
   }
@@ -142,7 +143,7 @@ export class Sheet {
   compare(a: Geometry, b: Geometry) {
     this.sides = [a, b].map((g) => ({
       year: g.year,
-      age: ageOf(g.year),
+      age: roomOf(g.year),
       geometry: g,
     }))
     if (this.split < 0) this.split = this.stage.w / 2

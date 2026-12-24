@@ -21,9 +21,15 @@
     <title>Earth Through Time</title>
     <style>
       html { background: #101b33; color: #f8f1e2; }
+      .within { background: #ebeae6; color: #161f2e; }
       .wait body { visibility: hidden; }
     </style>
     <script>
+      // Only the front page is dark. The others have pale walls (src/time/rooms.ts).
+      if (/^#\/?[^/?]/.test(location.hash)) {
+        document.documentElement.className = 'within'
+        document.querySelector('meta[name=theme-color]').content = '#ebeae6'
+      }
       // In the seconds of an update the first files can belong to the version
       // that has just gone. The page then loads again, three times at most.
       // src/app/page.tsx does this for the files that come later.

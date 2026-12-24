@@ -39,7 +39,7 @@ function Sizes() {
 export function Hub() {
   const bars = (crowd as [number, number, number][]).filter(([y]) => y >= 1000),
     most = bars.at(-1)![2]
-  useCover('Compare', 'night')
+  useCover('Compare', 'hall')
   return (
     <Hall here="Compare">
       <ul className="tiles six">

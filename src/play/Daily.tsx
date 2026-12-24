@@ -113,11 +113,11 @@ export default function Daily() {
     q = round[at],
     pick = diary.picks[at],
     solved = pick !== undefined
-  useCover('Today’s five', 'night')
+  useCover('Today’s five', 'hall')
   // The answer puts the page in the colours of its own time.
   useLayoutEffect(() => {
     if (q && solved) suit(told(q).year)
-    else suit('night')
+    else suit('hall')
   }, [q, solved])
   useEffect(() => {
     title.current?.focus({ preventScroll: true })

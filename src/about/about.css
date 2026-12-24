@@ -79,13 +79,16 @@
   position: absolute;
   inset: auto 0 0;
   height: max(3px, calc(var(--share) * 100%));
-  background: var(--fill);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pen) 70%, transparent);
+  background: color-mix(in srgb, var(--pen) 80%, var(--plate));
   transform-origin: bottom;
 }
 .columns a:hover,
 .columns a:focus-visible {
   background: color-mix(in srgb, currentColor 24%, transparent);
+}
+.columns a:hover .fill,
+.columns a:focus-visible .fill {
+  background: var(--accent);
 }
 .columns .row {
   display: none;
@@ -384,8 +387,7 @@
   .columns .row i {
     height: 17px;
     width: max(3px, calc(var(--share) * 100%));
-    background: var(--fill);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pen) 70%, transparent);
+    background: color-mix(in srgb, var(--pen) 80%, var(--plate));
   }
   .limits ul {
     grid-template-columns: 1fr;

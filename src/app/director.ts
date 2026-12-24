@@ -6,7 +6,8 @@ import { covers } from './covers'
 import type { Geometry, Place } from '../planet/geometry'
 import { blank, geometry } from '../planet/geometry'
 import type { View } from '../planet/camera'
-import { ageOf, cover, type Age } from '../time/ages'
+import { cover, type Age } from '../time/ages'
+import { hall, roomOf } from '../time/rooms'
 import { nameOf } from '../data/names'
 import type { Territory } from '../data/political'
 import { at, lastMap, read, stops, yearOf } from './route'
@@ -130,10 +131,14 @@ export function mount(
   overlay.name = label
   overlay.cover = covers
   // Only the map page shows the colours of its date right away. Every other one
-  // starts in the dark blue the site opens with, until it puts on its own.
+  // starts in the plain hall, until it puts on its own.
   const lent = borrowed || read().scene !== 'world'
   if (!borrowed)
-    dress(state.year, undefined, lent || state.opening ? cover : undefined)
+    dress(
+      state.year,
+      undefined,
+      state.opening ? cover : lent ? hall : undefined,
+    )
   let late = 0
   const watch = globe.on(() => {
     // This picture is the first one after a page has said where it stands.
@@ -184,13 +189,13 @@ const colours = [
 ] as const
 // The colours of an age, as custom properties. The letters are the same in all of
 // them.
-export function wear(year: number, a = ageOf(year)) {
+export function wear(year: number, a = roomOf(year)) {
   return Object.fromEntries(
     colours.map((k) => ['--' + k, a[k]]),
   ) as React.CSSProperties
 }
 // Put the whole page in them.
-function dress(year: number, ground?: string, a: Age = ageOf(year)) {
+function dress(year: number, ground?: string, a: Age = roomOf(year)) {
   const root = document.documentElement
   root.dataset.age = a.id
   for (const [k, v] of Object.entries(wear(year, a)))
@@ -202,15 +207,15 @@ function dress(year: number, ground?: string, a: Age = ageOf(year)) {
 // Pages that cover the planet only borrow the colours of an age. The map below
 // them stays as it was, so there is nothing to load and nothing to fail.
 let borrowed = false
-// `night` is the dark blue of the front page, which suits every age.
-export function suit(year: number | 'night', ground?: string) {
+// `hall` is for pages about no age in particular.
+export function suit(year: number | 'hall', ground?: string) {
   borrowed = true
-  if (year === 'night') dress(state.year, ground, cover)
+  if (year === 'hall') dress(state.year, ground, hall)
   else dress(year, ground)
 }
 // Whether the page and the map both wear the age of this year.
 export const worn = (year: number) =>
-  !borrowed && ageOf(state.paint) === ageOf(year)
+  !borrowed && roomOf(state.paint) === roomOf(year)
 let ticket = 0
 export async function go(
   year: number,
@@ -298,7 +303,7 @@ export function veil(amount: number) {
 // with a clear planet, so the cover stays until the next one is there.
 export function useCover(
   title: string,
-  year?: number | 'night',
+  year?: number | 'hall',
   ground?: string,
 ) {
   // It wears its own colours from the first moment.

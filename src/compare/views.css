@@ -30,7 +30,7 @@
 }
 .sizes li svg {
   display: block;
-  fill: var(--ink);
+  fill: var(--accent);
   margin-bottom: 12px;
   min-width: 6px;
   transition: fill 300ms;
@@ -39,7 +39,7 @@
 }
 .sizes li a:hover svg,
 .sizes li a:focus-visible svg {
-  fill: var(--accent);
+  fill: var(--ink);
 }
 .sizes li b {
   display: block;
@@ -86,16 +86,7 @@
   z-index: 5;
   height: 100svh;
   overflow: hidden;
-  background: #0e131f;
-  color: #fff;
-}
-/* The bar on top takes the colours of the sheet below it. */
-:root:has(.crowd) {
-  --ground: #0e131f !important;
-  --ink: #fff !important;
-  --soft: #b9c2d4 !important;
-  --accent: #f4c54a !important;
-  --paper: #0e131f !important;
+  background: var(--ground);
 }
 .crowd canvas {
   position: absolute;
@@ -141,7 +132,7 @@
   display: block;
   font-size: var(--small);
   margin-top: 10px;
-  color: #b9c2d4;
+  color: var(--soft);
 }
 .crowd .key a {
   color: inherit;

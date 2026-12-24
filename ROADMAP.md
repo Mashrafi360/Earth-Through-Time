@@ -2,6 +2,16 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## The gallery · December 2026
+
+Only colours changed. The front page, the layouts and the information stayed as they were.
+
+- Whole pages in ten strong colours were too much at once. Behind the front page the walls are pale now, and the planet and the objects carry the colour (`src/time/rooms.ts`).
+- Each age keeps one deep colour for its year, its place on the timeline and its button.
+- All maps share eight softer washes. Panels are dark with cream words, like the night outside.
+- The search opens on a dark sheet instead of a bright one. The crowd of Everyone alive stands on a pale wall.
+- The Sources page says where the full colours are now.
+
 ## Another careful round · December 2026
 
 Nothing was added and no layout changed.

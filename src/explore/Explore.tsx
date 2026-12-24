@@ -14,7 +14,7 @@ const widths = (cast: string[]) => {
 }
 // The first page of the Library: seven times, each a sheet of its own paint.
 export default function Explore() {
-  useCover('Times', 'night')
+  useCover('Times', 'hall')
   return (
     <Hall here="Times">
       <ol className="times">

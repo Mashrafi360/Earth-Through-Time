@@ -7,7 +7,7 @@ import { place } from '../time/scale'
 import { useWorks } from '../world/art'
 import { Choices, Hall } from './Frame'
 import { Signs } from './Sign'
-import { dawn, endOf, light } from './spans'
+import { dawn, endOf, jewel } from './spans'
 import './explore.css'
 
 const regions = [
@@ -91,7 +91,7 @@ function Chart() {
                 key={p.id}
                 style={{
                   left: place(Math.max(p.from, -3150)) * 100 + '%',
-                  color: light(p),
+                  color: jewel(p),
                 }}
               >
                 {p.name}
@@ -151,7 +151,7 @@ export default function People() {
     asked = query.get('in') ?? 'known',
     view = views.some(([k]) => k === asked) ? asked : 'known',
     list = pickFrom(view)
-  useCover('Civilizations', 'night')
+  useCover('Civilizations', 'hall')
   return (
     <Hall
       here="Civilizations"

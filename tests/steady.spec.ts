@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import sharp from 'sharp'
+import { hall, rooms } from '../src/time/rooms.ts'
 import { mapped, open, risen } from './open.ts'
 
 // Things that once went wrong: moving through the pages quickly, coming back to
@@ -232,9 +233,32 @@ test('a page opened by its link does not flash the colours of the map', async ({
     const worn = await page.evaluate(
       () => (window as unknown as { worn: string[] }).worn,
     )
-    expect(worn[0]).toBe('#101b33')
+    expect(worn[0]).toBe(hall.ground)
     expect(worn, to).toHaveLength(steps)
   }
+})
+// The walls are there before the script is, so nothing dark goes by.
+test('only the front page is dark, from the first moment', async ({ page }) => {
+  await page.route(/\/assets\/index-[^/]+\.js$/, () => {})
+  const wall = () =>
+    page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+  const css = (hex: string) =>
+    `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`
+  for (const [to, colour] of [
+    ['', '#101b33'],
+    ['#/', '#101b33'],
+    ['#/explore', hall.ground],
+    ['#/at/1650', hall.ground],
+  ]) {
+    await page.goto('about:blank')
+    await page.goto('/' + to, { waitUntil: 'commit' })
+    await expect.poll(wall, to).toBe(css(colour))
+  }
+  await page.unrouteAll({ behavior: 'ignoreErrors' })
+  await page.goto('about:blank')
+  await open(page, '#/at/1650')
+  const room = rooms.find((r) => r.id === 'cochineal')!
+  await expect.poll(wall).toBe(css(room.ground))
 })
 test('a picture leads to its story in one step', async ({ page }) => {
   await open(page, '#/pictures?q=giza')

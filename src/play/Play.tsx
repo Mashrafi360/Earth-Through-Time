@@ -64,7 +64,7 @@ function Hub() {
       const n = best(g)
       return n && 'Best: ' + games[g].count(n)
     }
-  useCover('Play', 'night')
+  useCover('Play', 'hall')
   return (
     <Hall title="Play">
       <ul className="tiles arcade">

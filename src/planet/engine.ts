@@ -1,4 +1,5 @@
 import { ageOf, type Age, type Material } from '../time/ages'
+import { roomOf } from '../time/rooms'
 import tints from './tints.json'
 import { hit, type Geometry, type Place } from './geometry'
 import {
@@ -203,7 +204,7 @@ export class Planet {
     this.canvas = canvas
     this.page = new Backdrop(page)
     this.options = options
-    const age = ageOf(year)
+    const age = roomOf(year)
     this.sides = [
       { year, age },
       { year, age },
@@ -393,7 +394,7 @@ export class Planet {
   // Only the borders are new. The land and sea below them stay as painted.
   // Another year's paint can be lent to a map whose date is still a question.
   show(g: Geometry, origin?: { x: number; y: number }, paint = g.year) {
-    this.put({ year: g.year, age: ageOf(paint), geometry: g }, origin)
+    this.put({ year: g.year, age: roomOf(paint), geometry: g }, origin)
   }
   // Every age on one globe. The land is bare until a survey comes for its slice.
   fan(
@@ -456,7 +457,7 @@ export class Planet {
   compare(a: Geometry, b: Geometry) {
     this.settle()
     for (const [i, g] of [a, b].entries()) {
-      const age = ageOf(g.year)
+      const age = roomOf(g.year)
       if (this.sides[i].geometry === g && this.sides[i].age === age) continue
       this.release(this.sides[i])
       this.sides[i] = { year: g.year, age, geometry: g }

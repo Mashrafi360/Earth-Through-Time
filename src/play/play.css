@@ -19,6 +19,17 @@
 .is-today .gist {
   font-size: var(--large);
 }
+/* The one dark sheet among the pale ones, with the night and gold of the front. */
+.is-today a {
+  color: var(--pen);
+  background: radial-gradient(
+    90% 90% at 70% 62%,
+    color-mix(in srgb, var(--sea) 55%, var(--plate)),
+    var(--plate) 76%
+  );
+  --ink: var(--pen);
+  --accent: #f0c04f;
+}
 /* The page of a calendar that is torn off every day. */
 .is-today .motif {
   inset: auto 6% 13%;
@@ -1033,14 +1044,15 @@ a:hover .dots .way {
   font-weight: var(--strong);
   line-height: 1.2;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  background: var(--pane);
+  box-shadow: inset 0 0 0 1px var(--edge);
   transition:
     background 220ms,
     color 220ms,
     opacity 220ms;
 }
 .answers button:not([aria-disabled]):hover {
-  background: color-mix(in srgb, var(--ink) 24%, transparent);
+  background: var(--lit);
 }
 .answers [aria-disabled] {
   cursor: default;
@@ -1060,7 +1072,7 @@ a:hover .dots .way {
   box-shadow: inset 0 0 0 2px var(--ink);
 }
 .answers .rest {
-  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  background: none;
 }
 /* Room for the answer, so nothing jumps when it comes. */
 /* Room for what comes with the answer, so that nothing moves then. */

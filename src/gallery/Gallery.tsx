@@ -157,7 +157,7 @@ export default function Gallery() {
     wall = slow || by === 'colour' ? by : by + on,
     cut = !slow && by !== 'colour' && whole !== wall && list.length > FEW + 4
   const shown = works?.find((w) => w.id === query.get('work'))
-  useCover(shown?.title ?? 'Pictures', 'night')
+  useCover(shown?.title ?? 'Pictures', 'hall')
   // A choice starts a fresh wall, so whatever was searched for goes.
   const change = (o: Record<string, string | undefined>) =>
     note(here({ q: undefined, category: undefined, entity: undefined, ...o }))
