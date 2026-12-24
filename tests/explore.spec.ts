@@ -29,7 +29,7 @@ test('an object on a cover opens beside the globe', async ({ page }) => {
   await expect(page).toHaveURL(/#\/at\/.+\?thing=/)
   await expect(page.locator('.panel h2')).toHaveText('Apollo 11 capsule')
 })
-test('names, dates and objects fit on the seven sheets', async ({ page }) => {
+test('names, dates and objects fit in the seven arches', async ({ page }) => {
   for (const [width, height] of [
     [1241, 700],
     [1366, 768],
@@ -45,7 +45,7 @@ test('names, dates and objects fit on the seven sheets', async ({ page }) => {
     await expect(sheets).toHaveCount(7)
     for (let i = 0; i < 7; i++) {
       await sheets.nth(i).scrollIntoViewIfNeeded()
-      await sheets.nth(i).hover({ position: { x: 30, y: 40 } })
+      await sheets.nth(i).hover()
       const cut = await sheets.evaluateAll((all) =>
         all.flatMap((sheet) => {
           const box = sheet.getBoundingClientRect()
@@ -64,8 +64,23 @@ test('names, dates and objects fit on the seven sheets', async ({ page }) => {
             .map((e) => sheet.textContent + ' cuts ' + e.tagName)
         }),
       )
-      expect(cut, `${width} wide, sheet ${i + 1} open`).toEqual([])
+      expect(cut, `${width} wide, arch ${i + 1} lit`).toEqual([])
     }
+    // Arches in one row stand on one floor, and nothing sticks out of them.
+    const bad = await page.locator('.arch').evaluateAll((all) => {
+      const at = all.map((a) => a.getBoundingClientRect())
+      return all.flatMap((a, i) => [
+        ...at
+          .filter((b) => Math.abs(b.top - at[i].top) < 2)
+          .filter((b) => Math.abs(b.bottom - at[i].bottom) > 1)
+          .map(() => i + ' stands higher or lower'),
+        ...[...a.querySelectorAll('img')]
+          .map((e) => e.getBoundingClientRect())
+          .filter((r) => r.width && r.top < at[i].top)
+          .map(() => i + ' is too low for its object'),
+      ])
+    })
+    expect(bad, width + ' wide').toEqual([])
   }
 })
 test('five words lead through the Library, one page at a time', async ({

@@ -2,6 +2,12 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## A museum at night · December 2026
+
+- The step from the dark front page to white pages was hard, and the first page of the Library was seven striped rows with a small object at the end of each. Library, Play and Surprise me now share the night of the front page. Only the map stands in daylight.
+- The seven times are an arcade: an arch for each, a lamp in the colour of its age, one treasure in the light. The same light falls on the covers of the tours, the cards of Compare and Play, and the finds of Surprise me.
+- Gold leads on everywhere. All outlines of civilizations have one tone, and the grey bands are gone.
+
 ## Ten equal slices · December 2026
 
 - On the front page the slices were as wide as their lands. The one of 1450 CE was too thin for its year, so the year went missing. All ten are equally wide now, and four years greet the visitor on every screen.

@@ -19,16 +19,9 @@
 .is-today .gist {
   font-size: var(--large);
 }
-/* The one dark sheet among the pale ones, with the night and gold of the front. */
+/* The night and the gold of the front page. */
 .is-today a {
-  color: var(--pen);
-  background: radial-gradient(
-    90% 90% at 70% 62%,
-    color-mix(in srgb, var(--sea) 55%, var(--plate)),
-    var(--plate) 76%
-  );
-  --ink: var(--pen);
-  --accent: #f0c04f;
+  --accent: var(--gold);
 }
 /* The page of a calendar that is torn off every day. */
 .is-today .motif {
@@ -96,13 +89,6 @@ a:hover .dots .way {
   40% {
     transform: translateY(-0.12em) rotate(-9deg);
   }
-}
-.is-order .motif::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 17%;
-  background: var(--deep);
 }
 .queue {
   --box: min(8.6vw, 19svh);
@@ -276,8 +262,8 @@ a:hover .dots .way {
   min-height: 48px;
   padding: 0 16px;
   border-radius: 3px;
-  color: var(--on);
-  background: var(--accent);
+  color: #1a1f33;
+  background: var(--gold);
   font-weight: var(--strong);
 }
 .far b {
@@ -704,9 +690,12 @@ a:hover .dots .way {
 .curtain::before {
   content: '';
   position: absolute;
-  inset: auto 0 0;
-  height: 76px;
-  background: var(--deep);
+  inset: 50% 0 0;
+  background: radial-gradient(
+    60% 60% at 50% 72%,
+    color-mix(in srgb, var(--accent) 24%, transparent),
+    transparent
+  );
 }
 .curtain > * {
   position: relative;
@@ -773,9 +762,6 @@ a:hover .dots .way {
     flex-wrap: wrap;
     gap: 12px 14px;
     justify-content: center;
-  }
-  .curtain::before {
-    height: 60px;
   }
 }
 .recap {
@@ -1043,7 +1029,7 @@ a:hover .dots .way {
   font-size: var(--large);
   font-weight: var(--strong);
   line-height: 1.2;
-  border-radius: 3px;
+  border-radius: var(--round);
   background: var(--pane);
   box-shadow: inset 0 0 0 1px var(--edge);
   transition:
@@ -1064,8 +1050,9 @@ a:hover .dots .way {
   font-weight: normal;
 }
 .answers .right {
-  color: var(--on);
-  background: var(--accent);
+  color: #1a1f33;
+  /* Always jade, or a right answer would be red in a red age. */
+  background: #93c9b0;
 }
 .answers .wrong {
   background: none;

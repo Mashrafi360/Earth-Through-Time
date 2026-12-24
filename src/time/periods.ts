@@ -65,7 +65,7 @@ export const periods: Period[] = [
     from: 1946,
     to: MODERN,
     dates: '1945 CE to today',
-    text: 'Colonies became countries, two superpowers faced each other, and machines took people to the Moon and joined up the world.',
+    text: 'Colonies became countries and two superpowers faced each other. Machines took people to the Moon and joined up the world.',
   },
 ]
 export const periodOf = (year: number) =>

@@ -21,13 +21,13 @@
     <title>Earth Through Time</title>
     <style>
       html { background: #101b33; color: #f8f1e2; }
-      .within { background: #ebeae6; color: #161f2e; }
+      .day { background: #ebeae6; color: #161f2e; }
       .wait body { visibility: hidden; }
     </style>
     <script>
-      // Only the front page is dark. The others have pale walls (src/time/rooms.ts).
-      if (/^#\/?[^/?]/.test(location.hash)) {
-        document.documentElement.className = 'within'
+      // Only the map lies in daylight (src/time/rooms.ts).
+      if (/^#\/?at(\/|\?|$)/.test(location.hash)) {
+        document.documentElement.className = 'day'
         document.querySelector('meta[name=theme-color]').content = '#ebeae6'
       }
       // In the seconds of an update the first files can belong to the version

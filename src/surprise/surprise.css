@@ -17,7 +17,12 @@
   color: var(--ink);
   /* A lamp over the thing on show. */
   background:
-    radial-gradient(52% 74% at 27% 46%, #ffffffb8, transparent), var(--ground);
+    radial-gradient(
+      46% 66% at 27% 50%,
+      color-mix(in srgb, var(--accent) 30%, transparent),
+      transparent
+    ),
+    var(--ground);
   animation: flood 620ms var(--ease);
 }
 .shown-large {
@@ -54,6 +59,7 @@
   height: auto;
   max-height: calc(100svh - var(--top) - 150px);
   fill: none;
+  background: none;
 }
 .is-people .shown-large .cutout {
   --box: min(38vw, 56svh);

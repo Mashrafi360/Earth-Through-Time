@@ -6,7 +6,6 @@ import type { Work } from '../visual/catalog'
 import { pictures, src } from '../world/art'
 import { Cut } from '../world/things'
 import { made, strewn } from './shapes'
-import { dawn } from './spans'
 
 // A society by its largest mapped outline.
 export function Sign({ id, works }: { id: string; works?: Work[] }) {
@@ -19,23 +18,14 @@ export function Sign({ id, works }: { id: string; works?: Work[] }) {
   )
 }
 // A row of them, each with its name and its dates.
-export function Signs({
-  of,
-  works,
-  lit,
-}: {
-  of: Summary[]
-  works?: Work[]
-  // On the dark sheet each outline wears the colour of the time it began.
-  lit?: boolean
-}) {
+export function Signs({ of, works }: { of: Summary[]; works?: Work[] }) {
   const seen = useSeen()
   return (
     <ul className="outlined come">
       {of.map((o, i) => (
         <li key={o.id} style={{ '--i': i } as React.CSSProperties}>
           <a href={'#/profile/' + o.id}>
-            <span className="sign" style={lit ? { color: dawn(o) } : undefined}>
+            <span className="sign">
               <Sign id={o.id} works={works} />
             </span>
             <b>

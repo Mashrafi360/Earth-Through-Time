@@ -174,7 +174,7 @@ export default function People() {
         {list.length} civilizations shown
       </p>
       <div className="folk">
-        <Signs key={view} of={list} works={works} lit />
+        <Signs key={view} of={list} works={works} />
       </div>
     </Hall>
   )

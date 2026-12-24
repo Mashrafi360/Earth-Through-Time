@@ -91,9 +91,14 @@
   --heading: clamp(28px, 3.1vw, 48px);
   --section: clamp(32px, 4.2vw, 66px);
   --poster: clamp(min(54px, 14.5vw), min(10.4vw, 18.5svh), 176px);
-  /* Things to press on a pale wall: a pane of white with a thin edge. */
-  --pane: color-mix(in srgb, #fff 58%, transparent);
-  --lit: color-mix(in srgb, #fff 92%, transparent);
+  --gold: #f4c54a;
+  /* Things to press: a pane of light with a thin edge. */
+  --pane: color-mix(in srgb, #cfdcff 8%, transparent);
+  --lit: color-mix(in srgb, #cfdcff 17%, transparent);
+  /* The edge of an object that was cut out of its picture. */
+  --rim: rgb(255 238 208 / 0.42);
+  --round: 12px;
+  color-scheme: dark;
   --edge: color-mix(in srgb, var(--ink) 15%, transparent);
   font-family: var(--face);
   font-size: var(--base);
@@ -119,9 +124,9 @@
     --line 700ms 250ms,
     --sea 700ms 250ms;
 }
-/* Every page but the front one begins on the walls of the hall, so that no dark
-   goes by first. index.html sets the class, src/time/rooms.ts has the colours. */
-.within {
+/* The map lies in daylight. index.html sets the class for the first moment and the
+   director keeps it. src/time/rooms.ts has the colours. */
+.day {
   --ground: #ebeae6;
   --deep: #cdccc6;
   --ink: #161f2e;
@@ -134,6 +139,10 @@
   --land: #f1eadb;
   --line: #241f20;
   --sea: #254e6f;
+  --pane: color-mix(in srgb, #fff 58%, transparent);
+  --lit: color-mix(in srgb, #fff 92%, transparent);
+  --rim: color-mix(in srgb, var(--ink) 55%, transparent);
+  color-scheme: light;
 }
 * {
   box-sizing: border-box;
@@ -248,6 +257,27 @@ svg.icon {
 .plate:focus-visible {
   outline-color: var(--pen);
 }
+/* The light of a lamp in the colour of the age. It falls on whatever is on show:
+   arches, covers, cards and the find of Surprise me. */
+.arch,
+.poster,
+.tile,
+.found {
+  --thread: color-mix(in srgb, var(--accent) 34%, transparent);
+  --glow: radial-gradient(
+    75% 62% at 50% 66%,
+    color-mix(in srgb, var(--accent) 34%, transparent),
+    transparent
+  );
+  --lamp:
+    radial-gradient(
+      80% 66% at 50% 70%,
+      color-mix(in srgb, var(--accent) 42%, transparent),
+      color-mix(in srgb, var(--accent) 12%, transparent) 62%,
+      transparent
+    ),
+    linear-gradient(#cfdcff12, #cfdcff0a);
+}
 .hidden {
   position: absolute;
   width: 1px;
@@ -282,6 +312,11 @@ svg.icon {
   border-radius: 3px;
   text-decoration: none;
   transition: transform 200ms var(--ease);
+}
+/* By night whatever leads on is gold, as on the front page. */
+:root:not(.day) .solid {
+  background: var(--gold);
+  color: #1a1f33;
 }
 .solid:hover {
   transform: translateY(-2px);
@@ -575,8 +610,8 @@ svg.icon {
   --accent: #f0c04f;
   --on: #1a1f33;
 }
-/* Over the front page the sheet is its night sky. */
-[data-age='cover'] .sheet {
+/* By night, and over the front page, a sheet is the night itself. */
+:root:not(.day) .sheet {
   --plate: var(--ground);
   --pen: var(--ink);
   --dim: #c9d0de;
@@ -1211,8 +1246,8 @@ svg.icon {
   width: calc(var(--w) * var(--box) / 100);
   height: calc(var(--h) * var(--box) / 100);
   max-width: none;
-  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink) 55%, transparent))
-    drop-shadow(0 10px 8px rgb(0 0 0 / 0.28));
+  filter: drop-shadow(0 0 1px var(--rim))
+    drop-shadow(0 10px 8px rgb(0 0 0 / 0.34));
 }
 
 /* Small dotted maps on the tour and event cards. */

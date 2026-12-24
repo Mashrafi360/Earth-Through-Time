@@ -36,20 +36,33 @@ Each pigment has a date and a source, shown on the Sources page and nowhere else
 
 These full colours belong to the Earth on the front page, where ten of them shine side by side. As backgrounds of whole pages they were too much.
 
-## The gallery
+## A museum, by day and by night
 
-Behind the front page the atlas is a gallery (`src/time/rooms.ts`): the walls stay quiet, so that the planet and the things on show carry the colour.
+Behind the front page the atlas is a museum (`src/time/rooms.ts`). The map stands in daylight. Everything behind Library, Play and Surprise me is the same house by night, so the sky of the front page goes on without a break.
 
-- **Walls** are pale stone with a breath of the age in them. They darken a little towards the edges, like a room with a lamp in it.
-- **One deep colour for each age** (`accent`): lapis blue, sienna, cinnabar, bronze, jade, cobalt, wine, Prussian blue, aubergine and, for the time of screens, an electric indigo. It writes the year, marks the timeline and fills the main button. A page shows one of them. Only a list of times or people shows several, in small print or as outlines.
+**The map, by day**
+
+- **Walls** are pale stone with a breath of the age in them. They darken a little towards the edges.
+- **One deep colour for each age** (`accent`): lapis blue, sienna, cinnabar, bronze, jade, cobalt, wine, Prussian blue, aubergine and, for the time of screens, an electric indigo. It writes the year, marks the timeline and fills the main button.
 - **Panels and sheets** (`plate`) are the night outside, in the shade of the age, with cream words. Whatever can be pressed on them is the gold of the front page.
+
+**All other pages, by night**
+
+- **One night** for every page: the ground of the front page, cream words. An age never colours the ground.
+- **A lamp for each age** (`accent`, the same hues made light). It falls on whatever is on show (`--lamp` on arches, covers, cards and finds), writes the date, and fills outlines and bars. Not more than that.
+- **Gold leads on**: the main button, the chosen tab and the chosen filter (`--gold`), on every page.
+- Things on show stand in their own light, with room around them. No bands, no shelves, no stripes, no full sheets of colour.
+- Outlines of civilizations are parchment, all of them alike.
+
+**Both**
+
 - **All maps share eight soft washes**, ivory land and one deep sea that leans a little towards the age. The same wash on two maps means nothing.
 - **Gold on the planet** marks events and what was chosen.
-- Things to press on a wall are panes of white with a thin edge (`--pane`, `--lit`, `--edge`). No grey boxes.
-- One dark card may stand among pale ones, as Today's five does. Not two.
-- `hall` is the room for pages about no age in particular: the Library, Play, a wrong address.
+- Things to press are panes of light with a thin edge (`--pane`, `--lit`, `--edge`). No grey boxes.
+- `hall` is for pages about no age in particular: the Library, Play, a wrong address. Its lamp is gold.
+- `roomOf` gives the right light for the page that asks. The class `day` on the page says which one it is.
 
-`scripts/palette.mjs` fails if text in an age or a room is hard to read, if painted land looks like bare ground, or if the first colours in `index.html` and `app.css` differ from the hall.
+`scripts/palette.mjs` fails if text in an age, a room or a night is hard to read, if painted land looks like bare ground, or if the first colours in `index.html` and `app.css` differ from those in `rooms.ts`.
 
 ## Type
 
@@ -81,20 +94,20 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 - Full-width sections use `--plate` or `--ground` at 99.5% opacity. Fully opaque sections over the canvas can crop it in Chromium.
 - Names on the map keep out from under whatever `src/app/covers.ts` lists. Add a new bar, card or button over the map there.
 - Class names and names of animations are global, and the styles of a page stay when someone moves on. Limit the rules of one page with `:where(.story)` and the like, and put what two pages share into `src/app/app.css`. Check for an existing name before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate`, `.tools`, `.ask`, `.relic`, `.horizon`, `.stand`, `.pair`, `.blank`, `.over` or `.held`. `tests/looks.spec.ts` compares the pages.
-- Only the map puts on the colours of its date at once. Any other page begins on the walls of the hall and changes once to its own (`suit` and `useCover` in `src/app/director.ts`), so no colour of a map and nothing dark flashes by.
+- Only the map puts on the colours of its date at once. Any other page begins in the hall and changes once to its own (`suit` and `useCover` in `src/app/director.ts`), so neither daylight nor the colour of a map flashes by.
 - A `.solid` button moves under the pointer with `transform`. Centre one with `translate`.
 
 ## Finding your way
 
 - Three doors: Map, Library, Play. Everything else is behind one of them and says so with a link back at the top (`src/app/Crumb.tsx`). Do not add a fourth word to the header. Give a new page a place in the Library or on Play.
 - No two doors or buttons share a word unless they lead to the same place. The button on the front page says Open the map, because it opens what Map in the menu opens. “Explore” names no door: it fits everything here.
-- The Library is five pages under one row of words: Times, Civilizations, Tours, Pictures and Compare (`src/explore/Frame.tsx`). The word of the page is lit and is its title. A sixth word would not fit a phone. All five and Play stand in the hall, so the objects, outlines and pictures carry the colour.
+- The Library is five pages under one row of words: Times, Civilizations, Tours, Pictures and Compare (`src/explore/Frame.tsx`). The word of the page is lit and is its title. A sixth word would not fit a phone. All five and Play stand in the hall, so the objects, outlines and pictures carry the colour. Times is an arcade: seven arches with a lamp and one treasure in each. Where seven do not fit in a row, the first is a wide vault with three treasures and the others stand in pairs.
 - One page, one kind of thing. Where there is more than fits, a row of choices under the words shows one part at a time and keeps it in the address. The first choice is the best of all, picked by hand, and the last one is everything.
 - What fits on one screen stays on one screen: the seven times, the six ways to compare, the games, a question and a surprise. Only the smallest phones and phones on their side scroll there.
 - No introductions above a page. A tile says in one line what is behind it.
 - Beside the doors stand Surprise me (see below) and Search, which also finds pages, games and objects.
 - A page shows its best things first and says how many more there are. Long lists open on request.
-- Pictures of a time, a tour or a game are pale sheets in the shade of an age with real objects standing on them (`src/explore/cast.ts` names them). No icons where an object, an outline or a number can stand. Where the outline of a people says little, something they made stands there (`src/explore/shapes.ts`).
+- Pictures of a time, a tour or a game are lit cards with real objects standing in the light of their age (`src/explore/cast.ts` names them). No icons where an object, an outline or a number can stand. Where the outline of a people says little, something they made stands there (`src/explore/shapes.ts`).
 - A link opens a page at its top. Back returns to the same place.
 - Seven periods (`src/time/periods.ts`) run through the whole atlas. They are signposts, not claims that every region changed at once.
 - The timeline under the map (`src/time/River.tsx`) shows the seven ages. The age in view opens and gives each of its dates the same room. The others fold to a short line. The line of the age in view has its colour. A phone has no room for seven ages, so there the dates are a tape that slides past a mark in the middle, with their years written on them, and the names of the ages slide below. A finger pulls or flicks it, and a tap on a date or a name goes there. The date is always written over the marker, also when the map is close, flat or beside a panel. While a finger drags, the line holds still, and it opens the new age afterwards.

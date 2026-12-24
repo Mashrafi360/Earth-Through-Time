@@ -7,13 +7,15 @@ import type { Geometry, Place } from '../planet/geometry'
 import { blank, geometry } from '../planet/geometry'
 import type { View } from '../planet/camera'
 import { cover, type Age } from '../time/ages'
-import { hall, roomOf } from '../time/rooms'
+import { dusk, hall, roomOf, rooms } from '../time/rooms'
 import { nameOf } from '../data/names'
 import type { Territory } from '../data/political'
 import { at, lastMap, read, stops, yearOf } from './route'
 import { MODERN } from '../dates'
 import { slices } from '../world/slices'
 
+// Only the map lies in daylight.
+dusk(() => read().scene !== 'world')
 // One planet serves every page. Scenes direct it from here.
 export type State = {
   year: number
@@ -198,6 +200,7 @@ export function wear(year: number, a = roomOf(year)) {
 function dress(year: number, ground?: string, a: Age = roomOf(year)) {
   const root = document.documentElement
   root.dataset.age = a.id
+  root.classList.toggle('day', rooms.includes(a))
   for (const [k, v] of Object.entries(wear(year, a)))
     root.style.setProperty(k, String(v))
   document
@@ -206,7 +209,9 @@ function dress(year: number, ground?: string, a: Age = roomOf(year)) {
 }
 // Pages that cover the planet only borrow the colours of an age. The map below
 // them stays as it was, so there is nothing to load and nothing to fail.
-let borrowed = false
+let borrowed = false,
+  // What the map was last painted in.
+  coat: Age | undefined
 // `hall` is for pages about no age in particular.
 export function suit(year: number | 'hall', ground?: string) {
   borrowed = true
@@ -214,8 +219,7 @@ export function suit(year: number | 'hall', ground?: string) {
   else dress(year, ground)
 }
 // Whether the page and the map both wear the age of this year.
-export const worn = (year: number) =>
-  !borrowed && roomOf(state.paint) === roomOf(year)
+export const worn = (year: number) => !borrowed && coat === roomOf(year)
 let ticket = 0
 export async function go(
   year: number,
@@ -227,6 +231,7 @@ export async function go(
   set({ year, paint, loading: true, failed: undefined })
   const g = await geometry(year).catch(() => undefined)
   if (mine !== ticket) return false
+  coat = roomOf(paint)
   // The page says this date from now on, so another date's borders have to go
   // even when the right ones did not come.
   planet?.show(g ?? blank(year), origin, paint)
@@ -273,6 +278,7 @@ export async function face(a: number, b: number) {
     [a, b].map((y) => geometry(y).catch(() => undefined)),
   )
   if (mine !== ticket) return false
+  coat = roomOf(b)
   planet?.compare(A ?? blank(a), B ?? blank(b))
   if (!borrowed) dress(b)
   set({

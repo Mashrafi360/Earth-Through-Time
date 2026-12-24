@@ -6,179 +6,147 @@
   background: var(--ground);
 }
 
-/* Seven sheets of paint. The one under the pointer opens up. */
+/* A museum at night: seven arches in a row, a lamp in each, and one treasure of
+   its time in the light. */
 .times {
   flex: 1 1 auto;
-  display: flex;
-  min-height: 420px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 26px);
+  align-content: start;
+  padding: 10px var(--gap) 44px;
 }
 .times li {
-  /* Closed, a sheet is this wide, and the open one two and a half times. */
-  --closed: calc(100vw / 8.5);
-  /* The star of each sheet is as large as the closed sheet allows. */
-  --large: min(
-    270px,
-    17.5vw,
-    42svh,
-    calc((var(--closed) - 12px) * 100 / var(--star))
-  );
-  /* The others share the room beside it once the sheet is open. */
-  --box: min(
-    270px,
-    17.5vw,
-    42svh,
-    calc(
-      (var(--closed) * 2.5 - 64px - var(--large) * var(--star) / 100) * 100 /
-        var(--rest)
-    )
-  );
-  position: relative;
-  flex: 1 1 0;
   min-width: 0;
-  overflow: hidden;
-  color: var(--ink);
-  background: linear-gradient(#fff6, transparent 55%), var(--ground);
-  transition: flex-grow 700ms var(--ease);
-}
-.times li::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 13%;
-  background: var(--deep);
+  animation: come 700ms calc(var(--i) * 60ms) var(--ease) backwards;
 }
 .times a {
-  position: absolute;
-  inset: 0;
-  padding: 26px 0 0 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
   text-decoration: none;
 }
-.when-it-was {
-  font-size: min(var(--small), calc((100vw / 8.5 - 30px) / 9));
-  font-weight: var(--strong);
-  white-space: nowrap;
-  color: var(--accent);
-}
-.times li + li::after {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 1px;
-  background: color-mix(in srgb, var(--ink) 14%, transparent);
-}
-.times h2 {
-  width: min-content;
-  margin-top: 8px;
-  /* The longest name still fits a closed sheet. */
-  font-size: min(var(--card-title), calc((var(--closed) - 34px) / 5.25));
-}
-.times .gist {
-  position: absolute;
-  left: 20px;
-  top: 156px;
-  width: min(300px, 21vw);
-  font-size: var(--base);
-  line-height: 1.4;
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 260ms,
-    transform 500ms var(--ease);
-}
-.times .cast {
-  position: absolute;
-  inset: auto 0 6.5%;
+.arch {
+  position: relative;
+  flex: none;
+  height: clamp(270px, 100svh - 390px, 560px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  gap: 4cqw;
+  padding-bottom: 26px;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 100vw 100vw 4px 4px;
+  background: var(--lamp);
+  box-shadow: inset 0 0 0 1px var(--thread);
+  transition: box-shadow 500ms;
+}
+/* The lamp grows brighter for whoever comes near. */
+.arch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--glow);
+  opacity: 0;
+  transition: opacity 500ms;
 }
 .times .cutout {
-  transition:
-    margin 700ms var(--ease),
-    opacity 400ms,
-    transform 700ms var(--ease);
+  /* As large as the arch allows, whatever its shape. */
+  --box: min(7600cqw / var(--w), 6200cqh / var(--h));
+  position: relative;
+  transition: transform 700ms var(--ease);
 }
 .times .cutout + .cutout {
-  margin-left: calc(var(--w) * var(--box) / -100);
-  opacity: 0;
-  transform: translateX(30%) scale(0.8);
+  display: none;
 }
-.times .cutout:first-child {
-  --box: var(--large);
+.when-it-was {
+  margin-top: 18px;
+  font-size: var(--small);
+  font-weight: var(--strong);
+  line-height: 1.3;
+  color: var(--accent);
 }
-.times a:focus-visible {
-  outline-offset: -6px;
-  outline-color: var(--ink);
+.times h2 {
+  margin-top: 5px;
+  font-size: clamp(19px, 1.55vw, 27px);
+  line-height: 1.08;
 }
-@media (min-width: 1241px) {
-  /* The first one is open until somebody chooses another. */
-  .times li:is(:hover, :focus-within),
-  .times:not(:hover, :focus-within) li:first-child {
-    flex-grow: 2.5;
-    .gist {
+.times .gist {
+  margin-top: 10px;
+  font-size: var(--small);
+  line-height: 1.4;
+  color: var(--soft);
+}
+@media (hover: hover) {
+  .times a:hover {
+    .arch {
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .arch::before {
       opacity: 1;
-      transform: none;
-      transition-delay: 160ms;
     }
     .cutout {
-      opacity: 1;
-      transform: none;
-    }
-    .cutout + .cutout {
-      margin-left: 16px;
+      transform: translateY(-10px);
     }
   }
 }
-/* Narrow screens stack the sheets, and all seven fit on one screen. */
-@media (max-width: 1240px) {
+.times a:focus-visible {
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+/* Where there is no room for seven in a row, the first one is a wide vault with
+   three treasures, and the others stand in pairs below it. */
+@media (max-width: 1100px) {
   .times {
-    flex-direction: column;
-    min-height: 560px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px 20px;
   }
-  .times li {
-    container-type: size;
+  .times li:first-child {
+    grid-column: span 2;
   }
-  .times li::before {
-    height: 22%;
-  }
-  .times a {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0 0 0 var(--gap);
-  }
-  .times .when-it-was {
-    font-size: var(--small);
-  }
-  .times h2 {
-    width: auto;
-    margin-top: 2px;
-    font-size: clamp(25px, 5vw, 44px);
+  .arch {
+    height: clamp(30vw, 50svh - 190px, 46vw);
   }
   .times .gist {
     display: none;
   }
-  .times .cast {
-    inset: 0 var(--gap) 9% auto;
-    gap: 14px;
+  .times li:first-child .cutout {
+    --box: min(29cqw, 50cqh);
+    display: block;
   }
-  .times .cutout,
-  .times .cutout:first-child,
-  .times .cutout + .cutout {
-    --box: min(150px, 88cqh);
-    margin: 0;
-    opacity: 1;
-    transform: none;
+  .times li:first-child .cutout:first-child {
+    --box: min(44cqw, 82cqh);
+    order: 1;
+  }
+  .times li:first-child .cutout:last-child {
+    order: 2;
+  }
+  .times h2 {
+    font-size: clamp(21px, 2.6vw, 28px);
   }
 }
 @media (max-width: 720px) {
-  .times .cutout:nth-child(n + 3) {
-    display: none;
+  .times {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 14px;
+    padding-top: 8px;
   }
-}
-@media (max-width: 480px) {
-  .times .cutout:nth-child(n + 2) {
-    display: none;
+  .arch {
+    height: 56vw;
+    padding-bottom: 18px;
+  }
+  .times li:first-child .arch {
+    height: 50vw;
+  }
+  .when-it-was {
+    margin-top: 12px;
+    font-size: min(var(--small), 3.7vw);
+  }
+  .times h2 {
+    margin-top: 2px;
+    font-size: clamp(18px, 5.4vw, 25px);
   }
 }
 
@@ -208,11 +176,9 @@
   height: var(--tall);
   padding-bottom: calc(var(--tall) * 0.08);
   overflow: hidden;
-  border-radius: 3px;
-  background:
-    radial-gradient(70% 90% at 50% 40%, #fff9, transparent),
-    linear-gradient(var(--ground) 80%, var(--deep) 80%);
-  box-shadow: inset 0 0 0 1px var(--edge);
+  border-radius: var(--round);
+  background: var(--lamp);
+  box-shadow: inset 0 0 0 1px var(--thread);
   container-type: size;
 }
 .poster .cutout {
@@ -322,7 +288,10 @@
   justify-content: center;
   height: var(--box);
   margin-bottom: 12px;
-  transition: transform 500ms var(--ease);
+  color: #e6dcc4;
+  transition:
+    transform 500ms var(--ease),
+    color 300ms;
 }
 .sign svg {
   width: 100%;
@@ -337,6 +306,7 @@
   border-radius: 3px;
 }
 .outlined a:hover .sign {
+  color: var(--gold);
   transform: scale(1.06);
 }
 .outlined b {
@@ -469,11 +439,11 @@
   min-width: 5px;
   border-radius: 2px;
 }
-/* A name is white on its bar. A short life carries its name beside the bar. */
+/* A name is dark on its bar. A short life carries its name beside the bar. */
 .region a span {
   position: absolute;
   left: 7px;
-  color: #ffffff;
+  color: #141a2c;
 }
 .region .beside a span {
   left: calc(var(--bar) + 7px);
@@ -506,12 +476,16 @@
   padding: calc(var(--top) + 14px) var(--gap) 0;
   min-height: min(100svh, 900px);
 }
+/* One long light behind everything that stands here. */
 .stand::before {
   content: '';
   position: absolute;
-  inset: auto 0 0;
-  height: calc(var(--words) + 48px);
-  background: var(--deep);
+  inset: 34% 0 0;
+  background: radial-gradient(
+    64% 62% at 50% 58%,
+    color-mix(in srgb, var(--accent) 24%, transparent),
+    transparent
+  );
 }
 .stand > * {
   position: relative;

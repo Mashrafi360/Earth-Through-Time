@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import sharp from 'sharp'
-import { hall, rooms } from '../src/time/rooms.ts'
+import { hall, plain, rooms } from '../src/time/rooms.ts'
 import { mapped, open, risen } from './open.ts'
 
 // Things that once went wrong: moving through the pages quickly, coming back to
@@ -237,8 +237,10 @@ test('a page opened by its link does not flash the colours of the map', async ({
     expect(worn, to).toHaveLength(steps)
   }
 })
-// The walls are there before the script is, so nothing dark goes by.
-test('only the front page is dark, from the first moment', async ({ page }) => {
+// The right light is there before the script is, so nothing else flashes by.
+test('only the map lies in daylight, from the first moment', async ({
+  page,
+}) => {
   await page.route(/\/assets\/index-[^/]+\.js$/, () => {})
   const wall = () =>
     page.evaluate(() => getComputedStyle(document.body).backgroundColor)
@@ -248,7 +250,9 @@ test('only the front page is dark, from the first moment', async ({ page }) => {
     ['', '#101b33'],
     ['#/', '#101b33'],
     ['#/explore', hall.ground],
-    ['#/at/1650', hall.ground],
+    ['#/play', hall.ground],
+    ['#/surprise', hall.ground],
+    ['#/at/1650', plain.ground],
   ]) {
     await page.goto('about:blank')
     await page.goto('/' + to, { waitUntil: 'commit' })
@@ -263,6 +267,13 @@ test('only the front page is dark, from the first moment', async ({ page }) => {
   await open(page, '#/at/1650')
   const room = rooms.find((r) => r.id === 'cochineal')!
   await expect.poll(wall).toBe(css(room.ground))
+  // It is day on the map and night behind the menu, there and back again.
+  await go(page, '#/time/exploration')
+  await expect.poll(wall).toBe(css(hall.ground))
+  await expect(page.locator('html.day')).toHaveCount(0)
+  await go(page, '#/at/1650')
+  await expect.poll(wall).toBe(css(room.ground))
+  await expect(page.locator('html.day')).toHaveCount(1)
 })
 test('a picture leads to its story in one step', async ({ page }) => {
   await open(page, '#/pictures?q=giza')

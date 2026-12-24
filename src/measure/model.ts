@@ -77,8 +77,8 @@ const split: Record<string, number[]> = {
   'FP.CPI.TOTL.ZG': [0, 3, 10, 50],
 }
 // One hue from light to dark, checked for even steps. Green runs below zero.
-const up = ['#b1a8f5', '#8b7dec', '#6552db', '#4530bd', '#2b1c84'],
-  down = ['#8fb85a', '#4d7f1c', '#26480a']
+const up = ['#dcd7ff', '#bab0fb', '#9a8bf4', '#7f6cec', '#6a56e2'],
+  down = ['#c3df97', '#93bd58', '#639529']
 export type Scale = {
   cuts: number[]
   colours: string[]

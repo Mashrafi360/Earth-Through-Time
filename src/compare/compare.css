@@ -825,15 +825,16 @@
 .is-maps .motif {
   gap: 0;
 }
-.is-maps span {
+.is-maps .motif span {
   position: absolute;
   inset: 0;
-  background: var(--ground);
+  clip-path: inset(0 50% 0 0);
 }
-.is-maps span + span {
+.is-maps .motif span + span {
   clip-path: inset(0 0 0 50%);
 }
 .is-maps .dots {
+  background: none;
   height: 100%;
   border-radius: 0;
   object-fit: cover;

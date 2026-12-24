@@ -1,42 +1,37 @@
 import { useCover } from '../app/director'
 import { periods } from '../time/periods'
-import { Cut, find, fit } from '../world/things'
+import { Cut } from '../world/things'
 import { heroes } from './cast'
 import { Hall } from './Frame'
 import { paint } from './spans'
 import './explore.css'
 
-// How wide the first object of a sheet is, and the ones beside it together, in
-// hundredths of the box they stand in.
-const widths = (cast: string[]) => {
-  const [star, ...rest] = cast.map((id) => fit(find(id).ratio, 100).width)
-  return { '--star': star, '--rest': rest.reduce((a, b) => a + b, 0) }
-}
-// The first page of the Library: seven times, each a sheet of its own paint.
+// The first page of the Library: seven times, each an arch with a lamp in it.
 export default function Explore() {
   useCover('Times', 'hall')
   return (
     <Hall here="Times">
       <ol className="times">
-        {periods.map((p) => {
-          const cast = heroes[p.id].slice(0, 3)
-          return (
-            <li key={p.id} style={{ ...paint(p), ...widths(cast) }}>
-              <a href={'#/time/' + p.id}>
-                <span className="when-it-was">{p.dates}</span>
-                <h2>{p.name}</h2>
-                <span className="gist">
-                  {/^.+?\.(?= |$)/.exec(p.text)?.[0] ?? p.text}
-                </span>
-                <span className="cast">
-                  {cast.map((id) => (
-                    <Cut key={id} id={id} eager />
-                  ))}
-                </span>
-              </a>
-            </li>
-          )
-        })}
+        {periods.map((p, i) => (
+          <li
+            key={p.id}
+            style={{ ...paint(p), '--i': i } as React.CSSProperties}
+          >
+            <a href={'#/time/' + p.id}>
+              <span className="arch">
+                {/* Only the wide arch of a narrow screen has room for three. */}
+                {heroes[p.id].slice(0, i ? 1 : 3).map((id) => (
+                  <Cut key={id} id={id} eager />
+                ))}
+              </span>
+              <span className="when-it-was">{p.dates}</span>
+              <h2>{p.name}</h2>
+              <span className="gist">
+                {/^.+?\.(?= |$)/.exec(p.text)?.[0] ?? p.text}
+              </span>
+            </a>
+          </li>
+        ))}
       </ol>
     </Hall>
   )
