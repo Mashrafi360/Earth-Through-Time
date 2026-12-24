@@ -8,6 +8,7 @@ Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) w
 - Surprise me: on a phone the light fell beside the thing on show. Which was bigger: one half could turn almost black.
 - Titles in the panel of an event no longer keep room for a button that stands over the picture, so they break into fewer lines.
 - The picture beside a shared link keeps its name inside the middle square, because Facebook on a phone cuts the picture to that square. `scripts/launch.mjs` refuses a picture whose name is wider.
+- The published site counts its visits with Vercel Web Analytics. Nothing shows on the page, and only `eartharchive.vercel.app` counts.
 
 ## A calmer panel · December 2026
 

@@ -2,7 +2,7 @@
 
 Five thousand years of changing powers on one globe, painted on the front page in the pigments each age had to hand.
 
-An interactive atlas for curious people and visual learners. It is built with React, TypeScript and Vite, and a globe written for this project in WebGL. There is no account, no key, no tracking and no server to run.
+An interactive atlas for curious people and visual learners. It is built with React, TypeScript and Vite, and a globe written for this project in WebGL. There is no account, no key and no server to run. The published site counts its visits with Vercel Web Analytics, which sets no cookies. A copy of your own counts nothing.
 
 ## Start
 
