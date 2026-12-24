@@ -221,11 +221,8 @@ test('a page opened by its link does not flash the colours of the map', async ({
     }
     Object.assign(window, { worn })
   })
-  for (const [to, steps] of [
-    ['#/people', 1],
-    ['#/play/today', 1],
-    ['#/surprise/event/hannibal', 2],
-  ] as const) {
+  // All of them share one night, so their ground never changes.
+  for (const to of ['#/people', '#/play/today', '#/surprise/event/hannibal']) {
     await page.goto('about:blank')
     await open(page, to)
     await expect(page.locator('main h1')).toBeVisible()
@@ -233,8 +230,7 @@ test('a page opened by its link does not flash the colours of the map', async ({
     const worn = await page.evaluate(
       () => (window as unknown as { worn: string[] }).worn,
     )
-    expect(worn[0]).toBe(hall.ground)
-    expect(worn, to).toHaveLength(steps)
+    expect(worn, to).toEqual([hall.ground])
   }
 })
 // The right light is there before the script is, so nothing else flashes by.
