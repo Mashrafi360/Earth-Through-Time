@@ -220,7 +220,7 @@ function Rounds({ again }: { again: () => void }) {
       <div className="settle">
         {!result ? (
           <button className="solid" onClick={answer}>
-            It is {say(guess).replace(' CE', '')}
+            It is {say(guess)}
           </button>
         ) : (
           <button className="solid" onClick={next}>

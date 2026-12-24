@@ -1,3 +1,5 @@
+import { inEra, told } from '../dates'
+
 export type Variant = { file: string; w: number; h: number }
 export type Work = {
   id: string
@@ -39,7 +41,15 @@ export function load() {
         rows.some((w) => !w.variants?.length)
       )
         throw Error()
-      return rows
+      return rows.map((w) => ({
+        ...w,
+        title: told(w.title),
+        caption: told(w.caption),
+        location: told(w.location),
+        alt: told(w.alt),
+        date: inEra(w.date),
+        depicted: w.depicted && inEra(w.depicted),
+      }))
     })
     .catch((e) => {
       inventory = undefined

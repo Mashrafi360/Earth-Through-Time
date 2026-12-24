@@ -40,7 +40,7 @@ test('every way back to the front page finds the same Earth', async ({
       return unlike(was, first)
     })
     .toBeLessThan(1e-4)
-  const start = page.getByRole('button', { name: 'Start exploring' }),
+  const start = page.getByRole('button', { name: 'Open the map' }),
     same = async () => {
       await risen(page)
       await expect(page.locator('html')).toHaveAttribute('data-age', 'cover')
@@ -91,7 +91,7 @@ test('someone in a hurry can start while the Earth still comes in', async ({
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await open(page)
-  await page.getByRole('button', { name: 'Start exploring' }).click()
+  await page.getByRole('button', { name: 'Open the map' }).click()
   await mapped(page)
   await expect(page.locator('.horizon, .banner, .halo')).toHaveCount(0)
   await expect(page.locator('html')).toHaveAttribute('data-age', 'blue')

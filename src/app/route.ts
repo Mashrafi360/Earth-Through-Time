@@ -88,7 +88,7 @@ export let lastMap: string | undefined
 export function door({ scene }: Route) {
   if (scene === 'world') return 'Map'
   if (scene === 'about' || scene === 'surprise') return undefined
-  return scene === 'play' ? 'Play' : 'Explore'
+  return scene === 'play' ? 'Play' : 'Library'
 }
 const listeners = new Set<() => void>()
 const tell = () => listeners.forEach((f) => f())

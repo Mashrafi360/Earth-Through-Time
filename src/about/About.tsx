@@ -5,6 +5,7 @@ import { low, useSize } from '../app/size'
 import { at } from '../app/route'
 import type { View } from '../planet/camera'
 import { ages, until, ageOf } from '../time/ages'
+import { inEra } from '../dates'
 import { say, survey } from '../time/words'
 import { bar, settle, tall } from '../world/seat'
 import cover from './cover.json'
@@ -19,13 +20,13 @@ const sources: [string, Source[]][] = [
       [
         'Cliopatria',
         'https://github.com/Seshat-Global-History-Databank/cliopatria',
-        '3000 BCE to 1860. Estimated extents of selected polities, gathered by the Seshat databank. Bennett and others, 2025.',
+        '3000 BCE to 1860 CE. Estimated extents of selected polities, gathered by the Seshat databank. Bennett and others, 2025.',
         'CC BY 4.0',
       ],
       [
         'CShapes 2.0',
         'https://icr.ethz.ch/data/cshapes/',
-        '1886 to 2019. States and dependencies on 1 January of each mapped year. Schvitz, Rüegger, Girardin, Cederman, Weidmann and Gleditsch, 2022.',
+        '1886 to 2019 CE. States and dependencies on 1 January of each mapped year. Schvitz, Rüegger, Girardin, Cederman, Weidmann and Gleditsch, 2022.',
         'CC BY-NC-SA 4.0',
       ],
       [
@@ -53,7 +54,7 @@ const sources: [string, Source[]][] = [
       [
         'World Development Indicators',
         'https://datatopics.worldbank.org/world-development-indicators/',
-        '22 series from 1960, World Bank, edition of 11 November 2026.',
+        '22 series from 1960 CE, World Bank, edition of 11 November 2026.',
         'CC BY 4.0',
       ],
       [
@@ -65,13 +66,13 @@ const sources: [string, Source[]][] = [
       [
         'HYDE 3.3 and Gapminder',
         'https://ourworldindata.org/grapher/population',
-        'Population before 1950, prepared by Our World in Data.',
+        'Population before 1950 CE, prepared by Our World in Data.',
         'CC BY 4.0',
       ],
       [
         'Historical Estimates of World Population',
         'https://www.census.gov/data/tables/time-series/demo/international-programs/historical-est-worldpop.html',
-        'The lowest and highest published totals up to 1950, gathered by the US Census Bureau.',
+        'The lowest and highest published totals up to 1950 CE, gathered by the US Census Bureau.',
         'Public domain',
       ],
       [
@@ -181,7 +182,7 @@ const limits = [
   ],
   [
     'A line is a guess at an edge',
-    'Before 1886 most outlines are estimates by modern researchers. Power often faded with distance and did not stop at a line.',
+    'Before 1886 CE most outlines are estimates by modern researchers. Power often faded with distance and did not stop at a line.',
   ],
   [
     'Nothing is drawn between two dates',
@@ -189,7 +190,7 @@ const limits = [
   ],
   [
     'Days follow the calendar of their time',
-    'An event has a day where the sources agree on one. Days before 15 October 1582 are Julian, as history books give them. “About” marks an estimate.',
+    'An event has a day where the sources agree on one. Days before 15 October 1582 CE are Julian, as history books give them. “About” marks an estimate.',
   ],
   [
     'The land is modern',
@@ -260,9 +261,9 @@ function Coverage() {
         )}
       </div>
       <p className="gloss">
-        Maps before 1886 keep the largest and best known polities of each date
-        and leave smaller ones out, so they stay readable. From 1886 a survey of
-        the whole world takes over.
+        Maps before 1886 CE keep the largest and best known polities of each
+        date and leave smaller ones out, so they stay readable. From 1886 CE a
+        survey of the whole world takes over.
       </p>
     </section>
   )
@@ -326,7 +327,7 @@ export default function About() {
           page lists them, and what they leave out.
         </p>
         <p className="fine">
-          The planet shows {HERE}, from Cliopatria, over modern relief.
+          The planet shows {say(HERE)}, from Cliopatria, over modern relief.
         </p>
       </header>
       <Coverage />
@@ -368,7 +369,7 @@ export default function About() {
                   <h4>
                     <a href={p.ref}>{p.name}</a>
                   </h4>
-                  <p className="date">{p.date}</p>
+                  <p className="date">{inEra(p.date)}</p>
                   <p>{p.text}</p>
                 </li>
               ))}

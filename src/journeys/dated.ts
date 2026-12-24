@@ -7,7 +7,7 @@ export function dated(date: string, year: number): Dated {
       /\b(first|fourth)(?=[- ]century)/i,
       (w) => words[w.toLowerCase()],
     ),
-    era = /BCE/.test(text) ? 'BCE' : year > 0 && year < 1000 ? 'CE' : '',
+    era = /BCE/.test(text) || year < 0 ? 'BCE' : 'CE',
     pre = /^(before|after|from|begun)\b/i.exec(text)?.[1].toLowerCase()
   // A site used across eras. Show the later end and say so.
   if (/BCE/.test(text) && /\bCE/.test(text)) {
@@ -27,19 +27,19 @@ export function dated(date: string, year: number): Dated {
         ? undefined
         : (part ?? (/\bc\. /.test(text) ? 'about the' : undefined)),
       main: century[3] ? century[1] + '–' + century[3] : century[1],
-      post: (century[3] ? 'centuries' : 'century') + (era ? ' ' + era : ''),
+      post: (century[3] ? 'centuries ' : 'century ') + era,
     }
   }
   const digits = String(Math.abs(year)),
     decade = /^\d{4}s/.exec(text)?.[0]
-  if (decade) return { main: decade }
+  if (decade) return { main: decade, post: era }
   const range = /\d{3,4}–\d{2,4}/.exec(text)?.[0],
     loose = /\bc\. |\baround\b|estimated/i.test(text)
   if (range && (loose || !text.includes(digits) || /BCE/.test(text)))
     return {
       pre: loose ? 'about' : undefined,
       main: range,
-      post: era || undefined,
+      post: era,
     }
   const plain = pre === 'begun' ? undefined : pre
   return {
@@ -47,6 +47,6 @@ export function dated(date: string, year: number): Dated {
     main: text.includes(digits)
       ? digits
       : (/\d{2,4}/.exec(text)?.[0] ?? digits),
-    post: era || (year > 0 ? 'CE' : 'BCE'),
+    post: era,
   }
 }

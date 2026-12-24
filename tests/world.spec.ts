@@ -31,7 +31,7 @@ test('the front page has a name, a line, a door and nothing to play', async ({
   const main = page.locator('main')
   await expect(main.locator('h1')).toHaveText('Earth Through Time')
   await expect(main.getByText(front)).toBeVisible()
-  await expect(main.getByRole('button')).toHaveText(['Start exploring'])
+  await expect(main.getByRole('button')).toHaveText(['Open the map'])
   // Nothing to look at but the Earth and its ring.
   await expect(main.locator('img, svg:not(.ring)')).toHaveCount(0)
   await expect(page.locator('.numeral')).toHaveCount(0)
@@ -259,7 +259,7 @@ test('the door in the menu leads back to the map as it was left', async ({
   await mapped(page)
   const doors = page.getByRole('navigation', { name: 'Main' })
   await page.getByRole('slider', { name: 'Year' }).press('End')
-  await doors.getByRole('link', { name: 'Explore' }).click()
+  await doors.getByRole('link', { name: 'Library' }).click()
   await doors.getByRole('link', { name: 'Map', exact: true }).click()
   await expect(page).toHaveURL(/#\/at\/today$/)
 })
@@ -271,11 +271,11 @@ test('the timeline works from the keyboard and says its date', async ({
   const year = page.getByRole('slider', { name: 'Year' })
   await year.focus()
   await year.press('Home')
-  await expect(year).toHaveAttribute('aria-valuetext', '3000 BCE')
+  await expect(year).toHaveAttribute('aria-valuetext', /^3000\sBCE$/)
   await year.press('End')
   await expect(year).toHaveAttribute('aria-valuetext', 'Today')
   await year.press('ArrowLeft')
-  await expect(year).toHaveAttribute('aria-valuetext', '2019 CE')
+  await expect(year).toHaveAttribute('aria-valuetext', /^2019\sCE$/)
   await expect(page).toHaveURL(/#\/at\/2019$/)
 })
 test('a year without a survey opens the closest one and says so', async ({
@@ -284,9 +284,9 @@ test('a year without a survey opens the closest one and says so', async ({
   await open(page, '#/at/1234')
   await mapped(page)
   await expect(page.locator('main [role=status]').first()).toHaveText(
-    /^12\d\d CE, \d+ mapped areas$/,
+    /^12\d\d\sCE, \d+ mapped areas$/,
   )
-  await expect(page).toHaveTitle(/^12\d\d CE/)
+  await expect(page).toHaveTitle(/^12\d\d\sCE/)
 })
 test('a polity can be found in the list, read and closed', async ({ page }) => {
   await open(page, '#/at/1400')
@@ -330,7 +330,7 @@ test('the opening says what did not load and can still be left', async ({
   const alert = page.getByRole('alert')
   await expect(alert).toContainText('did not load')
   await page
-    .getByRole('button', { name: 'Start exploring' })
+    .getByRole('button', { name: 'Open the map' })
     .click({ trial: true })
   block = false
   await alert.getByRole('button').click()

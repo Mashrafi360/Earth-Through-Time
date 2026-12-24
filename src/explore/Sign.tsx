@@ -1,7 +1,7 @@
 import { useSeen } from '../app/opened'
 import { Outline } from '../app/Outline'
 import { Seen } from '../app/Seen'
-import { brief, entity, type Summary } from '../library/records'
+import { span, entity, type Summary } from '../library/records'
 import type { Work } from '../visual/catalog'
 import { pictures, src } from '../world/art'
 import { Cut } from '../world/things'
@@ -42,7 +42,7 @@ export function Signs({
               {o.name}
               {seen.has(`people/${o.id}`) && <Seen />}
             </b>
-            <small>{brief(o)}</small>
+            <small>{span(o)}</small>
           </a>
         </li>
       ))}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { place } from '../time/scale'
-import { digits, era } from '../time/words'
+import { say } from '../time/words'
 import { nameOf, show, type Metric, type Row } from './model'
 
 const W = 384,
@@ -66,8 +66,7 @@ export function Chart({
         Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a,
       )
     }
-  const read = lines.map((l) => ({ ...l, v: l.row[at] })),
-    say = (n: number) => digits(n) + (years[0] < 1000 ? ' ' + era(n) : '')
+  const read = lines.map((l) => ({ ...l, v: l.row[at] }))
   return (
     <figure className="chart">
       <figcaption>

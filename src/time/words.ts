@@ -3,7 +3,7 @@ export const era = (y: number) => (y === MODERN ? '' : y < 0 ? 'BCE' : 'CE')
 export const digits = (y: number) =>
   y === MODERN ? 'Today' : String(Math.abs(y))
 export const say = (y: number) =>
-  y === MODERN ? 'Today' : digits(y) + ' ' + era(y)
+  y === MODERN ? 'Today' : digits(y) + '\u00a0' + era(y)
 // What each survey is, in one plain line.
 export function survey(y: number) {
   if (y === MODERN)

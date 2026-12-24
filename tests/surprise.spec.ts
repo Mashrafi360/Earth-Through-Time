@@ -28,7 +28,7 @@ test('a surprise tells its story and stands on the globe', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText(
     'Constantinople falls to the Ottomans',
   )
-  await expect(main).toContainText('29 May 1453')
+  await expect(main).toContainText('29 May 1453 CE')
   await expect(main).toContainText('Mehmed II')
   await expect(main).toContainText('Sources:')
   await expect(main).toContainText('Picture:')

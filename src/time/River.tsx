@@ -95,7 +95,7 @@ export function River({
                   (y === over ? ' near' : '')
                 }
               >
-                <b>{say(y).replace(' CE', '')}</b>
+                <b>{say(y)}</b>
               </span>
             ))}
           </span>

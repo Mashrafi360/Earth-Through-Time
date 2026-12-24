@@ -155,7 +155,7 @@ export function Event({
           </button>
         ) : (
           <a className="solid" href={tour ? '#/tours' : '#/explore'}>
-            {tour ? 'Choose another tour' : 'Find more to explore'}
+            {tour ? 'Choose another tour' : 'Go to the library'}
             <Icon name="right" />
           </a>
         )}

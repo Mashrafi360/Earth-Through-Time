@@ -24,10 +24,10 @@ import { useDates } from './Versus'
 
 // Pairs of dates worth a look, with where to look.
 const looks: [string, number, number, number, number, number][] = [
-  ['Europe, 1914 and 1925', 1914, 1925, 18, 48, 3.6],
-  ['Eurasia, 1200 and 1280', 1200, 1280, 80, 42, 1.35],
-  ['Africa, 1886 and 1960', 1886, 1960, 18, 4, 1.7],
-  ['South Asia, 1700 and 1800', 1700, 1800, 79, 22, 3.4],
+  ['Europe, 1914 and 1925 CE', 1914, 1925, 18, 48, 3.6],
+  ['Eurasia, 1200 and 1280 CE', 1200, 1280, 80, 42, 1.35],
+  ['Africa, 1886 and 1960 CE', 1886, 1960, 18, 4, 1.7],
+  ['South Asia, 1700 and 1800 CE', 1700, 1800, 79, 22, 3.4],
 ]
 const place = () => ({
   x: 0,

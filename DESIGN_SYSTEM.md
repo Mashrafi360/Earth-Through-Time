@@ -73,8 +73,9 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 
 ## Finding your way
 
-- Three doors: Map, Explore, Play. Everything else is behind one of them and says so with a link back at the top (`src/app/Crumb.tsx`). Do not add a fourth word to the header. Give a new page a place on Explore or Play.
-- Explore is five pages under one row of words: Times, Civilizations, Tours, Pictures and Compare (`src/explore/Frame.tsx`). The word of the page is lit and is its title. A sixth word would not fit a phone. All five and Play are on the dark blue of the front page, so the objects, outlines and pictures carry the colour.
+- Three doors: Map, Library, Play. Everything else is behind one of them and says so with a link back at the top (`src/app/Crumb.tsx`). Do not add a fourth word to the header. Give a new page a place in the Library or on Play.
+- No two doors or buttons share a word unless they lead to the same place. The button on the front page says Open the map, because it opens what Map in the menu opens. “Explore” names no door: it fits everything here.
+- The Library is five pages under one row of words: Times, Civilizations, Tours, Pictures and Compare (`src/explore/Frame.tsx`). The word of the page is lit and is its title. A sixth word would not fit a phone. All five and Play are on the dark blue of the front page, so the objects, outlines and pictures carry the colour.
 - One page, one kind of thing. Where there is more than fits, a row of choices under the words shows one part at a time and keeps it in the address. The first choice is the best of all, picked by hand, and the last one is everything.
 - What fits on one screen stays on one screen: the seven times, the six ways to compare, the games, a question and a surprise. Only the smallest phones and phones on their side scroll there.
 - No introductions above a page. A tile says in one line what is behind it.
@@ -87,6 +88,8 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 - A card always has something to look at. Where no fitting picture exists it shows a dotted map with the place marked (`src/time/Dots.tsx`), never a picture that only looks right.
 - An event is always one click away: a dot on the globe, the headline beside the year, the list behind it, the page of its time, a tour, a story or search. It opens in the same panel each time, with Previous and Next in reach.
 - The title of an event says who did what, in words a person of twelve knows, and shows why it mattered: “After a bloody war, Ashoka chooses peace”, not “Ashoka regrets a war”. It is one plain sentence in the present, at most 44 characters on the map and 64 in a story. It never says more than its sources, gives no year, and names a group or a ruler that readers may not know together with what they did. Another name people search by goes into `known` in `src/app/Search.tsx`.
+- Where one person stands at the centre of an event, the title names them: “Shah Jahan builds the Taj Mahal for Mumtaz”, not “A grieving emperor completes the Taj Mahal”. Where many people did it, they keep the title: “Haiti’s enslaved people win their freedom”.
+- Every year after 1 BCE is written with CE, on labels, in sentences and beside objects and pictures: 1400 CE, 29 May 1453 CE. A range carries it once, at its end: 1299 – 1922 CE. `format`, `inEra` and `told` in `src/dates.ts` do this, with a hard space so that the era never stands alone on a line, and records stay stored as their museum printed them. Names of sources, their editions and the day a text was reviewed stay as they are. `tests/eras.spec.ts` checks it.
 - The text under a title does not repeat it. In one or two plain sentences it adds what the title leaves out: how it happened, what followed for people, or what is not known. “Perhaps”, “by tradition” and “still debated” stay where the sources say so.
 - `lead` in `research/moments.txt` marks the event that stands beside its map when that is not the first one.
 - A first visit shows one hint on the globe. It goes away for good once someone has turned the globe or opened something.
@@ -100,7 +103,7 @@ A poster that turns (`src/world/Opening.tsx`). The name of the atlas stands in l
 
 - Each slice is the real survey of its own date in the colours of its own age, and a small tag on the ring names that date. `src/world/slices.ts` says which date lies where. A slice shows its borders as they are in that survey, cut at the slice's edge. Never move or join them.
 - One name, one line, one button, and room around them. No play button, no timeline, no object, no traveller, no list. If something new wants to be there, it belongs on another page.
-- Whatever is touched opens. A click on a slice leads to the map of its date, which spreads from that spot. The wheel, two fingers and a swipe upwards do the same. Start begins at the first slice, 1500 BCE.
+- Whatever is touched opens. A click on a slice leads to the map of its date, which spreads from that spot. The wheel, two fingers and a swipe upwards do the same. Open the map begins at the first slice, 1500 BCE.
 - A hand spins the Earth, but only sideways: the pole stays near the upper edge of the globe, where all the slices meet.
 - It turns by itself, slowly and eastward, so later dates come round. It stands still with reduced motion and on hardware that cannot keep the picture sharp. That is judged again once the last survey is painted, because every device is slow until then.
 - The surveys come one after another and are painted as they arrive. A slice whose survey does not come stays bare and has no tag, and the page says so.

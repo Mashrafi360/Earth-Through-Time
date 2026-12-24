@@ -19,8 +19,8 @@ Open the address Vite prints. For the finished build run `npm run build` and the
 
 | Place | Address | What it does |
 |---|---|---|
-| Map | `#/` | The front page shows ten dates at once, as slices of one Earth among real stars. Touch a slice to open its map, spin the Earth, or press Start. The map has 48 dates. Choose a date, a country, an event or an object. Map tools holds the flat map, the layers and the list of places. |
-| Explore | `#/explore` | Seven times in history as sheets of colour. Civilizations, Tours, Pictures and Compare are one word away on every page of Explore. |
+| Map | `#/` | The front page shows ten dates at once, as slices of one Earth among real stars. Touch a slice to open its map, spin the Earth, or press Open the map. The map has 48 dates. Choose a date, a country, an event or an object. Map tools holds the flat map, the layers and the list of places. |
+| Library | `#/explore` | Seven times in history as sheets of colour. Civilizations, Tours, Pictures and Compare are one word away on every page of the Library. |
 | A time | `#/time/medieval` | What people made, what happened and who was there, for each of the seven times. |
 | Tours | `#/tours` | 17 guided tours on the globe and 13 in pictures. |
 | Civilizations | `#/people` | 74 empires, kingdoms and countries by region, and all their lifetimes on one chart. The first twelve are the best known. |

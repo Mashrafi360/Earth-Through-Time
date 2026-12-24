@@ -86,21 +86,14 @@ export const entity = (id?: string) => byId.get(id ?? '')
 export const mapped = (year: number, code: number) =>
   mappedYear.get(year)?.get(code)
 export const when = (d: DateMark) =>
-  (d.precision === 'approximate' ? 'c. ' : '') + format(d.year)
-export const span = (p: Summary) =>
-  when(p.start) + ' – ' + (p.end ? when(p.end) : 'present')
-// The same on a small card, where the era stands once if both dates share it.
-export const brief = (p: Summary) => {
-  const [a, b] = [p.start, p.end],
-    era = (y: number) => (y < 0 ? ' BCE' : y < 1000 ? ' CE' : '')
-  const say = (d: DateMark, name: string) =>
-    (d.precision === 'approximate' ? 'c. ' : '') + Math.abs(d.year) + name
-  if (!b) return say(a, era(a.year)) + ' – today'
-  return (
-    say(a, era(a.year) === era(b.year) ? '' : era(a.year)) +
-    ' – ' +
-    say(b, era(b.year))
-  )
+  (d.precision === 'approximate' ? 'c.\u00a0' : '') + format(d.year)
+// The era stands once if both dates share it.
+export const span = (p: Summary) => {
+  const from = when(p.start)
+  if (!p.end) return from + ' – today'
+  const to = when(p.end),
+    era = to.slice(to.lastIndexOf('\u00a0'))
+  return (from.endsWith(era) ? from.slice(0, -era.length) : from) + ' – ' + to
 }
 export const url = (id: string) => '#/profile/' + id
 export const cityDate = (n: number) => (n ? format(n) : 'Modern · v5.1.2')

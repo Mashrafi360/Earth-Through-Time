@@ -1,5 +1,5 @@
 import { Icon } from './Icon'
-// The way back up, at the top of every page behind Explore or Play.
+// The way back up, at the top of every page behind Library or Play.
 export const Crumb = ({
   to,
   href = '#/' + to.toLowerCase(),

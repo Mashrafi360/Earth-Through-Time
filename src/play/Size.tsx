@@ -176,8 +176,8 @@ function Duel({ rows, again }: { rows: Row[]; again: () => void }) {
         )}
         <p className="fine">
           {open && 'Now both are at one scale. '}
-          Sizes are measured on the maps in this atlas. Borders before 1886 are
-          estimates.
+          Sizes are measured on the maps in this atlas. Borders before 1886 CE
+          are estimates.
         </p>
       </div>
     </main>

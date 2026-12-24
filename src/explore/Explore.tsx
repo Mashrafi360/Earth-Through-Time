@@ -12,7 +12,7 @@ const widths = (cast: string[]) => {
   const [star, ...rest] = cast.map((id) => fit(find(id).ratio, 100).width)
   return { '--star': star, '--rest': rest.reduce((a, b) => a + b, 0) }
 }
-// The first page of Explore: seven times, each a sheet of its own paint.
+// The first page of the Library: seven times, each a sheet of its own paint.
 export default function Explore() {
   useCover('Times', 'night')
   return (

@@ -556,7 +556,7 @@ export const ages: Age[] = [
         name: 'Cadmium yellow',
         hex: '#f6c834',
         date: 'on sale from the 1840s',
-        text: 'Bright, opaque and expensive. Monet named it among his colours in 1905.',
+        text: 'Bright, opaque and expensive. Monet named it among his colours in 1905 CE.',
         ref: 'https://www.nationalgallery.org.uk/upload/pdf/roy2007.pdf',
       },
     ],

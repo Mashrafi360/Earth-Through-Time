@@ -24,13 +24,13 @@ export const nameOf = (id: string) => geo[id]?.[0] ?? id
 // Plain names for the page. The publisher's own name stands with the source.
 const plain: Record<string, string> = {
   'MPD.PC': 'Income per person since the year 1',
-  'HIST.POP': 'Population before 1950',
+  'HIST.POP': 'Population before 1950 CE',
   'SP.URB.TOTL.IN.ZS': 'People living in cities',
   'SP.DYN.TFRT.IN': 'Children per woman',
   'SM.POP.NETM': 'Migration in and out',
   'SP.POP.65UP.TO.ZS': 'People aged 65 and over',
   'NY.GDP.MKTP.CD': 'Size of the economy',
-  'NY.GDP.PCAP.PP.KD': 'Income per person since 1990',
+  'NY.GDP.PCAP.PP.KD': 'Income per person since 1990 CE',
   'SL.UEM.TOTL.ZS': 'Unemployment',
   'FP.CPI.TOTL.ZG': 'Rising prices',
   'SI.POV.GINI': 'Income inequality',

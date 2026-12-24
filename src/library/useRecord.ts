@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { told } from '../dates'
 const cache = new Map<string, unknown>()
 export function useRecord<T>(id?: string) {
   const [retry, again] = useState(0)
@@ -21,6 +22,10 @@ export function useRecord<T>(id?: string) {
           : value.id !== id || !value.events?.length || !value.sources)
       )
         throw Error()
+      for (const k of ['overview', 'origins', 'development', 'legacy'])
+        if (value[k]) value[k] = told(value[k])
+      if (id !== 'cities')
+        for (const e of [...value.events, ...value.links]) e.text = told(e.text)
       cache.set(id, value)
       if (cache.size > 10) cache.delete(cache.keys().next().value!)
       return value as T

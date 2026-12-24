@@ -147,7 +147,7 @@ export default function Alive() {
           <a href="https://www.census.gov/data/tables/time-series/demo/international-programs/historical-est-worldpop.html">
             US Census Bureau
           </a>{' '}
-          to 1950, then{' '}
+          to 1950 CE, then{' '}
           <a href="#/numbers/SP.POP.TOTL">World Bank and United Nations</a>.
           Only published dates are shown.
         </small>

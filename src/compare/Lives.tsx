@@ -14,7 +14,7 @@ import {
 } from '../library/records'
 import { useRecord } from '../library/useRecord'
 import { MODERN } from '../dates'
-import notes from '../studies/notes.json'
+import { notes } from '../studies/notes'
 import { place } from '../time/scale'
 import { say } from '../time/words'
 import { pictures, useWorks } from '../world/art'

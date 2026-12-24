@@ -61,9 +61,7 @@ test('the name in the corner leads back to the opening', async ({ page }) => {
   await mapped(page)
   await expect(page.locator('h1')).toContainText('1500')
   await page.getByRole('link', { name: /home/ }).click()
-  await expect(
-    page.getByRole('button', { name: 'Start exploring' }),
-  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Open the map' })).toBeVisible()
   await expect(page).toHaveTitle('Earth Through Time')
   await page.goBack()
   await expect(page.locator('h1')).toContainText('1500')
@@ -84,7 +82,7 @@ test('a link starts a page afresh and Back keeps its place', async ({
   const doors = page.getByRole('navigation', { name: 'Main' })
   await open(page, '#/pictures?q=gold')
   await expect(page.locator('main input[type=search]')).toHaveValue('gold')
-  await doors.getByRole('link', { name: 'Explore' }).click()
+  await doors.getByRole('link', { name: 'Library' }).click()
   await page.getByRole('link', { name: 'Civilizations' }).click()
   const last = page.getByRole('link', { name: 'Compare two civilizations' })
   await last.scrollIntoViewIfNeeded()
@@ -98,7 +96,7 @@ test('a link starts a page afresh and Back keeps its place', async ({
   await expect
     .poll(() => page.evaluate(() => scrollY))
     .toBeGreaterThan(from - 200)
-  await doors.getByRole('link', { name: 'Explore' }).click()
+  await doors.getByRole('link', { name: 'Library' }).click()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
 test('browser shortcuts do not step a journey', async ({ page }) => {

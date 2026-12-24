@@ -68,12 +68,14 @@ test('finds events whose title does not carry their usual name', async ({
 }) => {
   const first = page.getByRole('dialog').getByRole('listitem').first()
   for (const [word, title] of [
-    ['cuban missile', 'The world comes close to nuclear war'],
+    ['cuban missile', 'Kennedy and Khrushchev avoid a nuclear war'],
     ['industrial revolution', 'James Watt transforms the steam engine'],
     ['norse', 'Vikings are the first Europeans in America'],
-    ['magellan', 'A ship circles the world for the first time'],
+    ['magellan', 'Magellan’s crew is first to circle the world'],
     ['light bulb', 'Edison lights up the night'],
-    ['simon bolivar', 'South America breaks free of Spain'],
+    ['simon bolivar', 'Bolívar’s armies free South America'],
+    ['tajmahal', 'Shah Jahan builds the Taj Mahal for Mumtaz'],
+    ['first world war', 'Franz Ferdinand’s murder sparks a world war'],
     ['russian revolution', 'Lenin’s Bolsheviks seize power in Russia'],
   ]) {
     await page.getByLabel(box).fill(word)
@@ -83,7 +85,7 @@ test('finds events whose title does not carry their usual name', async ({
 test('lists the events of a year', async ({ page }) => {
   await page.getByLabel(box).fill('1945')
   await expect(
-    page.getByRole('dialog').getByRole('link', { name: /1945 ·/ }),
+    page.getByRole('dialog').getByRole('link', { name: /1945\sCE ·/ }),
   ).toHaveCount(3)
 })
 test('finds pages, games and objects too', async ({ page }) => {

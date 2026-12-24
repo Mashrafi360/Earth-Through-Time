@@ -1,4 +1,5 @@
 import { at, stops } from '../app/route'
+import { inEra, told } from '../dates'
 import data from './finds.json'
 
 // The famous and important things people made, cut out of their pictures.
@@ -20,7 +21,7 @@ const things = data.things as unknown as Record<
   dates = data.dates as Record<string, string[]>
 export function find(id: string): Find {
   const [name, date, w, h, lon, lat] = things[id]
-  return { id, name, date, ratio: w / h, lon, lat }
+  return { id, name: told(name), date: inEra(date), ratio: w / h, lon, lat }
 }
 export const allFinds = Object.keys(things)
 export const findsAt = (year: number) => (dates[year] ?? []).map(find)

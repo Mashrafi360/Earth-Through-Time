@@ -328,8 +328,7 @@ export function Opening({
                   void pose({ ...front(), lon: (s.west + s.east) / 2 }, 700)
                 }}
               >
-                {/* Without the era where nobody would miss it. */}
-                {s.year < 1000 ? say(s.year) : s.year}
+                {say(s.year)}
               </a>
             </li>
           ))}
@@ -349,7 +348,7 @@ export function Opening({
             })
           }}
         >
-          Start exploring
+          Open the map
         </button>
       </div>
     </div>

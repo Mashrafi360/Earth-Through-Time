@@ -2,6 +2,13 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## One name, one era, real names · December 2026
+
+- “Start exploring” on the front page and “Explore” in the menu sounded alike and led to different places. The button now says Open the map and the menu says Library. Addresses are the same, and search still finds the Library under “explore”.
+- Every year after 1 BCE now carries CE. Before, some places wrote it only for years below 1000, others always, and objects and pictures almost never, so 700 CE stood beside a bare 1400.
+- Titles name the person at the centre of an event. Thirty-two turning points and thirty-seven events of single civilizations changed, among them Shah Jahan and the Taj Mahal, whose text now also tells of Mumtaz Mahal.
+- Found on the way: headlines were cut off on phones 360 px wide, two then-and-now pairs ran over the edge, and “Mesopotamian” broke in two on desktops. Each has a test now.
+
 ## Explore, Play and Surprise me, set in order · December 2026
 
 **Done**

@@ -280,7 +280,7 @@ svg.icon {
   text-decoration-thickness: 2px;
 }
 
-/* The way back up from a page behind Explore or Play. */
+/* The way back up from a page behind Library or Play. */
 .crumb {
   /* Above the tall first line of the title that follows. */
   position: relative;

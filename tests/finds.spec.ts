@@ -1,8 +1,12 @@
 import { expect, test } from '@playwright/test'
 import { when } from '../src/gallery/when.ts'
 import data from '../src/world/finds.json' with { type: 'json' }
+import moments from '../src/time/moments.json' with { type: 'json' }
+import { inEra } from '../src/dates.ts'
 import { touching } from './clear.ts'
 import { mapped, open, risen, tools, watch } from './open.ts'
+
+const titles = moments.map((m) => m.title)
 
 test('the front page shows things of the time, not its sources', async ({
   page,
@@ -48,7 +52,7 @@ test('a thing opens with its own date, turns to the next and closes', async ({
   await page.getByRole('button', { name: 'Show ' + first[0] }).click()
   await button.click()
   await expect(panel.locator('h2')).toHaveText(String(first[0]))
-  await expect(panel.locator('.happened')).toHaveText(String(first[1]))
+  await expect(panel.locator('.happened')).toHaveText(inEra(String(first[1])))
   await expect(
     panel.getByRole('link', { name: 'See the full picture' }),
   ).toHaveAttribute('href', '#/pictures?work=' + data.dates['1500'][0])
@@ -95,7 +99,7 @@ test('a picture that fails still leaves the name and the date', async ({
   await page.locator('.relic .one').click()
   const panel = page.locator('.panel')
   await expect(panel.locator('h2')).toHaveText('Enigma machine')
-  await expect(panel.locator('.happened')).toHaveText('1930s–1945')
+  await expect(panel.locator('.happened')).toHaveText('1930s–1945 CE')
   await expect(panel.getByRole('alert')).toContainText('did not load')
 })
 for (const [width, height] of [
@@ -108,6 +112,7 @@ for (const [width, height] of [
   [740, 360],
   [667, 375],
   [390, 844],
+  [360, 640],
   [320, 568],
 ])
   test(`the front page keeps clear of itself at ${width} by ${height}`, async ({
@@ -136,4 +141,29 @@ test('centuries before the common era count down', () => {
   expect(when('Possibly 6th–5th century BCE')).toBe(-600)
   expect(when('13th century')).toBe(1201)
   expect(when('Early 1st–early 3rd century')).toBe(1)
+})
+test('no headline is cut off beside the map', async ({ page }) => {
+  await open(page, '#/at/1650')
+  const headline = page.locator('.around b')
+  await expect(headline).toBeVisible()
+  for (const [width, height] of [
+    [320, 568],
+    [360, 640],
+    [360, 800],
+    [390, 844],
+    [844, 390],
+    [1280, 720],
+  ]) {
+    await page.setViewportSize({ width, height })
+    const cut = await headline.evaluate((e, titles) => {
+      const own = e.textContent
+      const list = titles.filter((t) => {
+        e.textContent = t
+        return e.scrollHeight > e.clientHeight + 2
+      })
+      e.textContent = own
+      return list
+    }, titles)
+    expect(cut, width + ' by ' + height).toEqual([])
+  }
 })

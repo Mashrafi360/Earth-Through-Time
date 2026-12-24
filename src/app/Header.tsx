@@ -8,7 +8,7 @@ import { surprise } from './surprise'
 // has to hide behind a menu button.
 const doors = [
   ['Map', ''],
-  ['Explore', '#/explore'],
+  ['Library', '#/explore'],
   ['Play', '#/play'],
 ]
 // The globe from the browser tab, which stands in for the name on phones.

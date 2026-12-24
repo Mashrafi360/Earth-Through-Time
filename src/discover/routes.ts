@@ -1,5 +1,10 @@
-import stops from './stops.json' with { type: 'json' }
-export { stops }
+import rows from './stops.json' with { type: 'json' }
+import { inEra, told } from '../dates.ts'
+export const stops = rows.map((s) => ({
+  ...s,
+  date: inEra(s.date),
+  text: told(s.text),
+}))
 export type Stop = (typeof stops)[number]
 export const era = (s: Stop) =>
   s.year < 500

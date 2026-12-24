@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { mapOf } from '../app/director'
 import { at } from '../app/route'
+import { format, told } from '../dates'
 import index from './moments.json'
 import list from './tours.json'
 
@@ -48,7 +49,7 @@ const dated = (m: Dated, short?: boolean) => {
     (m.about ? 'about ' : '') +
     (day ? day + ' ' : '') +
     (name ? (short && name.length > 4 ? name.slice(0, 3) : name) + ' ' : '') +
-    (m.year < 0 ? -m.year + ' BCE' : m.year < 1000 ? m.year + ' CE' : m.year)
+    format(m.year)
   )
 }
 // As exact as the sources allow: 29 May 1453, October 1347, about 1450.
@@ -63,7 +64,14 @@ export function useWords() {
     [n, retry] = useState(0)
   useEffect(() => {
     let live = true
-    job ??= import('./moment-text.json').then((m) => m.default as Words)
+    job ??= import('./moment-text.json').then((m) =>
+      Object.fromEntries(
+        Object.entries(m.default as Words).map(([id, w]) => [
+          id,
+          { ...w, what: told(w.what), why: told(w.why) },
+        ]),
+      ),
+    )
     job.then(
       (words) => live && set({ words }),
       () => {

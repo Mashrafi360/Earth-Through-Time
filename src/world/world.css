@@ -1074,6 +1074,16 @@
     opacity: 0;
   }
 }
+/* Many phones are 360 px wide. Twelve more let every headline fit on two lines
+   there, and the object gives them up. */
+@media (min-width: 344px) and (max-width: 374px) and (min-height: 480px) {
+  .around {
+    width: calc(100vw - 2 * var(--gap) - 138px);
+  }
+  .relic {
+    width: 130px;
+  }
+}
 /* The list of events waits behind the map tools here. */
 @media (max-height: 639px) and (max-width: 559px), (max-width: 343px) {
   .around .text {

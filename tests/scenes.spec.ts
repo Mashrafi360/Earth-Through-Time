@@ -40,25 +40,25 @@ for (const [size, width, height] of [
     await open(page, '#/about')
     const doors = page.getByRole('navigation', { name: 'Main' })
     await expect(doors.getByRole('link')).toHaveCount(3)
-    for (const name of ['Explore', 'Play', 'Map']) {
+    for (const name of ['Library', 'Play', 'Map']) {
       await doors.getByRole('link', { name, exact: true }).click()
       await expect(doors.locator('[aria-current]')).toHaveText(name)
     }
   })
 test('every page behind a door shows the way back', async ({ page }) => {
   for (const [hash, to, door] of [
-    ['#/time/wars', 'Times', 'Explore'],
-    ['#/numbers', 'Compare', 'Explore'],
-    ['#/compare?tab=places', 'Civilizations', 'Explore'],
-    ['#/compare?tab=societies', 'Compare', 'Explore'],
-    ['#/compare?tab=maps', 'Compare', 'Explore'],
-    ['#/compare?tab=photos', 'Compare', 'Explore'],
-    ['#/compare?tab=alive', 'Compare', 'Explore'],
-    ['#/compare?tab=scale', 'Compare', 'Explore'],
+    ['#/time/wars', 'Times', 'Library'],
+    ['#/numbers', 'Compare', 'Library'],
+    ['#/compare?tab=places', 'Civilizations', 'Library'],
+    ['#/compare?tab=societies', 'Compare', 'Library'],
+    ['#/compare?tab=maps', 'Compare', 'Library'],
+    ['#/compare?tab=photos', 'Compare', 'Library'],
+    ['#/compare?tab=alive', 'Compare', 'Library'],
+    ['#/compare?tab=scale', 'Compare', 'Library'],
     // Where the last two stood before.
-    ['#/play/alive', 'Compare', 'Explore'],
-    ['#/play/scale', 'Compare', 'Explore'],
-    ['#/profile/rome', 'Civilizations', 'Explore'],
+    ['#/play/alive', 'Compare', 'Library'],
+    ['#/play/scale', 'Compare', 'Library'],
+    ['#/profile/rome', 'Civilizations', 'Library'],
     ['#/play/size', 'Play', 'Play'],
     ['#/play/today', 'Play', 'Play'],
   ]) {

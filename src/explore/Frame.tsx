@@ -1,7 +1,7 @@
 import { Foot } from '../app/Foot'
 import './frame.css'
 
-// Everything behind Explore and Play is built the same way: a row of large
+// Everything behind Library and Play is built the same way: a row of large
 // words on top, at most one row of choices, then one kind of thing that fills
 // the first screen. The foot always waits below it.
 const ways = [
@@ -33,7 +33,7 @@ export function Hall({
       <div className="first-screen">
         <header className="ways-in">
           {here ? (
-            <nav aria-label="Explore">
+            <nav aria-label="Library">
               {ways.map(([name, href]) =>
                 name === here ? (
                   <h1 key={name}>

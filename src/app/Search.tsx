@@ -54,7 +54,12 @@ const starters = [
 // Pages and games, with the words people may use for them.
 const pages: [name: string, detail: string, href: string, words: string][] = [
   ['Map', 'The globe and its timeline', '', 'home globe timeline'],
-  ['Explore', 'Times, tours, civilizations and more', '#/explore', 'menu'],
+  [
+    'Library',
+    'Times, civilizations, tours, pictures and more',
+    '#/explore',
+    'explore menu',
+  ],
   ['Play', 'Five questions a day and four games', '#/play', 'games quiz fun'],
   [
     'Today’s five',
@@ -90,7 +95,7 @@ const pages: [name: string, detail: string, href: string, words: string][] = [
     'Civilizations',
     'Empires, kingdoms and countries',
     '#/people',
-    'library timeline empires',
+    'timeline empires',
   ],
   [
     'Compare',
@@ -164,13 +169,13 @@ const event = (m: Moment): Hit => ({
 const known: Record<string, string> = {
   bastille: 'french revolution storming',
   jesus: 'christ christianity',
-  islam: 'muhammad hijra prophet mecca',
+  islam: 'islam medina hijra prophet mecca',
   ww2: 'world war two 2 wwii ww2 hitler invasion',
-  sarajevo: 'world war one 1 wwi ww1 franz ferdinand',
+  sarajevo: 'first world war one 1 wwi ww1 begins assassination archduke',
   revolution: 'russian lenin soviet communism revolution',
   holocaust: 'holocaust jews genocide nazi',
   hiroshima: 'nuclear bomb nagasaki',
-  moon: 'apollo armstrong space',
+  moon: 'apollo landing aldrin space',
   gagarin: 'space cosmonaut yuri',
   dday: 'd-day invasion',
   plague: 'black death',
@@ -185,29 +190,37 @@ const known: Record<string, string> = {
   emancipation: 'lincoln civil war slavery',
   dream: 'martin luther king civil rights',
   september: '9/11 terror washington terrorism',
-  web: 'internet',
+  web: 'internet www',
   dna: 'genetics crick watson franklin',
-  type: 'printing',
+  type: 'printing chinese',
   gutenberg: 'printing press bible',
-  vaccine: 'jenner smallpox',
+  vaccine: 'edward smallpox vaccination',
   renaissance: 'da vinci painting art renaissance leonardo',
   wall: 'cold war',
   missiles: 'cold war cuba cuban missile crisis',
   un: 'united nations charter',
   alphabet: 'phoenician writing letters',
   ashoka: 'kalinga buddhism',
-  trajan: 'roman empire',
-  constantine: 'christianity',
+  trajan: 'roman empire britain mesopotamia',
+  constantine: 'christianity edict milan persecution roman',
   vikings: 'norse leif erikson',
   aotearoa: 'maori',
-  zhenghe: 'zheng he ming',
-  magellan: 'ferdinand elcano circumnavigation magellan voyage around',
-  tenochtitlan: 'cortes tenochtitlan',
+  taj: 'tajmahal mughal tomb love emperor',
+  silkroad: 'china han trade',
+  zero: 'number india mathematics',
+  sack: 'mongol hulegu siege abbasid',
+  adwa: 'adwa taytu italian invasion menelik',
+  angkor: 'khmer temple cambodia',
+  qin: 'chinese emperor terracotta army',
+  ghana: 'african british freedom',
+  zhenghe: 'ming treasure fleets voyages',
+  magellan: 'ferdinand elcano circumnavigation magellan ship voyage around',
+  tenochtitlan: 'cortes tenochtitlan spain mexico falls',
   cajamarca: 'atahualpa',
   steam: 'industrial revolution',
   opium: 'britain nanjing opening chinese ports',
   prc: 'chinese revolution zedong',
-  iran: 'iranian khomeini islamic',
+  iran: 'iranian islamic',
   mandela: 'nelson south africa',
   paris: 'climate change agreement',
   kadesh: 'kadesh ramses hittite treaty',
@@ -220,19 +233,17 @@ const known: Record<string, string> = {
   copernicus: 'earth around astronomy',
   edo: 'tokugawa shogun',
   haiti: 'haitian revolution slavery',
-  bolivar: 'simon bolivar independence',
+  bolivar: 'simon bolivar sucre spain independence',
   meiji: 'meiji restoration modernise',
   electric: 'electric light bulb electricity',
   penicillin: 'antibiotics medicine',
-  reform: 'deng xiaoping economy',
+  reform: 'chinese economy reform opening up',
   ussr: 'gorbachev communism',
   maya: 'classic maya tikal',
-  angkor: 'cambodia temple',
   baghdad: 'abbasid house of wisdom',
   smallpox: 'vaccination eradicated',
   waterloo: 'wellington french emperor',
   fall: 'barbarians odoacer',
-  adwa: 'menelik',
 }
 const spoken = new Map(
   moments.map((m) => [
@@ -356,8 +367,8 @@ function hits(q: string): Hit[] {
         detail:
           'Mapped ' +
           (g.years.length > 1
-            ? g.years[0] + ' to ' + g.years.at(-1)
-            : g.years[0]),
+            ? g.years[0] + ' to ' + say(g.years.at(-1)!)
+            : say(g.years[0])),
         href: at(g.years.at(-1)!, g.code),
       })
   const t = norm(q).trim(),
@@ -499,7 +510,8 @@ export default function Search({
         </ul>
       ) : (
         <p className="none">
-          Nothing here matches “{q}”. Try an event, a place or a year like 1250.
+          Nothing here matches “{q}”. Try an event, a place or a year like 1250
+          CE.
         </p>
       )}
     </dialog>

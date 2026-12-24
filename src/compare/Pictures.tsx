@@ -1,3 +1,5 @@
+import { told } from '../dates'
+import { say } from '../time/words'
 import { useEffect, useRef, useState } from 'react'
 import pairs from '../../research/pairs.json'
 import { still, useCover } from '../app/director'
@@ -7,8 +9,30 @@ import { Foot } from '../app/Foot'
 
 type Pair = (typeof pairs)[number]
 type Shot = Pair['images'][number] & { observed?: string }
-const date = (i: Shot) =>
-  'observed' in i ? String(i.observed) : String(i.year)
+const date = (i: Shot) => {
+  const on = i.observed ?? String(i.year)
+  return told(
+    on.length < 5
+      ? on
+      : new Date(on).toLocaleDateString('en-GB', {
+          dateStyle: 'long',
+          timeZone: 'UTC',
+        }),
+  )
+}
+// The year is large. Its era stands small beside it and a known day above it.
+const Large = ({ of }: { of: Shot }) => {
+  const [on, era] = date(of).split('\u00a0'),
+    year = on.slice(-4),
+    day = on.slice(0, -4).trim()
+  return (
+    <b aria-hidden="true">
+      {day && <small className="day">{day}</small>}
+      {year}
+      <small>{era}</small>
+    </b>
+  )
+}
 function Slide({ pair }: { pair: Pair }) {
   const box = useRef<HTMLDivElement>(null),
     input = useRef<HTMLInputElement>(null),
@@ -46,8 +70,8 @@ function Slide({ pair }: { pair: Pair }) {
   return (
     <div className="slide" ref={box}>
       <p className="ends" aria-hidden="true">
-        <b>{date(a)}</b>
-        <b>{date(b)}</b>
+        <Large of={a} />
+        <Large of={b} />
       </p>
       <div className="laid">
         {[b, a].map((i) => (
@@ -82,7 +106,7 @@ function Both({ pair }: { pair: Pair }) {
     <div className="both">
       {(pair.images as Shot[]).map((i) => (
         <figure key={i.id}>
-          <b aria-hidden="true">{date(i)}</b>
+          <Large of={i} />
           <img
             src={`/pairs/${i.id}.webp`}
             width={i.width}
@@ -155,7 +179,7 @@ export function Pictures() {
                 </span>
                 <b>{p.title}</b>
                 <small>
-                  {p.images[0].year} and {p.images[1].year}
+                  {p.images[0].year} and {say(p.images[1].year)}
                 </small>
               </button>
             </li>

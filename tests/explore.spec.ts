@@ -68,11 +68,11 @@ test('names, dates and objects fit on the seven sheets', async ({ page }) => {
     }
   }
 })
-test('five words lead through Explore, one page at a time', async ({
+test('five words lead through the Library, one page at a time', async ({
   page,
 }) => {
   await open(page, '#/explore')
-  const words = page.getByRole('navigation', { name: 'Explore' })
+  const words = page.getByRole('navigation', { name: 'Library' })
   await expect(words.getByRole('link')).toHaveText([
     'Times',
     'Civilizations',

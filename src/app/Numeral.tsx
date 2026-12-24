@@ -77,7 +77,7 @@ export function Numeral({
           className="digit"
           style={{ '--i': text.length } as React.CSSProperties}
         >
-          {world && year >= 1000 ? '' : era(year)}
+          {era(year)}
         </small>
       </span>
       {telling && wanted !== map && (

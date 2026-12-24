@@ -241,6 +241,12 @@
   margin-bottom: 18px;
   overflow-wrap: break-word;
 }
+/* The column is a quarter of the window. “Mesopotamian” has to fit into it. */
+@media (min-width: 901px) {
+  .then h1 {
+    font-size: min(var(--section), 3.7vw);
+  }
+}
 .then .fine {
   margin-top: 14px;
 }
@@ -256,6 +262,8 @@
   display: flex;
   justify-content: space-between;
   font-size: clamp(56px, 9.6vw, 168px);
+  /* Two years and their eras always fit over the picture. */
+  font-size: min(168px, 16.6cqw);
   line-height: 0.8;
   letter-spacing: -0.05em;
   margin: 0 -0.03em 18px;
@@ -272,7 +280,19 @@
     'FLAR' var(--flar),
     'VOLM' var(--volm);
 }
+.ends small,
+.both b small {
+  font-size: max(0.2em, 13px);
+  letter-spacing: 0;
+  margin-left: 0.4em;
+}
+.ends .day,
+.both b .day {
+  display: block;
+  margin: 0 0 0.7em 0.2em;
+}
 .slide {
+  container-type: inline-size;
   max-width: calc((100svh - 330px) * 1.5);
   width: 100%;
   justify-self: end;

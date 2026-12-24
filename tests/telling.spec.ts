@@ -26,15 +26,15 @@ test('history plays event by event, each with its own date', async ({
   await open(page, '#/at/1450')
   await mapped(page)
   await play(page)
-  await expect(card(page)).toContainText('about 1450', { timeout: 15000 })
-  await expect(card(page)).toContainText('29 May 1453', { timeout: 15000 })
+  await expect(card(page)).toContainText('about 1450 CE', { timeout: 15000 })
+  await expect(card(page)).toContainText('29 May 1453 CE', { timeout: 15000 })
   await expect(card(page)).toContainText('Constantinople falls to the Ottomans')
   // The large year is the one of the event. The map keeps its own date.
   await expect(page.locator('.numeral.corner')).toContainText('1453')
   await expect(page.locator('.numeral .survey')).toHaveText('Map of 1450 CE')
   await expect(page).toHaveURL(/#\/at\/1450$/)
   await expect(page.getByRole('status')).toHaveText(
-    '29 May 1453: Constantinople falls to the Ottomans',
+    '29 May 1453 CE: Constantinople falls to the Ottomans',
   )
   // Nothing else asks for attention meanwhile.
   await expect(page.locator('.relic')).toHaveCount(0)
@@ -53,7 +53,9 @@ test('a pause keeps the event, and playing goes on from there', async ({
   // A step along the timeline takes the story with it.
   await page.getByRole('slider', { name: 'Year' }).press('ArrowRight')
   await expect(page).toHaveURL(/#\/at\/1500$/)
-  await expect(card(page)).toContainText('12 October 1492', { timeout: 9000 })
+  await expect(card(page)).toContainText('12 October 1492 CE', {
+    timeout: 9000,
+  })
   await expect(page.locator('.numeral .survey')).toHaveText('Map of 1500 CE')
   await page.getByRole('button', { name: 'Pause' }).click()
   const told = await card(page).innerText()
@@ -81,17 +83,21 @@ test('the card opens the page of its event', async ({ page }) => {
   await open(page, '#/at/1860')
   await mapped(page)
   await play(page)
-  await expect(card(page)).toContainText('24 November 1859', { timeout: 9000 })
+  await expect(card(page)).toContainText('24 November 1859 CE', {
+    timeout: 9000,
+  })
   await card(page).click()
   const panel = page.locator('.panel')
-  await expect(panel).toContainText('24 November 1859')
+  await expect(panel).toContainText('24 November 1859 CE')
   await expect(panel.locator('.on-map')).toHaveText('Map of 1860 CE')
   await page.keyboard.press('Escape')
   await expect(panel).toHaveCount(0)
   // The map stays near the place. Playing goes on with the same event.
   await expect(card(page)).toHaveCount(0)
   await play(page)
-  await expect(card(page)).toContainText('24 November 1859', { timeout: 9000 })
+  await expect(card(page)).toContainText('24 November 1859 CE', {
+    timeout: 9000,
+  })
 })
 test('a phone shows the exact date beside the name of the map', async ({
   page,
@@ -99,7 +105,7 @@ test('a phone shows the exact date beside the name of the map', async ({
   await page.setViewportSize({ width: 390, height: 844 })
   await open(page, '#/at/1945')
   await mapped(page)
-  await expect(page.locator('.around a > span')).toHaveText(/6 August 1945/)
+  await expect(page.locator('.around a > span')).toHaveText(/6 August 1945\sCE/)
   for (const y of [1, 1450, 1945]) {
     await page.goto('/#/at/' + y)
     await expect(page.locator('.around a > span')).toBeVisible()

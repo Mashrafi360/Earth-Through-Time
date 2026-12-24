@@ -18,7 +18,7 @@ import { zoomAt } from '../app/Stage'
 import { MODERN } from '../dates'
 import { country, subject } from '../studies/model'
 import { subjects } from '../gallery/subjects'
-import { digits, era } from '../time/words'
+import { digits, era, say } from '../time/words'
 import { Panel } from '../world/Plate'
 import { bridge } from '../world/World'
 import type { Place } from '../planet/geometry'
@@ -284,7 +284,7 @@ export default function Measure() {
             aria-hidden="true"
           >
             {digits(year)}
-            {year < 1000 && <small>{era(year)}</small>}
+            <small>{era(year)}</small>
           </p>,
           behind,
         )}
@@ -423,7 +423,7 @@ export default function Measure() {
               />
               <p>
                 {dots.length} of {countries.length} countries have a figure here
-                {past(m) ? '' : ' for ' + digits(year)}. Bare ground has none.
+                {past(m) ? '' : ' for ' + say(year)}. Bare ground has none.
               </p>
             </div>
           </>
@@ -491,7 +491,7 @@ export default function Measure() {
           <div className="body">
             <h2>All figures</h2>
             <p>
-              {title(m)}, {m.unit}, {digits(year)} {era(year)}
+              {title(m)}, {m.unit}, {say(year)}
             </p>
             <table>
               <thead>

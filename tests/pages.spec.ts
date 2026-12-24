@@ -89,7 +89,7 @@ test('world population is there as text, with its ranges', async ({ page }) => {
   await open(page, '#/play/alive')
   const table = page.getByRole('table', { name: 'World population by date' })
   await expect(table.getByRole('row')).toHaveCount(48)
-  await expect(table.getByRole('row', { name: /^1 CE/ })).toContainText(
+  await expect(table.getByRole('row', { name: /^1\sCE/ })).toContainText(
     '170 to 400 million',
   )
 })
