@@ -8,7 +8,7 @@ Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) w
 - On a phone the timeline was one long line and six grey dashes without names. Now the dates slide past a mark in the middle, with their years written on them, and the names of the ages stand below.
 - The line of the age in view has its colour, on every screen.
 - The time since 1950 is electric indigo instead of ruby. The scale of World in numbers follows it.
-- On a phone the link to the events no longer runs into the globe, and a button stays grey no longer after a tap.
+- On a phone the link to the events no longer runs into the globe, and a button stays grey no longer after a tap. On tours the arrow back no longer lies on the last dot.
 
 ## The gallery · December 2026
 

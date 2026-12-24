@@ -2,7 +2,8 @@
 export function touching() {
   // What is really drawn, not the box around it.
   const ink = (e: Element) => {
-      if (e.matches('img, .numeral')) return e.getBoundingClientRect()
+      // The dates on a phone reach far out of sight, so their row counts.
+      if (e.matches('img, .numeral, .bed')) return e.getBoundingClientRect()
       const range = document.createRange()
       range.selectNodeContents(e)
       return range.getBoundingClientRect()

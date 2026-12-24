@@ -830,7 +830,7 @@
 .eras [aria-current] {
   font-weight: var(--bold);
 }
-.frame,
+.reel,
 .tape {
   display: contents;
 }
@@ -842,7 +842,7 @@
     touch-action: none;
     cursor: grab;
   }
-  .frame,
+  .reel,
   .eras {
     mask-image: linear-gradient(
       to right,
@@ -852,7 +852,7 @@
       transparent
     );
   }
-  .frame {
+  .reel {
     display: block;
     width: 100%;
     overflow: hidden;

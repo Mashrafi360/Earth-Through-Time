@@ -291,3 +291,18 @@
     line-height: 1.15;
   }
 }
+/* A narrow phone has room for the dots or the arrow back, not for both. A tap on
+   the dot before goes back. */
+@media (max-width: 460px) {
+  .track ol ~ .moves .square {
+    display: none;
+  }
+  .track li {
+    flex: 0 1 24px;
+    min-width: 0;
+  }
+  .track li button {
+    width: 100%;
+    min-width: 0;
+  }
+}

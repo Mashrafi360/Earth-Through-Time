@@ -153,7 +153,7 @@ export function River({
         }}
         onPointerLeave={() => setOver(undefined)}
       >
-        <span className="frame">
+        <span className="reel">
           <span
             ref={tape}
             className={'tape' + (pulled === undefined ? '' : ' pulled')}
