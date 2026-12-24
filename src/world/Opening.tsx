@@ -18,14 +18,14 @@ import { drag } from '../app/Stage'
 import { say } from '../time/words'
 import { clamp } from '../planet/camera'
 import { earth, front, orbit, poster } from './seat'
-import { Ring, Sky } from './Sky'
+import { Ring } from './Sky'
 import { sliceAt, slices } from './slices'
 
 // Degrees a second. The Earth turns east, so the next age comes round from the
 // west and time goes forward.
 const TURN = -2.4
 
-// The name of the atlas in large letters under real stars,
+// The name of the atlas in large letters
 // and what stands behind the Earth.
 export function Name() {
   const { opening, placed, sheet } = useDirector(),
@@ -45,8 +45,7 @@ export function Name() {
   return (
     <>
       {!sheet && (
-        <div className={'night' + (opening ? '' : ' gone')} aria-hidden="true">
-          <Sky />
+        <div className={'behind' + (opening ? '' : ' gone')} aria-hidden="true">
           <Ring of={orbit()} back />
         </div>
       )}

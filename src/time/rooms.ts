@@ -1,8 +1,6 @@
-// The front page shows ten ages in full paint. The map behind it is a gallery by
-// day: pale walls, one set of soft washes for all maps, and a single deep colour
-// that changes with the age, dark enough to set words in. The last one is the
-// light of screens. Everything else (Library, Play, Surprise me) is the same
-// house by night: the sky of the front page, and one quiet light for each age.
+// The front page shows ten ages in full paint. Behind it the whole atlas lies in
+// one night, the sky of the front page, with one quiet light for each age. The
+// map takes a breath of its age into that night, and every other page does not.
 import { ages, cover, type Age } from './ages.ts'
 
 const mix = (a: string, b: string, share: number) =>
@@ -39,26 +37,27 @@ const lights: Record<string, string> = {
   mauve: '#cfa6d6',
   titanium: '#b3a9f4',
 }
-const room = (a: Age, jewel: string): Age => ({
+const { ground, deep, ink, on } = cover
+const room = (a: Age, jewel: string, light: string): Age => ({
   ...a,
   material: 'plaster',
-  ground: mix('#f0eee9', jewel, 0.024),
-  deep: mix('#dad6cd', jewel, 0.07),
-  ink: mix('#151b27', jewel, 0.1),
-  soft: mix('#4a505a', jewel, 0.12),
-  // Panels and sheets are the night outside, in the shade of the age.
-  plate: mix('#101624', jewel, 0.24),
-  pen: '#f7f3ea',
-  dim: mix('#c3c6cc', jewel, 0.05),
-  accent: jewel,
-  on: '#ffffff',
-  sea: mix('#27506f', jewel, 0.14),
+  ground: mix(ground, jewel, 0.1),
+  deep: mix(deep, jewel, 0.07),
+  ink,
+  soft: '#bdc5d5',
+  // Panels stand a little nearer to the light than the night behind them.
+  plate: mix('#1b2845', light, 0.05),
+  pen: ink,
+  dim: '#bdc5d5',
+  accent: light,
+  on,
+  sea: mix('#234a6d', jewel, 0.16),
   abyss: mix('#0f2740', jewel, 0.12),
-  land: '#f1eadb',
-  grass: '#dcdac3',
+  land: '#ece4d2',
+  grass: '#d6d3ba',
   shade: '#66574a',
   line: '#241f20',
-  glow: '#fff6e4',
+  glow: mix('#a9c4f5', light, 0.35),
   mark: '#efb93f',
   gloss: 0.14,
   washes: [
@@ -72,35 +71,20 @@ const room = (a: Age, jewel: string): Age => ({
     '#b3ae66',
   ],
 })
-export const rooms = ages.map((a) => room(a, jewels[a.id]))
-const night = (day: Age, light: string): Age => ({
-  ...day,
-  // One night for every page. Only the lamps change.
-  ground: cover.ground,
-  deep: cover.deep,
-  ink: cover.ink,
-  soft: '#bdc5d5',
-  // Panels stand a little nearer to the light than the walls.
-  plate: mix('#1b2845', light, 0.05),
-  pen: cover.ink,
-  dim: '#bdc5d5',
-  accent: light,
-  on: cover.on,
-  glow: mix('#a9c4f5', light, 0.35),
-})
-export const nights = rooms.map((a) => night(a, lights[a.id]))
-// What the map wears before its age is known.
-export const plain = room(cover, '#1c4470')
+export const rooms = ages.map((a) => room(a, jewels[a.id], lights[a.id]))
+// The same without the breath, for the pages.
+const bare = (a: Age): Age => ({ ...a, ground, deep })
+export const nights = rooms.map(bare)
 // Pages about no age in particular. Their light is the gold of the front page.
 export const hall: Age = {
-  ...night(plain, cover.accent),
+  ...bare(room(cover, '#1c4470', cover.accent)),
   id: 'hall',
   plate: '#1b2845',
 }
-// The director says which pages lie in the dark.
-let dark = () => false
-export const dusk = (when: () => boolean) => (dark = when)
+// The director says when the map is on show.
+let mapped = () => false
+export const onMap = (when: () => boolean) => (mapped = when)
 export const roomOf = (year: number) => {
-  const house = dark() ? nights : rooms
+  const house = mapped() ? rooms : nights
   return house.findLast((a) => year >= a.from) ?? house[0]
 }

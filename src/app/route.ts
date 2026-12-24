@@ -86,9 +86,10 @@ export function read(): Route {
 }
 // The map as it was left, so that its door leads back to it.
 export let lastMap: string | undefined
-// Which of the three doors a page is behind.
-export function door({ scene }: Route) {
-  if (scene === 'world') return 'Map'
+// Which of the three doors a page is behind. The front page stands before them.
+export function door({ scene, parts }: Route) {
+  if (scene === 'world')
+    return /^(today|-?\d+)$/.test(parts[0] ?? '') ? 'Map' : undefined
   if (scene === 'about' || scene === 'surprise') return undefined
   return scene === 'play' ? 'Play' : 'Library'
 }
@@ -153,16 +154,53 @@ addEventListener(
   },
   true,
 )
+// How a page gives way to another one: from the map, to it, or neither.
+export type Way = 'from' | 'to' | 'on'
+type Pass = (change: () => void, way: Way) => void
+let pass: Pass = (change) => change()
+export const passing = (f: Pass) => void (pass = f)
+// Pages are told apart by this. A step, a filter or an open panel is no page.
+const sheet = ({ scene, parts }: Route) =>
+  ['play', 'profile', 'event', 'time'].includes(scene)
+    ? scene + '/' + parts[0]
+    : scene
+// A swipe back on a phone has moved the page already.
+let swiped = false
+addEventListener('popstate', (e) => {
+  swiped = !!(e as { hasUAVisualTransition?: boolean }).hasUAVisualTransition
+})
+// How far down each page was left. The browser puts it back too early when the
+// page before it is still on its way out.
+const depth = new Map<string, number>()
+let busy = false
+addEventListener('scroll', () => busy || depth.set(address, scrollY), {
+  passive: true,
+})
 addEventListener('hashchange', (e) => {
   // Only a step made by a link has no state yet.
   if (!history.state) history.replaceState({ from: new URL(e.oldURL).hash }, '')
   clearTimeout(later)
   later = 0
+  const old = read()
   address = location.hash
-  tell()
-  if (fresh) top()
+  const now = read(),
+    down = fresh ? 0 : depth.get(address),
+    change = () => {
+      busy = false
+      tell()
+      if (down !== undefined) scrollTo({ top: down, behavior: 'instant' })
+    }
   clearTimeout(fresh)
   fresh = 0
+  if (swiped || sheet(old) === sheet(now)) change()
+  else {
+    busy = true
+    pass(
+      change,
+      old.scene === 'world' ? 'from' : now.scene === 'world' ? 'to' : 'on',
+    )
+  }
+  swiped = false
 })
 export function useRoute() {
   return useSyncExternalStore((f) => {
@@ -183,6 +221,8 @@ export function here(change: Record<string, string | undefined>) {
 export function note(hash: string) {
   if (leaving) leaving.hash = hash
   else if (address !== hash) {
+    // It is still the same page, as far down as before.
+    depth.set(hash, depth.get(address) ?? 0)
     address = hash
     const due = written + PACE - performance.now()
     if (due <= 0) write()

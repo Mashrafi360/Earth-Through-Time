@@ -36,33 +36,30 @@ Each pigment has a date and a source, shown on the Sources page and nowhere else
 
 These full colours belong to the Earth on the front page, where ten of them shine side by side. As backgrounds of whole pages they were too much.
 
-## A museum, by day and by night
+## One night
 
-Behind the front page the atlas is a museum (`src/time/rooms.ts`). The map stands in daylight. Everything behind Library, Play and Surprise me is the same house by night, so the sky of the front page goes on without a break.
+Behind the front page the atlas lies in one night, the sky of the front page (`src/time/rooms.ts`). The map, the Library, Play and Surprise me can follow each other in any order, and the light never jumps.
 
-**The map, by day**
-
-- **Walls** are pale stone with a breath of the age in them. They darken a little towards the edges.
-- **One deep colour for each age** (`accent`): lapis blue, sienna, cinnabar, bronze, jade, cobalt, wine, Prussian blue, aubergine and, for the time of screens, an electric indigo. It writes the year, marks the timeline and fills the main button.
-- **Panels and sheets** (`plate`) are the night outside, in the shade of the age, with cream words. Whatever can be pressed on them is the gold of the front page.
-
-**All other pages, by night**
-
-- **One night** for every page: the ground of the front page, cream words. An age never colours the ground.
-- **A lamp for each age** (`accent`, the same hues made light). It falls on whatever is on show (`--lamp` on cards and finds), writes the date, and fills outlines and bars. Not more than that.
-- **Gold leads on**: the main button, the chosen tab and the chosen filter (`--gold`), on every page.
+- **The ground** is the night of the front page, with cream words. On the map it takes a breath of its age, one tenth of that age's deep colour. On every other page it is the same everywhere.
+- **A light for each age** (`accent`): sky blue, clay, rose, amber, jade, cobalt, pink, steel blue, lilac and, for the time of screens, an electric violet. It writes the year, marks the timeline, falls on whatever is on show (`--lamp` on cards and finds) and fills outlines and bars. Not more than that.
+- **Gold leads on**: the main button, the chosen tab and the chosen filter (`--gold`), on every page. On the planet it marks events and what was chosen.
+- **The planet shines**: ivory land, eight soft washes shared by all maps, one deep sea that leans a little towards the age, and blue air round the globe (`airFragment`). The same wash on two maps means nothing.
+- **The stars** of the front page stay behind the map, faint and still (`src/world/Sky.tsx`).
+- **Panels and sheets** (`plate`) stand a little nearer to the light than the night behind them.
 - Things on show stand in their own light, with room around them. No bands, no shelves, no stripes, no full sheets of colour.
 - Outlines of civilizations are parchment, all of them alike.
-
-**Both**
-
-- **All maps share eight soft washes**, ivory land and one deep sea that leans a little towards the age. The same wash on two maps means nothing.
-- **Gold on the planet** marks events and what was chosen.
 - Things to press are panes of light with a thin edge (`--pane`, `--lit`, `--edge`). No grey boxes.
 - `hall` is for pages about no age in particular: the Library, Play, a wrong address. Its lamp is gold.
-- `roomOf` gives the right light for the page that asks. The class `day` on the page says which one it is.
+- `roomOf` gives the right colours for the page that asks: `rooms` for the map, `nights` for the others.
 
-`scripts/palette.mjs` fails if text in an age, a room or a night is hard to read, if painted land looks like bare ground, or if the first colours in `index.html` and `app.css` differ from those in `rooms.ts`.
+### From one page to another
+
+- The words at the top never move. The old page goes within a fifth of a second and the new one rises out of the same night (`src/app/pass.ts`, the movement is in `app.css`).
+- The map lies nearer than the pages. It grows a little and goes by on the way out, and settles back into its place on the way in.
+- Only a new page moves like this. A step, a filter or a panel does not, and neither does a swipe back, which the phone has moved already.
+- Older browsers and readers who ask for less movement get the page at once.
+
+`scripts/palette.mjs` fails if text in an age or a room is hard to read, if painted land looks like bare ground, or if the first colours in `index.html` and `app.css` differ from those in `rooms.ts`.
 
 ## Type
 
@@ -94,7 +91,7 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 - Full-width sections use `--plate` or `--ground` at 99.5% opacity. Fully opaque sections over the canvas can crop it in Chromium.
 - Names on the map keep out from under whatever `src/app/covers.ts` lists. Add a new bar, card or button over the map there.
 - Class names and names of animations are global, and the styles of a page stay when someone moves on. Limit the rules of one page with `:where(.story)` and the like, and put what two pages share into `src/app/app.css`. Check for an existing name before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate`, `.tools`, `.ask`, `.relic`, `.horizon`, `.stand`, `.pair`, `.blank`, `.over` or `.held`. `tests/looks.spec.ts` compares the pages.
-- Only the map puts on the colours of its date at once. Any other page begins in the hall and changes once to its own (`suit` and `useCover` in `src/app/director.ts`), so neither daylight nor the colour of a map flashes by.
+- Only the map puts on the colours of its date at once. Any other page begins in the hall and changes once to its own (`suit` and `useCover` in `src/app/director.ts`), so the colour of a map never flashes by.
 - A `.solid` button moves under the pointer with `transform`. Centre one with `translate`.
 
 ## Finding your way

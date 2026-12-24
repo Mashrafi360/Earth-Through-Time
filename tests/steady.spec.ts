@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import sharp from 'sharp'
-import { hall, plain, rooms } from '../src/time/rooms.ts'
+import { hall, rooms } from '../src/time/rooms.ts'
 import { mapped, open, risen } from './open.ts'
 
 // Things that once went wrong: moving through the pages quickly, coming back to
@@ -233,8 +233,8 @@ test('a page opened by its link does not flash the colours of the map', async ({
     expect(worn, to).toEqual([hall.ground])
   }
 })
-// The right light is there before the script is, so nothing else flashes by.
-test('only the map lies in daylight, from the first moment', async ({
+// The right colours are there before the script is, so nothing else flashes by.
+test('every page lies in one night, from the first moment', async ({
   page,
 }) => {
   await page.route(/\/assets\/index-[^/]+\.js$/, () => {})
@@ -242,34 +242,33 @@ test('only the map lies in daylight, from the first moment', async ({
     page.evaluate(() => getComputedStyle(document.body).backgroundColor)
   const css = (hex: string) =>
     `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`
-  for (const [to, colour] of [
-    ['', '#101b33'],
-    ['#/', '#101b33'],
-    ['#/explore', hall.ground],
-    ['#/play', hall.ground],
-    ['#/surprise', hall.ground],
-    ['#/at/1650', plain.ground],
-  ]) {
+  for (const to of ['', '#/', '#/explore', '#/play', '#/at/1650']) {
     await page.goto('about:blank')
     await page.goto('/' + to, { waitUntil: 'commit' })
-    await expect.poll(wall, to).toBe(css(colour))
+    await expect.poll(wall, to).toBe(css(hall.ground))
   }
   await page.unrouteAll({ behavior: 'ignoreErrors' })
-  // The sky of the front page has a style of its own.
+  // The sky of the front page has a style of its own, and stays for the map.
   await page.goto('about:blank')
   await open(page, '')
   await expect(page.locator('.night')).toHaveCSS('position', 'absolute')
   await page.goto('about:blank')
   await open(page, '#/at/1650')
+  await expect(page.locator('.night.faint')).toHaveCount(1)
   const room = rooms.find((r) => r.id === 'cochineal')!
   await expect.poll(wall).toBe(css(room.ground))
-  // It is day on the map and night behind the menu, there and back again.
+  // The map takes a breath of its age, and no other page does.
   await go(page, '#/time/exploration')
   await expect.poll(wall).toBe(css(hall.ground))
-  await expect(page.locator('html.day')).toHaveCount(0)
   await go(page, '#/at/1650')
   await expect.poll(wall).toBe(css(room.ground))
-  await expect(page.locator('html.day')).toHaveCount(1)
+  // From any of them to the pages it is a small step.
+  const deep = (hex: string) =>
+    [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  for (const r of rooms)
+    deep(r.ground).forEach((n, i) =>
+      expect(Math.abs(n - deep(hall.ground)[i]), r.id).toBeLessThan(20),
+    )
 })
 test('a picture leads to its story in one step', async ({ page }) => {
   await open(page, '#/pictures?q=giza')

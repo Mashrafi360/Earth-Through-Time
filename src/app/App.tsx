@@ -6,7 +6,9 @@ import { go, nearest, useDirector } from './director'
 import { Lost } from './Lost'
 import { Numeral } from './Numeral'
 import { Name } from '../world/Opening'
+import { Sky } from '../world/Sky'
 import { ahead, page } from './page'
+import './pass'
 import { Safe } from './Safe'
 import { Versus, mapping } from '../compare/Versus'
 import { World, bridge } from '../world/World'
@@ -29,7 +31,8 @@ const About = page(() => import('../about/About'))
 
 export default function App() {
   const route = useRoute(),
-    { year, told, ready, broken, failed, covered, opening } = useDirector(),
+    { year, told, ready, broken, failed, covered, opening, sheet } =
+      useDirector(),
     [searching, search] = useState(false)
   // The first page is there, so the others can come. Without the planet in
   // sight nobody waits for it.
@@ -84,10 +87,22 @@ export default function App() {
           ((world && !opening) || duel || game || route.scene === 'measure')
         }
         behind={
-          world && opening ? (
-            <Name />
-          ) : world ? (
-            <Numeral year={told ?? year} map={year} world />
+          world ? (
+            <>
+              {!sheet && (
+                <div
+                  className={'night' + (opening ? '' : ' faint')}
+                  aria-hidden="true"
+                >
+                  <Sky faint={!opening} />
+                </div>
+              )}
+              {opening ? (
+                <Name />
+              ) : (
+                <Numeral year={told ?? year} map={year} world />
+              )}
+            </>
           ) : (
             duel && <Versus />
           )

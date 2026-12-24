@@ -136,7 +136,7 @@ export class Planet {
   private page: Backdrop
   private options: Options
   private programs!: Record<
-    'shadow' | 'planet' | 'tile' | 'area' | 'shore' | 'edge',
+    'air' | 'planet' | 'tile' | 'area' | 'shore' | 'edge',
     Program
   >
   private grid!: { vao: WebGLVertexArrayObject; count: number }
@@ -241,7 +241,7 @@ export class Planet {
   private setup() {
     const gl = this.gl
     this.programs = {
-      shadow: program(gl, shader.quad, shader.shadowFragment),
+      air: program(gl, shader.quad, shader.airFragment),
       planet: program(gl, shader.planetVertex, shader.planetFragment),
       tile: program(gl, shader.tileVertex, shader.tileFragment),
       area: program(gl, shader.areaVertex, shader.areaFragment),
@@ -518,7 +518,7 @@ export class Planet {
     }
     this.wake()
   }
-  // Opacity of the planet's shadow and halo on the page.
+  // Opacity of the planet's air and halo on the page.
   fade(n: number) {
     this.covered = n === 0
     this.sharpen()
@@ -1132,7 +1132,7 @@ export class Planet {
   private draw(wave: number) {
     const gl = this.gl,
       { stage, view } = this,
-      { shadow, planet } = this.programs,
+      { air, planet } = this.programs,
       l = lens(view, stage),
       grain = this.images.get('grain'),
       surface = this.images.get('ground')
@@ -1160,17 +1160,17 @@ export class Planet {
         // With every age on it the planet shines by itself at night, and what
         // stands behind it stays clear.
         lit = (A.fan ? 0 : 1 - k) + (second.fan ? 0 : k)
-      shadow.use()
-      this.looks(shadow)
-      gl.uniform2f(shadow.at.uStage, stage.w, stage.h)
+      air.use()
+      this.looks(air)
+      gl.uniform2f(air.at.uStage, stage.w, stage.h)
       gl.uniform4f(
-        shadow.at.uDisc,
+        air.at.uDisc,
         l.cx,
         l.cy,
         l.radius,
         this.presence * (1 - view.flat) * lit,
       )
-      gl.uniform1f(shadow.at.uMix, k)
+      gl.uniform1f(air.at.uMix, k)
       gl.bindVertexArray(null)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
     }

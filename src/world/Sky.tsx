@@ -13,7 +13,8 @@ const DEG = Math.PI / 180,
   TINTS = ['#cfdcff', '#ffffff', '#fff1d0', '#ffd9ad']
 
 // Real stars in their real places. The Earth turns before them, they stand still.
-export function Sky() {
+// The front page and the map share them, and behind the map they are faint.
+export function Sky({ faint = false }) {
   const calm = useRef<HTMLCanvasElement>(null),
     lively = useRef<HTMLCanvasElement>(null),
     size = useSize()
@@ -39,7 +40,7 @@ export function Sky() {
         // A star between small letters would look like dust.
         const words = [
           ...document.querySelectorAll(
-            '.lead p, .top a, .top button, .ways-in a, .stand :is(h1, p, a)',
+            '.lead p, .top a, .top button, .ways-in a, .stand :is(h1, p, a), .around :is(b, span, .text), .numeral, .relic :is(b, small), .eras button',
           ),
         ].map((e) => e.getBoundingClientRect())
         // Stars as large as the page allows: a phone is held closer.
@@ -79,7 +80,7 @@ export function Sky() {
     return () => {
       live = false
     }
-  }, [size])
+  }, [size, faint])
   return (
     <div className="stars">
       <canvas ref={calm} />

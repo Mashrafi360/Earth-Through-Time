@@ -124,21 +124,20 @@ void main() {
   col *= 1. + (hash(p) - .5) * .022;
   o = vec4(col, 1.);
 }`
-// A cast shadow and a faint halo seat the planet in the light of the page.
-export const shadowFragment = `${head}
+// The air round the planet, lit against the night.
+export const airFragment = `${head}
 in vec2 vUv;
-uniform vec3 uDeep[2], uGlow[2];
+uniform vec3 uGlow[2];
 uniform vec2 uStage;
 uniform vec4 uDisc; // centre, radius, strength
 uniform float uMix;
 out vec4 o;
 void main() {
   vec2 p = vec2(vUv.x, 1. - vUv.y) * uStage;
-  float r = distance(p, uDisc.xy) / max(uDisc.z, 1.);
-  float shadow = smoothstep(1.32, .8, distance(p, uDisc.xy + uDisc.z * vec2(.1, .14)) / max(uDisc.z, 1.)) * .5 * uDisc.w;
-  float halo = exp(-max(r - 1., 0.) * 9.) * .13 * uDisc.w;
-  vec3 dark = mix(uDeep[0], uDeep[1], uMix) * .5, glow = mix(uGlow[0], uGlow[1], uMix);
-  o = vec4(dark * shadow * (1. - halo) + glow * halo, shadow * (1. - halo) + halo);
+  float r = max(distance(p, uDisc.xy) / max(uDisc.z, 1.) - 1., 0.);
+  float air = (exp(-r * 16.) * .3 + exp(-r * 4.5) * .26) * uDisc.w;
+  vec3 glow = mix(uGlow[0], uGlow[1], uMix) * vec3(.56, .7, 1.);
+  o = vec4(glow * air, air);
 }`
 export const planetVertex = `${head}
 layout(location = 0) in vec2 aGrid;

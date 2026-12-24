@@ -7,15 +7,15 @@ import type { Geometry, Place } from '../planet/geometry'
 import { blank, geometry } from '../planet/geometry'
 import type { View } from '../planet/camera'
 import { cover, type Age } from '../time/ages'
-import { dusk, hall, roomOf, rooms } from '../time/rooms'
+import { hall, onMap, roomOf } from '../time/rooms'
 import { nameOf } from '../data/names'
 import type { Territory } from '../data/political'
 import { at, lastMap, read, stops, yearOf } from './route'
 import { MODERN } from '../dates'
 import { slices } from '../world/slices'
 
-// Only the map lies in daylight.
-dusk(() => read().scene !== 'world')
+// Only the map takes the colour of its age into the night.
+onMap(() => read().scene === 'world')
 // One planet serves every page. Scenes direct it from here.
 export type State = {
   year: number
@@ -200,7 +200,6 @@ export function wear(year: number, a = roomOf(year)) {
 function dress(year: number, ground?: string, a: Age = roomOf(year)) {
   const root = document.documentElement
   root.dataset.age = a.id
-  root.classList.toggle('day', rooms.includes(a))
   for (const [k, v] of Object.entries(wear(year, a)))
     root.style.setProperty(k, String(v))
   document

@@ -2,6 +2,12 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## One night for all · December 2026
+
+- The map was the only bright page left, and going from it to the Library or Play was a hard step from white to dark. It now lies in the night of the front page, under the same stars, with a breath and a light of its own for every age and blue air round the globe.
+- A page used to replace the one before it in an instant while the colours came after it. Now the map goes by, the new page rises out of the dark and the words at the top stay still. On the way back the map settles into its place.
+- “Map” is no longer underlined on the front page, which stands before the map.
+
 ## The line and a name · December 2026
 
 - On a phone the line under the dates began in the middle of the screen at 3000 BCE and stopped there at Today. It now runs on to the edge at both ends.

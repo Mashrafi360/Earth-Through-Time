@@ -124,26 +124,6 @@
     --line 700ms 250ms,
     --sea 700ms 250ms;
 }
-/* The map lies in daylight. index.html sets the class for the first moment and the
-   director keeps it. src/time/rooms.ts has the colours. */
-.day {
-  --ground: #ebeae6;
-  --deep: #cdccc6;
-  --ink: #161f2e;
-  --soft: #444f5d;
-  --plate: #132136;
-  --pen: #f7f3ea;
-  --dim: #bbc0c7;
-  --accent: #1c4470;
-  --on: #ffffff;
-  --land: #f1eadb;
-  --line: #241f20;
-  --sea: #254e6f;
-  --pane: color-mix(in srgb, #fff 58%, transparent);
-  --lit: color-mix(in srgb, #fff 92%, transparent);
-  --rim: color-mix(in srgb, var(--ink) 55%, transparent);
-  color-scheme: light;
-}
 * {
   box-sizing: border-box;
 }
@@ -305,17 +285,13 @@ svg.icon {
   gap: 10px;
   min-height: 48px;
   padding: 10px 22px;
-  background: var(--accent);
-  color: var(--on);
+  /* Whatever leads on is gold, on every page. */
+  background: var(--gold);
+  color: #1a1f33;
   font-weight: var(--bold);
   border-radius: 3px;
   text-decoration: none;
   transition: transform 200ms var(--ease);
-}
-/* By night whatever leads on is gold, as on the front page. */
-:root:not(.day) .solid {
-  background: var(--gold);
-  color: #1a1f33;
 }
 .solid:hover {
   transform: translateY(-2px);
@@ -361,6 +337,57 @@ svg.icon {
 }
 .crumb:hover .icon {
   transform: translateX(-4px);
+}
+
+/* From one page to another, see pass.ts. The night lies under all of them, so
+   it stays, and so do the words at the top. */
+[data-pass],
+[data-pass] .stage canvas {
+  transition: none;
+}
+[data-pass] .top {
+  view-transition-name: top;
+}
+[data-pass]::view-transition {
+  pointer-events: none;
+  background: var(--ground);
+}
+[data-pass]::view-transition-old(root) {
+  animation: leave 200ms ease-in both;
+}
+[data-pass]::view-transition-new(root) {
+  animation: arrive 560ms 140ms cubic-bezier(0.2, 0.6, 0.25, 1) both;
+}
+/* The map lies nearer than the pages. It goes by on the way out, and settles
+   back on the way in. It only ever grows, or its edges would show. */
+[data-pass='from']::view-transition-old(root) {
+  animation: pass 220ms ease-in both;
+}
+[data-pass='to']::view-transition-new(root) {
+  animation: draw-back 700ms 120ms cubic-bezier(0.2, 0.6, 0.25, 1) both;
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes pass {
+  to {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+}
+@keyframes draw-back {
+  from {
+    opacity: 0;
+    transform: scale(1.07);
+  }
 }
 
 /* Shown only when a page takes a while to arrive. */
@@ -603,17 +630,15 @@ svg.icon {
   height: 100%;
   max-width: none;
   max-height: none;
+  /* A sheet is the night itself. */
+  --plate: var(--ground);
+  --pen: var(--ink);
+  --dim: #c9d0de;
   color: var(--pen);
   background: var(--plate);
   --soft: var(--dim);
   --accent: #f0c04f;
   --on: #1a1f33;
-}
-/* By night, and over the front page, a sheet is the night itself. */
-:root:not(.day) .sheet {
-  --plate: var(--ground);
-  --pen: var(--ink);
-  --dim: #c9d0de;
 }
 .sheet::backdrop {
   background: none;

@@ -1,7 +1,7 @@
 // Every age and every room of the gallery must keep its text readable and its mapped land unlike bare ground.
 import { readFileSync } from 'node:fs'
 import { ages, cover } from '../src/time/ages.ts'
-import { hall, nights, plain, rooms } from '../src/time/rooms.ts'
+import { hall, nights, rooms } from '../src/time/rooms.ts'
 const part = (h) =>
   [1, 3, 5]
     .map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
@@ -29,7 +29,7 @@ const apart = (a, b) => Math.hypot(...lab(a).map((n, i) => n - lab(b)[i]))
 const css = readFileSync('src/app/app.css', 'utf8')
 const problems = []
 const need = (ok, text) => ok || problems.push(text)
-const walls = [...rooms, plain, ...nights, hall],
+const walls = [...rooms, ...nights, hall],
   gold = '#f0c04f',
   button = '#f4c54a'
 for (const a of [...ages, cover, ...walls]) {
@@ -65,7 +65,7 @@ for (const a of [...ages, cover, ...walls]) {
   })
 }
 for (const a of walls) {
-  // Years, dates and links of a room are written in its deep colour.
+  // Years, dates and links are written in the light of the age.
   for (const [x, y, min] of [
     [a.accent, a.ground, 4.5],
     [a.accent, a.deep, 3],
@@ -78,19 +78,18 @@ need(
   css.includes(`--gold: ${button};`) && button === cover.accent,
   'app.css: the gold of the buttons',
 )
-// What the page wears before its script has run.
-const first = css.match(/\n\.day \{([^}]*)\}/)?.[1] ?? '',
-  html = readFileSync('index.html', 'utf8')
 need(css.includes(`--accent: ${gold};`), 'app.css: the gold of dark sheets')
-for (const k of [...first.matchAll(/--(\w+): (#\w{6});/g)])
-  need(plain[k[1]] === k[2], `app.css: .day has another --${k[1]}`)
+// What the page wears before its script has run: the same night everywhere.
+const html = readFileSync('index.html', 'utf8')
+for (const k of ['ground', 'deep', 'ink'])
+  need(
+    css.includes(
+      `@property --${k} {\n  syntax: '<color>';\n  inherits: true;\n  initial-value: ${hall[k]};`,
+    ),
+    `app.css: another first --${k}`,
+  )
 need(
-  [...first.matchAll(/--\w+: #\w{6};/g)].length === 12,
-  'app.css: .day lacks a colour',
-)
-need(
-  html.split(plain.ground).length === 3 &&
-    html.includes(plain.ink) &&
+  html.includes(`name="theme-color" content="${hall.ground}"`) &&
     html.includes(`background: ${hall.ground}; color: ${hall.ink}`),
   'index.html: the first colours are not those of the pages',
 )

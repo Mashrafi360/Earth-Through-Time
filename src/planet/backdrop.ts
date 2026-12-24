@@ -46,11 +46,11 @@ export class Backdrop {
     const state = [
       stage.w,
       stage.h,
-      a.id,
-      wave.t && b.id,
+      a.id + a.ground,
+      wave.t && b.id + b.ground,
       wave.t,
       wave.split,
-      wave.split >= 0 && b.id,
+      wave.split >= 0 && b.id + b.ground,
     ].join()
     if (state === this.last) return
     this.last = state

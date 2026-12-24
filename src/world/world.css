@@ -77,14 +77,25 @@
 }
 .banner.gone,
 .halo.gone,
-.night.gone {
+.behind.gone {
   opacity: 0;
 }
 /* Real stars, drawn once. A few of the bright ones shimmer. */
-.night {
+.night,
+.behind {
   position: absolute;
   inset: 0;
   transition: opacity 260ms;
+}
+.night {
+  transition-duration: 900ms;
+}
+/* On the map they stay in the background, and still. */
+.night.faint {
+  opacity: 0.55;
+}
+.night.faint .lively {
+  animation: none;
 }
 .stars canvas {
   position: absolute;
@@ -507,14 +518,15 @@
   line-height: 1.35;
   text-align: center;
   text-wrap: balance;
-  color: var(--on);
-  background: var(--accent);
+  color: var(--pen);
+  background: var(--card);
+  border: 1px solid var(--edge);
   border-radius: 3px;
   pointer-events: none;
   animation: land 620ms 1500ms var(--ease) backwards;
 }
-/* A message stands in the same place. */
-:root:has(.alert) .hint {
+/* A message stands in the same place, and the tools would cut it. */
+:root:has(.alert, .popover) .hint {
   visibility: hidden;
 }
 
