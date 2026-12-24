@@ -16,7 +16,7 @@ export function touching() {
     slides = !!tape && getComputedStyle(tape).display === 'flex',
     parts = [
       ...document.querySelectorAll(
-        '.top a, .top button, .numeral.corner, .numeral .survey, .flag a, .around .gist, .around b, .around a > span, .around .text, .relic img, .relic b, .relic small, .relic .beads button, .tools > button, .river .keys button, .bed, .stop.now b, .eras button > span, .lead p, .lead .solid, .years li.there a',
+        '.top a, .top button, .numeral.corner, .numeral .survey, .flag a, .around .gist, .around b, .around a > span, .relic img, .relic b, .relic small, .relic .beads button, .tools > button, .river .keys button, .bed, .stop.now b, .eras button > span, .lead p, .lead .solid, .years li.there a',
       ),
     ]
       .filter(seen)

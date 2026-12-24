@@ -94,6 +94,9 @@ const folds = (text: string) =>
 // Dark paint takes light lettering.
 const dark = (c?: RGB | null) =>
   !!c && 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] < 0.42
+// What it takes to letter a name: its letters, size, ink and halo, and how
+// much of it shows.
+type Word = [Letter[], number, string[], number, boolean | undefined]
 export class Overlay {
   layer: Layer = { ...empty }
   name: (p: Place, year: number) => string = (p) => p.country_name
@@ -103,6 +106,11 @@ export class Overlay {
   private ratio = 1
   private widths = new Map<string, number[]>()
   private alpha = new Map<string, number>()
+  // Names as they were drawn last, and those of the map before on their way out.
+  private words = new Map<string, Word>()
+  private leaving: Word[] = []
+  private year?: number
+  private steady = false
   private seats = new Map<string, { id: string; shift: number }>()
   private answers = new Map<string, { ok: boolean; until: number }>()
   // What stands over the map: bars along its edges, and loose buttons.
@@ -169,6 +177,7 @@ export class Overlay {
     return w
   }
   private draw(f: Frame) {
+    this.steady = this.last?.view === f.view
     this.last = f
     const { ctx, canvas } = this,
       { w, h } = f.stage,
@@ -208,6 +217,7 @@ export class Overlay {
       shown.filter((p) => p.kind !== 'event'),
     )
     if (this.layer.names) this.names(f, boxes, side)
+    else this.leaving = []
     // Events take the room that the names of places leave.
     this.title(
       f,
@@ -260,12 +270,15 @@ export class Overlay {
       step = 2 ** Math.round(Math.log2(36 / scale)),
       far = Math.min(room[2] - room[0], room[3] - room[1]) * 0.45,
       said = new Map<string, Point[]>(),
-      live = new Set<string>()
+      live = new Set<string>(),
+      // A name that stands on the next map as well stays where it is. Two maps
+      // side by side keep theirs apart.
+      own = (f.split >= 0 ? f.side.year : '') + '/'
     for (const p of g.places.toSorted((x, y) => y.area - x.area)) {
       const text = this.name(p, f.side.year),
         others = said.get(text) ?? [],
         mine: Point[] = [],
-        key = f.side.year + '/' + p.gwcode
+        key = own + p.gwcode + '/' + text
       let list: Piece[] | undefined
       const pieces = () => (list ??= this.sight(f, g, p, room, scale))
       const put = (spots: Spot[]) => {
@@ -301,7 +314,7 @@ export class Overlay {
             this.alpha.set(k, now)
             if (now < 1) this.planet.wake()
             const ink = dark(f.ink?.get(p.gwcode))
-            this.letter(
+            const word: Word = [
               lines.flat(),
               size,
               ink
@@ -309,7 +322,9 @@ export class Overlay {
                 : [f.side.age.line, f.side.age.land],
               now,
               s.outside,
-            )
+            ]
+            this.letter(...word)
+            this.words.set(k, word)
             return true
           }
         return false
@@ -359,8 +374,24 @@ export class Overlay {
         }
       if (mine.length) said.set(text, [...others, ...mine])
     }
+    const next = f.split < 0 && this.year !== f.side.year
     for (const k of this.alpha.keys())
-      if (k.startsWith(f.side.year + '/') && !live.has(k)) this.alpha.delete(k)
+      if (k.startsWith(own) && !live.has(k)) {
+        // Names of the map before fade with it.
+        const word = this.words.get(k)
+        if (next && word) this.leaving.push(word)
+        this.alpha.delete(k)
+        this.words.delete(k)
+      }
+    this.year = f.side.year
+    this.leaving = this.leaving.filter((word) => {
+      word[3] -= 0.12
+      // On a turning globe they would hang in the air.
+      if (word[3] <= 0 || !this.steady) return false
+      this.letter(...word)
+      this.planet.wake()
+      return true
+    })
     if (this.seats.size > 900) this.seats.clear()
     if (this.answers.size > 900) this.answers.clear()
   }

@@ -167,8 +167,13 @@ export class Planet {
   private last = 0
   private trip?: Trip
   private wave?: {
+    // Unknown until the new map has been drawn once, which takes a while.
     from: number
+    drawn?: boolean
     time: number
+    // How much of the new map shows.
+    k: number
+    // It spreads from a spot, or melts into the next one where it stands.
     mode: 1 | 2
     x: number
     y: number
@@ -422,6 +427,19 @@ export class Planet {
     ])
   }
   private put(next: Side, origin?: { x: number; y: number }) {
+    // Quick steps through time: a map that has hardly come into sight gives its
+    // place to the next one. From half way on it is finished first. Both keep
+    // the jump small.
+    const { wave } = this
+    if (wave?.mode === 2 && wave.k < 0.5 && !next.fan) {
+      if (this.sides[1].geometry === next.geometry) {
+        this.sides[1].age = next.age
+        return
+      }
+      this.release(this.sides[1])
+      this.sides[1] = next
+      return this.wake()
+    }
     this.settle()
     const [current] = this.sides
     if (!current.geometry || this.options.reduced) {
@@ -434,11 +452,14 @@ export class Planet {
     ) {
       this.release(this.sides[1])
       this.sides[1] = next
-      const flood = current.age !== next.age
+      // Only the way from and to the front page is an event of its own. One year
+      // to the next is a quiet step.
+      const spread = !!(current.fan || next.fan)
       this.wave = {
         from: 0,
-        time: flood ? 1500 : 950,
-        mode: flood ? 1 : 2,
+        k: 0,
+        time: spread ? 1500 : 560,
+        mode: spread ? 1 : 2,
         x: origin?.x ?? this.stage.w / 2,
         y: origin?.y ?? this.stage.h,
       }
@@ -614,22 +635,27 @@ export class Planet {
       }
       active = true
     }
-    let wave = 0
+    let wave = 0,
+      melting = false
     if (this.wave) {
-      this.wave.from ||= now
-      const t = clamp((now - this.wave.from) / this.wave.time, 0, 1)
-      wave = this.wave.mode === 1 ? t * t * (3 - 2 * t) : t
+      const w = this.wave
+      if (w.drawn) w.from ||= now
+      w.drawn = true
+      const t = w.from ? clamp((now - w.from) / w.time, 0, 1) : 0
+      wave = w.k = t * t * (3 - 2 * t)
       if (t === 1) {
         this.settle()
         wave = 0
-      } else active = true
+      } else if (w.mode === 1) active = true
+      else melting = true
     }
     if (this.ease(dt)) active = true
     if (this.grow(dt)) active = true
     // A drag counts as motion until the hand has paused.
     if (now - this.touched < 140) active = true
-    this.busy = active
+    this.busy = active || melting
     // Trade resolution for smoothness on slow hardware, then sharpen at rest.
+    // A map that only melts into the next one stays sharp, or it would blink.
     if (active && this.last && now - this.last < 1000) {
       const cost = now - this.last
       this.slow = this.slow * 0.8 + cost * 0.2
@@ -655,10 +681,10 @@ export class Planet {
       sides: this.sides,
       ink: this.ink,
       project: projector(this.view, this.stage),
-      moving: active,
+      moving: active || melting,
     }
     this.listeners.forEach((f) => f(frame))
-    if (active) this.wake()
+    if (active || melting) this.wake()
     else {
       this.last = 0
       if (!this.covered && this.ratio < Math.min(devicePixelRatio || 1, 2))
@@ -1141,7 +1167,8 @@ export class Planet {
     this.page.draw(stage, this.sides[0].age, this.sides[1].age, {
       x: this.wave?.x ?? 0,
       y: this.wave?.y ?? 0,
-      t: mode === 1 ? wave : 0,
+      t: this.sides[0].age === this.sides[1].age ? 0 : wave,
+      mode,
       split: this.split,
     })
     // Behind a full page the last picture of the planet stays as it was.
@@ -1156,7 +1183,7 @@ export class Planet {
     if (!grain || !surface || !this.relief || !this.water || !A.drawn) return
     const second = B.drawn ? B : A
     if (view.flat < 1 && this.presence > 0) {
-      const k = this.split >= 0 ? 0.5 : mode === 1 ? wave : 0,
+      const k = this.split >= 0 ? 0.5 : wave,
         // With every age on it the planet shines by itself at night, and what
         // stands behind it stays clear.
         lit = (A.fan ? 0 : 1 - k) + (second.fan ? 0 : k)

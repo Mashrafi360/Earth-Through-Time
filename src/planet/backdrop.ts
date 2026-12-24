@@ -39,7 +39,7 @@ export class Backdrop {
     stage: Stage,
     a: Age,
     b: Age,
-    wave: { x: number; y: number; t: number; split: number },
+    wave: { x: number; y: number; t: number; mode: number; split: number },
   ) {
     const { gl, ground, canvas } = this
     if (!gl || !ground || gl.isContextLost()) return
@@ -67,7 +67,7 @@ export class Backdrop {
     gl.uniform1i(ground.at.uGrain, 0)
     gl.uniform2f(ground.at.uStage, stage.w, stage.h)
     gl.uniform3f(ground.at.uWave, wave.x, wave.y, wave.t)
-    gl.uniform1i(ground.at.uWaving, wave.t > 0 ? 1 : 0)
+    gl.uniform1i(ground.at.uWaving, wave.t > 0 ? wave.mode : 0)
     gl.uniform1f(ground.at.uSplit, wave.split)
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
   }

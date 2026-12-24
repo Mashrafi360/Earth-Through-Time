@@ -551,3 +551,82 @@ test('a picture opens at its top in a low window', async ({ page }) => {
   expect(await box.evaluate((e) => e.scrollTop)).toBe(0)
   await expect(img).toBeInViewport({ ratio: 0.6 })
 })
+
+// The page's own clock stands still, so every picture is a known moment.
+test('one year gives way to the next without a flash', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.addInitScript(() => {
+    const real = requestAnimationFrame.bind(window)
+    let time = 0,
+      waiting: FrameRequestCallback[] = []
+    const w = window as unknown as { hold: boolean; go: (ms: number) => void }
+    w.hold = false
+    window.requestAnimationFrame = (f) =>
+      w.hold ? 1e9 + waiting.push(f) : real(f)
+    w.go = (ms) => {
+      time = (time || performance.now()) + ms
+      const now = waiting
+      waiting = []
+      now.forEach((f) => f(time))
+    }
+  })
+  await open(page, '#/at/1600')
+  await mapped(page)
+  await page.addStyleTag({
+    content: '.world, .top { visibility: hidden !important }',
+  })
+  const go = (ms: number) =>
+      page.evaluate(
+        (ms) => (window as unknown as { go: (ms: number) => void }).go(ms),
+        ms,
+      ),
+    light = async () => {
+      const { width, height } = page.viewportSize()!,
+        side = Math.min(width, height) * 0.4,
+        { channels } = await sharp(
+          await page.screenshot({
+            clip: {
+              x: (width - side) / 2,
+              y: (height - side) / 2,
+              width: side,
+              height: side,
+            },
+          }),
+        ).stats()
+      return channels.slice(0, 3).reduce((n, c) => n + c.mean, 0) / 3
+    }
+  // The globe has come to rest.
+  let before = -1
+  await expect
+    .poll(
+      async () => {
+        const now = await light(),
+          still = now === before
+        before = now
+        return still
+      },
+      { intervals: [500], timeout: 30_000 },
+    )
+    .toBe(true)
+  await page.evaluate(() => {
+    ;(window as unknown as { hold: boolean }).hold = true
+  })
+  const seen = [await light()]
+  await page.evaluate(() => {
+    location.hash = '#/at/1750'
+  })
+  // Until the new map has come, the old one stands still.
+  await expect(page.locator('.numeral.corner')).toContainText('1750')
+  await page.waitForTimeout(1500)
+  for (let i = 0; i < 9; i++) {
+    await go(80)
+    seen.push(await light())
+  }
+  for (let i = 0; i < 20; i++) await go(100)
+  const last = await light()
+  expect(Math.abs(last - seen[0]), 'two different maps').toBeGreaterThan(0.5)
+  for (const n of seen) {
+    expect(n).toBeGreaterThan(Math.min(seen[0], last) - 0.6)
+    expect(n).toBeLessThan(Math.max(seen[0], last) + 0.6)
+  }
+})

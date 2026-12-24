@@ -101,7 +101,8 @@ void main() {
       if (n.r + n.g > 0.) { o = n; return; }
     }
 }`
-// The page itself. A new age floods across it from the point of change.
+// The page itself. The night of one age melts into that of the next. From the
+// front page it spreads from the spot that was touched.
 export const groundFragment = `${head}
 in vec2 vUv;
 uniform vec3 uGround[2], uDeep[2];
@@ -117,6 +118,7 @@ void main() {
   float n = texture(uGrain, p / 900.).r, cloud = texture(uGrain, p / 1500.).b;
   float k = 0.;
   if (uWaving == 1) k = smoothstep(0., .035, uWave.z * 1.32 - distance(p, uWave.xy) / length(uStage) - n * .16);
+  else if (uWaving == 2) k = uWave.z;
   if (uSplit >= 0.) k = step(uSplit, p.x);
   float vignette = smoothstep(.35, 1.25, distance(p / uStage, vec2(.5, .42)) * 1.25);
   float t = vignette * .62 + (cloud - .5) * .16;
@@ -194,7 +196,7 @@ uniform vec4 uWindow;
 uniform vec2 uStage;
 uniform float uScale, uDpr, uFlat, uDetail, uTime;
 uniform vec3 uWave;
-uniform int uWaving;   // 0 still, 1 flood of a new age, 2 dissolve
+uniform int uWaving;   // 0 still, 1 spreads from a spot, 2 one map melts into the next
 uniform float uSplit;  // stage x of a comparison, below zero when unused
 uniform vec2 uFocus;   // selection strength, hover strength
 uniform float uAreas, uSolo;
@@ -375,10 +377,9 @@ void main() {
   vec2 dx = dFdx(vUv), dy = dFdy(vUv);
   vec3 sphere = vec3(cos(vAt.y) * cos(vAt.x), cos(vAt.y) * sin(vAt.x), sin(vAt.y));
   spread = max(length(dFdx(sphere)), length(dFdy(sphere)));
-  float ragged = cloth(sphere, .7).r;
   float k = 0.;
   if (uWaving == 1) k = smoothstep(0., .035, uWave.z * 1.32 - distance(stage, uWave.xy) / length(uStage) - texture(uGrain, stage / 900.).r * .16);
-  else if (uWaving == 2) k = smoothstep(0., .14, uWave.z * 1.14 - ragged);
+  else if (uWaving == 2) k = uWave.z;
   float seam = 0.;
   if (uSplit >= 0.) k = step(uSplit, stage.x);
 
@@ -388,8 +389,8 @@ void main() {
   vec3 b = k > 0. ? surface(1, vUv, vAt, dx, dy, sphere, shineB) : vec3(0.);
   vec3 col = mix(a, b, k);
   float shine = mix(shineA, shineB, k);
-  // A bright wet edge while new pigment arrives.
-  if (uWaving > 0 && uSplit < 0.) seam = k * (1. - k) * 4.;
+  // A bright wet edge where new pigment spreads.
+  if (uWaving == 1 && uSplit < 0.) seam = k * (1. - k) * 4.;
 
   vec2 slope = (texture(uRelief, vUv).rg - .5) * 2.;
   float wet = smoothstep(.505, .495, texture(uWater, vUv).r);

@@ -8,7 +8,7 @@ The earlier parchment design is kept in [docs/history](docs/history/DESIGN_SYSTE
 
 A single globe stays on stage. Scenes do not own it. They ask the director (`src/app/director.ts`) to turn it, repaint it, light a country or step it aside. Moving between pages feels like moving a camera, never like loading a page.
 
-- `go(year, from)` changes the survey. The new age spreads out from a point.
+- `go(year, from)` changes the survey. One map melts into the next in about half a second, and the names, the sky and the words beside the globe go with it. Nothing on the globe may grow lighter or lose its sharpness on the way. Only the way from and to the front page spreads out from a point.
 - `pose(view)` moves the camera. Anything a move leaves out keeps heading where it was going.
 - `dress(year)` changes the page's age without changing the map.
 - `veil(0–1)` fades the planet behind full pages, and its paper with it.

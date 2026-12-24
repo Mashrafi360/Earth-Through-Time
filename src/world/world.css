@@ -330,6 +330,9 @@
   text-decoration: none;
   line-height: 1.25;
 }
+.around a > * {
+  animation: surface 560ms backwards;
+}
 .around b {
   display: block;
   font-size: var(--head);
@@ -349,13 +352,6 @@
 }
 .around a i {
   font-style: normal;
-}
-.around .text i {
-  font-style: normal;
-}
-.around .text {
-  margin-top: 4px;
-  font-size: var(--small);
 }
 .world.close .around,
 .world.open .around {
@@ -540,6 +536,8 @@
   user-select: none;
 }
 .relic .one {
+  /* It comes with its map, and as quietly. */
+  animation: surface 560ms backwards;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -553,7 +551,6 @@
   place-items: end center;
   flex: 0 1 var(--box);
   min-height: 34px;
-  animation: land 620ms var(--ease) backwards;
 }
 .relic img {
   max-width: none;
@@ -1056,9 +1053,6 @@
   :root:has(.world.flat:not(.open)) .numeral.corner {
     transform: scale(calc(70 / 132));
   }
-  .world.flat .around .text {
-    margin-top: 0;
-  }
   .world.flat.told .around {
     padding-top: 0;
   }
@@ -1151,13 +1145,6 @@
   .around a i {
     display: none;
   }
-  .around .text {
-    margin-top: 0;
-  }
-  /* The longer line would run into the globe. */
-  .around .text i {
-    display: none;
-  }
   .hint {
     max-width: 262px;
     padding: 8px 12px;
@@ -1232,9 +1219,6 @@
   .around a i {
     display: none;
   }
-  .around .text {
-    margin-top: 0;
-  }
   .numeral.corner {
     top: calc(var(--top) + 8px);
   }
@@ -1270,11 +1254,7 @@
     width: 130px;
   }
 }
-/* The list of events waits behind the map tools here. */
 @media (max-height: 639px) and (max-width: 559px), (max-width: 343px) {
-  .around .text {
-    display: none;
-  }
   .around b {
     -webkit-line-clamp: 3;
     line-clamp: 3;

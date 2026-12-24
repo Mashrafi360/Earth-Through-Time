@@ -110,19 +110,20 @@
     'FLAR' 30,
     'VOLM' 20;
   -webkit-text-size-adjust: 100%;
+  /* As long as one map takes to melt into the next. */
   transition:
-    --ground 700ms 250ms,
-    --deep 700ms 250ms,
-    --ink 500ms 350ms,
-    --soft 500ms 350ms,
-    --plate 700ms 250ms,
-    --pen 500ms 350ms,
-    --dim 500ms 350ms,
-    --accent 700ms 250ms,
-    --on 500ms 350ms,
-    --land 700ms 250ms,
-    --line 700ms 250ms,
-    --sea 700ms 250ms;
+    --ground 560ms,
+    --deep 560ms,
+    --ink 560ms,
+    --soft 560ms,
+    --plate 560ms,
+    --pen 560ms,
+    --dim 560ms,
+    --accent 560ms,
+    --on 560ms,
+    --land 560ms,
+    --line 560ms,
+    --sea 560ms;
 }
 * {
   box-sizing: border-box;

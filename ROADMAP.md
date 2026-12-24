@@ -2,6 +2,11 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## A quiet step in time · December 2026
+
+- Every step along the line ran over the globe with a light edge, and the picture lost and found its sharpness on the way, so the map seemed to flash. One map now melts into the next, and names that stand on both stay where they are.
+- The link under the headline said “All events” at one date and “6 events” at another, and opened the same list each time. It is gone. The dots on the globe open the other events of a date, and the whole list stays under Map tools.
+
 ## One night for all · December 2026
 
 - The map was the only bright page left, and going from it to the Library or Play was a hard step from white to dark. It now lies in the night of the front page, under the same stars, with a breath and a light of its own for every age and blue air round the globe.

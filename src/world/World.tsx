@@ -581,8 +581,7 @@ export function World() {
       removeEventListener('keydown', key)
     }
   }, [menu])
-  const count = onMap(year).length,
-    options = extras.filter((x) => x.when(year)),
+  const options = extras.filter((x) => x.when(year)),
     layers = !!missing.length || (noCities && on.has('cities')),
     unroll = () => {
       const next = !flat
@@ -617,8 +616,8 @@ export function World() {
           {/* The card on the globe names the event that history tells. */}
           {news && !beat?.m && (
             <a href={news.href}>
-              <b>{news.title}</b>
-              <span>
+              <b key={news.title}>{news.title}</b>
+              <span key={news.when}>
                 {news.when}
                 <i>, {news.detail}</i>
               </span>
@@ -626,20 +625,6 @@ export function World() {
           )}
           {beat?.m && there && !flat && roomy() && (
             <Gist key={beat.m.id} m={beat.m} />
-          )}
-          {!calm && (
-            <button
-              className="text"
-              onClick={() => reveal(at(year) + '?show=events')}
-            >
-              {count > 1 ? (
-                <span>
-                  {count} events<i> around this time</i>
-                </span>
-              ) : (
-                'All events'
-              )}
-            </button>
           )}
         </div>
       )}

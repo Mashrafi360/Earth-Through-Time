@@ -47,7 +47,7 @@ test('one page gives way to the next without a jump', async ({ page }) => {
   expect(await ways(page)).toEqual(['from', 'on', 'to'])
   await expect(page.locator('.stage .sphere')).toHaveCSS('opacity', '1')
   // A panel on the map is no other page.
-  await page.locator('.around .text').click()
+  await page.locator('.around a').click()
   await expect(page.locator('.panel')).toBeVisible()
   await page.goBack()
   await expect(page.locator('.panel')).toHaveCount(0)
