@@ -7,23 +7,13 @@ import charts from './charts.json'
 
 export const start = (t: Tour) => link(moment(t.ids[0])!, t.id)
 const spots = charts as unknown as Record<string, [x: number, y: number][]>
-// From one stop to the next in a flat bow, always to the left of the way, so
-// there and back again are two lines.
-const way = (p: [number, number][]) =>
-  p
-    .map(([x, y], i) => {
-      if (!i) return `M${x} ${y}`
-      const [a, b] = p[i - 1]
-      return `Q${(a + x) / 2 + (y - b) * 0.2} ${(b + y) / 2 - (x - a) * 0.2} ${x} ${y}`
-    })
-    .join('')
-// The way is drawn when its map comes into view, once.
+// The places light up when their map comes into view, once.
 const wake = (map: HTMLSpanElement | null) => {
   if (!map) return
   const eye = new IntersectionObserver(
     ([e]) => {
       if (!e.isIntersecting) return
-      map.classList.add('under-way')
+      map.classList.add('lit-up')
       eye.disconnect()
     },
     { threshold: 0.4 },
@@ -31,7 +21,11 @@ const wake = (map: HTMLSpanElement | null) => {
   eye.observe(map)
   return () => eye.disconnect()
 }
-// A tour of the globe: a relief map of the places it goes to, in their order.
+// Two stops in one city are one light.
+const places = (id: string) => [
+  ...new Map(spots[id].map((p) => [p.join(), p])).values(),
+]
+// A tour of the globe: a relief map with a light at every place it goes to.
 export const TourCover = ({ t, i = 0 }: { t: Tour; i?: number }) => (
   <li style={{ '--i': i } as React.CSSProperties}>
     <a className="tour" href={start(t)}>
@@ -45,10 +39,22 @@ export const TourCover = ({ t, i = 0 }: { t: Tour; i?: number }) => (
           decoding="async"
         />
         <svg viewBox="0 0 960 540" aria-hidden="true">
-          <path className="shade" d={way(spots[t.id])} pathLength="1" />
-          <path d={way(spots[t.id])} pathLength="1" />
-          {spots[t.id].map(([x, y], n) => (
-            <circle key={n} cx={x} cy={y} r={n ? 9 : 14} />
+          <radialGradient id={'glow-' + t.id}>
+            <stop stopColor="#ffd56a" stopOpacity="0.7" />
+            <stop offset="0.5" stopColor="#ffd56a" stopOpacity="0.2" />
+            <stop offset="1" stopColor="#ffd56a" stopOpacity="0" />
+          </radialGradient>
+          {places(t.id).map(([x, y], n) => (
+            <g key={n} style={{ '--i': n } as React.CSSProperties}>
+              <circle
+                className="gleaming"
+                cx={x}
+                cy={y}
+                r="46"
+                style={{ fill: `url(#glow-${t.id})` }}
+              />
+              <circle cx={x} cy={y} r="13" />
+            </g>
           ))}
         </svg>
       </span>

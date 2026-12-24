@@ -62,7 +62,7 @@ const looks: Look[] = [
   ['#/surprise/people/rome', '.shown-large path'],
   ['#/time/ancient', '.told-in-order img'],
   ['#/pictures', '.wall img'],
-  ['#/tours', '.voyage path'],
+  ['#/tours', '.voyage circle'],
   ['#/time/never', 'h1'],
   ['#/profile/mali', '.story h1'],
   ['#/tours?path=wonders', '.frame img'],

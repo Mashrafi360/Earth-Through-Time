@@ -48,8 +48,7 @@ export default function Tours() {
       after={
         view !== 'pictures' && (
           <p className="shown-here">
-            A gold line joins the stops of a tour in their order, from the large
-            dot on. It is no road that people took. Mountains, coasts and rivers
+            Each gold dot is a stop on the tour. Mountains, coasts and rivers
             are those of today.
           </p>
         )

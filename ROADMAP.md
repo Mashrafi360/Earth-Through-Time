@@ -4,7 +4,7 @@ Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) w
 
 ## Tours as journeys · December 2026
 
-- The same statues stood on several covers and said nothing about the way. Each of the 17 guided tours now has a relief map of its own, with its stops joined by a gold line that draws itself. Rome looks over the Mediterranean, the Cold War looks down on the North Pole.
+- The same statues stood on several covers and said nothing about the way. Each of the 17 guided tours now has a relief map of its own, with a gold light at every stop. Lines between the stops were tried and taken out, because they needed an explanation. Rome looks over the Mediterranean, the Cold War looks down on the North Pole.
 - On a phone each map is as wide as the screen. A tour in pictures keeps its photograph.
 
 ## Seven nights · December 2026

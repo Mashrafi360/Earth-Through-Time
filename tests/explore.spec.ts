@@ -143,7 +143,9 @@ test('the choices show one part of a page at a time', async ({ page }) => {
   }
   expect(titles.size).toBe(tours.length + journeys.length)
 })
-test('each guided tour shows its way on a map of its own', async ({ page }) => {
+test('each guided tour shows its places on a map of its own', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   for (const [width, columns] of [
     [1280, 4],
@@ -159,7 +161,7 @@ test('each guided tour shows its way on a map of its own', async ({ page }) => {
       const count = await maps.count()
       for (let i = 0; i < count; i++) {
         await maps.nth(i).scrollIntoViewIfNeeded()
-        await expect(maps.nth(i)).toHaveClass(/under-way/)
+        await expect(maps.nth(i)).toHaveClass(/lit-up/)
         await expect
           .poll(() =>
             maps
@@ -172,11 +174,12 @@ test('each guided tour shows its way on a map of its own', async ({ page }) => {
       const seen = await page.locator('.covers li').evaluateAll((all) =>
         all.map((li) => {
           const map = li.querySelector('.voyage')!.getBoundingClientRect(),
-            dots = [...li.querySelectorAll('circle')]
+            dots = [...li.querySelectorAll('circle:not(.gleaming)')],
+            title = li.querySelector('b')!.textContent
           return {
             left: Math.round(map.left),
-            stops: li.querySelector('small')!.textContent,
-            dots: dots.length + ' stops',
+            title,
+            dots: dots.length,
             // Every stop lies on the map, away from its edge.
             lost: dots.filter((d) => {
               const r = d.getBoundingClientRect()
@@ -191,7 +194,10 @@ test('each guided tour shows its way on a map of its own', async ({ page }) => {
         }),
       )
       for (const s of seen) {
-        expect(s.dots).toBe(s.stops)
+        // Stops in one city share a dot.
+        const ids = tours.find((t) => t.title === s.title)!.ids
+        expect(s.dots, s.title!).toBeGreaterThan(ids.length / 2)
+        expect(s.dots, s.title!).toBeLessThanOrEqual(ids.length)
         expect(s.lost).toBe(0)
       }
       expect(new Set(seen.map((s) => s.left)).size).toBe(columns)
