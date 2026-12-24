@@ -90,8 +90,9 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 - Panels slide over the stage. The planet moves aside and stays in view.
 - Full-width sections use `--plate` or `--ground` at 99.5% opacity. Fully opaque sections over the canvas can crop it in Chromium.
 - Names on the map keep out from under whatever `src/app/covers.ts` lists. Add a new bar, card or button over the map there.
-- Class names and names of animations are global, and the styles of a page stay when someone moves on. Limit the rules of one page with `:where(.story)` and the like, and put what two pages share into `src/app/app.css`. Check for an existing name before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate`, `.tools`, `.ask`, `.relic`, `.horizon`, `.stand`, `.pair`, `.blank`, `.over` or `.held`. `tests/looks.spec.ts` compares the pages.
+- Class names, custom properties (`--name`) and names of animations are global, and the styles of a page stay when someone moves on. Limit the rules of one page with `:where(.story)` and the like, and put what two pages share into `src/app/app.css`. Check for an existing name before adding `.top`, `.sheet`, `.world`, `.sources`, `.plate`, `.tools`, `.ask`, `.relic`, `.horizon`, `.stand`, `.pair`, `.blank`, `.over` or `.held`. `tests/looks.spec.ts` compares the pages.
 - Only the map puts on the colours of its date at once. Any other page begins in the hall and changes once to its own (`suit` and `useCover` in `src/app/director.ts`), so the colour of a map never flashes by.
+- Write `:hover` as usual. `vite.config.ts` keeps every such rule to pointers that really hover, so nothing stays lit after a tap on a phone.
 - A `.solid` button moves under the pointer with `transform`. Centre one with `translate`.
 
 ## Finding your way

@@ -857,6 +857,10 @@ svg.icon {
 .panel .shown a {
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 }
+/* The button to close stands over the picture, not beside the title. */
+.panel .shown + .body h2 {
+  margin-right: 0;
+}
 .panel .shown + .body {
   padding-top: 14px;
 }

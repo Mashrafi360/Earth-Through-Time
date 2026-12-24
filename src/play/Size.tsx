@@ -3,7 +3,6 @@ import { useCover, wear } from '../app/director'
 import { Icon } from '../app/Icon'
 import { entity } from '../library/records'
 import { useSizes, type Size as Row } from '../library/useSizes'
-import { ageOf } from '../time/ages'
 import { say } from '../time/words'
 import { keep } from './best'
 import { Board, End, coat, type Seen } from './Parts'
@@ -85,8 +84,6 @@ function Duel({ rows, again }: { rows: Row[]; again: () => void }) {
     big = two[0][4] > two[1][4] ? 0 : 1,
     open = chosen !== undefined,
     times = two[big][4] / two[1 - big][4],
-    // Two empires of one age wear the same colour, so one half turns darker.
-    same = new Set(two.map((r) => ageOf(Math.min(1920, r[1])))).size === 1,
     scale = Math.min(...two.map(([, , w, h]) => Math.min(W / w, H / h)))
   useEffect(() => {
     if (open) next.current?.focus({ preventScroll: true })
@@ -133,7 +130,7 @@ function Duel({ rows, again }: { rows: Row[]; again: () => void }) {
           </span>
         )}
       </h1>
-      <div className={'sides' + (open ? ' open' : '') + (same ? ' same' : '')}>
+      <div className={'sides' + (open ? ' open' : '')}>
         {two.map((row, i) => (
           <button
             key={row[0]}

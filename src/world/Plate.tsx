@@ -317,7 +317,7 @@ export function Roster({
   return (
     <Panel title="Mapped polities" close={close}>
       <div className="body long">
-        <h2>On the map, {amid(year)}</h2>
+        <h2>On&nbsp;the&nbsp;map, {amid(year)}</h2>
         <p>
           {of && of > geometry.places.length
             ? `The source lists ${of} polities for this date. This map keeps the ${geometry.places.length} largest and best known, so it stays readable. `

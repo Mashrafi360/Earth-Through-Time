@@ -630,3 +630,36 @@ test('one year gives way to the next without a flash', async ({ page }) => {
     expect(n).toBeLessThan(Math.max(seen[0], last) + 0.6)
   }
 })
+// On a phone the last thing touched counts as hovered and would stay lit.
+test('nothing stays lit after a tap', async ({ page }) => {
+  await open(page, '#/play')
+  const loose = await page.evaluate(
+    async (files) => {
+      const out: string[] = []
+      let found = 0
+      for (const file of files) {
+        const sheet = new CSSStyleSheet()
+        sheet.replaceSync(await (await fetch('/assets/' + file)).text())
+        const walk = (rules: CSSRuleList, safe: boolean) => {
+          for (const r of rules) {
+            if (r instanceof CSSStyleRule && r.selectorText.includes(':hover'))
+              if (safe) found++
+              else out.push(r.selectorText)
+            if (r instanceof CSSGroupingRule)
+              walk(
+                r.cssRules,
+                safe ||
+                  (r instanceof CSSMediaRule &&
+                    r.conditionText.includes('hover: hover')),
+              )
+          }
+        }
+        walk(sheet.cssRules, false)
+      }
+      return { out, found }
+    },
+    readdirSync('dist/assets').filter((f) => f.endsWith('.css')),
+  )
+  expect(loose.out).toEqual([])
+  expect(loose.found).toBeGreaterThan(50)
+})

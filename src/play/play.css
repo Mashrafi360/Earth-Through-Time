@@ -609,9 +609,9 @@ a:hover .dots .way {
   color: var(--ink);
   background: var(--ground);
 }
-/* The darker half of a pair that shares its colours. */
-.sides.same button + button {
-  background: var(--deep);
+/* A breath lighter, so the two halves are told apart. */
+.sides button + button {
+  background: color-mix(in srgb, var(--ground), var(--ink) 5%);
 }
 .sides svg {
   /* The outlines take the room that the words leave. */

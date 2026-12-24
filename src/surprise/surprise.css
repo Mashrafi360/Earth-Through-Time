@@ -18,7 +18,7 @@
   /* A lamp over the thing on show. */
   background:
     radial-gradient(
-      46% 66% at 27% 50%,
+      var(--shines-at, 46% 66% at 27% 50%),
       color-mix(in srgb, var(--accent) 30%, transparent),
       transparent
     ),
@@ -125,6 +125,8 @@
     align-content: start;
   }
   .found {
+    /* The thing stands in the middle here, and so does its lamp. */
+    --shines-at: 92% 34% at 50% calc(var(--top) + 17svh);
     grid-template-columns: 1fr;
     align-content: start;
     gap: 16px;

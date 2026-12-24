@@ -2,6 +2,12 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Small faults · December 2026
+
+- On a phone the last thing touched stayed lit or underlined, on every page. Effects of a hovering pointer are now kept to pointers that hover.
+- Surprise me: on a phone the light fell beside the thing on show. Which was bigger: one half could turn almost black.
+- Titles in the panel of an event no longer keep room for a button that stands over the picture, so they break into fewer lines.
+
 ## A calmer panel · December 2026
 
 - The panel of an event ended in a wide yellow bar with an underline that stayed after a tap. The way on is now a quiet row with an arrow, and “Read more” is the only gold button.
