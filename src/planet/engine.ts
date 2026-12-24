@@ -80,6 +80,9 @@ export type Options = {
   // The graphics card can drop its contents at any time.
   onLost?: () => void
 }
+// Sharpness of the moving globe on fast, slower and slow devices. On a sharp screen never
+// less than one point of the picture for one of the page.
+const STEPS = [1, 0.75, 0.5]
 const start: View = {
   lon: 38,
   lat: 26,
@@ -156,11 +159,22 @@ export class Planet {
   }
   private size = [0, 0]
   private stale = true
-  private quality = 1
+  // How sharp the globe is while it moves, as a share of its sharpness at rest.
+  private step = 0
+  private raised = 0
+  // The time each picture took since the last judgement.
+  private pace: number[] = []
+  // Surveys are being painted onto the front page.
+  private growing = false
+  // Slow hardware leaves out the finest grain while the globe moves.
+  private plain = false
+  // Slow even at the last step, as often as this in a row.
+  private weary = 0
   private covered = false
   private ratio = 1
-  private slow = 0
   private touched = -1e4
+  // The time between the last two pictures.
+  private took = 0
   // Where the globe should still come to rest on the page.
   private due?: Pick<View, 'x' | 'y' | 'fit'>
   private frame = 0
@@ -375,7 +389,9 @@ export class Planet {
   }
   private measure(settled: boolean) {
     const base = Math.min(devicePixelRatio || 1, 2)
-    this.ratio = Math.max(0.5, base * (settled ? 1 : this.quality))
+    this.ratio = settled
+      ? base
+      : Math.max(base * STEPS[this.step], Math.min(1, base * 0.75))
     const w = Math.round(this.stage.w * this.ratio),
       h = Math.round(this.stage.h * this.ratio)
     if (this.canvas.width !== w || this.canvas.height !== h) {
@@ -524,20 +540,39 @@ export class Planet {
     for (const s of this.sides) if (s.tint) this.colour(s)
     this.wake()
   }
-  // Fast enough to look good while it moves on and on. A busy start may cost it
-  // a step or two, which it wins back on the way.
+  // Fast enough to look good while it moves on and on.
   get swift() {
-    return this.quality > 0.6
+    return this.weary < 2
   }
-  // Asked anew, it forgets how slow the device was while it had other work, and
-  // finds out within a few frames.
-  rotate(speed: number, anew = false) {
+  rotate(speed: number) {
     this.spin = speed
-    if (anew) {
-      this.quality = 1
-      this.slow = 17
-    }
     this.wake()
+  }
+  // Trade a little sharpness for smoothness on slow hardware. Few steps, seldom
+  // taken: a globe that keeps changing its sharpness looks broken.
+  private judge(cost: number) {
+    const { pace } = this,
+      last = STEPS.length - 1
+    pace.push(cost)
+    // The quickest pictures tell what the device can do. The others may have
+    // waited for something else, such as a map that was being painted.
+    const quick = pace.slice(-8).sort((a, b) => a - b)[1]
+    // Four are enough where it is plain to see.
+    if (quick > (pace.length < 8 ? 55 : 30) && pace.length > 3) {
+      if (this.step < last) this.step = quick > 55 ? last : this.step + 1
+      else if (!this.growing) this.weary = quick > 36 ? this.weary + 1 : 0
+    } else if (pace.length < 90) return
+    else {
+      this.weary = 0
+      // Up again only after a long smooth stretch, and twice at most, so it
+      // never goes to and fro.
+      const mean = pace.reduce((sum, n) => sum + n, 0) / pace.length
+      if (mean < 18.5 && this.step && this.raised < 2) {
+        this.raised++
+        this.step--
+      }
+    }
+    this.pace = []
   }
   // Opacity of the planet's air and halo on the page.
   fade(n: number) {
@@ -650,22 +685,21 @@ export class Planet {
       else melting = true
     }
     if (this.ease(dt)) active = true
-    if (this.grow(dt)) active = true
-    // A drag counts as motion until the hand has paused.
-    if (now - this.touched < 140) active = true
+    this.growing = this.grow(dt)
+    if (this.growing) active = true
+    if (this.last) this.took = Math.min(now - this.last, 500)
+    // A drag counts as motion until the hand has paused. On a slow device it has
+    // not paused because one picture took long.
+    if (now - this.touched < 240 + 2 * this.took) active = true
     this.busy = active || melting
     // Trade resolution for smoothness on slow hardware, then sharpen at rest.
     // A map that only melts into the next one stays sharp, or it would blink.
-    if (active && this.last && now - this.last < 1000) {
-      const cost = now - this.last
-      this.slow = this.slow * 0.8 + cost * 0.2
-      if (this.slow > 30 && this.quality > 0.3) {
-        this.quality *= 0.82
-        this.slow = 18
-      } else if (this.slow < 17.5 && this.quality < 1)
-        this.quality = Math.min(1, this.quality * 1.03)
-    }
+    if (active && this.last && now - this.last < 1000)
+      this.judge(now - this.last)
     this.last = now
+    // Two maps that melt into each other are twice the work.
+    this.plain =
+      (active && this.step > 0) || (melting && this.step === STEPS.length - 1)
     if (!this.covered) this.measure(!active)
     try {
       this.draw(wave)
@@ -1264,6 +1298,7 @@ export class Planet {
     gl.uniform1f(u.uDpr, this.ratio)
     gl.uniform1f(u.uDetail, clamp(Math.log2(view.zoom) / 2.5, 0, 1))
     gl.uniform3f(u.uWave, this.wave?.x ?? 0, this.wave?.y ?? 0, wave)
+    gl.uniform1i(u.uPlain, this.plain ? 1 : 0)
     gl.uniform1i(u.uWaving, mode)
     gl.uniform1f(u.uSplit, this.split)
     gl.uniform2f(u.uFocus, this.focus[0], this.focus[1])

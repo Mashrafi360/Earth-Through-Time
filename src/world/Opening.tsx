@@ -84,7 +84,7 @@ export function Opening({
   start: (year: number, from?: { x: number; y: number }) => void
 }) {
   useSize()
-  const { ready, placed, sheet, loading } = useDirector(),
+  const { ready, placed, sheet } = useDirector(),
     // The globe has come to its place.
     [here, arrive] = useState(false),
     years = useRef<HTMLUListElement>(null),
@@ -116,8 +116,9 @@ export function Opening({
       return !!slice
     },
     turn = () => {
-      going.current = !still.matches
-      planet?.rotate(going.current ? TURN : 0, true)
+      // A slow device shows a still globe, which is sharper than a moving one.
+      going.current = !still.matches && !!planet?.swift
+      planet?.rotate(going.current ? TURN : 0)
     }
   useEffect(() => () => cancelAnimationFrame(roll.current), [])
   useEffect(() => {
@@ -151,15 +152,6 @@ export function Opening({
     const { x, y, fit, flat } = front(sheet)
     if (ready) seat({ x, y, fit, flat })
   })
-  // While the surveys come in, every device is slow. So it gets another chance
-  // when the last one has been painted.
-  useEffect(() => {
-    if (!here || loading) return
-    const t = setTimeout(() => {
-      if (!going.current && !hand.current) turn()
-    }, 1500)
-    return () => clearTimeout(t)
-  }, [here, loading])
   useEffect(() => {
     // Whoever asks for less movement while it turns gets it at once.
     const calm = () => here && turn()
@@ -170,7 +162,6 @@ export function Opening({
   useEffect(() => {
     if (!ready) return
     return planet?.on((f) => {
-      // A slow device shows a still globe, which is sharper than a moving one.
       if (going.current && !planet!.swift) {
         going.current = false
         planet!.rotate(0)

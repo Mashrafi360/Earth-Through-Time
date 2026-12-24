@@ -663,3 +663,74 @@ test('nothing stays lit after a tap', async ({ page }) => {
   expect(loose.out).toEqual([])
   expect(loose.found).toBeGreaterThan(50)
 })
+
+// The tests draw without a graphics card, so they are the slowest phone there is.
+// The globe may give up some sharpness while it moves, but not blink with it.
+test('a slow phone keeps a steady picture of the globe', async ({
+  browser,
+}) => {
+  test.setTimeout(120_000)
+  const context = await browser.newContext({
+      viewport: { width: 412, height: 839 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+      reducedMotion: 'no-preference',
+    }),
+    page = await context.newPage()
+  await page.addInitScript(() => {
+    const own = Object.getOwnPropertyDescriptor(
+        HTMLCanvasElement.prototype,
+        'width',
+      )!,
+      seen: number[] = []
+    Object.assign(window, { seen })
+    Object.defineProperty(HTMLCanvasElement.prototype, 'width', {
+      get: own.get,
+      set(n: number) {
+        if (this.className === 'sphere' && n > 9) seen.push(n)
+        own.set!.call(this, n)
+      },
+    })
+  })
+  const seen = () =>
+      page.evaluate(() => (window as unknown as { seen: number[] }).seen),
+    steady = async (most: number) => {
+      const all = await seen()
+      expect(Math.min(...all)).toBeGreaterThanOrEqual(412)
+      expect(all.length, all.join()).toBeLessThanOrEqual(most)
+    }
+  await page.goto('/#/')
+  await expect(page.locator('.horizon.here')).toBeAttached({ timeout: 30_000 })
+  await page.waitForTimeout(5000)
+  await steady(6)
+  // A finger that keeps moving is not at rest between two pictures.
+  await page.goto('/#/at/1500')
+  await mapped(page)
+  await page.waitForTimeout(2500)
+  await page.evaluate(() => {
+    ;(window as unknown as { seen: number[] }).seen.length = 0
+  })
+  const finger = await context.newCDPSession(page),
+    touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x?: number) =>
+      finger.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: x === undefined ? [] : [{ x, y: 330 }],
+      })
+  await touch('touchStart', 200)
+  const from = Date.now()
+  while (Date.now() - from < 4000) {
+    await touch('touchMove', 200 + 110 * Math.sin((Date.now() - from) / 350))
+    await page.waitForTimeout(25)
+  }
+  await touch('touchEnd')
+  await page.waitForTimeout(2500)
+  if ((await seen()).length) await steady(4)
+  // At rest it is as sharp as the screen.
+  expect(
+    await page
+      .locator('canvas.sphere')
+      .evaluate((c) => (c as HTMLCanvasElement).width),
+  ).toBe(824)
+  await context.close()
+})

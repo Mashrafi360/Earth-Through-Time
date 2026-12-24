@@ -196,7 +196,7 @@ Today's five and four short games live in `src/play`. They are for fun and they 
 
 Motion explains something: which way time moved, where a place is, what changed. On the front page the Earth turns by itself until someone touches it. Things travel to their new place instead of disappearing and coming back. With reduced motion nothing plays, turns or slides by itself, and changes are immediate. No sound.
 
-On slow hardware the globe lowers its resolution while moving and sharpens when it rests.
+On slow hardware the globe gives up some sharpness and its finest grain while it moves, and gets both back when it rests. It takes at most a few steps, never falls below one point of the picture for one of the page on a sharp screen, and does not go up and down (`judge()` in `src/planet/engine.ts`). A globe that keeps changing its sharpness looks broken. If it is still slow then, the front page shows a still globe.
 
 ## Access
 

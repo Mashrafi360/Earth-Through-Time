@@ -200,6 +200,7 @@ uniform int uWaving;   // 0 still, 1 spreads from a spot, 2 one map melts into t
 uniform float uSplit;  // stage x of a comparison, below zero when unused
 uniform vec2 uFocus;   // selection strength, hover strength
 uniform float uAreas, uSolo;
+uniform bool uPlain;   // in motion on slow hardware: without the finest grain
 out vec4 o;
 
 float hash(vec2 p) {
@@ -207,22 +208,24 @@ float hash(vec2 p) {
   q += dot(q, q.yzx + 33.33);
   return fract((q.x + q.y) * q.z);
 }
+// It has no smaller copies, so it can be read inside a branch as well.
 int owner(sampler2D s, vec2 uv) {
-  vec4 v = texture(s, uv);
+  vec4 v = textureLod(s, uv, 0.);
   return int(v.r * 255. + .5) + 256 * int(v.g * 255. + .5);
 }
 // The survey beside a slice is another one, and nothing here may read from it.
 vec2 within(int i, vec2 uv) { return vec2(clamp(uv.x, uSlice[i].x, uSlice[i].y), uv.y); }
-// What one pixel covers of the sphere. Worked out at the start, because a
-// graphics chip may not do so inside a branch.
+// What one pixel covers of the sphere, in steps of the grain image and as a
+// power of two. Worked out at the start, because a graphics chip may not do so
+// inside a branch.
 float spread;
-// Lay the flat grain image over the sphere from its nearest side. Where two
-// sides are about as near, one passes into the other without a line.
-vec3 cloth(vec3 p, float f) {
-  vec3 b = abs(p), c = vec3(0.);
-  b = smoothstep(-.14, 0., b - max(b.x, max(b.y, b.z)));
-  b /= b.x + b.y + b.z;
-  float l = log2(max(spread * f * float(textureSize(uGrain, 0).x), 1e-6));
+// How near each side of the sphere is. Where two sides are about as near, one
+// passes into the other without a line. The same for every layer of a pixel.
+vec3 sides;
+// Lay the flat grain image over the sphere from its nearest side.
+vec3 cloth(vec3 p, vec3 b, float f) {
+  vec3 c = vec3(0.);
+  float l = spread + log2(f);
   if (b.z > 0.) c += textureLod(uGrain, (p.xy + 3.) * f, l).rgb * b.z;
   if (b.x > 0.) c += textureLod(uGrain, (p.yz + 5.) * f, l).rgb * b.x;
   if (b.y > 0.) c += textureLod(uGrain, (p.xz + 7.) * f, l).rgb * b.y;
@@ -230,9 +233,15 @@ vec3 cloth(vec3 p, float f) {
 }
 float bump(float d, float w) { return smoothstep(w + .6, w - .6, abs(d)); }
 
+// What every survey has in common here. Read once, also while two of them show.
+vec3 rel, wat, top;
+float cloud;
+
+// Most of a globe is sea, and the sea has no owners and no borders. So each
+// pixel works out only the side of the shore it lies on, or both on the shore.
+// A phone turns the globe about twice as fast that way, and the picture is the
+// same.
 vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 sphere, out float shine) {
-  vec3 rel = texture(uRelief, uv).rgb, wat = texture(uWater, uv).rgb;
-  vec3 top = texture(uSurface, vec2(at.x / 6.2831853 + .5, .5 - at.y / 3.14159265)).rgb;
   int m = uMaterial[i];
   vec2 slope = (rel.rg - .5) * 2.;
   float hollow = clamp((.5 - rel.b) * 3.2, -1., 1.);
@@ -241,29 +250,34 @@ vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 sphere, out float s
   float px = shore * 7.67e-4 * uScale;
   float aa = 1. / uDpr;
   float land = smoothstep(-.5 * aa, .5 * aa, px);
-  float cloud = cloth(sphere, .8).b;
   float speck = hash(floor(at * uScale * uDpr * .75));
 
+  float lit = dot(slope, vec2(.72, -.72));
+  vec3 ground = vec3(0.), sea = vec3(0.);
+  float ring = 0.;
+  if (land > 0.) {
   // Bare ground: the survey records no polity here.
   vec3 bare = mix(uLand[i], uGrass[i], top.g * .85);
   bare = mix(bare, vec3(1., .995, .98), top.b * .8);
   bare *= .97 + .06 * cloud;
 
   vec3 wash = vec3(0.);
-  float cover = 0., chosen = 0., hover = 0., dim = 0., ruled = 0., here = 0., ring = 0.;
+  float cover = 0., chosen = 0., hover = 0., dim = 0., ruled = 0.;
   vec2 taps[4] = vec2[4](vec2(.125, .375), vec2(-.375, .125), vec2(-.125, -.375), vec2(.375, -.125));
   // Close in, one texel of the survey covers more than a pixel. Reach further then.
   float reach = clamp(1. / max(length(vec2(dx.y, dy.y)) * float(textureSize(uOwnerA, 0).y), 1e-6), 1., 2.6);
-  for (int t = 0; t < 4; t++) {
+  int reads = uPlain ? 1 : 4;
+  float share = 1. / float(reads);
+  for (int t = 0; t < reads; t++) {
     vec2 q = within(i, uv + (dx * taps[t].x + dy * taps[t].y) * reach);
     int id = i == 0 ? owner(uOwnerA, q) : owner(uOwnerB, q);
     vec4 c = i == 0 ? texelFetch(uTintA, ivec2(id, 0), 0) : texelFetch(uTintB, ivec2(id, 0), 0);
     vec4 s = i == 0 ? texelFetch(uTintA, ivec2(id, 1), 0) : texelFetch(uTintB, ivec2(id, 1), 0);
-    wash += c.rgb * c.a * .25;
-    cover += c.a * .25;
-    hover += s.r * .25;
-    chosen += s.g * .25;
-    ruled += s.b * .25;
+    wash += c.rgb * c.a * share;
+    cover += c.a * share;
+    hover += s.r * share;
+    chosen += s.g * share;
+    ruled += s.b * share;
   }
   if (cover > 0.) wash /= cover;
   cover *= uSlice[i].z;
@@ -276,9 +290,10 @@ vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 sphere, out float s
     }
     ring = land * (1. - abs(ring - .5) * 2.) * step(.02, ring);
   }
-  float edge = (i == 0 ? texture(uEdgeA, uv).r : texture(uEdgeB, uv).r) * uSlice[i].z;
+  float edge = (i == 0 ? textureGrad(uEdgeA, uv, dx, dy).r : textureGrad(uEdgeB, uv, dx, dy).r) * uSlice[i].z;
   float pool = 0.;
-  for (float a = 0.; a < 4.; a++) {
+  if (uPlain) pool = i == 0 ? textureLod(uEdgeA, uv, 3.6).r : textureLod(uEdgeB, uv, 3.6).r;
+  else for (float a = 0.; a < 4.; a++) {
     vec2 d = vec2(cos(a * 1.5708 + .6), sin(a * 1.5708 + .6)) * 3.2 * uDpr;
     vec2 q = uv + dx * d.x + dy * d.y;
     pool += (i == 0 ? textureLod(uEdgeA, q, 3.1).r : textureLod(uEdgeB, q, 3.1).r) * .25;
@@ -295,11 +310,10 @@ vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 sphere, out float s
     painted = mix(painted, mix(uLand[i], wash, .42), ruled * smoothstep(.35, .65, s) * .8);
   }
   float mute = uFocus.x * uSolo * (1. - max(chosen, hover * .6));
-  vec3 ground = mix(bare, painted, cover * mix(.94, .24, mute));
+  ground = mix(bare, painted, cover * mix(.94, .24, mute));
   ground = mix(ground, ground * 1.08 + .03, hover * (1. - chosen));
 
   // Relief under a raking north-west light.
-  float lit = dot(slope, vec2(.72, -.72));
   float strength = mix(.62, .86, uDetail);
   vec3 shadeInk = uShade[i];
   ground = mix(ground, ground * shadeInk * 1.15, clamp(-lit, 0., 1.) * strength);
@@ -312,10 +326,12 @@ vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 sphere, out float s
 
   float ink = clamp(edge * 1.25, 0., 1.) * smoothstep(1.5, 7., px);
   ground = mix(ground, uLine[i], ink * mix(.82, .5, mute));
+  }
 
   // Water: depth, sea floor and engraved lines that follow the shore.
   float deep = clamp((.333 - top.r) * 3.1, 0., 1.);
-  vec3 sea = mix(uSea[i], uAbyss[i], smoothstep(.1, .8, deep));
+  if (land < 1.) {
+  sea = mix(uSea[i], uAbyss[i], smoothstep(.1, .8, deep));
   sea *= 1. + lit * .28 + (cloud - .5) * .1;
   float off = max(-px, 0.);
   vec3 crest = mix(uSea[i], uLand[i], .62);
@@ -323,6 +339,7 @@ vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 sphere, out float s
   if (m == 1 || m == 9) lines *= .45;
   sea = mix(sea, crest, lines * smoothstep(-40., -.5, shore) * (shore > -31. ? 1. : 0.));
   sea = mix(sea, crest, exp(-off * .42) * .34);
+  }
 
   shine = uGloss[i] * mix(.16, 1., 1. - land);
   vec3 col = mix(sea, ground, land);
@@ -332,19 +349,25 @@ vec3 surface(int i, vec2 uv, vec2 at, vec2 dx, vec2 dy, vec3 sphere, out float s
 
   // Surface character of the age.
   float tone = clamp(.42 - lit * .5 + hollow * .4, 0., 1.);
-  if (m == 0 || m == 2) {
-    float flake = smoothstep(.62, .8, cloth(sphere.yzx, 1.1).r);
-    col = mix(col, mix(uLand[i], col, .55), flake * land * (m == 2 ? .3 : .12));
-    float crack = cloth(sphere, 1.).g;
+  if (uPlain) {
+    // The paint has no cracks and flakes until the globe rests.
+  } else if (m == 0 || m == 2) {
+    if (land > 0.) {
+      float flake = smoothstep(.62, .8, cloth(sphere.yzx, sides.yzx, 1.1).r);
+      col = mix(col, mix(uLand[i], col, .55), flake * land * (m == 2 ? .3 : .12));
+    }
+    float crack = cloth(sphere, sides, 1.).g;
     col *= 1. - crack * (m == 2 ? .16 : .1);
   } else if (m == 3) {
     // Coarse pigment on a dry wall. It settles unevenly, so the blue is deeper
     // in broad patches, and a wash is a little worn.
-    float laid = smoothstep(.42, .78, cloth(sphere.zxy, 1.3).r);
-    col = mix(col, uAbyss[i], (1. - land) * laid * .34);
-    col = mix(col, uLand[i], land * smoothstep(.5, .85, cloth(sphere.yzx, .9).b) * .16);
+    if (land < 1.) {
+      float laid = smoothstep(.42, .78, cloth(sphere.zxy, sides.zxy, 1.3).r);
+      col = mix(col, uAbyss[i], (1. - land) * laid * .34);
+    }
+    if (land > 0.) col = mix(col, uLand[i], land * smoothstep(.5, .85, cloth(sphere.yzx, sides.yzx, .9).b) * .16);
   } else if (m == 4) {
-    float crack = cloth(sphere, 1.9).g;
+    float crack = cloth(sphere, sides, 1.9).g;
     col = mix(col, uShade[i], crack * mix(.4, .26, land));
     col *= 1. - clamp(hollow, 0., 1.) * .12;
   } else if (m == 5) {
@@ -376,10 +399,17 @@ void main() {
   vec2 stage = vec2(gl_FragCoord.x, uStage.y * uDpr - gl_FragCoord.y) / uDpr;
   vec2 dx = dFdx(vUv), dy = dFdy(vUv);
   vec3 sphere = vec3(cos(vAt.y) * cos(vAt.x), cos(vAt.y) * sin(vAt.x), sin(vAt.y));
-  spread = max(length(dFdx(sphere)), length(dFdy(sphere)));
+  spread = log2(max(max(length(dFdx(sphere)), length(dFdy(sphere))) * float(textureSize(uGrain, 0).x), 1e-6));
+  sides = abs(sphere);
+  sides = smoothstep(-.14, 0., sides - max(sides.x, max(sides.y, sides.z)));
+  sides /= sides.x + sides.y + sides.z;
   float k = 0.;
   if (uWaving == 1) k = smoothstep(0., .035, uWave.z * 1.32 - distance(stage, uWave.xy) / length(uStage) - texture(uGrain, stage / 900.).r * .16);
   else if (uWaving == 2) k = uWave.z;
+  rel = texture(uRelief, vUv).rgb;
+  wat = texture(uWater, vUv).rgb;
+  top = texture(uSurface, vec2(vAt.x / 6.2831853 + .5, .5 - vAt.y / 3.14159265)).rgb;
+  cloud = cloth(sphere, sides, .8).b;
   float seam = 0.;
   if (uSplit >= 0.) k = step(uSplit, stage.x);
 
@@ -392,8 +422,8 @@ void main() {
   // A bright wet edge where new pigment spreads.
   if (uWaving == 1 && uSplit < 0.) seam = k * (1. - k) * 4.;
 
-  vec2 slope = (texture(uRelief, vUv).rg - .5) * 2.;
-  float wet = smoothstep(.505, .495, texture(uWater, vUv).r);
+  vec2 slope = (rel.rg - .5) * 2.;
+  float wet = smoothstep(.505, .495, wat.r);
   vec3 rough = normalize(n - (normalize(vEast) * slope.x + normalize(vNorth) * slope.y) * mix(.22, .012, wet));
   vec3 sun = normalize(vec3(-.52, .62, .62));
   float day = dot(n, sun);

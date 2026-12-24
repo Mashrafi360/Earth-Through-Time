@@ -2,6 +2,13 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## A steady globe on slow phones · December 2026
+
+- Visitors saw the globe turn blurred and sharp again, and found it slow on some phones. On slow hardware it fell to a quarter of its sharpness, up to three times while the front page opened. Now it takes one or two steps and never falls below half.
+- Under a finger a very slow phone went back to full sharpness between every two pictures. In a test browser without a graphics card the globe now shows about three times as many pictures under a finger.
+- A pixel of the globe works out only the land or only the sea. Drawing takes about a third less time there and the picture at rest is the same.
+- Not checked: real phones.
+
 ## Small faults · December 2026
 
 - On a phone the last thing touched stayed lit or underlined, on every page. Effects of a hovering pointer are now kept to pointers that hover.
