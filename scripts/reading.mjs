@@ -48,7 +48,10 @@ function read(file, ids, keys, prefix, least) {
       ))
         fault('no era: ' + t.slice(m.index, m.index + 50))
     }
-    files.set(`${prefix}${id}.json`, JSON.stringify(out))
+    files.set(
+      `${prefix}${id}.json`,
+      JSON.stringify(out).replaceAll(' (Pbuh)', '\u00a0(Pbuh)'),
+    )
   }
   for (const id of ids) if (!seen.has(id)) faults.push(`${file}: no ${id}`)
 }

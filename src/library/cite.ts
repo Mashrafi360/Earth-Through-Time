@@ -33,6 +33,8 @@ export const cite = (u: string) => {
   return title
     ? decodeURIComponent(title)
         .replaceAll('_', ' ')
-        .replace(/^./, (c) => c.toUpperCase()) + ` (${keeper})`
+        .replace(/^./, (c) => c.toUpperCase())
+        // The article about the Prophet, and no other Muhammad.
+        .replace(/^Muhammad$/, '$&\u00a0(Pbuh)') + ` (${keeper})`
     : keeper
 }

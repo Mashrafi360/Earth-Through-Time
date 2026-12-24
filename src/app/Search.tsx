@@ -187,7 +187,8 @@ const known: Record<string, string> = {
   pyramid: 'pharaoh egyptian khufu cheops',
   bastille: 'french revolution storming',
   jesus: 'christ christianity',
-  islam: 'islam medina hijra prophet mecca muhammad quran koran',
+  islam:
+    'islam medina hijra prophet mecca muhammad mohammed mohammad mohamed pbuh quran koran',
   ww2: 'world war two 2 wwii ww2 hitler invasion starts started',
   sarajevo:
     'first world war one 1 wwi ww1 begins starts started assassination archduke',

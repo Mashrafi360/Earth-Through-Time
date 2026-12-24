@@ -70,7 +70,14 @@ export function River({
   }, [now])
   useResize(() => centre('instant'))
   return (
-    <div className={'flow' + (held ? ' held' : '')}>
+    <div
+      className={
+        'flow' +
+        (held ? ' held' : '') +
+        (i ? '' : ' first') +
+        (i < stops.length - 1 ? '' : ' last')
+      }
+    >
       <div
         ref={bed}
         className="bed"

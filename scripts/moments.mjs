@@ -65,7 +65,8 @@ for (const r of rows('research/moments.txt')) {
     leads.add(mapOf(year))
   }
   if (!aside) told.set(mapOf(year), (told.get(mapOf(year)) ?? 0) + 1)
-  need(title.length <= 44, id + ' has a long title')
+  // The honorific of the Prophet does not count.
+  need(title.replace(' (Pbuh)', '').length <= 44, id + ' has a long title')
   // The order game asks when it was.
   need(!/\d{4}/.test(title), id + ' gives its year away')
   need(
@@ -122,7 +123,8 @@ const files = {
   'src/time/tours.json': tours,
 }
 for (const [f, v] of Object.entries(files)) {
-  const s = JSON.stringify(v) + '\n'
+  // The honorific never stands alone on a line.
+  const s = JSON.stringify(v).replaceAll(' (Pbuh)', '\u00a0(Pbuh)') + '\n'
   if (!process.argv.includes('--check')) writeFileSync(f, s)
   else
     need(

@@ -302,6 +302,17 @@ test('a finger slides the dates of a phone past the mark', async ({ page }) => {
     middle = () =>
       expect.poll(async () => Math.max(...(await off()))).toBeLessThan(5)
   await middle()
+  // At the first and the last date the line runs on to the edge.
+  const ends = (which: 'first' | 'last') =>
+    page.evaluate((w) => {
+      const age = document.querySelector(`.age:${w}-child`)!,
+        r = age.getBoundingClientRect(),
+        c = getComputedStyle(age, '::before')
+      return w === 'first'
+        ? r.left + parseFloat(c.left)
+        : innerWidth - r.right + parseFloat(c.right)
+    }, which)
+  expect(await ends('first')).toBeLessThanOrEqual(0)
   const { y, height } = (await bed.boundingBox())!,
     line = y + height / 2,
     { width } = (await page.locator('.stop.now').boundingBox())!
@@ -320,6 +331,9 @@ test('a finger slides the dates of a phone past the mark', async ({ page }) => {
   await page.getByRole('button', { name: 'Medieval world' }).click()
   await expect(page).toHaveURL(/#\/at\/650$/)
   await middle()
+  await page.goto('/#/at/today')
+  await middle()
+  expect(await ends('last')).toBeLessThanOrEqual(0)
   // Neighbouring dates never touch.
   for (const to of ['-3000', '-500', '1650', 'today']) {
     await page.goto('/#/at/' + to)

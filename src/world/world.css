@@ -1,3 +1,13 @@
+@property --fade-left {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+@property --fade-right {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
 /* The opening and the map. */
 .world {
   position: relative;
@@ -846,11 +856,22 @@
   .eras {
     mask-image: linear-gradient(
       to right,
-      transparent,
+      var(--fade-left),
       #000 17%,
       #000 83%,
-      transparent
+      var(--fade-right)
     );
+    transition:
+      --fade-left 460ms,
+      --fade-right 460ms;
+  }
+  /* No date comes before the first or after the last, so nothing fades there
+     and the line runs on to the edge. */
+  .first .reel {
+    --fade-left: #000;
+  }
+  .last .reel {
+    --fade-right: #000;
   }
   .reel {
     display: block;
@@ -883,6 +904,12 @@
     border-radius: 2px;
     background: color-mix(in srgb, var(--ink) 30%, transparent);
     transition: background 460ms;
+  }
+  .tape .age:first-child::before {
+    left: -50cqw;
+  }
+  .tape .age:last-child::before {
+    right: -50cqw;
   }
   .tape .lit::before {
     background: var(--accent);

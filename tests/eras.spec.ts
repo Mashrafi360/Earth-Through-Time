@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { format, inEra, told } from '../src/dates.ts'
 import { open, risen } from './open.ts'
@@ -65,6 +66,29 @@ const pages = [
   '#/surprise/thing/met-544227',
   '#/surprise/event/hannibal',
 ]
+test('the name of the Prophet carries its honorific everywhere', () => {
+  const files = [
+      'src/time/moments.json',
+      'src/time/moment-text.json',
+      'src/time/headlines.json',
+      'src/time/tours.json',
+      ...['public/read', 'public/library'].flatMap((d) =>
+        readdirSync(d).map((f) => `${d}/${f}`),
+      ),
+    ].filter((f) => f.endsWith('.json')),
+    // Others are known by a second name, or by a title before it.
+    others =
+      /(?:Askia |Shah )(?:M[uo]hamm[ae]d)|M[uo]hamm[ae]d (?:Ali|Yunus|bin|Reza|Mosaddegh|Siya)/g,
+    bare = files.flatMap((f) =>
+      [
+        ...readFileSync(f, 'utf8')
+          .replace(/"https?:[^"]*"/g, '')
+          .replace(others, '')
+          .matchAll(/.{0,30}M[uo]hamm[ae]d(?!\u00a0\(Pbuh\)).{0,20}/g),
+      ].map((m) => f + ': ' + m[0]),
+    )
+  expect(bare).toEqual([])
+})
 for (const part of [0, 1])
   test(
     'no year stands without its era, part ' + (part + 1),

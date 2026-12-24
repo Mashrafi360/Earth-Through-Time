@@ -2,6 +2,11 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## The line and a name · December 2026
+
+- On a phone the line under the dates began in the middle of the screen at 3000 BCE and stopped there at Today. It now runs on to the edge at both ends.
+- The name of the Prophet is written Muhammad (Pbuh) everywhere.
+
 ## Pages to read · December 2026
 
 - “Read more” led to a page of large titles and cards over a moving globe. Four or five screens held a few hundred words. Every civilization now has a calm page: one column of ordinary text, the facts beside it, a list of its parts, a still map with a button for each date, and nothing that moves.
