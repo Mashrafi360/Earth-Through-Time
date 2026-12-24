@@ -49,7 +49,7 @@ Behind the front page the atlas is a museum (`src/time/rooms.ts`). The map stand
 **All other pages, by night**
 
 - **One night** for every page: the ground of the front page, cream words. An age never colours the ground.
-- **A lamp for each age** (`accent`, the same hues made light). It falls on whatever is on show (`--lamp` on arches, covers, cards and finds), writes the date, and fills outlines and bars. Not more than that.
+- **A lamp for each age** (`accent`, the same hues made light). It falls on whatever is on show (`--lamp` on covers, cards and finds), writes the date, and fills outlines and bars. Not more than that.
 - **Gold leads on**: the main button, the chosen tab and the chosen filter (`--gold`), on every page.
 - Things on show stand in their own light, with room around them. No bands, no shelves, no stripes, no full sheets of colour.
 - Outlines of civilizations are parchment, all of them alike.
@@ -101,7 +101,7 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 
 - Three doors: Map, Library, Play. Everything else is behind one of them and says so with a link back at the top (`src/app/Crumb.tsx`). Do not add a fourth word to the header. Give a new page a place in the Library or on Play.
 - No two doors or buttons share a word unless they lead to the same place. The button on the front page says Open the map, because it opens what Map in the menu opens. “Explore” names no door: it fits everything here.
-- The Library is five pages under one row of words: Times, Civilizations, Tours, Pictures and Compare (`src/explore/Frame.tsx`). The word of the page is lit and is its title. A sixth word would not fit a phone. All five and Play stand in the hall, so the objects, outlines and pictures carry the colour. Times is an arcade: seven arches with a lamp and one treasure in each. Where seven do not fit in a row, the first is a wide vault with three treasures and the others stand in pairs.
+- The Library is five pages under one row of words: Times, Civilizations, Tours, Pictures and Compare (`src/explore/Frame.tsx`). The word of the page is lit and is its title. A sixth word would not fit a phone. All five and Play stand in the hall, so the objects, outlines and pictures carry the colour. Times is seven nights under one sky of real stars (`src/explore/Night.tsx`): each time is a view of a place, lit the way that time lit the dark. No frames, no arches and no objects. Four and three stand in a row on a desktop, one and three pairs on a tablet, one after the other on a phone. The page of a time opens with the same view and says what it shows. The views are drawings, and the page says that too.
 - One page, one kind of thing. Where there is more than fits, a row of choices under the words shows one part at a time and keeps it in the address. The first choice is the best of all, picked by hand, and the last one is everything.
 - What fits on one screen stays on one screen: the seven times, the six ways to compare, the games, a question and a surprise. Only the smallest phones and phones on their side scroll there.
 - No introductions above a page. A tile says in one line what is behind it.

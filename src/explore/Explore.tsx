@@ -1,33 +1,40 @@
 import { useCover } from '../app/director'
 import { periods } from '../time/periods'
-import { Cut } from '../world/things'
-import { heroes } from './cast'
+import { Sky } from '../world/Sky'
 import { Hall } from './Frame'
+import { Night, views } from './Night'
 import { paint } from './spans'
 import './explore.css'
 
-// The first page of the Library: seven times, each an arch with a lamp in it.
+const list = new Intl.ListFormat('en')
+// The first page of the Library: seven times under one sky of real stars, each
+// lit the way it lit its nights.
 export default function Explore() {
   useCover('Times', 'hall')
   return (
-    <Hall here="Times">
+    <Hall
+      here="Times"
+      after={
+        <p className="shown-here">
+          The seven night views are drawings made for this atlas. They show{' '}
+          {list.format(periods.map((p) => views[p.id][1]))}.
+        </p>
+      }
+    >
+      <div className="over-all" aria-hidden="true">
+        <Sky />
+      </div>
       <ol className="times">
-        {periods.map((p, i) => (
-          <li
-            key={p.id}
-            style={{ ...paint(p), '--i': i } as React.CSSProperties}
-          >
+        {periods.map((p) => (
+          <li key={p.id} style={paint(p)}>
             <a href={'#/time/' + p.id}>
-              <span className="arch">
-                {/* Only the wide arch of a narrow screen has room for three. */}
-                {heroes[p.id].slice(0, i ? 1 : 3).map((id) => (
-                  <Cut key={id} id={id} eager />
-                ))}
-              </span>
-              <span className="when-it-was">{p.dates}</span>
-              <h2>{p.name}</h2>
-              <span className="gist">
-                {/^.+?\.(?= |$)/.exec(p.text)?.[0] ?? p.text}
+              <Night of={p.id} />
+              <span className="words">
+                <h2>{p.name}</h2>
+                <span className="when-it-was">{p.dates}</span>
+                <span className="gist">
+                  {/^.+?\.(?= |$)/.exec(p.text)?.[0] ?? p.text}
+                </span>
               </span>
             </a>
           </li>

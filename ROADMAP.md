@@ -2,6 +2,12 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Seven nights · December 2026
+
+- Arches with statues said little about the times behind them. Each time is now a night view drawn for this atlas, lit the way people lit the dark: fires by the pyramids, lamps on the Acropolis, Angkor Wat under the moon, the lanterns of a ship, the windows of a mill town, searchlights over London, the towers of Shanghai. The stars above them are the real ones of the front page.
+- The page of a time opens with its view, and the links to the times before and after show theirs. The objects stand further down, under “Made in this time”.
+- Flames flicker, the ship rocks, a train crosses and the searchlights move. All of it stands still for those who ask for less motion.
+
 ## A museum at night · December 2026
 
 - The step from the dark front page to white pages was hard, and the first page of the Library was seven striped rows with a small object at the end of each. Library, Play and Surprise me now share the night of the front page. Only the map stands in daylight.

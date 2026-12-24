@@ -29,59 +29,58 @@ test('an object on a cover opens beside the globe', async ({ page }) => {
   await expect(page).toHaveURL(/#\/at\/.+\?thing=/)
   await expect(page.locator('.panel h2')).toHaveText('Apollo 11 capsule')
 })
-test('names, dates and objects fit in the seven arches', async ({ page }) => {
+test('seven night views stand for the seven times', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   for (const [width, height] of [
     [1241, 700],
-    [1366, 768],
     [1440, 810],
     [1920, 1080],
     [820, 1180],
+    [393, 751],
     [320, 568],
   ]) {
     await page.setViewportSize({ width, height })
-    await page.emulateMedia({ reducedMotion: 'reduce' })
     await open(page, '#/explore')
-    const sheets = page.locator('.times li')
-    await expect(sheets).toHaveCount(7)
-    for (let i = 0; i < 7; i++) {
-      await sheets.nth(i).scrollIntoViewIfNeeded()
-      await sheets.nth(i).hover()
-      const cut = await sheets.evaluateAll((all) =>
-        all.flatMap((sheet) => {
-          const box = sheet.getBoundingClientRect()
-          return [
-            ...sheet.querySelectorAll<HTMLElement>('.when-it-was, h2, .cutout'),
-          ]
-            .filter((e) => getComputedStyle(e).opacity !== '0')
-            .filter((e) => {
-              const words = document.createRange()
-              words.selectNodeContents(e)
-              const r = (
-                e.tagName === 'IMG' ? e : words
-              ).getBoundingClientRect()
-              return r.width && (r.left < box.left || r.right > box.right)
-            })
-            .map((e) => sheet.textContent + ' cuts ' + e.tagName)
-        }),
+    await expect(page.locator('.times li .lights')).toHaveCount(7)
+    // The drawings speak alone: no object stands for a time.
+    await expect(page.locator('.times img')).toHaveCount(0)
+    const bad = await page.locator('.times li').evaluateAll((all) => {
+      const at = all.map((a) =>
+        a.querySelector('.lights')!.getBoundingClientRect(),
       )
-      expect(cut, `${width} wide, arch ${i + 1} lit`).toEqual([])
-    }
-    // Arches in one row stand on one floor, and nothing sticks out of them.
-    const bad = await page.locator('.arch').evaluateAll((all) => {
-      const at = all.map((a) => a.getBoundingClientRect())
-      return all.flatMap((a, i) => [
-        ...at
-          .filter((b) => Math.abs(b.top - at[i].top) < 2)
-          .filter((b) => Math.abs(b.bottom - at[i].bottom) > 1)
-          .map(() => i + ' stands higher or lower'),
-        ...[...a.querySelectorAll('img')]
-          .map((e) => e.getBoundingClientRect())
-          .filter((r) => r.width && r.top < at[i].top)
-          .map(() => i + ' is too low for its object'),
-      ])
+      return all.flatMap((li, i) => {
+        const box = li.getBoundingClientRect(),
+          words = [...li.querySelectorAll('h2, .when-it-was')].map((e) => {
+            const r = document.createRange()
+            r.selectNodeContents(e)
+            return r.getBoundingClientRect()
+          })
+        return [
+          ...words
+            .filter((r) => r.left < box.left || r.right > box.right)
+            .map(() => li.textContent + ' is too wide'),
+          ...(words[0].right > words[1].left &&
+          words[0].bottom > words[1].top + 2 &&
+          words[1].bottom > words[0].top + 2
+            ? [li.textContent + ' runs into its date']
+            : []),
+          ...at
+            .filter((b) => Math.abs(b.top - at[i].top) < 2)
+            .filter((b) => Math.abs(b.bottom - at[i].bottom) > 1)
+            .map(() => li.textContent + ' ends higher or lower'),
+        ]
+      })
     })
     expect(bad, width + ' wide').toEqual([])
   }
+})
+test('a time opens with the night that stood for it', async ({ page }) => {
+  await open(page, '#/explore')
+  await page.getByRole('link', { name: /^Medieval world/ }).click()
+  await expect(page).toHaveURL(/#\/time\/medieval$/)
+  await expect(page.locator('.stand figure')).toContainText('Angkor Wat')
+  await expect(page.locator('.stand img')).toHaveCount(0)
+  await expect(page.locator('.next-times .lights')).toHaveCount(2)
 })
 test('five words lead through the Library, one page at a time', async ({
   page,

@@ -258,8 +258,7 @@ svg.icon {
   outline-color: var(--pen);
 }
 /* The light of a lamp in the colour of the age. It falls on whatever is on show:
-   arches, covers, cards and the find of Surprise me. */
-.arch,
+   covers, cards and the find of Surprise me. */
 .poster,
 .tile,
 .found {

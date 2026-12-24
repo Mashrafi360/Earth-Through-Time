@@ -38,7 +38,9 @@ export function Sky() {
           })
         // A star between small letters would look like dust.
         const words = [
-          ...document.querySelectorAll('.lead p, .top a, .top button'),
+          ...document.querySelectorAll(
+            '.lead p, .top a, .top button, .ways-in a, .stand :is(h1, p, a)',
+          ),
         ].map((e) => e.getBoundingClientRect())
         // Stars as large as the page allows: a phone is held closer.
         const grow = w < 700 ? 1 : 1.25

@@ -13,8 +13,10 @@ import { periods, type Period } from '../time/periods'
 import { say } from '../time/words'
 import type { Work } from '../visual/catalog'
 import { src, useWorks } from '../world/art'
+import { Sky } from '../world/Sky'
 import { Cut, find, thingAt } from '../world/things'
 import { heroes } from './cast'
+import { Night, views } from './Night'
 import { TourCover } from './Covers'
 import { Signs } from './Sign'
 import { eventsOf, mid, paint, peopleOf } from './spans'
@@ -94,6 +96,9 @@ function Told({ p }: { p: Period }) {
   return (
     <main id="main" tabIndex={-1} className="period" style={paint(p)}>
       <header className="stand">
+        <div className="over-all" aria-hidden="true">
+          <Sky />
+        </div>
         <Crumb to="Times" href="#/explore" />
         <p className="dates">{p.dates}</p>
         <h1>{p.name}</h1>
@@ -101,22 +106,13 @@ function Told({ p }: { p: Period }) {
         <a className="solid" href={at(map)}>
           See it on the globe
         </a>
-        <ul aria-label="Things made in this time">
-          {heroes[p.id].map((id, n) => {
-            const f = find(id)
-            return (
-              <li key={id} style={{ '--i': n } as React.CSSProperties}>
-                <a href={thingAt(id)}>
-                  <Cut id={id} eager />
-                  <span>
-                    <b>{f.name}</b>
-                    <small>{f.date}</small>
-                  </span>
-                </a>
-              </li>
-            )
-          })}
-        </ul>
+        <figure>
+          <Night of={p.id} />
+          <figcaption>
+            {views[p.id][1].replace(/^./, (c) => c.toUpperCase())}, drawn for
+            this atlas
+          </figcaption>
+        </figure>
       </header>
       <section className="happenings" aria-labelledby="happened">
         <h2 id="happened">What happened</h2>
@@ -152,6 +148,25 @@ function Told({ p }: { p: Period }) {
           </button>
         )}
       </section>
+      <section className="made-then" aria-labelledby="made">
+        <h2 id="made">Made in this time</h2>
+        <ul>
+          {heroes[p.id].map((id) => {
+            const f = find(id)
+            return (
+              <li key={id}>
+                <a href={thingAt(id)}>
+                  <Cut id={id} />
+                  <span>
+                    <b>{f.name}</b>
+                    <small>{f.date}</small>
+                  </span>
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
       {walks.length > 0 && (
         <section className="shelf" aria-labelledby="walks">
           <h2 id="walks">Tours through this time</h2>
@@ -171,10 +186,10 @@ function Told({ p }: { p: Period }) {
               style={paint(o)}
               className={n ? 'later' : 'earlier'}
             >
+              <Night of={o.id} />
               <small>{n ? 'Next' : 'Before'}</small>
               <span className="display">{o.name}</span>
               <Icon name={n ? 'right' : 'left'} />
-              <Cut id={heroes[o.id][0]} />
             </a>
           ) : (
             <a
