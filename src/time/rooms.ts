@@ -1,7 +1,7 @@
 // The front page shows ten ages in full paint. Behind it the atlas is a gallery:
 // pale walls, one set of soft washes for all maps, and a single deep colour that
 // changes with the age, dark enough to set words in. Most of them are the age's
-// own pigment, darkened.
+// own pigment, darkened. The last one is the light of screens.
 import { ages, cover, type Age } from './ages.ts'
 
 const mix = (a: string, b: string, share: number) =>
@@ -24,7 +24,7 @@ const jewels: Record<string, string> = {
   cochineal: '#86183c',
   prussian: '#164a70',
   mauve: '#6f3579',
-  titanium: '#a81550',
+  titanium: '#4733c2',
 }
 const room = (a: Age, jewel: string): Age => ({
   ...a,

@@ -11,12 +11,16 @@ export function touching() {
       e.getClientRects().length > 0 &&
       getComputedStyle(e).visibility !== 'hidden' &&
       getComputedStyle(e).opacity !== '0',
+    tape = document.querySelector('.tape'),
+    slides = !!tape && getComputedStyle(tape).display === 'flex',
     parts = [
       ...document.querySelectorAll(
         '.top a, .top button, .numeral.corner, .numeral .survey, .flag a, .around .gist, .around b, .around a > span, .around .text, .relic img, .relic b, .relic small, .relic .beads button, .tools > button, .river .keys button, .bed, .stop.now b, .eras button > span, .lead p, .lead .solid, .years li.there a',
       ),
     ]
       .filter(seen)
+      // The names of the ages slide on a phone. The one in view is whole.
+      .filter((e) => !e.closest('.eras') || !slides || e.closest('.lit'))
       .map((e) => ({
         e,
         r: ink(e),

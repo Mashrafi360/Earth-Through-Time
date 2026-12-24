@@ -36,10 +36,10 @@ test('the front page has a name, a line, a door and nothing to play', async ({
   await expect(main.locator('img, svg:not(.ring)')).toHaveCount(0)
   await expect(page.locator('.numeral')).toHaveCount(0)
   await main.getByRole('button').click()
-  await expect(page).toHaveURL(/#\/at\/-1500$/)
+  await expect(page).toHaveURL(/#\/at\/-3000$/)
   await mapped(page)
   await expect(page.locator('.horizon, .banner, .halo, .night')).toHaveCount(0)
-  await expect(page.locator('.numeral')).toHaveText('1500BCE')
+  await expect(page.locator('.numeral')).toHaveText('3000BCE')
   await expect(page.getByRole('button', { name: 'Play history' })).toBeVisible()
   expect(bad).toEqual([])
 })
@@ -262,6 +262,54 @@ test('the door in the menu leads back to the map as it was left', async ({
   await doors.getByRole('link', { name: 'Library' }).click()
   await doors.getByRole('link', { name: 'Map', exact: true }).click()
   await expect(page).toHaveURL(/#\/at\/today$/)
+})
+// On a phone the dates are a tape that slides past a mark in the middle.
+test('a finger slides the dates of a phone past the mark', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open(page, '#/at/-3000')
+  const bed = page.getByRole('slider', { name: 'Year' }),
+    // How far the date and its age are from the middle.
+    off = () =>
+      page.evaluate(() =>
+        ['.stop.now', '.eras .lit'].map((s) => {
+          const r = document.querySelector(s)!.getBoundingClientRect()
+          return Math.abs(Math.round(r.left + r.width / 2 - innerWidth / 2))
+        }),
+      ),
+    middle = () =>
+      expect.poll(async () => Math.max(...(await off()))).toBeLessThan(5)
+  await middle()
+  const { y, height } = (await bed.boundingBox())!,
+    line = y + height / 2,
+    { width } = (await page.locator('.stop.now').boundingBox())!
+  // Two dates on, and held there, so that it does not roll.
+  await page.mouse.move(300, line)
+  await page.mouse.down()
+  await page.mouse.move(300 - 2 * width, line, { steps: 12 })
+  await page.waitForTimeout(150)
+  await page.mouse.up()
+  await expect(page).toHaveURL(/#\/at\/-1500$/)
+  await middle()
+  // The next date is a tap away, and so is another age.
+  await page.mouse.click(195 + width, line)
+  await expect(page).toHaveURL(/#\/at\/-1000$/)
+  await middle()
+  await page.getByRole('button', { name: 'Medieval world' }).click()
+  await expect(page).toHaveURL(/#\/at\/650$/)
+  await middle()
+  // Neighbouring dates never touch.
+  for (const to of ['-3000', '-500', '1650', 'today']) {
+    await page.goto('/#/at/' + to)
+    await expect(page.locator('.stop.now')).toHaveCount(1)
+    expect(
+      await page.evaluate(() => {
+        const r = [...document.querySelectorAll('.stop b')].map((b) =>
+          b.getBoundingClientRect(),
+        )
+        return r.filter((b, i) => i && b.left < r[i - 1].right + 4).length
+      }),
+    ).toBe(0)
+  }
 })
 test('the timeline works from the keyboard and says its date', async ({
   page,

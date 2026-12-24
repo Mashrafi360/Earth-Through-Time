@@ -65,7 +65,7 @@ export const wantedBy = ({ scene, parts }: ReturnType<typeof read>) => {
         (Number.isFinite(asked) ? nearest(asked) : undefined))
 }
 const first = wantedBy(read()),
-  begin = first ?? slices[0].year
+  begin = first ?? stops[0]
 let state: State = {
   year: begin,
   paint: begin,

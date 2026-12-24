@@ -329,6 +329,9 @@
 .around a i {
   font-style: normal;
 }
+.around .text i {
+  font-style: normal;
+}
 .around .text {
   margin-top: 4px;
   font-size: var(--small);
@@ -811,9 +814,11 @@
 .eras button:last-child::before {
   right: 0;
 }
-.eras button:hover::before,
-.eras .lit::before {
+.eras button:hover::before {
   background: currentColor;
+}
+.eras .lit::before {
+  background: var(--accent);
 }
 .eras button span {
   display: block;
@@ -825,13 +830,123 @@
 .eras [aria-current] {
   font-weight: var(--bold);
 }
-/* A folded age has no room for its name here. Its button still says it. */
+.frame,
+.tape {
+  display: contents;
+}
+/* Too narrow for seven ages side by side. The dates slide past a mark in the
+   middle, and the names of the ages slide below them. */
 @container strip (max-width: 699px) {
-  .eras button:not(.lit) span {
-    visibility: hidden;
+  .bed {
+    height: 50px;
+    touch-action: none;
+    cursor: grab;
   }
-  .eras .lit span {
+  .frame,
+  .eras {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 17%,
+      #000 83%,
+      transparent
+    );
+  }
+  .frame {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+  .tape {
+    --pitch: 86px;
+    display: flex;
+    width: max-content;
+    height: 100%;
+    transform: translateX(calc(50cqw - (var(--at) + 0.5) * var(--pitch)));
+    transition: transform 460ms var(--ease);
+  }
+  .tape.pulled {
+    transition: none;
+  }
+  .tape .age,
+  .tape .age.lit {
+    position: relative;
+    flex: none;
+  }
+  .tape .age::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: 8px;
+    height: 3px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--ink) 30%, transparent);
+    transition: background 460ms;
+  }
+  .tape .lit::before {
+    background: var(--accent);
+  }
+  .tape .stop {
+    flex: 0 0 var(--pitch);
+  }
+  .tape .stop::after {
+    bottom: 11px;
+    height: 6px;
+    background: var(--ink);
+    opacity: 0.4;
+  }
+  .tape .stop.now::after {
+    bottom: 1px;
+    height: 17px;
+    background: var(--accent);
+    opacity: 1;
+  }
+  .tape .age .stop b {
+    left: 50%;
+    right: auto;
+    bottom: 23px;
+    transform: translateX(-50%);
+    visibility: visible;
+  }
+  .tape .stop:not(.now) b {
+    padding-inline: 0;
+    font-weight: var(--strong);
+    color: var(--soft);
+    background: none;
+  }
+  .eras {
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    /* Any name can come to stand in the middle. */
+    padding: 0 calc(50cqw - 40px);
+  }
+  .eras button,
+  .eras button.lit {
+    flex: none;
+    height: 38px;
+    padding: 2px 13px 0;
+    color: var(--soft);
     white-space: nowrap;
+  }
+  .eras button.lit {
+    color: var(--accent);
+  }
+  .eras button::before {
+    content: none;
+  }
+  .eras button span {
+    position: static;
+  }
+  @media (max-height: 560px) and (min-width: 560px) {
+    .flow .bed {
+      height: 44px;
+    }
+    .tape .age .stop b {
+      bottom: 20px;
+    }
   }
 }
 @container strip (min-width: 700px) {
@@ -875,7 +990,7 @@
     height: 40px;
   }
   .eras button {
-    height: 42px;
+    height: 38px;
   }
   .river .keys {
     padding-bottom: 18px;
@@ -1000,6 +1115,10 @@
   .around .text {
     margin-top: 0;
   }
+  /* The longer line would run into the globe. */
+  .around .text i {
+    display: none;
+  }
   .hint {
     max-width: 262px;
     padding: 8px 12px;
@@ -1021,7 +1140,7 @@
   .flow {
     flex: none;
     margin: 0 var(--gap);
-    padding-bottom: 4px;
+    padding-bottom: 2px;
   }
   /* The tools share the row of the play button. */
   .world .tools {
@@ -1037,6 +1156,10 @@
   }
 }
 @media (max-width: 559px), (max-width: 720px) and (min-height: 561px) {
+  /* The dates slide in from the very edge. */
+  .flow {
+    margin: 0;
+  }
   /* It fits beside the small globe above the panel. */
   :root:has(.world.open) .numeral.corner {
     transform: scale(0.5);

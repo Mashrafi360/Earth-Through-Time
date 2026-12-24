@@ -632,7 +632,13 @@ export function World() {
               className="text"
               onClick={() => reveal(at(year) + '?show=events')}
             >
-              {count > 1 ? count + ' events around this time' : 'All events'}
+              {count > 1 ? (
+                <span>
+                  {count} events<i> around this time</i>
+                </span>
+              ) : (
+                'All events'
+              )}
             </button>
           )}
         </div>

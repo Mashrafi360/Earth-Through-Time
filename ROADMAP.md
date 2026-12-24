@@ -2,6 +2,14 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## A dial of dates · December 2026
+
+- “Open the map” begins with the first map, 3000 BCE. It used to begin at 1500 BCE.
+- On a phone the timeline was one long line and six grey dashes without names. Now the dates slide past a mark in the middle, with their years written on them, and the names of the ages stand below.
+- The line of the age in view has its colour, on every screen.
+- The time since 1950 is electric indigo instead of ruby. The scale of World in numbers follows it.
+- On a phone the link to the events no longer runs into the globe, and a button stays grey no longer after a tap.
+
 ## The gallery · December 2026
 
 Only colours changed. The front page, the layouts and the information stayed as they were.

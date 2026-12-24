@@ -531,7 +531,13 @@ svg.icon {
   border-radius: 3px;
   flex: none;
 }
-.square:hover {
+/* A finger leaves nothing behind on the button it has touched. */
+@media (hover: hover) {
+  .square:hover {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+}
+.square:active {
   background: color-mix(in srgb, currentColor 14%, transparent);
 }
 .find {

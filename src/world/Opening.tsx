@@ -11,7 +11,7 @@ import {
   useDirector,
   wear,
 } from '../app/director'
-import { at } from '../app/route'
+import { at, stops } from '../app/route'
 import { ageOf } from '../time/ages'
 import { useResize, useSize } from '../app/size'
 import { drag } from '../app/Stage'
@@ -343,7 +343,7 @@ export function Opening({
           onClick={(e) => {
             const r = e.currentTarget.getBoundingClientRect()
             // It begins at the beginning.
-            start(slices[0].year, {
+            start(stops[0], {
               x: r.x + r.width / 2,
               y: r.y + r.height / 2,
             })

@@ -104,7 +104,7 @@ test('the door to the map leads on from the opening', async ({ page }) => {
   await open(page)
   await risen(page)
   await doors(page).getByRole('link', { name: 'Map', exact: true }).click()
-  await expect(page).toHaveURL(/#\/at\/-1500$/)
+  await expect(page).toHaveURL(/#\/at\/-3000$/)
   await expect(page.locator('.horizon')).toHaveCount(0)
 })
 test('the wheel that starts the map does not zoom it as well', async ({
