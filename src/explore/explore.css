@@ -469,11 +469,11 @@
   min-width: 5px;
   border-radius: 2px;
 }
-/* A name is dark on its bar. A short life carries its name beside the bar. */
+/* A name is white on its bar. A short life carries its name beside the bar. */
 .region a span {
   position: absolute;
   left: 7px;
-  color: #14161c;
+  color: #ffffff;
 }
 .region .beside a span {
   left: calc(var(--bar) + 7px);

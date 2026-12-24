@@ -32,7 +32,7 @@
   padding: 4px 0;
   white-space: nowrap;
   text-decoration: none;
-  color: color-mix(in srgb, var(--ink) 56%, var(--ground));
+  color: color-mix(in srgb, var(--ink) 70%, var(--ground));
   transition: color 240ms;
 }
 .ways-in a:is(:hover, [aria-current]) {
