@@ -143,6 +143,61 @@ test('the choices show one part of a page at a time', async ({ page }) => {
   }
   expect(titles.size).toBe(tours.length + journeys.length)
 })
+test('each guided tour shows its way on a map of its own', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [width, columns] of [
+    [1280, 4],
+    [820, 2],
+    [360, 1],
+  ]) {
+    await page.setViewportSize({ width, height: 800 })
+    for (const on of ['history', 'ideas', 'places']) {
+      await open(page, '#/tours?on=' + on)
+      const maps = page.locator('.voyage')
+      // No object stands for a tour.
+      await expect(page.locator('.covers .cutout')).toHaveCount(0)
+      const count = await maps.count()
+      for (let i = 0; i < count; i++) {
+        await maps.nth(i).scrollIntoViewIfNeeded()
+        await expect(maps.nth(i)).toHaveClass(/under-way/)
+        await expect
+          .poll(() =>
+            maps
+              .nth(i)
+              .locator('img')
+              .evaluate((e: HTMLImageElement) => e.naturalWidth),
+          )
+          .toBe(960)
+      }
+      const seen = await page.locator('.covers li').evaluateAll((all) =>
+        all.map((li) => {
+          const map = li.querySelector('.voyage')!.getBoundingClientRect(),
+            dots = [...li.querySelectorAll('circle')]
+          return {
+            left: Math.round(map.left),
+            stops: li.querySelector('small')!.textContent,
+            dots: dots.length + ' stops',
+            // Every stop lies on the map, away from its edge.
+            lost: dots.filter((d) => {
+              const r = d.getBoundingClientRect()
+              return (
+                r.left < map.left ||
+                r.right > map.right ||
+                r.top < map.top ||
+                r.bottom > map.bottom
+              )
+            }).length,
+          }
+        }),
+      )
+      for (const s of seen) {
+        expect(s.dots).toBe(s.stops)
+        expect(s.lost).toBe(0)
+      }
+      expect(new Set(seen.map((s) => s.left)).size).toBe(columns)
+    }
+  }
+})
 test('the pictures hang by time, place, subject and colour', async ({
   page,
 }) => {

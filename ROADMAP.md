@@ -2,6 +2,11 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Tours as journeys · December 2026
+
+- The same statues stood on several covers and said nothing about the way. Each of the 17 guided tours now has a relief map of its own, with its stops joined by a gold line that draws itself. Rome looks over the Mediterranean, the Cold War looks down on the North Pole.
+- On a phone each map is as wide as the screen. A tour in pictures keeps its photograph.
+
 ## Seven nights · December 2026
 
 - Arches with statues said little about the times behind them. Each time is now a night view drawn for this atlas, lit the way people lit the dark: fires by the pyramids, lamps on the Acropolis, Angkor Wat under the moon, the lanterns of a ship, the windows of a mill town, searchlights over London, the towers of Shanghai. The stars above them are the real ones of the front page.

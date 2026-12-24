@@ -45,6 +45,15 @@ export default function Tours() {
           pick={(k) => note('#/tours' + (k === 'history' ? '' : '?on=' + k))}
         />
       }
+      after={
+        view !== 'pictures' && (
+          <p className="shown-here">
+            A gold line joins the stops of a tour in their order, from the large
+            dot on. It is no road that people took. Mountains, coasts and rivers
+            are those of today.
+          </p>
+        )
+      }
     >
       <ul className="covers come" key={view}>
         {view === 'pictures'

@@ -348,31 +348,72 @@
 }
 .poster {
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 14px;
+  display: block;
   height: var(--tall);
-  padding-bottom: calc(var(--tall) * 0.08);
   overflow: hidden;
   border-radius: var(--round);
   background: var(--lamp);
-  box-shadow: inset 0 0 0 1px var(--thread);
-  container-type: size;
 }
-.poster .cutout {
-  transition: transform 500ms var(--ease);
+/* A guided tour is a map with its way drawn on it, one stop after the other. The
+   land is the same bronze on all of them, and only the way is gold. */
+.voyage {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: #0b1429;
 }
-.poster .cutout:nth-child(2) {
-  transition-delay: 40ms;
+.voyage > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-.poster .cutout:nth-child(3) {
-  transition-delay: 80ms;
+.voyage img {
+  transition: filter 500ms;
 }
-:where(.covers) .tour:hover .cutout {
-  transform: translateY(-7px);
+.voyage path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  animation: go 2.6s 350ms ease-in-out backwards paused;
 }
-.poster img:not(.cutout) {
+.voyage.under-way path {
+  animation-play-state: running;
+}
+.voyage .shade {
+  stroke: #0b1429;
+  stroke-width: 15;
+  opacity: 0.6;
+}
+.voyage circle {
+  fill: #fff6dc;
+  stroke: #0b1429;
+  stroke-width: 4;
+}
+:where(.covers) .tour:hover .voyage img {
+  filter: brightness(1.14);
+}
+:where(.covers) .tour:hover .voyage path {
+  animation-name: again;
+  animation-delay: 0s;
+}
+@keyframes go {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes again {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.poster img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -380,10 +421,7 @@
   object-fit: cover;
   transition: transform 900ms var(--ease);
 }
-/* A statue shows its face, and two prints lose their paper margins. */
-.poster .cover-records {
-  object-position: 50% 8%;
-}
+/* Two prints lose their paper margins. */
 .poster .cover-japan,
 .poster .cover-steam {
   scale: 1.1;
@@ -392,7 +430,7 @@
 .poster img.since {
   clip-path: inset(0 0 0 50%);
 }
-:where(.covers) .tour:hover .poster img:not(.cutout) {
+:where(.covers) .tour:hover .poster img {
   transform: scale(1.04);
 }
 :where(.covers) .tour b {
@@ -432,6 +470,20 @@
     --tall: clamp(92px, 13.5svh, 130px);
     gap: 18px 12px;
   }
+  /* A map wants the whole width. Its name and its stops share one line. */
+  .covers:has(.voyage) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .tour:has(.voyage) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: 14px;
+  }
+  .tour .voyage {
+    grid-column: 1 / -1;
+  }
   :where(.covers) .tour .text {
     display: none;
   }
@@ -442,6 +494,13 @@
   :where(.covers) .tour small {
     margin-top: 0;
     font-size: var(--fine);
+  }
+  .tour:has(.voyage) b {
+    margin-top: 10px;
+    font-size: var(--large);
+  }
+  .tour:has(.voyage) small {
+    font-size: var(--small);
   }
 }
 

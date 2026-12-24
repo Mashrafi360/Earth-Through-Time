@@ -49,7 +49,7 @@ Behind the front page the atlas is a museum (`src/time/rooms.ts`). The map stand
 **All other pages, by night**
 
 - **One night** for every page: the ground of the front page, cream words. An age never colours the ground.
-- **A lamp for each age** (`accent`, the same hues made light). It falls on whatever is on show (`--lamp` on covers, cards and finds), writes the date, and fills outlines and bars. Not more than that.
+- **A lamp for each age** (`accent`, the same hues made light). It falls on whatever is on show (`--lamp` on cards and finds), writes the date, and fills outlines and bars. Not more than that.
 - **Gold leads on**: the main button, the chosen tab and the chosen filter (`--gold`), on every page.
 - Things on show stand in their own light, with room around them. No bands, no shelves, no stripes, no full sheets of colour.
 - Outlines of civilizations are parchment, all of them alike.
@@ -107,7 +107,8 @@ Every kind of text has one size and one weight, set at the top of `src/app/app.c
 - No introductions above a page. A tile says in one line what is behind it.
 - Beside the doors stand Surprise me (see below) and Search, which also finds pages, games and objects.
 - A page shows its best things first and says how many more there are. Long lists open on request.
-- Pictures of a time, a tour or a game are lit cards with real objects standing in the light of their age (`src/explore/cast.ts` names them). No icons where an object, an outline or a number can stand. Where the outline of a people says little, something they made stands there (`src/explore/shapes.ts`).
+- A guided tour is a relief map with its way drawn on it (`scripts/charts.mjs` makes the maps and `src/explore/Covers.tsx` draws the way). All land has one bronze and all ways are gold. Each map looks at the Earth from the side that suits its tour, so no two are alike. The line shows the order of the stops, not a road, and the page says so. A tour in pictures shows one of its pictures.
+- Pictures of a game are lit cards with real objects standing in the light of their age. No icons where an object, an outline or a number can stand. Where the outline of a people says little, something they made stands there (`src/explore/shapes.ts`).
 - A link opens a page at its top. Back returns to the same place.
 - Seven periods (`src/time/periods.ts`) run through the whole atlas. They are signposts, not claims that every region changed at once.
 - The timeline under the map (`src/time/River.tsx`) shows the seven ages. The age in view opens and gives each of its dates the same room. The others fold to a short line. The line of the age in view has its colour. A phone has no room for seven ages, so there the dates are a tape that slides past a mark in the middle, with their years written on them, and the names of the ages slide below. A finger pulls or flicks it, and a tap on a date or a name goes there. The date is always written over the marker, also when the map is close, flat or beside a panel. While a finger drags, the line holds still, and it opens the new age afterwards.
