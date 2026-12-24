@@ -28,7 +28,7 @@ import {
   worn,
 } from '../app/director'
 import { at, enter, note, shut, stops, useRoute, visit } from '../app/route'
-import { MODERN } from '../dates'
+import { MODERN, alone } from '../dates'
 import { useResize, useWindow } from '../app/size'
 import { hush, zoomAt } from '../app/Stage'
 import { Step } from '../app/Step'
@@ -49,7 +49,16 @@ import { Opening } from './Opening'
 import { Polity, Roster } from './Plate'
 import { Gist, Teller } from './Teller'
 import './world.css'
-import { CLOSER, home, rest, roomy, sheet as spread, unrolled } from './seat'
+import {
+  CLOSER,
+  earth,
+  home,
+  rest,
+  roomy,
+  sheet as spread,
+  unrolled,
+  type Rest,
+} from './seat'
 import { findsAt, thingAt } from './things'
 
 // The first hint goes away for good once someone has opened something.
@@ -111,6 +120,15 @@ function Trade({ year }: { year: number }) {
   )
 }
 
+// On a slow line the planet takes some seconds. A faint ring keeps its place.
+const Coming = ({ at }: { at: Rest }) => (
+  <div
+    className="coming"
+    aria-hidden="true"
+    style={{ left: at.x, top: at.y, width: 2 * at.r }}
+  />
+)
+
 export function World() {
   const route = useRoute(),
     wanted = wantedBy(route),
@@ -119,7 +137,8 @@ export function World() {
     code = !intro && route.parts[1] ? Number(route.parts[1]) : undefined,
     event = intro ? undefined : moment(route.query.get('event')),
     tour = event && tourOf(route.query.get('tour')),
-    { year, geometry, loading, failed, sheet, ready, close } = useDirector(),
+    { year, geometry, loading, failed, sheet, ready, placed, broken, close } =
+      useDirector(),
     [playing, play] = useState(false),
     // What history tells right now. It stays when it is paused.
     [step, tell] = useState<number>(),
@@ -222,8 +241,9 @@ export function World() {
     return () => still.removeEventListener('change', calm)
   }, [])
   useEffect(() => {
-    document.title = (intro ? '' : say(year) + ' · ') + 'Earth Through Time'
-  }, [year, intro])
+    document.title =
+      (intro ? '' : (event?.title ?? say(year)) + ' · ') + 'Earth Through Time'
+  }, [year, intro, event])
   // From the front page to a map. Its age spreads from the spot that was touched.
   const start = useCallback((year: number, from?: { x: number; y: number }) => {
     hush()
@@ -586,6 +606,9 @@ export function World() {
       tabIndex={-1}
     >
       {!intro && <div className="sill" aria-hidden="true" />}
+      {!placed && !sheet && !broken && !open && (
+        <Coming at={intro ? earth() : rest()} />
+      )}
       {intro ? (
         <Opening start={start} />
       ) : (
@@ -620,7 +643,7 @@ export function World() {
           : loading
             ? 'Loading map'
             : calm && beat?.m
-              ? there && `${when(beat.m)}: ${beat.m.title}`
+              ? there && `${alone(when(beat.m))}: ${beat.m.title}`
               : geometry &&
                 `${say(year)}, ${geometry.places.length} mapped areas`}
       </p>
@@ -640,13 +663,20 @@ export function World() {
           pick={(id) => reveal(thingAt(id, year))}
         />
       )}
-      {!intro && fresh && !open && !close && !beat && (
-        <p className="hint" style={{ left: (flat ? spread() : rest()).x }}>
-          {flat ? 'Drag to move the map.' : 'Drag to turn the globe.'}{' '}
-          {matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click'} a coloured
-          area to see who ruled it.
-        </p>
-      )}
+      {/* It would make no sense before there is something to turn. */}
+      {!intro &&
+        fresh &&
+        !open &&
+        !close &&
+        !beat &&
+        fits &&
+        (ready || sheet) && (
+          <p className="hint" style={{ left: (flat ? spread() : rest()).x }}>
+            {flat ? 'Drag to move the map.' : 'Drag to turn the globe.'}{' '}
+            {matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click'} a
+            coloured area to see who ruled it.
+          </p>
+        )}
       {!intro && !open && (
         <div className="tools" ref={tools}>
           {menu && (

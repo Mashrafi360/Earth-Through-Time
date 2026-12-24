@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { stops } from '../src/discover/routes.ts'
 import { profiles } from '../src/library/records.ts'
+import { within } from '../src/dates.ts'
 import { open } from './open.ts'
 
 // Links people may have saved from earlier versions of the atlas.
@@ -65,7 +66,8 @@ test('every stop opens with its record', async ({ page }) => {
   for (const s of stops) {
     await page.evaluate((id) => (location.hash = '#/tours?item=' + id), s.id)
     await expect(page.locator('#main')).toContainText(s.title)
-    await expect(page.locator('#main')).toContainText(s.date)
+    // The date ends the line with the place.
+    await expect(page.locator('.where')).toContainText(within(s.date))
   }
   expect(errors).toEqual([])
 })

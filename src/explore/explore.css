@@ -355,8 +355,13 @@
   .outlined b {
     font-size: min(15px, 3.75vw);
   }
+  /* Both dates stay on one line where they can, a little into the gap. */
   .outlined small {
+    display: block;
     font-size: var(--fine);
+    width: max-content;
+    max-width: calc(100% + 10px);
+    letter-spacing: -0.03em;
   }
   .sign {
     margin-bottom: 8px;

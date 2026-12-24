@@ -92,6 +92,32 @@
   color: var(--ground);
   background: var(--ink);
 }
+/* A row that goes on fades out where it is cut, and at the end no more. */
+@supports (animation-timeline: scroll()) {
+  .choices ul {
+    animation: goes-on linear both;
+    animation-timeline: scroll(self x);
+    mask: linear-gradient(
+      to right,
+      #000 calc(100% - var(--row-end, 0px)),
+      #0000
+    );
+  }
+}
+@property --row-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes goes-on {
+  0%,
+  88% {
+    --row-end: 40px;
+  }
+  100% {
+    --row-end: 0px;
+  }
+}
 
 /* Whatever a choice brings in comes up one after another. */
 .come > * {

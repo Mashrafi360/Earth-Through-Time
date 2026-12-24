@@ -263,7 +263,7 @@
   justify-content: space-between;
   font-size: clamp(56px, 9.6vw, 168px);
   /* Two years and their eras always fit over the picture. */
-  font-size: min(168px, 16.6cqw);
+  font-size: min(168px, 16.6cqw, 21svh);
   line-height: 0.8;
   letter-spacing: -0.05em;
   margin: 0 -0.03em 18px;

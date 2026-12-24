@@ -1,3 +1,4 @@
+import { alone } from '../dates'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from '../app/Icon'
 import { enter, here, note, shut, useRoute } from '../app/route'
@@ -116,13 +117,13 @@ export function Lightbox({
           <p>{w.caption}</p>
           <dl>
             <dt>Made</dt>
-            <dd>{w.date}</dd>
+            <dd>{alone(w.date)}</dd>
             {w.depicted &&
               w.depicted !== w.date &&
               !w.depicted.startsWith('Object period') && (
                 <>
                   <dt>Shows</dt>
-                  <dd>{w.depicted}</dd>
+                  <dd>{alone(w.depicted)}</dd>
                 </>
               )}
             <dt>Kind</dt>

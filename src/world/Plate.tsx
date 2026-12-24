@@ -15,7 +15,7 @@ import {
 } from '../library/records'
 import { useRecord } from '../library/useRecord'
 import { statuses } from '../data/political'
-import { MODERN } from '../dates'
+import { MODERN, within } from '../dates'
 import { say, survey } from '../time/words'
 import { brief, link, moments, onMap } from '../time/moments'
 import packs from '../library/maps.json'
@@ -273,7 +273,7 @@ export function Polity({
         {here && art && (
           <p className="credit">
             Picture: <a href={'#/pictures?work=' + art.id}>{art.title}</a>,{' '}
-            {art.date}. {art.creator}. {art.license}.
+            {within(art.date)}. {art.creator}. {art.license}.
           </p>
         )}
       </div>
@@ -315,7 +315,7 @@ export function Roster({
     of = packs.find((m) => m.id === 'clio-' + year)?.of
   return (
     <Panel title="Mapped polities" close={close}>
-      <div className="body">
+      <div className="body long">
         <h2>On the map, {say(year)}</h2>
         <p>
           {of && of > geometry.places.length

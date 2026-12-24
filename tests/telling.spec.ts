@@ -26,7 +26,7 @@ test('history plays event by event, each with its own date', async ({
   await open(page, '#/at/1450')
   await mapped(page)
   await play(page)
-  await expect(card(page)).toContainText('about 1450 CE', { timeout: 15000 })
+  await expect(card(page)).toContainText('About 1450 CE', { timeout: 15000 })
   await expect(card(page)).toContainText('29 May 1453 CE', { timeout: 15000 })
   await expect(card(page)).toContainText('Constantinople falls to the Ottomans')
   // The large year is the one of the event. The map keeps its own date.

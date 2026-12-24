@@ -724,6 +724,15 @@ svg.icon {
   overflow-wrap: break-word;
   hyphens: auto;
 }
+/* A long list scrolls under its heading, not under the button beside it. */
+.panel .long h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: -26px -28px 0;
+  padding: 26px 68px 12px 28px;
+  background: var(--plate);
+}
 .panel .art {
   width: 100%;
   height: auto;
@@ -1106,6 +1115,10 @@ svg.icon {
   }
   .panel .body {
     padding: 22px 20px 32px;
+  }
+  .panel .long h2 {
+    margin: -22px -20px 0;
+    padding: 22px 68px 12px 20px;
   }
   .outlines {
     margin: 0 -20px;

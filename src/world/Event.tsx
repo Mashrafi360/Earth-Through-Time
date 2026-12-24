@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Icon } from '../app/Icon'
-import { MODERN } from '../dates'
+import { MODERN, alone, within } from '../dates'
 import { mark, useSeen } from '../app/opened'
 import { Step } from '../app/Step'
 import { entity, span } from '../library/records'
@@ -52,7 +52,8 @@ export function Event({
         <p className="shown">
           {art ? (
             <>
-              <a href={'#/pictures?work=' + art.id}>{art.title}</a>, {art.date}
+              <a href={'#/pictures?work=' + art.id}>{art.title}</a>,{' '}
+              {within(art.date)}
             </>
           ) : (
             'Loading the picture'
@@ -69,7 +70,7 @@ export function Event({
             />
           </p>
         )}
-        <p className="display happened">{when(m)}</p>
+        <p className="display happened">{alone(when(m))}</p>
         <h2>{m.title}</h2>
         <p className="fact">
           {m.place}
@@ -179,7 +180,7 @@ export function Chronicle({
   }, [])
   return (
     <Panel title="All events" close={close}>
-      <div className="body">
+      <div className="body long">
         <h2>All events</h2>
         <p>
           {moments.length} turning points that changed how people live, think or

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { mapOf } from '../app/director'
 import { at } from '../app/route'
-import { format, told } from '../dates'
+import { format, told, alone } from '../dates'
 import index from './moments.json'
 import list from './tours.json'
 
@@ -55,7 +55,7 @@ const dated = (m: Dated, short?: boolean) => {
 // As exact as the sources allow: 29 May 1453, October 1347, about 1450.
 export const when = (m: Dated) => dated(m)
 // The same with a short month, for narrow columns.
-export const brief = (m: Dated) => dated(m, true)
+export const brief = (m: Dated) => alone(dated(m, true))
 export const link = (m: Moment, on?: string) =>
   at(mapOf(m.year)) + '?event=' + m.id + (on ? '&tour=' + on : '')
 let job: Promise<Words> | undefined

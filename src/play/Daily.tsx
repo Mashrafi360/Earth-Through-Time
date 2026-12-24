@@ -1,3 +1,4 @@
+import { alone } from '../dates'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { still, suit, useCover } from '../app/director'
@@ -37,7 +38,7 @@ const label = ({ kind }: Question, id: string) =>
   kind === 'first'
     ? moment(id)!.title
     : kind === 'when'
-      ? when(moment(id)!)
+      ? alone(when(moment(id)!))
       : kind === 'where'
         ? moment(id)!.place
         : kind === 'made'
@@ -61,7 +62,7 @@ function told({ kind, id }: Question) {
   const m = moment(id)!
   return {
     title: m.title,
-    note: when(m) + ', ' + m.place,
+    note: alone(when(m)) + ', ' + m.place,
     href: link(m),
     year: m.year,
   }
@@ -176,7 +177,7 @@ export default function Daily() {
                   <span>
                     {label(q, id)}
                     {solved && q.kind === 'first' && (
-                      <small>{when(moment(id)!)}</small>
+                      <small>{alone(when(moment(id)!))}</small>
                     )}
                   </span>
                   {solved && n === q.right && <Icon name="tick" />}

@@ -8,7 +8,7 @@ import { findHistory } from '../searchHistory'
 import { regions, type Region } from './regions'
 import { mapped, nearest } from './director'
 import { at, visit } from './route'
-import { format } from '../dates'
+import { format, alone } from '../dates'
 import {
   link,
   moment,
@@ -161,7 +161,7 @@ const pages: [name: string, detail: string, href: string, words: string][] = [
 const event = (m: Moment): Hit => ({
   key: 'm' + m.id,
   name: m.title,
-  detail: when(m) + ' · ' + m.place,
+  detail: alone(when(m)) + ' · ' + m.place,
   href: link(m),
   mark: 'event',
 })

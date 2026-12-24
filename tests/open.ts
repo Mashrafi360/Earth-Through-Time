@@ -3,7 +3,7 @@ import { expect, type Page } from '@playwright/test'
 export const scenes = [
   ['Opening', '', /^Earth Through Time$/],
   ['Map', '#/at/1200', /^1200\sCE/],
-  ['Event', '#/at/1500?event=columbus&tour=big', /^1500\sCE/],
+  ['Event', '#/at/1500?event=columbus&tour=big', /^Columbus reaches/],
   ['Library', '#/explore', /^Times/],
   ['Time', '#/time/medieval', /^Medieval world/],
   ['Civilizations', '#/people', /^Civilizations/],

@@ -1,3 +1,4 @@
+import { alone } from '../dates'
 import { useEffect, useRef, useState } from 'react'
 import {
   clear,
@@ -291,7 +292,7 @@ function Rounds({ again }: { again: () => void }) {
               )}
               {q.landmark && helped && (
                 <p>
-                  This is {q.title.replace(/^The /, 'the ')}. {q.date}.
+                  This is {q.title.replace(/^The /, 'the ')}. {alone(q.date)}.
                 </p>
               )}
               {!q.landmark && helped && <p>{side(q.at)}</p>}

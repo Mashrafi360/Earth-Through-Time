@@ -11,7 +11,7 @@ export const source: Source = {
   license: 'CC BY-NC-SA 4.0',
   url: 'https://icr.ethz.ch/data/cshapes/',
   method:
-    'Gleditsch–Ward series including dependencies. The map samples legal boundaries on 1 January. Changes below 10,000 km², temporary occupations and unrecognized secessions may be omitted.',
+    'Gleditsch–Ward series including dependencies. The map samples legal boundaries on 1 January. Changes below 10,000 km², temporary occupations and unrecognised secessions may be omitted.',
   limitations:
     'Generalized outlines. Some dates are approximate. Names can be retrospective. Alternative claims and effective control are not comprehensively mapped.',
 }

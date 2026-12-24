@@ -1,7 +1,7 @@
 import events from '../studies/events.json'
 import headlines from '../time/headlines.json'
 import { entity } from '../library/records'
-import { MODERN } from '../dates'
+import { MODERN, alone } from '../dates'
 import { stops } from '../app/route'
 import { link, moments, onMap, when } from '../time/moments'
 export type Note = {
@@ -40,7 +40,7 @@ export function headline(year: number): News | undefined {
   const here = onMap(year),
     m = here.find((m) => m.lead) ?? here[0]
   if (m)
-    return { title: m.title, when: when(m), detail: m.place, href: link(m) }
+    return { title: m.title, when: alone(when(m)), detail: m.place, href: link(m) }
   const y = year === MODERN ? 2022 : year,
     i = stops.indexOf(year),
     before = stops[i - 1] ?? y - 600,
@@ -57,7 +57,7 @@ export function headline(year: number): News | undefined {
   return (
     e && {
       title: e.title,
-      when: when(e),
+      when: alone(when(e)),
       detail: e.people,
       href: '#/profile/' + e.of[0],
     }

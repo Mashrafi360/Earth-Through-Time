@@ -192,7 +192,7 @@
   {
     "id": "sydney",
     "title": "Sydney Harbour Bridge",
-    "story": "A driver’s view of the toll gates and a harbor view of the same crossing show different aspects of everyday travel.",
+    "story": "A driver’s view of the toll gates and a harbour view of the same crossing show different aspects of everyday travel.",
     "aligned": false,
     "place": "sydney",
     "entity": "australia",
@@ -240,7 +240,7 @@
         "year": 1985,
         "width": 1120,
         "height": 753,
-        "description": "Sunlight falls across travelers near the central clock.",
+        "description": "Sunlight falls across travellers near the central clock.",
         "creator": "Metropolitan Transportation Authority · MTA Archive",
         "source": "https://commons.wikimedia.org/wiki/File:Historical_Photos_of_Grand_Central_Terminal_(52664179665).jpg",
         "license": "CC BY 2.0",

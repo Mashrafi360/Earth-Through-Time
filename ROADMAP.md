@@ -2,6 +2,20 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Ready to be shown · December 2026
+
+No facts, maps or layouts changed.
+
+- 42 pages were checked at seven window sizes, 428 inner addresses were followed, and every page passed an accessibility check on a phone and a desktop.
+- A shared link shows a picture of the Earth with its ages. Phones have an icon, and a wrong address leads back to the atlas (`scripts/launch.mjs`, `public/404.html`).
+- Browsers keep files that never change, so a second visit loads less (`vercel.json`).
+- On a slow line a faint ring keeps the place of the planet. The hint about turning it comes when there is something to turn.
+- Long lists scroll under their heading. Before, the close button hid words.
+- A date has a capital where it stands alone and none inside a sentence. The dates of a civilization stay on one line on most phones.
+- Our own texts use British spelling throughout, and titles from museums are shown with curly quotes. Records keep what was printed.
+- The browser tab names the open event or picture.
+- Not checked: Safari, Firefox, a real phone, and links to other sites.
+
 ## One name, one era, real names · December 2026
 
 - “Start exploring” on the front page and “Explore” in the menu sounded alike and led to different places. The button now says Open the map and the menu says Library. Addresses are the same, and search still finds the Library under “explore”.

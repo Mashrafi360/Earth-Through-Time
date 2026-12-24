@@ -62,3 +62,24 @@ test('styles take their sizes and weights from one list', () => {
   // The one large figure in World in numbers.
   expect(bad).toEqual(['measure/measure.css font-size: 72px'])
 })
+
+// The styles of all pages load together. A second animation of the same name takes
+// over the first, and a registered property changes every other one called that.
+test('animations and registered properties have names of their own', () => {
+  const css = readdirSync('src', { recursive: true, encoding: 'utf8' })
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => [f, readFileSync('src/' + f, 'utf8')] as const),
+    made = css.flatMap(([, text]) =>
+      [...text.matchAll(/@(?:keyframes|property) ([\w-]+)/g)].map((m) => m[1]),
+    )
+  expect(made.filter((n, i) => made.indexOf(n) !== i)).toEqual([])
+  // Colours are registered for the whole site in app.css. Others stay at home.
+  for (const [file, text] of css)
+    if (!file.endsWith('app.css'))
+      for (const [, name] of text.matchAll(/@property (--[\w-]+)/g))
+        expect(
+          css
+            .filter(([, t]) => t.includes(name + ':') || t.includes(name + ')'))
+            .map(([f]) => f),
+        ).toEqual([file])
+})

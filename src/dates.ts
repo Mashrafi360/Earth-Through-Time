@@ -62,3 +62,12 @@ export function resolve(year: number) {
     Math.abs(year - b) < Math.abs(year - a) ? b : a,
   )
 }
+// A date that stands alone begins with a capital, “About 1648 CE”. Inside a
+// sentence it does not. The short “c.” stays small in both.
+export const alone = (date: string) =>
+  date.replace(/^[a-z](?!\.)/, (c) => c.toUpperCase())
+export const within = (date: string) =>
+  date.replace(
+    /^(?:About|After|Around|Before|Between|Early|Late|Mid|Possibly|Probably|Shortly|Surviving|Undated)\b/,
+    (w) => w.toLowerCase(),
+  )

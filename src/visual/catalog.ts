@@ -27,6 +27,17 @@ export type Work = {
   alt: string
   variants: Variant[]
 }
+// Museums type their titles in many ways. The atlas shows one: curly quotes, and
+// a dash between two dates. The records keep what the museum printed.
+const neat = (text: string) =>
+  told(
+    text
+      .replace(/(^|[\s([])"/g, '$1“')
+      .replace(/"/g, '”')
+      .replace(/(^|[\s([“])'/g, '$1‘')
+      .replace(/'/g, '’')
+      .replace(/(\d(?:st|nd|rd|th)|\(\d{3,4})-(?=\d)/g, '$1–'),
+  )
 let inventory: Promise<Work[]> | undefined
 export function load() {
   return (inventory ??= fetch('/visual/index.bin')
@@ -43,10 +54,10 @@ export function load() {
         throw Error()
       return rows.map((w) => ({
         ...w,
-        title: told(w.title),
-        caption: told(w.caption),
-        location: told(w.location),
-        alt: told(w.alt),
+        title: neat(w.title),
+        caption: neat(w.caption),
+        location: neat(w.location),
+        alt: neat(w.alt),
         date: inEra(w.date),
         depicted: w.depicted && inEra(w.depicted),
       }))

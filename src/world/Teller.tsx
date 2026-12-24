@@ -1,3 +1,4 @@
+import { alone } from '../dates'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { planet } from '../app/director'
 import { clamp } from '../planet/camera'
@@ -61,7 +62,7 @@ export function Teller({
         onFocus={(e) => e.target.matches(':focus-visible') && hold(true)}
         onBlur={() => hold(false)}
       >
-        <span className="display">{when(m)}</span>
+        <span className="display">{alone(when(m))}</span>
         <b>{m.title}</b>
         <i
           aria-hidden="true"

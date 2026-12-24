@@ -1,3 +1,4 @@
+import { alone } from '../dates'
 import { useEffect, useRef, useState } from 'react'
 import { still, useCover } from '../app/director'
 import { Icon } from '../app/Icon'
@@ -65,7 +66,7 @@ function Line({ again }: { again: () => void }) {
           id: m.id,
           href: link(m),
           title: m.title,
-          note: when(m) + ', ' + m.place,
+          note: alone(when(m)) + ', ' + m.place,
         }))}
       />
     )

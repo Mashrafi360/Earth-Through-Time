@@ -5,7 +5,7 @@ import { Lost } from '../app/Lost'
 import { forget, mark, useSeen, type Key } from '../app/opened'
 import { note, useRoute, visit } from '../app/route'
 import { isToday, known, onGlobe, surprise, total } from '../app/surprise'
-import { MODERN } from '../dates'
+import { MODERN, alone } from '../dates'
 import { Sign } from '../explore/Sign'
 import { cite } from '../library/cite'
 import { entity, span, type Profile } from '../library/records'
@@ -28,7 +28,12 @@ type Told = {
 function about(kind: string, id: string): Told {
   if (kind === 'event') {
     const m = moment(id)!
-    return { title: m.title, date: when(m), year: m.year, place: m.place }
+    return {
+      title: m.title,
+      date: alone(when(m)),
+      year: m.year,
+      place: m.place,
+    }
   }
   if (kind === 'thing') {
     const f = find(id)

@@ -1,3 +1,4 @@
+import { alone } from '../dates'
 import type { Work } from '../visual/catalog'
 import { src, srcset } from '../world/art'
 // Rows that fill the width without cropping a single work.
@@ -26,7 +27,7 @@ export function Wall({
           >
             <button
               onClick={() => open(w.id)}
-              aria-label={`${w.title} ${w.date}`}
+              aria-label={`${w.title} ${alone(w.date)}`}
             >
               <img
                 src={src(w, 360)}
@@ -39,7 +40,7 @@ export function Wall({
                 decoding="async"
               />
               <span>
-                <b>{w.title}</b> {w.date}
+                <b>{w.title}</b> {alone(w.date)}
               </span>
             </button>
           </li>

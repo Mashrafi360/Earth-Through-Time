@@ -1,3 +1,4 @@
+import { within } from '../dates'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   clear,
@@ -89,7 +90,7 @@ function Words({ s, works }: { s: Stop; works: Works }) {
   return (
     <>
       <p className="where">
-        {s.location}, {s.date}
+        {s.location}, {within(s.date)}
       </p>
       <p>{s.text}</p>
       <p className="fine">
