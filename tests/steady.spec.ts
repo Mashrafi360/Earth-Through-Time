@@ -342,3 +342,39 @@ test('quick steps through time do not flood the address bar', async ({
   await page.reload()
   await expect(page.locator('h1')).toContainText('1945')
 })
+// Seen on 24 December 2026, seconds after an update: the page without its
+// styles, because the server had only the files of the next version.
+for (const kind of ['css', 'js'])
+  test(`the page loads again when its first ${kind} file is missing`, async ({
+    page,
+  }) => {
+    let asked = 0
+    await page.route('**/assets/index-*.' + kind, (route) =>
+      asked++ ? route.continue() : route.fulfill({ status: 404 }),
+    )
+    await page.goto('./#/at/1650')
+    await expect(page.locator('.numeral.corner')).toBeVisible()
+    await expect(page.locator('.numeral.corner')).toHaveCSS(
+      'position',
+      'absolute',
+    )
+    expect(asked).toBe(2)
+    await expect
+      .poll(() => page.evaluate(() => sessionStorage.getItem('ett-first')))
+      .toBeNull()
+  })
+test('a first file that stays away is asked for four times', async ({
+  page,
+}) => {
+  let asked = 0
+  await page.route('**/assets/index-*.css', (route) => {
+    asked++
+    return route.fulfill({ status: 404 })
+  })
+  await page.goto('./#/about')
+  await expect.poll(() => asked, { timeout: 60000 }).toBe(4)
+  // Then the text is shown as it is, and nothing loads again.
+  await expect(page.locator('h1')).toBeVisible()
+  await page.waitForTimeout(2500)
+  expect(asked).toBe(4)
+})

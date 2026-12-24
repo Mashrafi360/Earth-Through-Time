@@ -11,7 +11,31 @@
     <title>Earth Through Time</title>
     <style>
       html { background: #101b33; color: #f8f1e2; }
+      .wait body { visibility: hidden; }
     </style>
+    <script>
+      // In the seconds of an update the first files can belong to the version
+      // that has just gone. The page then loads again, three times at most.
+      // src/app/page.tsx does this for the files that come later.
+      ;(function () {
+        var key = 'ett-first', missing = false
+        addEventListener('error', function (e) {
+          var file = e.target.href || e.target.src || ''
+          if (missing || !/\/assets\/index-[^/]+\.(css|js)$/.test(file)) return
+          missing = true
+          try {
+            var tries = Number(sessionStorage.getItem(key))
+            if (tries > 2) return
+            sessionStorage.setItem(key, tries + 1)
+          } catch (_) { return }
+          document.documentElement.className = 'wait'
+          setTimeout(function () { location.reload() }, 1500)
+        }, true)
+        addEventListener('load', function () {
+          try { if (!missing) sessionStorage.removeItem(key) } catch (_) {}
+        })
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
