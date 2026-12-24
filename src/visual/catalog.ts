@@ -29,7 +29,7 @@ export type Work = {
 }
 // Museums type their titles in many ways. The atlas shows one: curly quotes, and
 // a dash between two dates. The records keep what the museum printed.
-const neat = (text: string) =>
+export const neat = (text: string) =>
   told(
     text
       .replace(/(^|[\s([])"/g, '$1“')

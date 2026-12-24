@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { mapped, open } from './open.ts'
 
 test.beforeEach(async ({ page }) => {
@@ -106,4 +106,51 @@ test('finds pages, games and objects too', async ({ page }) => {
   await page.getByLabel(box).press('Enter')
   await expect(page).toHaveURL(/#\/at\/.+\?thing=/)
   await expect(page.locator('.panel h2')).toHaveText('Rosetta Stone')
+})
+const first = (page: Page) =>
+  page.getByRole('dialog').getByRole('listitem').first()
+test('mends the spelling and says so', async ({ page }) => {
+  for (const [typed, meant, name] of [
+    ['egipt', 'egypt', 'Ancient Egypt'],
+    ['genghis kahn', 'genghis khan', 'Genghis Khan'],
+    ['napolean', 'napoleon', 'Napoleon'],
+  ]) {
+    await page.getByLabel(box).fill(typed)
+    await expect(
+      page.getByRole('heading', { name: `Results for “${meant}”` }),
+    ).toBeVisible()
+    await expect(first(page)).toContainText(name)
+  }
+})
+test('finds people who are only named in the texts', async ({ page }) => {
+  await page.getByLabel(box).fill('gandhi')
+  await expect(first(page)).toContainText('India')
+  await expect(first(page)).toContainText('Mahatma Gandhi')
+  await first(page).getByRole('link').click()
+  await expect(page).toHaveURL(/#\/profile\/india$/)
+})
+test('puts what matters most first', async ({ page }) => {
+  for (const [typed, name] of [
+    ['roman', 'Ancient Rome'],
+    ['pyramids', 'Great Pyramid'],
+    ['china', 'China'],
+    ['india', 'India'],
+  ]) {
+    await page.getByLabel(box).fill(typed)
+    await expect(first(page)).toContainText(name)
+  }
+  // Short words do not find the start of longer ones in the texts.
+  await page.getByLabel(box).fill('tea')
+  await expect(first(page)).toContainText('Tea')
+  await expect(page.getByRole('dialog')).not.toContainText('Kongo')
+})
+test('still searches the names when the texts do not load', async ({
+  page,
+}) => {
+  await page.route('**/library/texts.json', (r) => r.abort())
+  await page.reload()
+  await mapped(page)
+  await page.keyboard.press('/')
+  await page.getByLabel(box).fill('mali')
+  await expect(first(page)).toContainText('Mali')
 })

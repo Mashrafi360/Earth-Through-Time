@@ -22,7 +22,9 @@ The rebuild of December 2026 changed the interface and kept every record. These 
 | `src/play/daily.ts` | events, objects and outlines that are already loaded | Deals the five questions of a day from the records by fixed rules. Nothing about a question is stored. |
 | Browser storage | `ett-seen`, `ett-best`, `ett-daily` | What was opened, best results, and the answers of the day. Never sent anywhere. |
 | `research/focus.json` | by hand | What was cut in December 2026 and why. `scripts/focus.mjs` keeps it out. |
-| `public/planet` | built by `scripts/terrain.py`, `terrain.mjs` | Modern relief and sea floor. Heights are exaggerated. |
+| `public/planet` | built by `scripts/terrain.py`, `terrain.mjs` | Modern relief and sea floor. Heights are exaggerated. `relief-t` and `water-t` are small copies that come first, built by `scripts/first.mjs`. |
+| `public/library/texts.json` | built by `scripts/texts.mjs` | What the search reads besides names. It loads when the search opens. After a change of any text run the script. |
+| `public/library/<id>.json` → `overview` | by hand | The first lines of a civilization. For 29 of them `research/profiles.txt` holds the same text. |
 
 The globe is seen through a long lens from a distance. The flat map uses Equal Earth, so areas compare fairly. Older notes about a cylindrical map apply to the previous interface. `src/dates.ts` still decides which survey answers a year.
 

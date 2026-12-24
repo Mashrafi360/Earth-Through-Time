@@ -255,7 +255,7 @@ export class Planet {
     )
     this.grid = this.net(small ? 200 : 300, small ? 120 : 180)
     this.strip = this.net(30, small ? 120 : 180)
-    for (const name of ['grain', 'ground', 'relief-s', 'water-s'])
+    for (const name of ['grain', 'ground', 'relief-t', 'water-t'])
       void this.image(name)
   }
   // Grid of the visible patch. Relief is displaced in the vertex shader.
@@ -304,27 +304,45 @@ export class Planet {
         repeat:
           name === 'grain'
             ? 'xy'
-            : name.includes('-') && !/-[sm]$/.test(name)
+            : name.includes('-') && !/-[tsm]$/.test(name)
               ? undefined
               : 'x',
       })
       if (name === 'grain') this.page.grain(bitmap)
       else bitmap.close()
       this.images.set(name, t)
-      if (/-s$/.test(name)) this.sharpen()
+      if (/-s$/.test(name)) this.drop(name.replace('-s', '-t'))
       if (/-m$/.test(name)) this.drop(name.replace('-m', '-s'))
+      this.sharpen()
       const tiles = [...this.images.keys()].filter((k) => /-\d-\d$/.test(k))
       if (tiles.length > 18) this.drop(tiles[0], true)
       if (name !== 'grain') this.stale = true
       this.wake()
     } catch (e) {
       this.wanted.delete(name)
-      if (/^(relief-s|water-s|ground|grain)$/.test(name))
+      if (this.dead) return
+      // Without the small one, the larger one has to come at once.
+      if (/-t$/.test(name)) void this.image(name.replace('-t', '-s'))
+      // Without the larger one, the small one stays.
+      else if (
+        /^(relief-s|water-s|ground|grain)$/.test(name) &&
+        !this.images.has(name.replace('-s', '-t'))
+      )
         this.options.onError(e)
     }
   }
-  // The larger textures wait while a page covers the planet.
+  // The larger textures wait until the planet can be seen, so a slow line shows
+  // it early. The largest ones also wait while a page covers it.
   private sharpen() {
+    if (
+      !this.images.has('grain') ||
+      !this.images.has('ground') ||
+      !this.best('relief') ||
+      !this.best('water')
+    )
+      return
+    for (const n of ['relief', 'water'])
+      if (this.images.has(n + '-t')) void this.image(n + '-s')
     if (this.covered || this.atlas <= 2048) return
     for (const n of ['relief', 'water'])
       if (this.images.has(n + '-s')) void this.image(n + '-m')
@@ -894,10 +912,14 @@ export class Planet {
       x.e - x.w > a.w * 0.36
     )
   }
+  private best(kind: string) {
+    const [size] = ['-m', '-s', '-t'].filter((s) => this.images.has(kind + s))
+    return this.images.get(kind + size)
+  }
   private bake() {
     const gl = this.gl,
-      base = this.images.get('relief-m') ?? this.images.get('relief-s'),
-      wet = this.images.get('water-m') ?? this.images.get('water-s')
+      base = this.best('relief'),
+      wet = this.best('water')
     if (!base || !wet) return
     if (this.stale || !this.covers()) {
       this.window = this.plan()

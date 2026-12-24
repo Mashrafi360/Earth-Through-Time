@@ -71,3 +71,31 @@ test('every page behind a door shows the way back', async ({ page }) => {
     expect(await page.evaluate(() => scrollY)).toBe(0)
   }
 })
+test('both lives stand out on the page that compares them', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const pair of ['a=qing&b=byzantine', 'a=byzantine&b=qing']) {
+    await open(page, '#/compare?tab=societies&' + pair)
+    const far = await page.locator('.spans li span').evaluateAll((bars) => {
+      const light = (colour: string) => {
+          const i = document.createElement('i')
+          i.style.color = colour
+          document.body.append(i)
+          const [r, g, b] = getComputedStyle(i)
+            .color.match(/[\d.]+/g)!
+            .map(Number)
+          i.remove()
+          return (r * 0.3 + g * 0.59 + b * 0.11) / 255
+        },
+        ground = light(
+          document.documentElement.style.getPropertyValue('--ground'),
+        )
+      return bars.map((b) =>
+        Math.abs(light(getComputedStyle(b).backgroundColor) - ground),
+      )
+    })
+    expect(far).toHaveLength(2)
+    for (const d of far) expect(d).toBeGreaterThan(0.25)
+  }
+})

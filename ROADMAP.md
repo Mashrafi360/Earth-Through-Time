@@ -2,6 +2,19 @@
 
 Phases 1 to 10 are recorded in [docs/history](docs/history/ROADMAP_PHASE10.md) with their reports.
 
+## Better search, stronger first lines, an earlier globe · December 2026
+
+No layouts changed, and nothing new to set.
+
+- Search mends the spelling (“ghandi”, “genghis kahn”) and says what it searched for. It also reads the texts of civilizations and events, the stops of tours and the pictures, so Gandhi and Cleopatra are found (`src/app/texts.ts`, `scripts/texts.mjs`). Stories come before names that only stand on a map.
+- The first lines of 66 civilizations now say why that civilization matters. New claims carry a source.
+- Corrected: Ghana was not the first colony south of the Sahara to become independent, because Sudan was free in 1956.
+- The globe starts with small pictures of relief and water, and larger ones take their place (`scripts/first.mjs`). On a slow phone line (1.6 Mbit/s) in a test browser it came into sight after about 5.5 seconds instead of 9.3.
+- Where two lives are compared, the second bar could be as dark as the page. Both show now.
+- The Library page would not have opened on iPhones older than iOS 16.4.
+- Checked: robot visitors on six screen sizes took 424 random steps without an error.
+- Not checked: Safari, Firefox, a real phone, and links to other sites.
+
 ## Ready to be shown · December 2026
 
 No facts, maps or layouts changed.

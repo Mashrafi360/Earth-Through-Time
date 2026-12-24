@@ -2,13 +2,23 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from './Icon'
 import { Outline } from './Outline'
 import { norm } from '../library/norm'
-import { libraryMatches, type Item } from '../library/search'
+import { libraryMatches, searchIndex, type Item } from '../library/search'
 import { entity } from '../library/records'
 import { findHistory } from '../searchHistory'
 import { regions, type Region } from './regions'
 import { mapped, nearest } from './director'
 import { at, visit } from './route'
-import { format, alone } from '../dates'
+import { alone, format, inEra, told } from '../dates'
+import { neat } from '../visual/catalog'
+import {
+  excerpt,
+  has,
+  loadTexts,
+  mended,
+  tells,
+  wordsOf,
+  type Texts,
+} from './texts'
 import {
   link,
   moment,
@@ -29,6 +39,8 @@ type Hit = {
   href: string
   shape?: string
   also?: string[]
+  // Other words for an event.
+  usual?: string
   year?: number
   region?: Region
   // Events and tours have a mark in place of an outline.
@@ -36,6 +48,10 @@ type Hit = {
   // A thing beside the globe shows itself.
   thing?: string
   first?: boolean
+  // A name on a map, without a story.
+  mapped?: boolean
+  // Found in the texts, by its name or only by what is told about it.
+  far?: 'name' | 'text'
 }
 const starters = [
   'rome',
@@ -164,20 +180,23 @@ const event = (m: Moment): Hit => ({
   detail: alone(when(m)) + ' · ' + m.place,
   href: link(m),
   mark: 'event',
+  usual: known[m.id],
 })
 // Some events are better known by another word than the ones in their title.
 const known: Record<string, string> = {
+  pyramid: 'pharaoh egyptian khufu cheops',
   bastille: 'french revolution storming',
   jesus: 'christ christianity',
-  islam: 'islam medina hijra prophet mecca',
-  ww2: 'world war two 2 wwii ww2 hitler invasion',
-  sarajevo: 'first world war one 1 wwi ww1 begins assassination archduke',
+  islam: 'islam medina hijra prophet mecca muhammad quran koran',
+  ww2: 'world war two 2 wwii ww2 hitler invasion starts started',
+  sarajevo:
+    'first world war one 1 wwi ww1 begins starts started assassination archduke',
   revolution: 'russian lenin soviet communism revolution',
   holocaust: 'holocaust jews genocide nazi',
-  hiroshima: 'nuclear bomb nagasaki',
-  moon: 'apollo landing aldrin space',
+  hiroshima: 'nuclear bomb nagasaki second world war two 2 wwii ww2 ends ended',
+  moon: 'apollo landing aldrin space race',
   gagarin: 'space cosmonaut yuri',
-  dday: 'd-day invasion',
+  dday: 'd-day invasion normandy second world war two 2 wwii ww2',
   plague: 'black death',
   influenza: 'spanish influenza pandemic 1918',
   covid: 'coronavirus pandemic',
@@ -256,7 +275,7 @@ const spoken = new Map(
       ),
   ]),
 )
-function hits(q: string): Hit[] {
+function hits(q: string, texts?: Texts): Hit[] {
   if (!q.trim())
     return starters.flatMap((id) => {
       if (id.startsWith('m:')) return [event(moment(id.slice(2))!)]
@@ -287,10 +306,9 @@ function hits(q: string): Hit[] {
     // Turning points of that very year come right after it.
     for (const m of moments) if (m.year === y) add({ ...event(m), first: true })
   }
-  const words = norm(q).trim().split(' ')
+  const words = wordsOf(q)
   if (words[0]) {
-    for (const m of moments)
-      if (words.every((w) => spoken.get(m)!.includes(' ' + w))) add(event(m))
+    for (const m of moments) if (has(spoken.get(m)!, words)) add(event(m))
     for (const t of tours)
       if (words.every((w) => (' ' + norm(t.title)).includes(' ' + w)))
         add({
@@ -341,7 +359,7 @@ function hits(q: string): Hit[] {
         href: mapped(),
         region: r,
       })
-  for (const i of libraryMatches(q)) {
+  for (const i of libraryMatches(words.join(' '))) {
     if (i.profile && !i.target && !i.city) add(profile(i))
     else if (i.city)
       add({
@@ -355,6 +373,7 @@ function hits(q: string): Hit[] {
         key: 'u' + i.name,
         name: i.name,
         detail: 'Mapped ' + say(i.target[0]),
+        mapped: true,
         href: at(i.target[0], i.target[1]),
       })
     if (out.length > 80) break
@@ -370,27 +389,141 @@ function hits(q: string): Hit[] {
             ? g.years[0] + ' to ' + say(g.years.at(-1)!)
             : say(g.years[0])),
         href: at(g.years.at(-1)!, g.code),
+        mapped: true,
       })
-  const t = norm(q).trim(),
-    order = new Map(out.map((h) => [h, rank(h, t)]))
+  if (texts && words[0]) addTexts(texts, words, add, FEW - out.length)
+  const asked = [norm(q).trim(), words.join(' ')],
+    order = new Map(
+      out.map((h) => [h, Math.min(...asked.map((t) => rank(h, t)))]),
+    )
   return out.sort((a, b) => order.get(a)! - order.get(b)!).slice(0, 60)
 }
-// Whole names first, then names that start the same way, then the rest.
+// Names come first. Where few of them fit, the texts, the stops of the tours and
+// the pictures fill the list up to here.
+const FEW = 8
+function addTexts(
+  { people, events, stops, pictures }: Texts,
+  words: string[],
+  add: (h: Hit) => void,
+  room: number,
+) {
+  // Two letters stand in half of all texts.
+  if (words.every((w) => w.length < 3)) return
+  const put = (h: Hit) => {
+    if (room-- > 0) add(h)
+  }
+  for (const [id, name, place, date] of stops)
+    if (has(' ' + norm(name + ' ' + place), words))
+      put({
+        key: 's' + id,
+        name,
+        detail: `${place} · ${alone(inEra(date))}`,
+        href: '#/tours?item=' + id,
+        mark: 'tour',
+        far: 'name',
+      })
+  for (const [id, text] of people) {
+    const p = entity(id)
+    if (p && tells(text, words, [p.name, ...p.aliases].join(' ')))
+      put({
+        ...profile({ profile: p, name: p.name, detail: '' } as Item),
+        detail: told(excerpt(text, words)),
+        far: 'text',
+      })
+  }
+  for (const [id, text] of events) {
+    const m = moment(id)
+    if (m && tells(text, words, spoken.get(m)))
+      put({ ...event(m), detail: told(excerpt(text, words)), far: 'text' })
+  }
+  for (const [id, name, place, date] of pictures)
+    // What stands beside a globe has been found already.
+    if (!allFinds.includes(id) && has(' ' + norm(name + ' ' + place), words))
+      put({
+        key: 'w' + id,
+        name: neat(name),
+        detail: 'Picture · ' + (alone(inEra(date)) || place),
+        href: '#/pictures?work=' + id,
+        mark: 'right',
+        far: 'name',
+      })
+}
+// Every word that can be found, and how often it comes.
+let count: Map<string, number> | undefined
+function vocabulary(texts?: Texts) {
+  if (count && (!texts || count.has(' '))) return count
+  count = new Map()
+  const names = [
+    ...spoken.values(),
+    ...pages.map(([name, , , more]) => name + ' ' + more),
+    ...allFinds.map((id) => find(id).name),
+    ...regions.map((r) => r.name),
+    ...searchIndex().map((i) => i.name + ' ' + (i.profile?.aliases ?? '')),
+  ]
+  if (texts) {
+    // A mark that the texts are in it.
+    count.set(' ', 1)
+    names.push(
+      ...texts.people.map(([, text]) => text),
+      ...texts.events.map(([, text]) => text),
+      ...texts.stops.map(([, name, place]) => name + ' ' + place),
+      ...texts.pictures.map(([, name]) => name),
+    )
+  }
+  for (const n of names)
+    for (const w of norm(n).split(' '))
+      if (w) count.set(w, (count.get(w) ?? 0) + 1)
+  return count
+}
+// What was asked, or the closest spelling that finds something.
+function search(q: string, texts?: Texts) {
+  const list = hits(q, texts)
+  if (list.length || !q.trim()) return { list }
+  for (const as of mended(q, vocabulary(texts))) {
+    const list = hits(as, texts)
+    if (list.length) return { list, as }
+  }
+  return { list }
+}
+// Whole names first, then names with the whole word, then those where a word only
+// starts with it, so that “roman” is Rome before it is Romania.
 const rank = (h: Hit, t: string) => {
-  const n = norm(h.name).trim()
-  return h.year
-    ? -1
-    : h.first
-      ? -0.5
-      : (n === t
-          ? 0
-          : h.also?.some((a) => norm(a).trim() === t)
-            ? 0.6
+  if (h.year) return -1
+  if (h.first) return -0.5
+  if (h.far === 'text') return h.shape ? 8 : 9
+  const n = norm(h.name).trim(),
+    also = h.also?.map((a) => norm(a).trim()) ?? [],
+    whole = (a: string) => ` ${a} `.includes(` ${t} `),
+    part = (a: string) => ` ${a}`.includes(' ' + t)
+  return (
+    (n === t
+      ? 0
+      : also.includes(t) ||
+          // The name people know an event by, such as “light bulb”.
+          (t.includes(' ') && whole(h.usual ?? ''))
+        ? 0.6
+        : n.startsWith(t + ' ')
+          ? 1
+          : whole(n) || also.some(whole)
+            ? 1.4
             : n.startsWith(t)
-              ? 1
-              : (' ' + n).includes(' ' + t)
-                ? 2
-                : 3) + (h.shape ? 0 : h.mark || h.thing ? 0.25 : 0.5)
+              ? 2
+              : part(n) || also.some(part)
+                ? 2.4
+                : 3) +
+    // A story or an event tells more than a name on one map.
+    (h.shape
+      ? 0
+      : h.mapped
+        ? 1.5
+        : h.far
+          ? 1.2
+          : h.thing
+            ? 0.7
+            : h.mark
+              ? 0.25
+              : 0.5)
+  )
 }
 function profile(i: Item): Hit {
   const p = i.profile!
@@ -416,11 +549,14 @@ export default function Search({
     input = useRef<HTMLInputElement>(null),
     [q, set] = useState(''),
     slow = useDeferredValue(q)
-  const list = useMemo(() => hits(slow), [slow]),
+  const [texts, read] = useState<Texts>(),
+    { list, as } = useMemo(() => search(slow, texts), [slow, texts]),
     results = useRef<HTMLUListElement>(null)
   useEffect(() => {
     const d = ref.current!
     if (!d.open) d.showModal()
+    // Without them the search still finds every name.
+    loadTexts().then(read, () => {})
   }, [])
   // Closing the dialog hands focus back, then tells the page.
   const shut = () => ref.current?.close()
@@ -452,7 +588,7 @@ export default function Search({
         onSubmit={(e) => {
           e.preventDefault()
           // The list below can be a moment behind fast typing.
-          const [first] = q.trim() ? hits(q) : []
+          const [first] = q.trim() ? search(q, texts).list : []
           if (first) open(first)
         }}
       >
@@ -476,9 +612,12 @@ export default function Search({
         </button>
       </form>
       <p className="hidden" role="status">
-        {q.trim() ? list.length + ' results' : ''}
+        {q.trim()
+          ? `${list.length} ${list.length === 1 ? 'result' : 'results'}${as ? ' for ' + as : ''}`
+          : ''}
       </p>
       {!q.trim() && <h2>Good places to start</h2>}
+      {as && q.trim() && <h2>Results for “{as}”</h2>}
       {list.length ? (
         <ul ref={results}>
           {list.map((h) => (

@@ -25,7 +25,9 @@ export default function Explore() {
               <a href={'#/time/' + p.id}>
                 <span className="when-it-was">{p.dates}</span>
                 <h2>{p.name}</h2>
-                <span className="gist">{p.text.split(/(?<=\.) /)[0]}</span>
+                <span className="gist">
+                  {/^.+?\.(?= |$)/.exec(p.text)?.[0] ?? p.text}
+                </span>
                 <span className="cast">
                   {cast.map((id) => (
                     <Cut key={id} id={id} eager />

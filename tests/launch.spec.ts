@@ -52,6 +52,19 @@ test('a ring keeps the place of the planet, and the hint waits for it', async ({
   await expect(ring).toHaveCount(0)
   await expect(page.locator('.hint')).toBeVisible()
 })
+test('the planet does not wait for its larger pictures', async ({ page }) => {
+  const asked: string[] = []
+  // They never come, and the globe stands there all the same.
+  await page.route(/\/planet\/(relief|water)-[sm]\.avif/, (route) => {
+    asked.push(route.request().url())
+    return asked.length > 1 ? route.abort() : undefined
+  })
+  await page.goto('./#/at/1650')
+  await mapped(page)
+  await expect(page.locator('.coming')).toHaveCount(0)
+  await expect(page.getByText('Part of the planet did not load')).toHaveCount(0)
+  await expect.poll(() => asked.length).toBeGreaterThan(1)
+})
 test('an open event and an open picture name the tab', async ({ page }) => {
   await open(page, '#/at/1650?event=taj')
   await expect(page).toHaveTitle(/^Shah Jahan builds the Taj Mahal/)

@@ -80,5 +80,5 @@ test('a surprise says when it is unknown or its story does not come', async ({
   await expect(alert).toContainText('did not load')
   block = false
   await alert.getByRole('button', { name: 'Try again' }).click()
-  await expect(page.locator('main')).toContainText('gold-producing')
+  await expect(page.locator('main')).toContainText('Mansa Musa')
 })

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Icon } from '../app/Icon'
+import { useDirector } from '../app/director'
 import { stops } from '../app/route'
 import { mark } from '../app/opened'
 import { Step } from '../app/Step'
@@ -92,8 +93,11 @@ export function Finds({
     down = useRef<number>(undefined),
     swiped = useRef(false),
     turn = (to: number) => see({ year, i: (to + now.length) % now.length })
-  // Have the neighbours ready, so nothing pops in.
+  // Have the neighbours ready, so nothing pops in. The planet comes before them.
+  const { ready, sheet, broken } = useDirector(),
+    shown = ready || sheet || broken
   useEffect(() => {
+    if (!shown) return
     const later = stops[stops.indexOf(year) + 1],
       wait = setTimeout(() => {
         for (const f of [
@@ -104,7 +108,7 @@ export function Finds({
       }, 600)
     return () => clearTimeout(wait)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [year])
+  }, [year, shown])
   if (!f || !where) return null
   const { left, top, width, height, box } = where,
     // Wide things stay within their column.

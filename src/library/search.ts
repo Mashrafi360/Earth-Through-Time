@@ -15,6 +15,17 @@ export type Item = {
   city?: [string, number]
   tokens: string
 }
+// The first and the last map that shows a city.
+function onMaps(dates: number[]) {
+  const from = Math.min(...dates),
+    to = Math.max(...dates),
+    end = to === MODERN ? 'today' : format(to)
+  return from === to
+    ? to === MODERN
+      ? 'on today’s map'
+      : 'on the map of ' + end
+    : `on maps from ${format(from)} to ${end}`
+}
 function makeIndex() {
   const items: Item[] = [
     ...profiles.map((p) => ({
@@ -28,10 +39,7 @@ function makeIndex() {
     })),
     ...cities.map(([id, name, dates, cap]) => ({
       name,
-      detail: dates
-        .toSorted((a, b) => (a || MODERN) - (b || MODERN))
-        .map((y) => (y < 0 ? format(y) : y || 'Modern'))
-        .join(' · '),
+      detail: onMaps(dates.map((y) => y || MODERN)),
       type: cap ? 'Capital' : 'Settlement',
       region: '',
       era:
@@ -46,8 +54,7 @@ function makeIndex() {
       tokens: id,
     })),
     ...unitsIndex.map(([key, code, name, type, region, alt], i) => {
-      const y =
-        key === 'modern' ? MODERN : Number(key.slice(5))
+      const y = key === 'modern' ? MODERN : Number(key.slice(5))
       return {
         name,
         detail:
@@ -90,7 +97,7 @@ export function libraryMatches(query: string) {
   const hit = recent.get(key)
   if (hit) return hit
   const matches = searchIndex().filter((x) =>
-    terms.every((t) => x.tokens.includes(t)),
+    terms.every((t) => (' ' + x.tokens).includes(' ' + t)),
   )
   if (recent.size >= 24) recent.delete(recent.keys().next().value!)
   recent.set(key, matches)
