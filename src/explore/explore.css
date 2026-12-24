@@ -644,15 +644,14 @@
   margin-top: 26px;
 }
 
-/* One time. Its night is on the right, and its words stand beside it. */
+/* One time. Its name goes across, and its words stand beside its night. */
 .stand {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  grid-template-rows: auto 1fr auto auto auto 1fr;
+  grid-template-rows: auto auto auto 1fr auto 1.4fr;
   gap: 0 clamp(20px, 3vw, 56px);
   padding: calc(var(--top) + 14px) 0 0 var(--gap);
-  min-height: min(82svh, 780px);
 }
 .stand .over-all {
   position: absolute;
@@ -670,18 +669,20 @@
   grid-column: 1;
 }
 .stand .dates {
-  align-self: end;
+  margin-top: 10px;
   font-size: var(--large);
   font-weight: var(--strong);
   color: var(--accent);
 }
-.stand h1 {
-  font-size: clamp(44px, 6.6vw, 118px);
-  letter-spacing: -0.04em;
-  line-height: 0.94;
-  margin: 8px 0 22px -0.03em;
+.stand > h1:not(.over-all) {
+  grid-column: 1 / -1;
+  font-size: var(--poster);
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  margin: 8px 0 0 -0.03em;
 }
 .stand .gist {
+  align-self: end;
   font-size: var(--lede);
   line-height: 1.45;
   max-width: 44ch;
@@ -693,11 +694,10 @@
 }
 .stand > figure:not(.over-all) {
   grid-column: 2;
-  grid-row: 1 / -1;
-  align-self: center;
+  grid-row: 4 / -1;
 }
 .stand .lights {
-  --tall: clamp(300px, 36vw, 640px);
+  --tall: clamp(280px, 33vw, 620px);
   background: linear-gradient(transparent 62%, var(--ground) 80%);
 }
 .stand figcaption {
@@ -736,8 +736,11 @@
     align-self: start;
     margin-top: 14px;
   }
-  .stand h1 {
-    margin-block: 6px 14px;
+  .stand > h1:not(.over-all) {
+    margin: 6px var(--gap) 16px;
+  }
+  .stand .gist {
+    align-self: start;
   }
 }
 /* What people made then, side by side. On a phone the row goes on to the right. */
