@@ -45,7 +45,7 @@ export function Name() {
   return (
     <>
       {!sheet && (
-        <div className={'hall' + (opening ? '' : ' gone')} aria-hidden="true">
+        <div className={'night' + (opening ? '' : ' gone')} aria-hidden="true">
           <Sky />
           <Ring of={orbit()} back />
         </div>

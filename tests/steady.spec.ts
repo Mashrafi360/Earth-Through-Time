@@ -255,6 +255,10 @@ test('only the front page is dark, from the first moment', async ({ page }) => {
     await expect.poll(wall, to).toBe(css(colour))
   }
   await page.unrouteAll({ behavior: 'ignoreErrors' })
+  // The sky of the front page has a style of its own.
+  await page.goto('about:blank')
+  await open(page, '')
+  await expect(page.locator('.night')).toHaveCSS('position', 'absolute')
   await page.goto('about:blank')
   await open(page, '#/at/1650')
   const room = rooms.find((r) => r.id === 'cochineal')!
