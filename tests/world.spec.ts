@@ -40,7 +40,9 @@ test('the front page has a name, a line, a door and nothing to play', async ({
   await main.getByRole('button').click()
   await expect(page).toHaveURL(/#\/at\/-3000$/)
   await mapped(page)
-  await expect(page.locator('.horizon, .banner, .halo, .night')).toHaveCount(0)
+  await expect(page.locator('.horizon, .banner, .halo')).toHaveCount(0)
+  // The stars stay, fainter than before.
+  await expect(page.locator('.night.faint')).toHaveCount(1)
   await expect(page.locator('.numeral')).toHaveText('3000BCE')
   await expect(page.getByRole('button', { name: 'Play history' })).toBeVisible()
   expect(bad).toEqual([])

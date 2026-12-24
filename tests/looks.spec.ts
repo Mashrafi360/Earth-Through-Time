@@ -190,7 +190,7 @@ async function standing(page: Page, clip?: Parameters<typeof layer>[2]) {
   return now
 }
 
-// Where the planet is, without its shadow at the right and below.
+// Where the planet is, without the air round it.
 async function corner(page: Page) {
   const planet = await layer(page, REST + '.none'),
     none = await layer(page, REST + '.sphere'),
@@ -198,7 +198,8 @@ async function corner(page: Page) {
   let left = width,
     top = height
   for (let i = 0; i < planet.length; i += 3)
-    if (far(planet, none, i) > 40) {
+    // The air round it is blue, so red tells where the globe begins.
+    if (Math.abs(planet[i] - none[i]) > 72) {
       left = Math.min(left, (i / 3) % width)
       top = Math.min(top, Math.floor(i / 3 / width))
     }

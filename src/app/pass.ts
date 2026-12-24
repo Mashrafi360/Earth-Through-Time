@@ -1,4 +1,3 @@
-import { flushSync } from 'react-dom'
 import { still } from './director'
 import { passing, type Way } from './route'
 
@@ -12,7 +11,7 @@ passing((change: () => void, way: Way) => {
   if (!document.startViewTransition || still.matches || document.hidden)
     return change()
   root.dataset.pass = way
-  const next = document.startViewTransition(() => flushSync(change))
+  const next = document.startViewTransition(change)
   last = next
   // The browser may skip it, for one when another step follows at once.
   next.ready.catch(() => {})

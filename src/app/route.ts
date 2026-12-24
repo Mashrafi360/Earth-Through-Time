@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom'
 import { useSyncExternalStore } from 'react'
 import { MODERN, timeline } from '../dates'
 import { periodOf, periods } from '../time/periods'
@@ -182,12 +183,16 @@ addEventListener('hashchange', (e) => {
   clearTimeout(later)
   later = 0
   const old = read()
+  // A link leaves the page as it stands. On a slow device the last scrolling
+  // may not have been told yet.
+  if (fresh && !busy) depth.set(address, scrollY)
   address = location.hash
   const now = read(),
     down = fresh ? 0 : depth.get(address),
     change = () => {
       busy = false
-      tell()
+      // The page has to stand before it can be scrolled.
+      flushSync(tell)
       if (down !== undefined) scrollTo({ top: down, behavior: 'instant' })
     }
   clearTimeout(fresh)

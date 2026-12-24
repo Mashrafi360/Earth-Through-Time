@@ -288,9 +288,9 @@ export async function face(a: number, b: number) {
   return !!(A && B)
 }
 // The way to the map as it was left, or at the date this page shows. The games
-// keep theirs to themselves.
+// keep theirs to themselves, so it begins at the first one there.
 export const mapped = () =>
-  lastMap ?? (read().scene === 'play' ? '#/' : at(state.year))
+  lastMap ?? at(read().scene === 'play' ? stops[0] : state.year)
 // The survey to show for a moment in history, today's units included.
 export const mapOf = (year: number) => {
   const y = nearest(year)
